@@ -1,7 +1,7 @@
 // A player's card library can be far larger than the game's cast. Lookups must not scan it per card, the
 // index must notice when SillyTavern refills the library, and Graphics quality must pick sensible levels.
 import assert from 'node:assert/strict';
-import {cardByAvatar,hasCard,cardPosition,cardsByName,cardByName,libraryMemo} from '../../extension/genshin-dialogue-ui/card-index.js';
+import {cardByAvatar,hasCard,cardPosition,cardsByName,cardByName,libraryMemo,invalidateCardLibrary} from '../../extension/genshin-dialogue-ui/card-index.js';
 import {findKatheryne,isGuildStaff} from '../../extension/genshin-dialogue-ui/guild.js';
 import {locationResidents} from '../../extension/genshin-dialogue-ui/location-encounters.js';
 import {recommendGraphics,graphicsLevel,effectsAllowed,applyGraphics,removeGraphics} from '../../extension/genshin-dialogue-ui/graphics.js';
@@ -41,6 +41,14 @@ assert.equal(findKatheryne(ctx).avatar,'kath2.png');
 assert.equal(cardByAvatar(ctx,'Amber.png'),undefined);
 assert.deepEqual(cardsByName(ctx,'Klee').map(c=>c.avatar),['Klee.png','klee-2.png']);
 assert.equal(count(),3);assert.equal(scans,2);
+// Native edits can replace one card without changing its file name, length or either end of the array.
+characters[1]=card('Klee the Knight','Klee.png');
+invalidateCardLibrary(ctx);
+assert.equal(cardByName(ctx,'Klee the Knight'),characters[1]);
+assert.deepEqual(cardsByName(ctx,'Klee').map(c=>c.avatar),['klee-2.png']);
+characters[1]=card('Spark Knight','Klee.png');
+assert.equal(cardByName(ctx,'Klee the Knight'),undefined,'a stale hit also notices edits before the native event');
+assert.equal(cardByName(ctx,'Spark Knight'),characters[1]);
 // One card replaced in the middle, with the ends untouched: a hit is checked before it is trusted.
 characters.splice(1,1,card('Diluc'));
 assert.equal(cardByAvatar(ctx,'Klee.png'),undefined);

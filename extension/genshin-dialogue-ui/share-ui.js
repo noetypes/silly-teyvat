@@ -27,7 +27,7 @@ export function mountShare({getContext,announce,signal:mountSignal}){
         const report=(done,total)=>paint(`${label}: ${done} of ${total}`,done,total);
         try{await task({report,signal:job.signal});}
         catch(error){
-            if(error?.name==='AbortError'||job.signal.aborted)paint('Stopped.');
+            if(error?.name!=='CharacterRecoveryError'&&(error?.name==='AbortError'||job.signal.aborted))paint('Stopped.');
             else{console.error('[Silly Teyvat] Share',error);paint(error.message);globalThis.toastr?.error?.(error.message,'Silly Teyvat');}
         }finally{job=null;setBusy(false);}
     }
@@ -90,17 +90,23 @@ export function mountShare({getContext,announce,signal:mountSignal}){
                 paint('Installing game data',kept+added+(tally.failed || 0),total);
                 step(`${kept+added+(tally.failed || 0)} of ${files(total)}`);counts({added,have:kept,failed:tally.failed});
             };
-            if(!wholeDownload(release,plan))try{paint('Downloading game data',have,total);result=await importArchive({ctx,zip:rangedArchive(release,plan.paths,{signal}),overwrite,leave,report:installing,signal});}
-            catch(error){if(!(error instanceof RangeUnsupported))throw error;console.info('[Silly Teyvat]',error.message,'Downloading all of it instead.');}
-            if(!result){
-                const options={signal,report:(done,size)=>{paint('Downloading game data',done,size);step(`${formatBytes(done)} of ${formatBytes(size)}`);}};
-                const zip=release.chunks?chunkedArchive(release,plan.paths,options):await downloadRelease(release,options);
-                result=await importArchive({ctx,zip,overwrite,leave,report:installing,signal});
-            }
-            if(result.failed.length){
-                console.warn('[Silly Teyvat] Game data failures',result.failed);
-                throw new Error(`${result.failed.length} game data files could not be installed. Choose Check for game data in Share to try again.`);
-            }
+            const install=async trackUpload=>{
+                const settings={ctx,overwrite,leave,report:installing,signal,trackUpload};
+                let imported;
+                if(!wholeDownload(release,plan))try{paint('Downloading game data',have,total);imported=await importArchive({...settings,zip:rangedArchive(release,plan.paths,{signal})});}
+                catch(error){if(!(error instanceof RangeUnsupported))throw error;console.info('[Silly Teyvat]',error.message,'Downloading all of it instead.');}
+                if(!imported){
+                    const options={signal,report:(done,size)=>{paint('Downloading game data',done,size);step(`${formatBytes(done)} of ${formatBytes(size)}`);}};
+                    const zip=release.chunks?chunkedArchive(release,plan.paths,options):await downloadRelease(release,options);
+                    imported=await importArchive({...settings,zip});
+                }
+                if(imported.failed.length){
+                    console.warn('[Silly Teyvat] Game data failures',imported.failed);
+                    throw new Error(`${imported.failed.length} game data files could not be installed. Choose Check for game data in Share to try again.`);
+                }
+                return imported;
+            };
+            result=plan.backup?await plan.backup.replace(install,signal):await install();
             record(release.version,leave);
             installed=true;
             paint(`Game data ${release.version} is installed: ${files(result.added)} added, ${have+result.skipped} already here. Reload the page to finish.`);
@@ -125,18 +131,19 @@ export function mountShare({getContext,announce,signal:mountSignal}){
             const prefs=ctx.extensionSettings[KEY];prefs.gameData={...prefs.gameData,kept:[...new Set([...kept(),...avatars])]};ctx.saveSettingsDebounced();
             return adjustPlan(release,plan,avatars,'keep');
         }
-        let sink;
-        try{sink=await openDownload(`silly-teyvat-backup-${stamp()}.zip`);}
+        let sink;const backupName=`silly-teyvat-backup-${stamp()}.zip`;
+        try{sink=await openDownload(backupName);}
         catch(error){if(error?.name!=='AbortError')paint(error.message);else paint('Nothing was changed.');return null;}
         let saved=null;const close=progressPopup('Backing up your characters');
+        const replacement=adjustPlan(release,plan,avatars,'replace');
         await run('Backing up your characters',async({signal,report})=>{
-            try{saved=await setAsideCards(ctx,groups,{sink,folders:avatars.flatMap(avatar=>characterFolders(release,avatar)),signal,report});}
+            try{saved=await setAsideCards(ctx,groups,{sink,folders:avatars.flatMap(avatar=>characterFolders(release,avatar)),replacePaths:replacement.overwrite,backupName,signal,report});}
             catch(error){await sink.abort().catch(()=>{});throw error;}
         });
         await close();
         if(!saved)return null;
         paint(`Saved ${saved.cards} ${saved.cards===1?'card':'cards'} and ${saved.sprites} ${saved.sprites===1?'sprite':'sprites'} to your backup ZIP.`);
-        return adjustPlan(release,plan,avatars,'replace');
+        return {...replacement,backup:saved};
     }
     // At startup, a release this player turned down is not offered again; Check for game data always asks.
     // Check for game data also finds game files deleted since they were installed, and so does startup
@@ -221,8 +228,8 @@ export function mountShare({getContext,announce,signal:mountSignal}){
                 void run('Importing game data',async options=>{
                     const result=await importGameData({ctx:getContext(),file,replace:Boolean($('#gi-share-replace')?.checked),useSettings:Boolean($('#gi-share-settings')?.checked),...options});
                     const failed=result.failed.length?` ${result.failed.length} could not be imported; run it again to retry.`:'';
-                    paint(`Added ${result.added} files and kept ${result.skipped} you already had.${failed} Reload the page to finish.`);
-                    announce('Game data imported. Reload the page to finish.');
+                    paint(`${result.restored?`Restored ${files(result.added)} from your character backup and kept ${result.skipped} existing files.`:`Added ${result.added} files and kept ${result.skipped} you already had.`}${failed} Reload the page to finish.`);
+                    announce(result.restored?'Character backup imported. Reload the page to finish.':'Game data imported. Reload the page to finish.');
                     if(result.failed.length)console.warn('[Silly Teyvat] Import failures',result.failed);
                 });
             },{signal:mountSignal});

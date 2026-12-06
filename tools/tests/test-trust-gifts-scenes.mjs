@@ -73,6 +73,19 @@ for(const [id,expected,level] of [['magic-guide','liked',.3],['raven-bow','disli
     assert.equal(trustOf(ctx,klee.avatar),level);
     assert.equal(ctx.chatMetadata.silly_teyvat_combat.bag[id],undefined);
 }
+// Chat titles can match across characters and groups. An async gift must still use its original chat.
+for(const switchAt of ['save','unshallow','generation']){
+    const giftChat={...ctx,onlineStatus:'connected',chat:[],chatMetadata:{silly_teyvat_combat:{version:2,visits:{},events:[],bag:{'magic-guide':1}}}};
+    let current=giftChat,prompts=0;
+    const other={...giftChat,characterId:1,chat:[],generateQuietPrompt:async()=>assert.fail('gift prompted the new chat')};
+    const switchChat=()=>{current=other;};
+    giftChat.saveChat=async()=>{if(switchAt==='save')switchChat();};
+    giftChat.generateQuietPrompt=async()=>{prompts++;if(switchAt==='generation')switchChat();return 'Thank you!';};
+    await giveGift(()=>current,{id:'magic-guide',avatar:klee.avatar},{loadScript:async()=>({...script,unshallowCharacter:async()=>{if(switchAt==='unshallow')switchChat();}})});
+    assert.equal(prompts,Number(switchAt==='generation'));
+    assert.equal(giftChat.chat.length,1,'only the gift narration was saved');
+    assert.deepEqual(other.chat,[]);
+}
 
 for(const [value,expected] of [[undefined,0],['',0],['2.5',2.5],[2.56,2.6],[-2,0],[9,5],['bad',0],[Infinity,0]]){
     assert.equal(requiredCGTrust({requiredTrust:value}),expected);

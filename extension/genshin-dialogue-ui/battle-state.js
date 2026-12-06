@@ -86,7 +86,14 @@ export const duelKey=avatars=>`duel:${[...avatars].sort().join('|')}`;
 export const unpaidEnemies=visit=>Object.values(visit?.enemies || {}).map(e=>e.spoils).filter(Boolean);
 // The deck a battle deals from: the combat deck less the cards already played in earlier rounds of it.
 const withoutSpent=(deck,spent=[])=>{const left={...deck};for(const id of spent)if(left[id]>0&&!--left[id])delete left[id];return left;};
-const battleStore=(ctx,key)=>{const store=combatState(ctx);store.battles ??= {};return store.battles[key] ??= {round:1,units:{},summons:[]};};
+const freshBattle=()=>({round:1,units:{},summons:[]});
+const battleStore=(ctx,key)=>{
+    const store=combatState(ctx);store.battles ??= {};
+    const saved=store.battles[key];
+    // Older versions kept a finished fight's effects after removing its active units and hand.
+    if(!saved||(!saved.active&&!saved.hand&&Object.hasOwn(saved,'supports')))store.battles[key]=freshBattle();
+    return store.battles[key];
+};
 // duel: party members the player fights on their own. They take the enemy side with their own HP.
 export function battleSnapshot(ctx,{portrait=()=>'',duel=null,includeEnemies=false}={}){
     const disabled=activeGroup(ctx)?.disabled_members || [];
@@ -161,16 +168,14 @@ export function commitRound(ctx,before,result,id,{items=[],loot=[]}={}){
     }
     // The fight is over: what was owed has been paid, or was left behind by running away.
     if(result.victory||result.fled)for(const entry of Object.values(store.visits[before.key]?.enemies || {}))delete entry.spoils;
-    saved.round=after.round;saved.summons=after.summons;saved.fields=after.fields || [];saved.team=after.team || {};saved.supports=after.supports || [];saved.supportSeq=after.supportSeq || 0;
     const over=result.victory||result.fled||result.wiped;
-    // Cards played stay in the bag, but not in this battle's deck: later rounds deal without them (battleSnapshot).
-    if(!over)saved.spent=[...(saved.spent || []),...items.filter(id=>ITEMS[id])];
-    // Weapons, Artifacts and supports last one battle: the next one starts without them, and with every card back.
-    if(over){
-        delete saved.active;delete saved.hand;delete saved.first;delete saved.team;delete saved.spent;saved.supports=[];
-        for(const unit of Object.values(saved.units))unit.statuses=(unit.statuses || []).filter(s=>!s.slot);
+    // Fight effects and spent cards expire together. Journey HP, loot and defeated enemies are stored separately.
+    if(over)delete store.battles[before.key];
+    else{
+        saved.round=after.round;saved.summons=after.summons;saved.fields=after.fields || [];saved.team=after.team || {};saved.supports=after.supports || [];saved.supportSeq=after.supportSeq || 0;
+        saved.spent=[...(saved.spent || []),...items.filter(id=>ITEMS[id])];
+        saved.active={...(result.active || after.active || {})};saved.hand=[...(result.hand || [])];saved.first=result.first || 'party';
     }
-    else{saved.active={...(result.active || after.active || {})};saved.hand=[...(result.hand || [])];saved.first=result.first || 'party';}
     // Only the whole party falling loses a fight now. Anyone still down when it is won or escaped comes to with 1 HP.
     if(result.victory||result.fled)for(const u of after.units)if(u.side==='party'&&!u.duel&&u.hp<=0&&u.isUser)party[u.id].hp=1;
     // Played cards are not used up: they return to the bag. Loot joins it and is matched into the deck.

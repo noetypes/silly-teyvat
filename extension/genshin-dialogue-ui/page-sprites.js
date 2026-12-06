@@ -63,7 +63,13 @@ export function createNativeSpriteAdapter({ capture = captureScene } = {}) {
     let api;
     const inventories = new Map();
     function inventory(folder) {
-        if (!inventories.has(folder)) inventories.set(folder, fetch(`/api/sprites/get?name=${encodeURIComponent(folder)}`).then(async r => { if (!r.ok) throw new Error('Sprite list unavailable'); return r.json(); }).catch(error => { inventories.delete(folder); throw error; }));
+        if (!inventories.has(folder)) {
+            const request=fetch(`/api/sprites/get?name=${encodeURIComponent(folder)}`).then(async response=>{
+                if(!response.ok)throw new Error('Sprite list unavailable');
+                return response.json();
+            }).catch(error=>{if(inventories.get(folder)===request)inventories.delete(folder);throw error;});
+            inventories.set(folder,request);
+        }
         return inventories.get(folder);
     }
     const prepareRoster = createStageRoster(inventory);
@@ -162,11 +168,20 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
     let active = false, selection = '', displayed = '', epoch = 0, lastScene = [], lastChat = null, selectedPage;
     let drawVersion=0,committedVersion=0,initialPreparation=null,unmounted=false;
     // Scenes saved before a sprite was converted (joy.png, now joy.webp) name the old file. Each folder's listing is
-    // loaded once; until it is, a saved sprite is held back, then the scene is drawn again with the right files.
-    const listings=new Map(),loading=new Map();
-    const listingFor=folder=>adapter.inventory?listings.get(folder):[];
-    function loadListings(folders){
-        return Promise.all(folders.map(folder=>loading.get(folder) ?? loading.set(folder,Promise.resolve(adapter.inventory(folder)).then(list=>{listings.set(folder,Array.isArray(list)?list:[]);},()=>{listings.set(folder,[]);})).get(folder)));
+    // loaded once per chat; until it is, a saved sprite is held back, then drawn with the right file.
+    const listings=new Map(),loading=new Map(),failedListings=new Map();
+    function resetListings(){listings.clear();loading.clear();failedListings.clear();adapter.reset?.();}
+    function loadListing(folder,key){
+        if(!loading.has(folder)){
+            const request=Promise.resolve().then(()=>adapter.inventory(folder)).then(list=>{
+                if(!Array.isArray(list))throw new Error('Sprite list unavailable');
+                if(loading.get(folder)===request){listings.set(folder,list);failedListings.delete(folder);}
+            }).catch(()=>{
+                if(loading.get(folder)===request)failedListings.set(folder,key);
+            }).finally(()=>{if(loading.get(folder)===request)loading.delete(folder);});
+            loading.set(folder,request);
+        }
+        return loading.get(folder);
     }
     // A defeated enemy stays off every later page of its encounter. One still on the stage keeps its
     // place until its fall has played (the round is saved before the battle screen closes).
@@ -322,8 +337,10 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
     globalThis.visualViewport?.addEventListener('resize', onResize, { passive: true });
     function draw(scene, key) {
         lastDraw = { scene, key };
-        const healed=healSceneSources(scene,listingFor),callerKey=key;scene=healed.scene;
-        if(healed.pending.length)void loadListings(healed.pending).then(()=>{if(!unmounted&&lastDraw?.key===callerKey){displayed='';draw(lastDraw.scene,lastDraw.key);}});
+        // Fall back to the saved URL for this page after a failure. Streamed text does not change the retry key.
+        const pageKey=selectedPage?.pageKey || lastChat,callerKey=key;
+        const healed=healSceneSources(scene,folder=>!adapter.inventory||failedListings.get(folder)===pageKey?[]:listings.get(folder));scene=healed.scene;
+        if(healed.pending.length)void Promise.all(healed.pending.map(folder=>loadListing(folder,pageKey))).then(()=>{if(!unmounted&&lastDraw?.key===callerKey){displayed='';draw(lastDraw.scene,lastDraw.key);}});
         scene=openingScene(getContext(),scene);key+=`:opening:${openingCharacter(getContext()) || ''}`;
         const gone = avatar => avatar && isDefeated(getContext(), avatar) && (fallen.has(avatar) || !enemyImage(avatar));
         scene = scene.filter(sprite => !gone(enemyOf(sprite)));
@@ -533,9 +550,10 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             const contextText = !enemy && !passive && !narration && mode === 'page' ? expressionContext(ctx.chat, id, page, text, ctx.extensionSettings.genshin_dialogue_ui, renderMessage) : text;
             const signature = pageSignature(text) + (contextText !== text ? `:context-v1:${pageSignature(contextText)}` : '') + (enemy?`:enemy-action:${action}`:'') + (mode==='message'?`:message:${fullSignature}`:'') + (narration ? `:narration:${anchor}` : '') + (personaClassify ? ':persona-v1' : '');
             const arriving = liveArrival(ctx, id), party = arriving ? roster(ctx).map(c => c.avatar).join() : '';
-            const identity = `${key}:${id}:${message.swipe_id ?? 0}:${page}:${signature}${arriving ? `:party:${party}` : ''}${guest ? ':guest' : ''}`;
+            const pageKey = `${key}:${id}:${message.swipe_id ?? 0}:${page}`;
+            const identity = `${pageKey}:${signature}${arriving ? `:party:${party}` : ''}${guest ? ':guest' : ''}`;
             selection = identity;
-            selectedPage = { message, page, signature, kind, identity, guest };
+            selectedPage = { message, page, pageKey, signature, kind, identity, guest };
             const cached = record(message, page, signature, kind);
             const hasEnemy=scene=>scene.some(s=>enemySceneAvatar(ctx,s));
             if (arriving && cached?.party !== party) {
@@ -633,7 +651,7 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             }).catch(error => { console.warn('[Silly Teyvat] Page expression unavailable', error); if (selection === identity) announce('Page expression unavailable. Keeping the previous sprites.'); }).finally(() => pending.delete(identity));
         },
         async refreshSprite(character, {renamedFrom,renamedTo} = {}) {
-            adapter.reset?.(); trimmer?.reset?.();
+            resetListings(); trimmer?.reset?.();
             if (!active || !selectedPage) return;
             const ctx = getContext(), identity = selection, token = ++epoch;
             pending.clear();
@@ -702,7 +720,7 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             image.dataset.leaving = 'true';
             animate(image, 'gi-enemy-defeat', () => image.remove());
         },
-        reset() { epoch++;drawVersion++;initialPreparation=null;fallen.clear(); selection = displayed = ''; pending.clear(); speechSeeds.clear(); selectedPage = undefined; lastScene = []; lastDraw = null; stageAt = -1; adapter.reset?.(); stage.replaceChildren(); document.body.classList.remove('gi-sprite-replay', 'gi-sprite-crowd'); },
+        reset() { epoch++;drawVersion++;initialPreparation=null;fallen.clear(); selection = displayed = ''; pending.clear(); speechSeeds.clear(); selectedPage = undefined; lastScene = []; lastDraw = null; stageAt = -1; resetListings(); stage.replaceChildren(); document.body.classList.remove('gi-sprite-replay', 'gi-sprite-crowd'); },
         dispose() { unmounted=true; this.reset(); trimmer?.reset?.(); removeEventListener('resize', onResize); globalThis.visualViewport?.removeEventListener('resize', onResize); cancelAnimationFrame(resizeFrame); stage.remove(); },
     };
 }

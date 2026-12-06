@@ -6,8 +6,10 @@ export function isJourneyGroup(group){
     return Boolean(group?.silly_teyvat_journey?.version===1 ||
         (/^Teyvat journey:/.test(group?.name || '')&&[group.chat_id,...(group.chats || [])].some(id=>String(id).startsWith('Silly-Teyvat-'))));
 }
-// Groups made before the single updating group per chat are leftovers.
-export const isLegacyJourneyGroup=group=>isJourneyGroup(group)&&group.silly_teyvat_journey?.managed!==true;
+// Groups made before the single updating group per chat are leftovers. A solo group can be missing
+// its marker after a failed save, but its native chat still belongs in Saved journeys.
+export const isLegacyJourneyGroup=group=>isJourneyGroup(group)&&group.silly_teyvat_journey?.managed!==true&&
+    ![group.chat_id,...(group.chats || [])].some(id=>String(id).startsWith('Silly-Teyvat-solo-'));
 // Delete journey groups made before the single updating group per chat. Returns the ids removed; the open group is left alone.
 export async function purgeLegacyJourneys(ctx,fetchImpl=fetch){
     const removed=[];

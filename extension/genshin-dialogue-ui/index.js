@@ -2,6 +2,7 @@ import {activeGroup,inPartyChat,noChatOpen} from './party.js';
 import {createMachine} from './machine.js';
 import {normalizeSpriteKeys} from './sprite-files.js';
 import {loadCharacterProperties,registerGenshinTags} from './character-properties.js';
+import {invalidateCardLibrary} from './card-index.js';
 import {registerOfficialArt} from './official-art.js';
 import {mountCombat} from './combat.js';
 import {syncCombatPrompt,activeEnemies,defeatedHere} from './combat-state.js';
@@ -1115,6 +1116,7 @@ export async function initialize(options = {}) {
         if (form) resizeObserver.observe(form);
     }
     for (const key of ['CHARACTER_MESSAGE_RENDERED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'MESSAGE_SWIPE_DELETED', 'MORE_MESSAGES_LOADED', 'SETTINGS_UPDATED']) subscribe(key, schedule);
+    for(const key of ['CHARACTER_EDITED','CHARACTER_RENAMED'])subscribe(key,()=>{invalidateCardLibrary(context());schedule();});
     // Choosing a persona in SillyTavern's own list plays its character, as Play as does.
     subscribe('PERSONA_CHANGED',async()=>{
         // With every set off, a persona is only SillyTavern's persona.

@@ -71,8 +71,8 @@ export function enemyJourneyStart(ctx,random=Math.random){
     const start=enemyStartPoint(worldWaypoints(ctx),enemy.avatar,random);
     return start?{enemy,start}:null;
 }
-export function makeSoloJourney(ctx,random=Math.random,{startAt=''}={}){
-    const card=personaCard(ctx),chatId='Silly-Teyvat-'+newLocalId('solo'),name=card?.name || ctx.name1 || 'Player';
+export function makeSoloJourney(ctx,random=Math.random,{startAt='',chatId='Silly-Teyvat-'+newLocalId('solo')}={}){
+    const card=personaCard(ctx),name=card?.name || ctx.name1 || 'Player';
     const metadata=structuredClone(ctx.chatMetadata || {});delete metadata.main_chat;
     metadata.silly_teyvat_cast={core:[],managed:[],placements:{},source:{avatar:card?.avatar || '__user__',chatId:'solo:'+chatId}};
     // A solo journey begins alone at the player's character's home. A persona with no card, or a card
@@ -92,9 +92,18 @@ export function makeSoloJourney(ctx,random=Math.random,{startAt=''}={}){
     if(!messages.length&&!narrator)messages.push({name:'Narrator',is_user:false,is_system:true,mes:'You are travelling alone. Choose a destination on the world map.',send_date:new Date().toISOString(),extra:{isSmallSys:true,silly_teyvat_solo:true}});
     return {chatId,portrait:journeyPortrait(ctx,card),chat:[{chat_metadata:metadata,user_name:'unused',character_name:'unused'},...messages],group:{name:'Teyvat journey: '+name,members:narrator?[narrator]:[],disabled_members:[],allow_self_responses:false,activation_strategy:0,generation_mode:0,chat_id:chatId,chats:[chatId],auto_mode_delay:5,silly_teyvat_journey:{version:1,managed:true,source:metadata.silly_teyvat_cast.source}}};
 }
-export function createPersonaSessionAdapter(getContext,{loadScript=()=>import('/script.js'),loadGroups=()=>import('/scripts/group-chats.js')}={}){
+export function createPersonaSessionAdapter(getContext,{loadScript=()=>import('/script.js'),loadGroups=()=>import('/scripts/group-chats.js'),storage=()=>globalThis.sessionStorage}={}){
     const cast=createLocationCastAdapter(getContext,{loadScript,loadGroups});
     const post=async(path,data)=>{const response=await fetch(path,{method:'POST',headers:getContext().getRequestHeaders(),body:JSON.stringify(data)});if(!response.ok)throw new Error(`Persona journey could not be saved (${response.status}).`);return response.json();};
+    const drafts=new Map();
+    function rememberDraft(key,chatId){
+        try{if(chatId)storage()?.setItem(key,chatId);else storage()?.removeItem(key);}
+        catch{/* The active tab can still retry if session storage is unavailable. */}
+    }
+    function rememberedDraft(key){
+        try{return storage()?.getItem(key) || undefined;}
+        catch{return undefined;}
+    }
     return {
         async busy(){const script=await loadScript();return script.isGenerating();},
         apply:cast.apply,
@@ -102,12 +111,44 @@ export function createPersonaSessionAdapter(getContext,{loadScript=()=>import('/
         async createSolo(ctx,isCurrent,{startAt=''}={}){
             const script=await loadScript();
             if(script.isGenerating()||script.isChatSaving)throw new Error('Wait for the current chat operation to finish before starting a solo journey.');
-            await loadCharacterHomes(ctx);await ensureNarrator(ctx);if(!isCurrent())return false;
-            const snapshot=makeSoloJourney(getContext(),Math.random,{startAt});snapshot.group.avatar_url=await portraitData(snapshot.portrait);await post('/api/chats/group/save',{id:snapshot.chatId,chat:snapshot.chat});if(!isCurrent())return false;
-            const group=await post('/api/groups/create',snapshot.group);group.silly_teyvat_journey=snapshot.group.silly_teyvat_journey;await post('/api/groups/edit',group);
-            if(!isCurrent())return false;await ctx.getCharacters();
+            const key='silly-teyvat:solo-draft:'+JSON.stringify([castIdentity(ctx),activePersonaAvatar(ctx),linkedCard(ctx)?.avatar,startAt]);
+            let draft=drafts.get(key);
+            if(!draft){
+                await loadCharacterHomes(ctx);await ensureNarrator(ctx);if(!isCurrent())return false;
+                const chatId=rememberedDraft(key);
+                const snapshot=makeSoloJourney(getContext(),Math.random,{startAt,chatId});
+                const chat=chatId?await post('/api/chats/group/get',{id:chatId}):[];
+                const source=chat[0]?.chat_metadata?.silly_teyvat_cast?.source;
+                if(chat.length&&source?.chatId!==`solo:${chatId}`)throw new Error('Could not resume the saved solo journey. Open it from Saved journeys on the world map.');
+                snapshot.group.avatar_url=await portraitData(snapshot.portrait);
+                if(!isCurrent())return false;
+                draft={snapshot,chatSaved:Boolean(source),groupRequested:Boolean(chatId),group:null};drafts.set(key,draft);
+                rememberDraft(key,snapshot.chatId);
+            }
+            const {snapshot}=draft;
+            if(!draft.chatSaved){
+                await post('/api/chats/group/save',{id:snapshot.chatId,chat:snapshot.chat});
+                draft.chatSaved=true;
+            }
+            if(!isCurrent())return false;
+            // The native create call can succeed even if its response is lost. Find its group before retrying.
+            if(!draft.group&&draft.groupRequested){
+                const groups=await post('/api/groups/all',{});
+                draft.group=groups.find(group=>group.chat_id===snapshot.chatId&&group.chats?.includes(snapshot.chatId));
+            }
+            if(!isCurrent())return false;
+            if(!draft.group){draft.groupRequested=true;draft.group=await post('/api/groups/create',snapshot.group);}
+            if(!draft.group.silly_teyvat_journey?.managed){
+                const group={...draft.group,silly_teyvat_journey:snapshot.group.silly_teyvat_journey};
+                await post('/api/groups/edit',group);draft.group=group;
+            }
+            // This journey is now available through Saved journeys even if opening it fails.
+            rememberDraft(key);
+            if(!isCurrent())return false;
+            await ctx.getCharacters();
             const native=await loadGroups();if(!isCurrent())return false;
-            if(!await native.openGroupById(group.id))throw new Error('Your solo journey was saved. Open it from Saved journeys on the world map.');
+            if(!await native.openGroupById(draft.group.id))throw new Error('Your solo journey was saved. Open it from Saved journeys on the world map.');
+            drafts.delete(key);
             return {converted:true};
         },
     };

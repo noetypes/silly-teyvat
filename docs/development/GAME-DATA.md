@@ -135,7 +135,9 @@ card. The player chooses:
 - **Back up and use the game's:** the player's cards and every sprite in the game character's
   folders are saved to `silly-teyvat-backup-<date>.zip`, the sprites are removed, and the game's
   character is installed in full. A card with the same file name is replaced; one with another
-  file name stays.
+  file name stays. If the replacement stops after it starts changing files, Silly Teyvat tries to
+  restore the player's originals. To recover them from the backup ZIP, choose **Import game data**
+  in Share. Enable **Replace what I already have** to restore originals over files already on the server.
 
 **Not now** is remembered for that release. **Check for game data** in Share always asks. Every
 file is checked against the release before it is installed. A development copy without a release file never asks. Published source checkouts include

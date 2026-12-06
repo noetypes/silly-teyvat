@@ -1,6 +1,6 @@
 import {mediaSettings} from './media-store.js';
 import {linkedPersonaAvatars,linkPersona,linkedCard,personaLinks,takeoverAvatar} from './persona-link.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,invalidateCardLibrary} from './card-index.js';
 
 let nativePersonas;
 export async function loadPersonaSupport(ctx) {
@@ -90,7 +90,11 @@ export function savePersonaProfile(ctx, card, values) {
     if (!Number.isInteger(depth) || depth<0 || depth>9999) throw new Error('Depth must be a whole number from 0 to 9999.');
     if (![0,1,2].includes(role)) throw new Error('Choose a description role.');
     const canonical=linkedCard(ctx,card.personaAvatar);
-    if(canonical){canonical.name=name;canonical.description=String(values.description || '');if(canonical.data){canonical.data.name=name;canonical.data.description=canonical.description;}}
+    if(canonical){
+        if(canonical.name!==name)invalidateCardLibrary(ctx);
+        canonical.name=name;canonical.description=String(values.description || '');
+        if(canonical.data){canonical.data.name=name;canonical.data.description=canonical.description;}
+    }
     power.personas ??= {};power.persona_descriptions ??= {};
     power.personas[card.personaAvatar]=name;
     const descriptor=power.persona_descriptions[card.personaAvatar]={...power.persona_descriptions[card.personaAvatar],description:String(values.description || ''),title:String(values.title || '').trim(),lorebook:String(values.lorebook || '').trim(),position,depth,role};
@@ -170,6 +174,7 @@ export function createPersonaAdapter(getContext) {
                 const form=new FormData();form.append('overwrite_name',avatar);form.append('avatar',new File([await image.blob()],avatar,{type:'image/png'}));
                 const upload=await fetch('/api/avatars/upload',{method:'POST',headers:ctx.getRequestHeaders({omitContentType:true}),body:form});
                 if (!upload.ok) throw new Error(`Could not create the persona (${upload.status}).`);
+                if((await upload.json()).path!==avatar)throw new Error('The server returned an unexpected persona name.');
                 power.personas[avatar]=card.name;
                 power.persona_descriptions[avatar]={description:card.data?.description || card.description || '',title:'',lorebook:card.data?.extensions?.world || '',position:0,depth:2,role:0};
                 linkPersona(ctx,avatar,card.avatar);

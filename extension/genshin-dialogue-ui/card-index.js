@@ -1,10 +1,10 @@
 // One lookup of the player's card library, shared by every module. A library can hold tens of thousands
 // of cards that have nothing to do with the game, so nothing that runs on a refresh may scan it once per
 // card or per avatar: that made opening a chat take seconds at 3,000 cards and minutes beyond 10,000.
-// SillyTavern keeps one array and refills it with new card objects whenever a card is added, edited or
-// removed, so the index is rebuilt when the array's length or its first or last card changes, and a hit
-// is checked against the array before it is trusted. Kept free of other imports so any module can use it.
+// SillyTavern keeps one array. Refills change its length or ends, while native edit events invalidate
+// the index when a single entry changes. A hit is checked against the array before it is trusted.
 const indexes=new WeakMap();
+export function invalidateCardLibrary(ctx){indexes.delete(ctx?.characters);}
 function indexOf(list){
     const n=list.length;let index=indexes.get(list);
     if(index&&index.n===n&&index.first===list[0]&&index.last===list[n-1])return index;
@@ -39,10 +39,16 @@ export function libraryMemo(ctx,key,find){
 }
 // Every card with exactly this name, in library order. Several cards can share a name.
 export function cardsByName(ctx,name){
-    return libraryMemo(ctx,'names',list=>{
+    const matches=()=>libraryMemo(ctx,'names',list=>{
         const names=new Map();
-        for(const card of list){const known=names.get(card?.name);if(known)known.push(card);else names.set(card?.name,[card]);}
+        for(let i=0;i<list.length;i++){
+            const name=list[i]?.name,known=names.get(name);
+            if(known)known.push(i);else names.set(name,[i]);
+        }
         return names;
     }).get(name) || [];
+    let positions=matches();
+    if(positions.some(i=>ctx.characters[i]?.name!==name)){invalidateCardLibrary(ctx);positions=matches();}
+    return positions.map(i=>ctx.characters[i]);
 }
 export const cardByName=(ctx,name)=>cardsByName(ctx,name)[0];

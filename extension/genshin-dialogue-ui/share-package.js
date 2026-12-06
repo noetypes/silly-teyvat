@@ -131,9 +131,9 @@ export async function exportExtension({ctx,sink,report=()=>{},signal}){
 async function listSprites(ctx,folders,signal){
     const files=[];
     for(const folder of folders){
-        const response=await fetch(`/api/sprites/get?name=${encodeURIComponent(folder)}`,{headers:ctx.getRequestHeaders(),signal});
+        const response=await ok(await fetch(`/api/sprites/get?name=${encodeURIComponent(folder)}`,{headers:ctx.getRequestHeaders(),signal}),`Listing sprites for ${folder}`);
         const stored=diskFolder(folder);
-        for(const sprite of response.ok?await response.json():[]){
+        for(const sprite of await response.json()){
             const file=decodeURIComponent(new URL(sprite.path,location.href).pathname.split('/').at(-1));
             files.push({name:`sprites/${stored}/${file}`,url:`/characters/${segments(stored)}/${encodeURIComponent(file)}`});
         }
@@ -194,6 +194,22 @@ function uploaders(ctx,signal){
         async avatars(path,blob){await send('/api/avatars/upload',formFor(ctx,{overwrite_name:path},new File([blob],path)),`Persona ${path}`);},
     };
 }
+function characterBackupState(card){
+    const state={};
+    for(const field of ['chat','create_date'])if(typeof card?.[field]==='string')state[field]=card[field];
+    if(typeof card?.fav==='boolean'||card?.fav==='true'||card?.fav==='false'){
+        state.fav=card.fav===true||card.fav==='true';state.data={extensions:{fav:state.fav}};
+    }
+    return state;
+}
+async function restoreCharacterCard(ctx,send,avatar,blob,state,signal){
+    await send.cards(avatar,blob);
+    const fields=characterBackupState(state);
+    // Native PNG import deliberately drops the active chat and favourite flag from imported cards.
+    if(Object.keys(fields).length)await ok(await fetch('/api/characters/merge-attributes',{
+        method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({avatar,...fields}),signal,
+    }),`Restoring the state of ${avatar}`);
+}
 // Names already on this server, so a repeated or interrupted import only adds what is missing.
 // File names are compared without regard to case or accent encoding. Windows and macOS treat "klee.png" and
 // "Klee.png" as one file, so a card of the player's own must count as present or the game's card would replace it.
@@ -226,8 +242,13 @@ export async function foreignCards(ctx,avatars,{signal,post=api(ctx,signal)}={})
         if(!avatar)continue;
         let data=card.data;
         if(card.shallow||!data){
-            try{data=(await post('/api/characters/get',{avatar_url:card.avatar})).data;}
-            catch(error){if(signal?.aborted)throw error;console.warn('[Silly Teyvat] Card check',card.avatar,error);continue;}
+            try{
+                data=(await post('/api/characters/get',{avatar_url:card.avatar})).data;
+                if(!isRecord(data))throw new Error('The server did not return the card data.');
+            }catch(error){
+                if(signal?.aborted||error?.name==='AbortError')throw error;
+                throw new Error(`Could not check ownership of ${card.name || card.avatar}. Choose Check for game data to try again.`,{cause:error});
+            }
         }
         if(data?.extensions?.silly_teyvat)continue;
         if(!groups.has(avatar))groups.set(avatar,[]);
@@ -235,28 +256,79 @@ export async function foreignCards(ctx,avatars,{signal,post=api(ctx,signal)}={})
     }
     return [...groups].map(([avatar,cards])=>({avatar,cards}));
 }
-// Saves those cards, and every sprite in the folders the game's versions use, into a ZIP the
-// player keeps. Then the sprites are removed so the game's install into empty folders. A card with
-// the game card's file name is replaced by the import (the player's chats with it are kept); one
-// with another file name stays, and now shows the game's sprites.
-export async function setAsideCards(ctx,groups,{sink,folders,signal,report=()=>{}}){
-    const cards=groups.flatMap(group=>group.cards),zip=createZipWriter(sink),sprites=await listSprites(ctx,folders,signal),total=cards.length+sprites.length;let done=0;
+async function removeSprite(ctx,path,{missingOkay=false}={}){
+    const {folder,spriteName,label}=spriteUpload(path.slice(8));
+    const response=await fetch('/api/sprites/delete',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({name:folder,label,spriteName})});
+    if(!missingOkay||response.status!==404)await ok(response,`Removing ${path}`);
+}
+async function removeIntroducedCard(ctx,path){
+    const avatar_url=path.slice(6),response=await fetch(`/characters/${encodeURIComponent(avatar_url)}`,{cache:'no-store'});
+    if(response.status===404)return;
+    await ok(response,`Looking for ${path}`);
+    await ok(await fetch('/api/characters/delete',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({avatar_url,delete_chats:false})}),`Removing ${path}`);
+}
+// Save a recovery ZIP before touching the library. Keep its blobs until the replacement succeeds
+// so errors and cancellations can restore the affected original files without asking for an upload.
+export async function setAsideCards(ctx,groups,{sink,folders,replacePaths=[],backupName='the character backup ZIP',signal,report=()=>{}}){
+    const replacing=new NameSet(replacePaths),groupCards=groups.flatMap(group=>group.cards);
+    const cards=[...new Map([...groupCards,...(ctx.characters || []).filter(card=>replacing.has(`cards/${card.avatar}`))].map(card=>[card.avatar,card])).values()];
+    const zip=createZipWriter(sink),sprites=await listSprites(ctx,folders,signal),total=cards.length+sprites.length,originals=new Map();let done=0;
     const save=async(name,url,what)=>{
         signal?.throwIfAborted();
         const response=await fetch(url,{cache:'no-store',signal});
         if(!response.ok)throw new Error(`Could not back up ${what} (${response.status}). Nothing was changed.`);
-        await zip.add(name,await response.blob());report(++done,total);
+        const blob=await response.blob();originals.set(name,blob);
+        await zip.add(name,blob);report(++done,total);
     };
     for(const card of cards)await save(`cards/${card.avatar}`,`/characters/${encodeURIComponent(card.avatar)}`,`${card.name}'s card`);
     for(const sprite of sprites)await save(sprite.name,sprite.url,sprite.name.slice(8));
-    // The backup is saved before anything is removed.
-    await zip.close();await sink.close();
-    for(const sprite of sprites){
-        signal?.throwIfAborted();
-        const {folder,spriteName,label}=spriteUpload(sprite.name.slice(8));
-        await ok(await fetch('/api/sprites/delete',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({name:folder,label,spriteName}),signal}),`Removing ${sprite.name}`);
-    }
-    return {cards:cards.length,sprites:sprites.length};
+    const characterState=Object.fromEntries(cards.map(card=>[card.avatar,characterBackupState(card)]));
+    await zip.add(GAME_MANIFEST,JSON.stringify({format:FORMAT,characterBackup:true,characterState}));
+    await zip.close();signal?.throwIfAborted();await sink.close();
+    return {
+        cards:cards.length,sprites:sprites.length,
+        async replace(work,signal){
+            const removed=new Set(),uploads=new Set();
+            const trackUpload=path=>{
+                if(!replacing.has(path))return false;
+                uploads.add(path);return true;
+            };
+            try{
+                for(const {name} of sprites){
+                    signal?.throwIfAborted();removed.add(name);
+                    // Let the current server write settle before checking cancellation or rolling back.
+                    await removeSprite(ctx,name);
+                }
+                signal?.throwIfAborted();
+                return await work(trackUpload);
+            }catch(error){
+                const send=uploaders(ctx),restore=new Set(removed),cardNames=new Map(cards.map(({avatar})=>[NameSet.key(`cards/${avatar}`),`cards/${avatar}`]));
+                const failures=[];
+                async function recover(path,write){try{await write();}catch(cause){failures.push(path);console.warn('[Silly Teyvat] Character recovery',path,cause);}}
+                // Remove incoming sprites first, since native sprite uploads replace filenames of the same stem.
+                for(const path of uploads){
+                    if(path.startsWith('sprites/'))await recover(path,()=>removeSprite(ctx,path,{missingOkay:true}));
+                    else{
+                        const original=originals.has(path)?path:cardNames.get(NameSet.key(path));
+                        if(original)restore.add(original);
+                        if(original!==path)await recover(path,()=>removeIntroducedCard(ctx,path));
+                    }
+                }
+                for(const path of restore){
+                    const slash=path.indexOf('/');
+                    const kind=path.slice(0,slash),name=path.slice(slash+1),blob=originals.get(path);
+                    if(kind==='cards')await recover(path,()=>restoreCharacterCard(ctx,send,name,blob,characterState[name]));
+                    else await recover(path,()=>send.sprites(name,blob));
+                }
+                if(uploads.size)await recover('character list',()=>ctx.getCharacters?.());
+                if(failures.length){
+                    const recovery=new Error(`Could not fully restore your characters. In Share, enable Replace what I already have and open ${backupName} with Import game data.`,{cause:error});
+                    recovery.name='CharacterRecoveryError';throw recovery;
+                }
+                throw error;
+            }
+        },
+    };
 }
 function withoutKeys(value,drop){
     if(Array.isArray(value))return value.map(item=>withoutKeys(item,drop));
@@ -381,29 +453,43 @@ export async function importGameData({file,...options}){return importArchive({..
 // theme and quick-replies) replace the player's copies even when replace is off: a published update
 // uses it for what changed since the release this player has. Characters in leave (card file names)
 // are the player's own and are not touched.
-export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),leave=[],useSettings=false,report=()=>{},signal}){
+export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),leave=[],useSettings=false,report=()=>{},signal,trackUpload}){
     const manifestEntry=[...zip.entries.values()].find(entry=>entry.name.split('/').at(-1)===GAME_MANIFEST);
     if(!manifestEntry)throw new Error('This file is not a Silly Teyvat game data export.');
     const root=manifestEntry.name.slice(0,-GAME_MANIFEST.length),manifest=JSON.parse(await (await zip.read(manifestEntry)).text());
     if(manifest.format!==FORMAT)throw new Error('This game data was made by a different version of Silly Teyvat.');
+    const backup=manifest.characterBackup===true;
     manifest.settings=relocateSettings(withBundledPersonas(manifest.settings));
     const kept=leaveCharacters(manifest,leave);
-    const post=api(ctx,signal),send=uploaders(ctx,signal),entries=[...zip.entries.values()].filter(entry=>entry!==manifestEntry).map(entry=>({entry,path:entry.name.slice(root.length)}));
-    const usable=entries.filter(({path})=>isSafeEntry(path)&&KINDS.includes(path.split('/')[0])&&shippedEntry(path)&&!kept(path)),present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post});
+    const post=api(ctx,signal),send=uploaders(ctx,signal),protectedSend=trackUpload?uploaders(ctx):null;
+    const entries=[...zip.entries.values()].filter(entry=>entry!==manifestEntry).map(entry=>({entry,path:entry.name.slice(root.length)}));
+    const kinds=backup?['cards','sprites']:KINDS;
+    const usable=entries.filter(({path})=>isSafeEntry(path)&&kinds.includes(path.split('/')[0])&&shippedEntry(path)&&!kept(path)),present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post});
     for(const {entry} of usable)if(overwrite.has(entry.name))present.delete(entry.name.slice(root.length));
     const failed=[];let added=0,skipped=0,done=0;
     for(const {entry,path} of usable){
         signal?.throwIfAborted();
         const slash=path.indexOf('/'),kind=path.slice(0,slash),name=path.slice(slash+1);
         if(present.has(path))skipped++;
-        else try{await send[kind](name,await zip.read(entry));added++;}
+        else try{
+            const blob=await zip.read(entry);
+            signal?.throwIfAborted();
+            const uploader=trackUpload?.(path)?protectedSend:send;
+            if(backup&&kind==='cards')await restoreCharacterCard(ctx,uploader,name,blob,manifest.characterState?.[name],signal);
+            else await uploader[kind](name,blob);
+            added++;
+        }
         catch(error){if(signal?.aborted)throw error;failed.push(path);console.warn('[Silly Teyvat] Import',path,error);}
         report(++done,usable.length,{added,skipped,failed:failed.length});
     }
+    signal?.throwIfAborted();
+    if(backup){await ctx.getCharacters?.();return {added,skipped,failed,restored:true};}
+    if(trackUpload&&failed.length)return {added,skipped,failed};
     const worlds=new Set((await post('/api/worldinfo/list')).map(world=>world.file_id));
     for(const [name,data] of Object.entries(manifest.lorebooks || {}))if(replace||!worlds.has(name)||overwrite.has(`lorebooks/${name}`))await post('/api/worldinfo/edit',{name,data});
     const saved=async(url,body)=>ok(await fetch(url,{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(body),signal}),url);
     await importLook(ctx,saved,await post('/api/settings/get'),manifest,replace,overwrite);
+    signal?.throwIfAborted();
     mergeNative(ctx,manifest,replace);
     const prefs=ctx.extensionSettings[KEY] ??= {};
     if(useSettings){

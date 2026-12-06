@@ -767,7 +767,7 @@ function core(round){
         const {drawn,deck}=drawCards(round.deck,n,forecast?()=>.5:rngOf(round));
         const kept=drawn.slice(0,Math.max(0,HAND_MAX-round.hand.length));round.hand.push(...kept);round.deck=[...deck,...drawn.slice(kept.length)];
         if(drawn.length)push({type:'draw',cards:kept,burned:drawn.slice(kept.length),source:source || '',hand:[...round.hand],deckLeft:round.deck.length});
-        noteDrawn(drawn,round);drawnTriggers(kept);
+        noteDrawn(kept,round);drawnTriggers(kept);
     }
     // Cards that act the moment they are drawn (Sigewinne's Bolstering Bubblebalms), then leave the hand.
     function drawnTriggers(cards){
@@ -1071,6 +1071,7 @@ export function tuneDie(round,dieIndex,handIndex){
     const card=round.hand[handIndex];if(!card)return fail('Choose a card to tune with.');
     const start=round.timeline.length,from=round.dice[dieIndex].face;
     round.hand.splice(handIndex,1);round.deck.push(card);round.dice[dieIndex]={face:check.element};
+    if(round.items[card]?.generated)(round.state.team.party.deckAdds ??= []).push(card);
     round.timeline.push({type:'tune',card,from,to:check.element});
     return {ok:true,events:slice(round,start)};
 }
@@ -1188,7 +1189,7 @@ export function endPhase(round){
     const {drawn,deck}=drawCards(round.deck,HAND_DRAW,rngOf(round));
     const kept=drawn.slice(0,Math.max(0,HAND_MAX-round.hand.length));round.hand.push(...kept);round.deck=[...deck,...drawn.slice(kept.length)];
     if(drawn.length)push({type:'draw',cards:kept,burned:drawn.slice(kept.length),hand:[...round.hand],deckLeft:round.deck.length});
-    noteDrawn(drawn,round);c.drawnTriggers(kept);
+    noteDrawn(kept,round);c.drawnTriggers(kept);
     push({type:'statuses',fields:structuredClone(state.fields),supports:structuredClone(state.supports || []),units:state.units.map(u=>({id:u.id,aura:auraList(u.aura),statuses:structuredClone(u.statuses || []),shield:u.shield || 0,energy:u.energy || 0,hp:u.hp,intent:u.intent || null,cooldowns:structuredClone(u.cooldowns || {}),enraged:Boolean(u.enraged),usedRage:Boolean(u.usedRage)}))});
     state.round++;round.phase='over';
     return {ok:true,events:slice(round,start)};
