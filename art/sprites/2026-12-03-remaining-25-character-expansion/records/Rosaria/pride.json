@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-160696cc-26ac-48a4-8612-764a84f52642.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Rosaria/pride.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Rosaria/pride.png",
+      "sha256": "225494b1a35957f84e4c8bda12800614c33c85ca3c2824154f15fa530b4c7b62",
+      "dimensions": [
+        988,
+        1591
+      ]
+    }
+  ]
+}

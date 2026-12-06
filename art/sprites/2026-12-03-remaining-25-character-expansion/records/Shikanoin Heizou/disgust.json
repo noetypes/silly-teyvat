@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1a292301-edbd-467b-969b-d0bd6f2f44f2.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/disgust.png",
+      "sha256": "69977615d399b6f5204e6a09d64e917e34896fc1008fcaca03b94ed92610d8c8",
+      "dimensions": [
+        1039,
+        1514
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-49e45240-f613-4bf6-8ddc-830b0a87fed9.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Rosaria/admiration.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Rosaria/admiration.png",
+      "sha256": "c3a9bdfc662c3ceb05133d49452d5d0e05f9eb3214db4eb4c23046df65c022ec",
+      "dimensions": [
+        992,
+        1586
+      ]
+    }
+  ]
+}

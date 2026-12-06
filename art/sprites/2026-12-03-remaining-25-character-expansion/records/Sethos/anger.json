@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-3168bec5-0c02-42cc-ae8f-72c7f20ad70f.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/anger.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/anger.png",
+      "sha256": "4fbffb0631dd70bd4bbf6d7e03cdf75fb750ae2dd5b74119f81e96a41c1df27f",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

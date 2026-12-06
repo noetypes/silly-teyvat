@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-c71aa76a-d23b-40fb-8f02-51f3a8794ddf.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Rosaria/anger.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Rosaria/anger.png",
+      "sha256": "a086291cc9be6a4966d082833d7f4898bd3d7dbdcb70f2b56a6c6a617a39059e",
+      "dimensions": [
+        989,
+        1591
+      ]
+    }
+  ]
+}

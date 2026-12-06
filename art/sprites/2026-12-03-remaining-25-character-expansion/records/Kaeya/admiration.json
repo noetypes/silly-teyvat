@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-df731284-84a7-455f-84bc-b6182a52a41f.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/admiration.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/admiration.png",
+      "sha256": "50413c69991a1b4a4f743bb4474dfee3f3c261e5de9f84dee4ee1fbe82cff3d8",
+      "dimensions": [
+        1020,
+        1541
+      ]
+    }
+  ]
+}

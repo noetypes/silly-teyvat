@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-4067163c-5d36-4175-acb6-423dc0aca57f.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/admiration.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/admiration.png",
+      "sha256": "c19044c7c60260574016b1c235e4a5d7f34f95d10117fdbce8e766a325a31bcc",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

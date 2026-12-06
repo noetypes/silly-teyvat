@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-52c3a1c5-7daf-4aa5-ada9-f72c0d5e2b47.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/grief.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/grief.png",
+      "sha256": "6073e56b6e1a90a41462bb53e00eb81760ed78589f87c8bac9274842e0aa0276",
+      "dimensions": [
+        1134,
+        1387
+      ]
+    }
+  ]
+}

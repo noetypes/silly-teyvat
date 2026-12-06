@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-dd00980e-19f9-44e5-986b-8a99a045df33.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/disgust.png",
+      "sha256": "25e56b547364d550f5521abf6be19f774d363abedae7e5c9157915f32696d650",
+      "dimensions": [
+        1105,
+        1424
+      ]
+    }
+  ]
+}

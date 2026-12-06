@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-cba23aa6-727a-4814-b544-8551825fb308.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/anger.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/anger.png",
+      "sha256": "807008155d13dd314153b3b25fdde6817579cece678870252fbc65e8cd21cc87",
+      "dimensions": [
+        1039,
+        1514
+      ]
+    }
+  ]
+}

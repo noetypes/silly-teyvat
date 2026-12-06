@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-30573e42-38d4-44ab-83bd-cc110cba6fb7.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/disappointment.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/disappointment.png",
+      "sha256": "1395f9e8d34dd8172c6f5d34ef1e0a699a636b71afb05aa015c36f258137760c",
+      "dimensions": [
+        1205,
+        1306
+      ]
+    }
+  ]
+}

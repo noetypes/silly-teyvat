@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ef046a45-13a7-4581-bfec-312cd5fa2595.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/disgust.png",
+      "sha256": "ca1911566e9717ee4a5cbc8f1415da11acef8cc6f101659a1e3d5c6667230838",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

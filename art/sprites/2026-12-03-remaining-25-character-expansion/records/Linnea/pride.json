@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-7214291a-8ceb-4653-8acd-14a27b9e0c95.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/pride.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/pride.png",
+      "sha256": "1afb543f677e2c038c25bee278133fe3acf0e0382f5ac711266d01c687a5c4f8",
+      "dimensions": [
+        1134,
+        1387
+      ]
+    }
+  ]
+}

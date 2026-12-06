@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-be829168-f423-40e7-90ad-2d3e57da1230.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/caring.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/caring.png",
+      "sha256": "eb35342cb22395d10382d10b825ab44a845685afb3addb1f01fb6725e8d33dc4",
+      "dimensions": [
+        1205,
+        1306
+      ]
+    }
+  ]
+}

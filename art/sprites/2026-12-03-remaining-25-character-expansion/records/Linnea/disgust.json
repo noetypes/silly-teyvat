@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-89ad3486-3bab-41ea-b346-dad2c63a9ef1.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/disgust.png",
+      "sha256": "bca9aa58691246e7b6aa718f012f3d454a29e129d26bd5a83484f83b63e053e2",
+      "dimensions": [
+        1134,
+        1387
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-a7173477-c83f-4da7-804c-3aaf36dbdd8b.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/desire-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/desire-1.png",
+      "sha256": "d567ec24ce3dc25b74cb843a80fc00eda501bbe87fd369047dff4b86263c1ead",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

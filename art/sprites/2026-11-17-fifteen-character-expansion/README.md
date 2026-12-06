@@ -1,0 +1,7 @@
+# Fifteen character sprite expansions
+
+Twelve new expression candidates for each of Alhaitham, Arataki Itto, Candace, Chasca, Chongyun, Clorinde, Cyno, Dehya, Emilie, Escoffier, Eula, Freminet, Gaming, Gorou and Jean. Each had the standard ten sprite files at the start of the run and is distinct from the preceding ten-character expansion. Each new expression independently uses the character's exact explicitly approved neutral as its sole image reference. Approval messages, source paths and hashes, exact prompts, actual built-in image-generation tool arguments, raw outputs and output hashes are recorded in `run.json`.
+
+The new expressions are candidates awaiting user review; their neutrals were approved previously. No candidate was installed in SillyTavern. No model or quality settings were exposed by the built-in generator.
+
+The full-body and face sheets in `previews/` show the twelve candidates in this order, left to right and top to bottom: smug, pride, anger, grief, disgust, disappointment, relief, admiration, gratitude, caring, love-1, desire-1. Preview-only cropping and proportional scaling are recorded in `run.json`; the individual sprite PNGs are unchanged. `archives/` contains individual character candidate archives, one combined candidate archive, and review/provenance records. The `sprites/`, `raw/`, `references/`, and `prompts/` directories contain the individual results, raw generations, approved-neutral references, and exact prompt texts respectively.

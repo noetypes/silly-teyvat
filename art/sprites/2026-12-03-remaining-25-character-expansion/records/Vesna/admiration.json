@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-af305512-aa9a-411e-b722-f828f69090ea.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/admiration.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/admiration.png",
+      "sha256": "a2140e1e4cb30f10d92d683cb5a8ac37499275d6c7fa250f5686616b6c07da2e",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

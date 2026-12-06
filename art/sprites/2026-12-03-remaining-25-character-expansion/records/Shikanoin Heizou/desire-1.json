@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-85e731dc-9221-4be4-af12-0fb9f2f809dd.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/desire-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/desire-1.png",
+      "sha256": "c05d81f9685ee2ffce06f674d8749560e698e47a82fa481a85a68938ec382f9a",
+      "dimensions": [
+        1037,
+        1517
+      ]
+    }
+  ]
+}

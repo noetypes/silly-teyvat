@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-340d117d-efab-4355-85fa-03635bec81aa.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/caring.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/caring.png",
+      "sha256": "0ea6881d6ea5fff511b35ab581fe41c52fa43950420626a0c7aba34e7e8ded71",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

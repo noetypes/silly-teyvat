@@ -1,0 +1,27 @@
+{
+  "attempts": [
+    {
+      "status": "technical_error",
+      "error": "Expected a PNG with visible and transparent pixels",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-332b5313-c933-4177-bc5f-ef9cbcce2cf7.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/desire-1.png",
+      "raw_sha256": "33233090fe0cc28dffc099ec1e3a6b26d0ae89fc9120518c2246b1bd63569743"
+    },
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-332b5313-c933-4177-bc5f-ef9cbcce2cf7.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/desire-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/desire-1.png",
+      "sha256": "33233090fe0cc28dffc099ec1e3a6b26d0ae89fc9120518c2246b1bd63569743",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "note": "Recovered unchanged from raw. The initial check incorrectly required an alpha maximum of 255."
+    }
+  ]
+}

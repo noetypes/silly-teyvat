@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-08dd83a7-6a55-4b45-99d0-fa389dee3f5f.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/desire-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/desire-1.png",
+      "sha256": "69bfa7159c4fcd96d7d4638f81818b15732583b20989856b02d8457c1ed08d67",
+      "dimensions": [
+        1017,
+        1546
+      ]
+    }
+  ]
+}

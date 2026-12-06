@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-024caf7a-63cf-4b2b-8149-4e89e1afa888.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Odette/desire-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Odette/desire-1.png",
+      "sha256": "69cc10a685c13095aa98fb0b349d5735d2d276693acd66b68f57964e9da21bf4",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-5737cbfb-a788-4f56-83d4-33517ae4670a.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/gratitude.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/gratitude.png",
+      "sha256": "8a90a473dde178c65263693eac677a8cf3f8a1bfa01904b1f437999712c53e8b",
+      "dimensions": [
+        1017,
+        1546
+      ]
+    }
+  ]
+}

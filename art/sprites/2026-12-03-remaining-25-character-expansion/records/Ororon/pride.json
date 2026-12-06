@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f187a921-724d-45b6-992f-ea85fc7dcd2b.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/pride.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/pride.png",
+      "sha256": "9d9fb461e82c396b27f5f67873a5e31c37ee1b711244ed8ac3c86b8d00829538",
+      "dimensions": [
+        1205,
+        1306
+      ]
+    }
+  ]
+}

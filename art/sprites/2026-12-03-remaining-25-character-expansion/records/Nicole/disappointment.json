@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-9c8bd994-8965-491c-9750-c3f9a4458d12.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/disappointment.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/disappointment.png",
+      "sha256": "b02462cab30bb08d73eb0516d9cd7afa52fa4bdee3e36d40c9d56b457c1088ad",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

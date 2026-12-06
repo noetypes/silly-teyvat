@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-09c6d50f-14d4-422d-8925-c4a3a0e75b42.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/caring.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/caring.png",
+      "sha256": "2ac1ea32d9e7589ed85c4067baacd73f73a825f84c3d25d0c6f6368baa5a0174",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

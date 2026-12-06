@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-db9daf9e-dfaa-4825-a020-57f376cad730.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/desire-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/desire-1.png",
+      "sha256": "700f2b6fa5f0943b637eb2ab950c5dc5f06d380dabc6a6168598b1bfd21733c7",
+      "dimensions": [
+        906,
+        1735
+      ]
+    }
+  ]
+}

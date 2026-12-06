@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d125cb15-c638-424b-8e06-bee635e0c0d3.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/caring.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/caring.png",
+      "sha256": "b302dca13bbd33ebe5483f7fee0dc4ae597b27230a3f299ff5c7a948f7047930",
+      "dimensions": [
+        948,
+        1659
+      ]
+    }
+  ]
+}

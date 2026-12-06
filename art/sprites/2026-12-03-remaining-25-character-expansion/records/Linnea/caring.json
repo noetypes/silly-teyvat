@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-378f2735-47cf-4810-9f40-a942c5702989.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/caring.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/caring.png",
+      "sha256": "e98282f460a226b299acd9fb8891e7b374df7ee0d7881a14dae7717b194b2374",
+      "dimensions": [
+        1134,
+        1387
+      ]
+    }
+  ]
+}

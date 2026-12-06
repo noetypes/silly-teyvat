@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-db9009ba-dd17-48df-8532-63fae3bb7cf8.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Odette/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Odette/disgust.png",
+      "sha256": "8445973346a17a36b3c5fd05dca102d6bc6aa63625345ba5f65d771eef36d0c1",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

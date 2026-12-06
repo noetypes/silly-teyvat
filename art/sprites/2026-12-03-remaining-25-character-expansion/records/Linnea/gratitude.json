@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-956fc801-b549-4ff1-9e42-d5baf987760c.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/gratitude.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/gratitude.png",
+      "sha256": "a78027e6bb55941a5ec122bdb50ebf7143aebcac081a5c98f1e07234151c8611",
+      "dimensions": [
+        1134,
+        1387
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ceee9f0b-08e5-458f-9744-05242f3cd23b.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/disgust.png",
+      "sha256": "7a12768a8b39283bb08d5c639846a1ef0b2b3f9ec297e2cdde334720bdb37320",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

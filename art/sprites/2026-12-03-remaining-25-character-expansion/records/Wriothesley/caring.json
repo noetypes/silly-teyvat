@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-bb5ddb48-4d66-4fd8-858d-75af490f8df2.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/caring.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/caring.png",
+      "sha256": "65bb628e4ff6a6b30a0544197a00c9982b27dbd55dce85b76dcfedc1424d5881",
+      "dimensions": [
+        1017,
+        1546
+      ]
+    }
+  ]
+}

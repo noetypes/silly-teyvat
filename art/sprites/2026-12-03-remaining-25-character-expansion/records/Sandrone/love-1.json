@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-3b98ed0e-92f7-4924-851f-c8ec5868a85e.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/love-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/love-1.png",
+      "sha256": "93f077df21cd8514f32f8f7fa1b71ee5bbf613649c92372f20aac06e436aec10",
+      "dimensions": [
+        1145,
+        1374
+      ]
+    }
+  ]
+}

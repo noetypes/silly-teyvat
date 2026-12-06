@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-eed845e1-4a8c-456e-b372-38176cb6cb06.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/pride.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/pride.png",
+      "sha256": "3b4cef89662ba88be457cb4745584516beb5a7df902dff575d882374b562e63d",
+      "dimensions": [
+        948,
+        1659
+      ]
+    }
+  ]
+}

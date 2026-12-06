@@ -1,0 +1,7 @@
+# Fifteen character sprite expansions — 2026-11-18
+
+Twelve new expression candidates each for Alyosha, Dahlia, Durin, Flins, Ifa, Illuga, Ineffa, Kaedehara Kazuha, Kamisato Ayato, Kaveh, Kinich, Kujou Sara, Kuki Shinobu, Lauma, and Neuvillette. Each had the standard ten sprite files at the beginning of the run and is distinct from the previous two expansion batches. Every new expression independently uses the exact explicitly approved neutral as its sole image reference. Approval messages, source paths and hashes, exact prompts, built-in image-generation tool arguments, raw outputs and output hashes are recorded in `run.json`.
+
+The new expressions are candidates awaiting user visual review; their neutrals were approved previously. No candidate was installed in SillyTavern. No model or quality settings were exposed by the built-in generator.
+
+The full-body and face sheets in `previews/` show the twelve candidates left to right and top to bottom in this order: smug, pride, anger, grief, disgust, disappointment, relief, admiration, gratitude, caring, love-1, desire-1. Preview-only cropping and proportional scaling are recorded in `run.json`; individual sprite PNGs are unchanged. `archives/` contains individual character candidate archives, a combined candidate archive, and review/provenance records. The `sprites/`, `raw/`, `references/`, and `prompts/` directories contain individual results, raw generations, approved-neutral references, and exact prompt texts respectively.

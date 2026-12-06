@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-81c3d156-ee92-4b54-b6f4-07fefe8f4809.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/admiration.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/admiration.png",
+      "sha256": "a94547c08ad28d6a8e8a47f2c155ebf426d36f001c6c4bd5e2b5cd3e1eb6cffc",
+      "dimensions": [
+        1134,
+        1387
+      ]
+    }
+  ]
+}

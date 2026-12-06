@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-34fc3f90-364e-4539-9e13-c37c568b9807.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/love-1.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/love-1.png",
+      "sha256": "64f76d2a80e07c2bf3efb0c75340db9756ce8c215bc059143b2ef5d9c625e29a",
+      "dimensions": [
+        1050,
+        1498
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2153 @@
+{
+  "request": "Based on the 4 accepted neutrals start generating sprites for each.",
+  "method": "built-in image_gen.imagegen; one expression per call",
+  "expression_set": [
+    "neutral",
+    "joy",
+    "annoyance",
+    "confusion",
+    "love",
+    "desire",
+    "excitement",
+    "sadness",
+    "fear",
+    "embarrassment"
+  ],
+  "reference_policy": "Each expression independently uses only the exact explicitly accepted neutral copied under references.",
+  "status": "expression_candidates_ready_for_user_review",
+  "characters": {
+    "Nilou": {
+      "outfit": "Breeze of Sabaa",
+      "neutral": {
+        "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
+        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png",
+        "sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+        "approval": {
+          "status": "approved",
+          "message": "Nilhou and Neuvillette approved.",
+          "date": "2026-11-15"
+        }
+      },
+      "expressions": {
+        "joy": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/joy-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, joy.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: A warm openly joyful smile and bright eyes, shoulders relaxed; right hand raised in a small open-palmed welcome close to the torso, left hand gently resting near her waist. Light happy weight shift.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/joy-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/joy.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/joy-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/joy-tool-result-v001.json",
+          "sha256": "d8a73bf5aeaad5f01700ffbcd16c43134378e81eb42b9d881d34a8d98db32bca",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "annoyance": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/annoyance-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, annoyance.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Mildly annoyed, brows drawn slightly inward and a small displeased closed mouth; left hand on her hip, right hand held near her torso with a restrained palm-up questioning gesture. Upright, slightly turned away.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/annoyance-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/annoyance.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/annoyance-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/annoyance-tool-result-v001.json",
+          "sha256": "5ef8e8ab29fc439f30e9994870782f674f68a8941a455babdd6e1da888ee21d0",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "confusion": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/confusion-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, confusion.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Puzzled raised inner brows, slightly parted lips and a small head tilt; right fingertips lightly near her cheek, left arm relaxed. A gentle uncertain lean.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/confusion-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/confusion.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/confusion-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/confusion-tool-result-v001.json",
+          "sha256": "339925ff4e548d30c697ca028edcc5e4d1788c43c49ed5599e62fcf91874cb5d",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "love": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/love-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, love.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Openly affectionate, beaming warm smile and soft bright normal eyes, light blush; right palm over her heart, left hand extended slightly at waist level in a welcoming gesture, no foreshortening. Fond and joyful.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/love-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/love.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/love-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/love-tool-result-v001.json",
+          "sha256": "dad55931d30a2cef60cb73b996f41c9d1f08c2e203cb451df0e8a3aa995bee99",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "desire": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/desire-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, desire.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Restrained tender romantic yearning, softened open eyes, raised inner brows, noticeable gentle blush and slightly parted lips; slight forward lean, left hand near her heart, right arm relaxed. Hopeful wistful gaze, fully clothed and modest. Distinct from joyful love.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/desire-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/desire.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/desire-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/desire-tool-result-v001.json",
+          "sha256": "d59f87c49eb488f4c061c513f4e7bc14d17ea3b85d6b5052b600e3804e1d32cf",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "excitement": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/excitement-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, excitement.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Delighted anticipation, wide bright eyes, a cheerful open smile and lifted brows; both hands raised near the upper torso in small relaxed celebratory fists, elbows bent, feet planted in a lively lightly staggered stance.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/excitement-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/excitement.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/excitement-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/excitement-tool-result-v001.json",
+          "sha256": "169f7e8df9a5de329a02241a74bba7995a0044303fc1d80ee162d2beb1d53851",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "sadness": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/sadness-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, sadness.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Quiet sadness, inner brows raised and gaze lowered, small downturned closed mouth; shoulders gently drooping, right hand resting lightly on her left upper arm while the left arm hangs comfortably. No crying effects.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/sadness-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/sadness.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/sadness-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/sadness-tool-result-v001.json",
+          "sha256": "194aad0d27ef3bead391370a7d197b84b545831ad74b7ac5cc2b2c81c8018dbe",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "fear": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/fear-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, fear.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: Startled worried open eyes and tense raised brows, small open mouth; a slight backward lean, both hands open near the upper torso with palms angled inward, simple fingers, feet separated as if steadying herself.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/fear-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/fear.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/fear-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/fear-tool-result-v001.json",
+          "sha256": "f3abe0a9c423b7e59653500849ed034c69ce26f91f20e8828988ed9e0ef5353b",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "embarrassment": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Nilou/embarrassment-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, embarrassment.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Nilou, Breeze of Sabaa. Preserve her red hair, turquoise-green eyes, floral headdress and veil ribbons, white/lavender/pale blue petal dress, asymmetrical waist flower, leg ornament and open-toed footwear exactly as the approved neutral. Medium Female petite anime build.\nActing: A shy bashful smile, flushed cheeks and averted but open eyes; head tilted slightly down, right fingertips lightly against her cheek, left hand low near the waist. Shoulders tucked in slightly.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Nilou/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Nilou/embarrassment-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/embarrassment.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/embarrassment-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Nilou/embarrassment-tool-result-v001.json",
+          "sha256": "3f8dcf79509e7f34f5fc0ae9faf9caf1d977464c3aec4ec311a87b1d3c14b45d",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1094,
+              1438
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        }
+      },
+      "previews": {
+        "full_body_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Nilou-full-body.png",
+        "faces_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Nilou-faces.png",
+        "grid_order": [
+          "neutral",
+          "joy",
+          "annoyance",
+          "confusion",
+          "love",
+          "desire",
+          "excitement",
+          "sadness",
+          "fear",
+          "embarrassment"
+        ],
+        "layout": "five columns, two rows; no labels or ground shadows",
+        "transforms": [
+          {
+            "emotion": "neutral",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/neutral.png",
+            "body_alpha_bounds": [
+              145,
+              2,
+              1054,
+              1416
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              33,
+              73
+            ],
+            "face_crop_bounds": [
+              246,
+              0,
+              737,
+              491
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "joy",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/joy.png",
+            "body_alpha_bounds": [
+              104,
+              5,
+              1047,
+              1418
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              387,
+              73
+            ],
+            "face_crop_bounds": [
+              228,
+              0,
+              719,
+              491
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "annoyance",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/annoyance.png",
+            "body_alpha_bounds": [
+              117,
+              3,
+              1043,
+              1407
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              750,
+              76
+            ],
+            "face_crop_bounds": [
+              223,
+              0,
+              710,
+              487
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "confusion",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/confusion.png",
+            "body_alpha_bounds": [
+              143,
+              4,
+              1016,
+              1420
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              1119,
+              72
+            ],
+            "face_crop_bounds": [
+              254,
+              0,
+              746,
+              492
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "love",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/love.png",
+            "body_alpha_bounds": [
+              132,
+              3,
+              1029,
+              1419
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              1475,
+              72
+            ],
+            "face_crop_bounds": [
+              236,
+              0,
+              728,
+              492
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "desire",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/desire.png",
+            "body_alpha_bounds": [
+              52,
+              5,
+              1042,
+              1424
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              20,
+              621
+            ],
+            "face_crop_bounds": [
+              262,
+              0,
+              756,
+              493
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "excitement",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/excitement.png",
+            "body_alpha_bounds": [
+              115,
+              0,
+              1023,
+              1406
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              393,
+              626
+            ],
+            "face_crop_bounds": [
+              244,
+              0,
+              732,
+              488
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "sadness",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/sadness.png",
+            "body_alpha_bounds": [
+              144,
+              6,
+              980,
+              1407
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              765,
+              627
+            ],
+            "face_crop_bounds": [
+              282,
+              0,
+              768,
+              486
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "fear",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/fear.png",
+            "body_alpha_bounds": [
+              76,
+              9,
+              1034,
+              1396
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              1105,
+              632
+            ],
+            "face_crop_bounds": [
+              258,
+              0,
+              740,
+              482
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "embarrassment",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Nilou/embarrassment.png",
+            "body_alpha_bounds": [
+              123,
+              8,
+              998,
+              1410
+            ],
+            "body_uniform_scale": 0.32323232323232326,
+            "body_placement_xy": [
+              1478,
+              627
+            ],
+            "face_crop_bounds": [
+              270,
+              0,
+              758,
+              487
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          }
+        ],
+        "source_sprites_modified": false
+      }
+    },
+    "Neuvillette": {
+      "outfit": "Melusent Gift",
+      "neutral": {
+        "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
+        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png",
+        "sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+        "approval": {
+          "status": "approved",
+          "message": "Nilhou and Neuvillette approved.",
+          "date": "2026-11-15"
+        }
+      },
+      "expressions": {
+        "joy": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/joy-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, joy.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: His characteristically restrained sincere happiness: a small clear smile, softened violet eyes and gently lifted brows; shoulders at ease, right gloved hand resting over his chest, left arm relaxed. Slight gracious inclination of his head.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/joy-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/joy.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/joy-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/joy-tool-result-v001.json",
+          "sha256": "919d9ef45735929294fd144127ffb484bcd8f434dfeda93a526d2bbe04a1c97c",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "annoyance": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/annoyance-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, annoyance.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Dignified stern irritation, brows lowered, narrowed open eyes and firm closed mouth; arms folded simply across the upper torso with hands resting clearly over opposite sleeves, feet apart, posture straight. No rage.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/annoyance-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/annoyance.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/annoyance-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/annoyance-tool-result-v001.json",
+          "sha256": "25ffd169df360a3da26e803301723c66936a337438121c6306eb55038bf56e0e",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "confusion": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/confusion-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, confusion.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Thoughtful perplexity, one brow slightly raised and lips subtly parted; right gloved hand lightly touching his chin, left forearm low across the waist supporting the right elbow. A slight head tilt.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/confusion-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/confusion.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/confusion-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/confusion-tool-result-v001.json",
+          "sha256": "ace07b88bedc5212f345053b93cb62c88f0a0c7e90aabfdf84078684884bbddf",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "love": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/love-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, love.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Gentle heartfelt affection with a rare warm smile and softened open eyes; slight forward inclination, left gloved hand over his heart, right hand open near his waist in a calm invitation.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/love-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/love.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/love-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/love-tool-result-v001.json",
+          "sha256": "bbb532827799be3e2f3a3492ccf163fc335696a46a052cbcff33251667a8d103",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "desire": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/desire-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, desire.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Restrained adult romantic longing: intent softened open eyes, raised inner brows, faint blush and lips slightly parted; subtle forward lean, right gloved hand near his cravat without pulling it, left arm relaxed. Composed but visibly hopeful, fully clothed.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/desire-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/desire.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/desire-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/desire-tool-result-v001.json",
+          "sha256": "027b09158a2feece83213f01568db48e06a79b6cb80dd64eb761b27e4c9c0c1d",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "excitement": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/excitement-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, excitement.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Unusually animated pleased anticipation while retaining his dignity: bright open eyes, visibly lifted brows and a clear small open smile; right hand raised near his chest in a compact affirmative gesture, left hand open at waist height, torso leaning very slightly forward.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/excitement-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/excitement.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/excitement-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/excitement-tool-result-v001.json",
+          "sha256": "528f15fedd61aea760a6cd7f5f5b7fdd7de5adb6856044649cac06db90ca979a",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "sadness": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/sadness-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, sadness.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Quiet sorrow, lowered gaze, raised inner brows and a small downturned mouth; head slightly bowed, both gloved hands resting separately low before his torso, shoulders softened. No rain or effects.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/sadness-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/sadness.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/sadness-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/sadness-tool-result-v001.json",
+          "sha256": "8d9048cbe4f233e967e2c51c307afc78cf96e9ed2bbe94cfb7a64a435e3eeaf2",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "fear": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/fear-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, fear.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: A restrained alarmed reaction: widened open eyes, lifted inner brows and slightly parted mouth; torso recoiling a little, right gloved hand raised near the chest as if pausing, left arm lowered with tension, stable separated feet.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/fear-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/fear.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/fear-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/fear-tool-result-v001.json",
+          "sha256": "36b38aa396c92ca7a2e840d9b9c26ced11f028b244c750a7060c76559b7be08e",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "embarrassment": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Neuvillette/embarrassment-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, embarrassment.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Neuvillette, Melusent Gift. Preserve his adult Tall Male build, face, violet eyes, long white hair with blue tips, gold hair ornament, dark navy coat, patterned gray waistcoat, cyan cravat, decorative blue front panels, white gloves, dark trousers and formal shoes exactly as the approved neutral.\nActing: Subtle bashful discomfort: faint blush, averted open eyes, slightly raised inner brows and a small awkward closed-mouth smile; right hand lightly near his cheek, left hand resting at his waist, head turned slightly aside.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Neuvillette/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Neuvillette/embarrassment-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/embarrassment.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/embarrassment-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Neuvillette/embarrassment-tool-result-v001.json",
+          "sha256": "0c23058c8a8e2356b29ef2f3743cc3ba766c618e16c49bf0a12ce593a933b4b5",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1007,
+              1562
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        }
+      },
+      "previews": {
+        "full_body_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Neuvillette-full-body.png",
+        "faces_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Neuvillette-faces.png",
+        "grid_order": [
+          "neutral",
+          "joy",
+          "annoyance",
+          "confusion",
+          "love",
+          "desire",
+          "excitement",
+          "sadness",
+          "fear",
+          "embarrassment"
+        ],
+        "layout": "five columns, two rows; no labels or ground shadows",
+        "transforms": [
+          {
+            "emotion": "neutral",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/neutral.png",
+            "body_alpha_bounds": [
+              29,
+              3,
+              812,
+              1549
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              54,
+              32
+            ],
+            "face_crop_bounds": [
+              191,
+              0,
+              658,
+              467
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "joy",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/joy.png",
+            "body_alpha_bounds": [
+              83,
+              0,
+              855,
+              1548
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              415,
+              31
+            ],
+            "face_crop_bounds": [
+              204,
+              0,
+              672,
+              468
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "annoyance",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/annoyance.png",
+            "body_alpha_bounds": [
+              59,
+              3,
+              821,
+              1551
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              777,
+              31
+            ],
+            "face_crop_bounds": [
+              204,
+              0,
+              672,
+              468
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "confusion",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/confusion.png",
+            "body_alpha_bounds": [
+              81,
+              0,
+              847,
+              1550
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              1136,
+              31
+            ],
+            "face_crop_bounds": [
+              220,
+              0,
+              688,
+              468
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "love",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/love.png",
+            "body_alpha_bounds": [
+              73,
+              2,
+              890,
+              1544
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              1488,
+              33
+            ],
+            "face_crop_bounds": [
+              244,
+              0,
+              710,
+              466
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "desire",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/desire.png",
+            "body_alpha_bounds": [
+              96,
+              0,
+              859,
+              1546
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              57,
+              582
+            ],
+            "face_crop_bounds": [
+              222,
+              0,
+              689,
+              467
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "excitement",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/excitement.png",
+            "body_alpha_bounds": [
+              54,
+              3,
+              889,
+              1555
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              405,
+              580
+            ],
+            "face_crop_bounds": [
+              208,
+              0,
+              676,
+              469
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "sadness",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/sadness.png",
+            "body_alpha_bounds": [
+              95,
+              0,
+              818,
+              1548
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              783,
+              581
+            ],
+            "face_crop_bounds": [
+              193,
+              0,
+              661,
+              468
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "fear",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/fear.png",
+            "body_alpha_bounds": [
+              39,
+              3,
+              974,
+              1537
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              1109,
+              586
+            ],
+            "face_crop_bounds": [
+              266,
+              0,
+              730,
+              464
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "embarrassment",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Neuvillette/embarrassment.png",
+            "body_alpha_bounds": [
+              64,
+              0,
+              863,
+              1551
+            ],
+            "body_uniform_scale": 0.32216494845360827,
+            "body_placement_xy": [
+              1491,
+              580
+            ],
+            "face_crop_bounds": [
+              188,
+              0,
+              657,
+              469
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          }
+        ],
+        "source_sprites_modified": false
+      }
+    },
+    "Citlali": {
+      "outfit": "Whispers of Stars and Smoke",
+      "neutral": {
+        "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-9f168188-5388-499b-acf7-c9fcb3ed748c.png",
+        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png",
+        "sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+        "approval": {
+          "status": "approved",
+          "message": "this yaoyao and this citlali are accepted.",
+          "date": "2026-11-15"
+        }
+      },
+      "expressions": {
+        "joy": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/joy-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, joy.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Unexpectedly bright genuine joy, open sparkling eyes and a clear warm smile; right hand lightly at her chest, left hand lifted near her waist with an open easy palm, body angled toward the viewer.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/joy-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/joy.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/joy-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/joy-tool-result-v001.json",
+          "sha256": "d9182ffb2a8e68e33300e158daefebdab6381668a70766cb2bab87cc5b7ef5c6",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "annoyance": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/annoyance-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, annoyance.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Her prickly irritated pout, knitted brows, narrowed open eyes and one simple displeased closed mouth; left hand at her hip, right forearm lifted near her torso with a small dismissive palm-up gesture, chin slightly raised.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/annoyance-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/annoyance.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/annoyance-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/annoyance-tool-result-v001.json",
+          "sha256": "7ec7d1ff582884bfc82e29e1efd7922396b089d8af7fc3b8491ee3b76c803175",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "confusion": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/confusion-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, confusion.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: A puzzled wary expression, one brow lifted, lips subtly parted and head tilted; right fingertips near her temple, left hand resting near the opposite elbow without interlacing fingers. Small uncertain body turn.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/confusion-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/confusion.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/confusion-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/confusion-tool-result-v001.json",
+          "sha256": "1e14d99d3bc0e15f323bc48995cac194d84c631f9277bec8b3bf37e84ba7eb46",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "love": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/love-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, love.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Shyly affectionate warmth, soft open eyes and a clear gentle smile with blush; right hand over her heart, left arm relaxed, shoulders soft and torso turned toward the viewer. Sincere fondness rather than annoyance.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/love-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/love.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/love-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/love-tool-result-v001.json",
+          "sha256": "3433be00772f36b472f3342620e345565cc4f8c6240395ee3a2097d44f33df42",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "desire": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/desire-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, desire.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Shy restrained romantic yearning, visibly flushed cheeks, open hopeful eyes with raised inner brows and slightly parted lips; a tentative forward lean, left hand near the chest bow without covering it, right arm relaxed. Wistful, modest and fully clothed.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/desire-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/desire.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/desire-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/desire-tool-result-v001.json",
+          "sha256": "8df5b3f7e425c8135c4fc7b9c48a3db296c1ebc87dee827ee5f4d42c7775e6c4",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "excitement": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/excitement-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, excitement.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Delighted animated enthusiasm, bright wide open eyes, raised brows and a cheerful open smile; both small relaxed fists held separately near her chest, elbows bent, a light lively weight shift with feet separate.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/excitement-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/excitement.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/excitement-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/excitement-tool-result-v001.json",
+          "sha256": "442234af50fb926c1975b6ad636fd0708de59394adf0379687a73bb1479700ea",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "sadness": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/sadness-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, sadness.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Vulnerable quiet sadness, downcast open eyes, raised inner brows and small downturned mouth; shoulders droop, right hand resting lightly on the opposite upper arm, left arm relaxed, chin lowered.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/sadness-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/sadness.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/sadness-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/sadness-tool-result-v001.json",
+          "sha256": "b6b28394ec987ef1b44906faeddc52ba8b87bdecfe5bf158122da1122c7117a3",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "fear": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/fear-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, fear.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Startled anxious open eyes and high inner brows, small open mouth; slight backward lean, right hand open close to her collarbone and left hand raised lower near the torso, fingers simple and clearly separated.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/fear-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/fear.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/fear-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/fear-tool-result-v001.json",
+          "sha256": "ac7b3fe391cecbbefab41c5d165ec6ee0e27e854f9f062a17218b7e2d1fc106c",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "embarrassment": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Citlali/embarrassment-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, embarrassment.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Citlali, Whispers of Stars and Smoke. Preserve her petite Medium Female build, pink/lavender hair, blue-purple eyes, cheek markings, sleep mask atop her head, off-shoulder ruffled dress, dark chest bow, turquoise jewel, patch pockets, pink ribbons and pale decorative boots exactly as the approved neutral.\nActing: Strong bashful blush, averted open eyes, brows raised at the center and an awkward tiny smile; right fingertips lightly at her cheek, left hand at her waist, head turned away while shoulders draw inward. Clearly distinct from annoyance.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Citlali/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Citlali/embarrassment-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/embarrassment.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/embarrassment-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Citlali/embarrassment-tool-result-v001.json",
+          "sha256": "545693e89d90cfdf93a656032b95a6bbbd2055ca17b2409cecec778348e5bbef",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        }
+      },
+      "previews": {
+        "full_body_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Citlali-full-body.png",
+        "faces_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Citlali-faces.png",
+        "grid_order": [
+          "neutral",
+          "joy",
+          "annoyance",
+          "confusion",
+          "love",
+          "desire",
+          "excitement",
+          "sadness",
+          "fear",
+          "embarrassment"
+        ],
+        "layout": "five columns, two rows; no labels or ground shadows",
+        "transforms": [
+          {
+            "emotion": "neutral",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/neutral.png",
+            "body_alpha_bounds": [
+              125,
+              8,
+              895,
+              1509
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              52,
+              32
+            ],
+            "face_crop_bounds": [
+              224,
+              0,
+              796,
+              571
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "joy",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/joy.png",
+            "body_alpha_bounds": [
+              93,
+              7,
+              919,
+              1507
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              403,
+              32
+            ],
+            "face_crop_bounds": [
+              221,
+              0,
+              792,
+              571
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "annoyance",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/annoyance.png",
+            "body_alpha_bounds": [
+              112,
+              7,
+              921,
+              1499
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              765,
+              35
+            ],
+            "face_crop_bounds": [
+              232,
+              0,
+              800,
+              568
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "confusion",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/confusion.png",
+            "body_alpha_bounds": [
+              148,
+              15,
+              885,
+              1510
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              1137,
+              34
+            ],
+            "face_crop_bounds": [
+              232,
+              0,
+              801,
+              569
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "love",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/love.png",
+            "body_alpha_bounds": [
+              144,
+              12,
+              877,
+              1494
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              1498,
+              38
+            ],
+            "face_crop_bounds": [
+              226,
+              0,
+              790,
+              564
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "desire",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/desire.png",
+            "body_alpha_bounds": [
+              95,
+              12,
+              929,
+              1518
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              41,
+              580
+            ],
+            "face_crop_bounds": [
+              220,
+              0,
+              793,
+              573
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "excitement",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/excitement.png",
+            "body_alpha_bounds": [
+              117,
+              2,
+              913,
+              1495
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              408,
+              584
+            ],
+            "face_crop_bounds": [
+              230,
+              0,
+              799,
+              569
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "sadness",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/sadness.png",
+            "body_alpha_bounds": [
+              113,
+              12,
+              912,
+              1508
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              767,
+              583
+            ],
+            "face_crop_bounds": [
+              226,
+              0,
+              796,
+              570
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "fear",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/fear.png",
+            "body_alpha_bounds": [
+              120,
+              0,
+              917,
+              1492
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              1127,
+              585
+            ],
+            "face_crop_bounds": [
+              234,
+              0,
+              802,
+              568
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "embarrassment",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Citlali/embarrassment.png",
+            "body_alpha_bounds": [
+              126,
+              13,
+              901,
+              1505
+            ],
+            "body_uniform_scale": 0.33200531208499334,
+            "body_placement_xy": [
+              1491,
+              585
+            ],
+            "face_crop_bounds": [
+              229,
+              0,
+              797,
+              568
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          }
+        ],
+        "source_sprites_modified": false
+      }
+    },
+    "Yaoyao": {
+      "outfit": "Rainlit Bamboo Reverie",
+      "neutral": {
+        "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-6500a1aa-c33e-4143-9cfa-f7a6c1e9f3ba.png",
+        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png",
+        "sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+        "approval": {
+          "status": "approved",
+          "message": "this yaoyao and this citlali are accepted.",
+          "date": "2026-11-15"
+        }
+      },
+      "expressions": {
+        "joy": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/joy-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, joy.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Wholesome childlike happiness, bright open amber eyes and a big friendly smile; right hand lifted in a small wave close to the shoulder, left arm relaxed, cheerful lightly staggered stance.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/joy-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/joy.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/joy-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/joy-tool-result-v001.json",
+          "sha256": "c08a8d007816cee47fede83d9fbf583076969d0ca8d20bd4d9096bba1f36e7d5",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "annoyance": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/annoyance-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, annoyance.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: A small childlike frustrated pout with lowered brows and open eyes; left hand resting on her hip, right hand held close to her torso in a tiny palm-up protest, chin lifted slightly. Gentle playful irritation.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/annoyance-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/annoyance.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/annoyance-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/annoyance-tool-result-v001.json",
+          "sha256": "6fd52f2f3ffc0b0141047f419d61d9f013c76ce97ed2404239053fd687326509",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "confusion": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/confusion-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, confusion.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Innocent puzzlement, round open eyes, raised inner brows and a tiny parted mouth; head tilted, right fingertips lightly near her cheek, left arm relaxed. Keep her compact childlike proportions.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/confusion-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/confusion.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/confusion-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/confusion-tool-result-v001.json",
+          "sha256": "d167d93544a4b165ff5165ff86c94d2b7e14ad7ddf0923e7e9094a73bec6c2c5",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "love": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/love-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, love.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Purely platonic childlike affection and friendly warmth, open happy eyes and a generous sweet smile; right hand over her heart, left hand open near her waist as if greeting a dear friend. Wholesome friendship, no romantic acting.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/love-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/love.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/love-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/love-tool-result-v001.json",
+          "sha256": "000753b053b13b43ad61f48e95c400c585385058ed3b51bcced78b12ca6b4c49",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "desire": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/desire-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, desire.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Wholesome eager anticipation of a favorite snack or a promised adventure, entirely nonromantic: wide hopeful open amber eyes, raised brows, small excited closed-mouth smile; a slight forward lean, two small relaxed fists held separately near her chest. No food or extra objects need to be drawn.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/desire-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/desire.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/desire-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/desire-tool-result-v001.json",
+          "sha256": "41ea7453d86a059b7f0d663ec6c7e83b8600f58a9d8b742d635ad72b8241a67f",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "excitement": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/excitement-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, excitement.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Bubbling childlike excitement about an adventure, wide bright open eyes and a delighted open smile; right hand in a little celebratory fist near her shoulder, left hand open near her waist, a bouncy weight shift while both feet remain separated and grounded.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/excitement-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/excitement.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/excitement-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/excitement-tool-result-v001.json",
+          "sha256": "0a69190bb8f99e3b55b0112ae34f4f2b3a8a2e276899c54a8198e72896f06c43",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "sadness": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/sadness-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, sadness.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Childlike disappointment, open downcast eyes, brows lifted at the center and a small sad pout; shoulders slump, both hands separately lowered near her sides, head bowed slightly. Gentle and wholesome.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/sadness-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/sadness.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/sadness-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/sadness-tool-result-v001.json",
+          "sha256": "f8243325761d0c8235cd77d3d427a25eb84f9e60ad5df741fe2a306d51836f2f",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "fear": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/fear-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, fear.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: A frightened child reacting to a sudden noise, wide open worried eyes, lifted inner brows and tiny open mouth; torso leaning back slightly, right hand close to her chest and left hand held slightly outward at waist level, simple open palms, stable separate feet.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/fear-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/fear.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/fear-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/fear-tool-result-v001.json",
+          "sha256": "034aa51741b14f3ee825e70dccd4d42b9f40342f888d83ed6d63037aa7a9bd30",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        },
+        "embarrassment": {
+          "status": "candidate_ready",
+          "approval": "pending user review",
+          "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/prompts/Yaoyao/embarrassment-v001.txt",
+          "tool_arguments": {
+            "prompt": "Use case: identity-preserve.\nAsset type: one full-body visual-novel expression sprite, embarrassment.\nSole image reference: the explicitly user-approved outfit neutral for this character. Independently start this expression from that neutral; it is the authority for identity, face, normal eye design, all costume details, proportions and the polished 2D anime rendering. Preserve those features faithfully while changing expression, pose, body language and gesture to communicate this emotion. Do not merely swap the face or lock the neutral pose.\nSubject: Yaoyao, Rainlit Bamboo Reverie. Preserve her very compact childlike Small Female roughly four-head build, rounded face, short torso and limbs, brown hair and top hair loops, amber eyes, flower hair ornaments, teal-white outfit, yellow chest bow and rabbit clasp, floral cuffs, gaiters and dark shoes. Retain the exact green basket, folded umbrella and small Yuegui from the approved neutral, in their correct back-mounted positions with natural occlusion. Keep Yuegui compact, recognizable and consistent with this single source. Do not mature or lengthen her.\nActing: Innocent childlike bashfulness, rosy cheeks, averted open eyes and a shy little smile; right fingertips touching her cheek, left hand low near her torso, head dipped and shoulders tucked inward. No romantic or suggestive acting.\nKeep the character at least as petite as the reference with the same relative head/body, torso and leg proportions. Different acting may change the silhouette without lengthening the anatomy. Keep the normal colored irises and ordinary pupils; no heart pupils or floating emotion symbols.\nUse simple readable hands near the torso, nearly in the image plane. Each hand has one palm, four naturally articulated fingers and a separate opposable thumb, with natural sleeve boundaries. Do not tangle or interlace fingers. Exactly two legs and two feet belonging to one pelvis; uncomplicated separated or only slightly staggered feet, no crossed legs suggesting an extra limb.\nFraming: one isolated full-body character on a portrait canvas; entire headwear, hair, hands, clothing tails, accessories and footwear visible. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding, preserving anatomy. True transparent alpha background, clean transparent cutout. No scenery, color/gradient backdrop, UI, labels, footnotes, watermark, floating effects or baked ground shadow. Output a single PNG sprite, never a collage or sheet.",
+            "referenced_image_paths": [
+              "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/references/Yaoyao/approved-neutral.png"
+            ],
+            "transparent_background": true
+          },
+          "reference_sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/candidates/Yaoyao/embarrassment-v001.png",
+          "sprite_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/embarrassment.png",
+          "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/embarrassment-v001.png",
+          "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/raw/Yaoyao/embarrassment-tool-result-v001.json",
+          "sha256": "2987b21d7ae0df56517a38d06d3a03b759552555ab4158cdb62cf4665afb26cd",
+          "technical_checks": {
+            "format": "PNG",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "has_alpha": true
+          },
+          "framing_transform": null
+        }
+      },
+      "previews": {
+        "full_body_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Yaoyao-full-body.png",
+        "faces_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/Yaoyao-faces.png",
+        "grid_order": [
+          "neutral",
+          "joy",
+          "annoyance",
+          "confusion",
+          "love",
+          "desire",
+          "excitement",
+          "sadness",
+          "fear",
+          "embarrassment"
+        ],
+        "layout": "five columns, two rows; no labels or ground shadows",
+        "transforms": [
+          {
+            "emotion": "neutral",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/neutral.png",
+            "body_alpha_bounds": [
+              183,
+              60,
+              826,
+              1475
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              71,
+              52
+            ],
+            "face_crop_bounds": [
+              215,
+              37,
+              849,
+              671
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "joy",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/joy.png",
+            "body_alpha_bounds": [
+              159,
+              48,
+              863,
+              1487
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              421,
+              44
+            ],
+            "face_crop_bounds": [
+              162,
+              25,
+              808,
+              670
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "annoyance",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/annoyance.png",
+            "body_alpha_bounds": [
+              222,
+              54,
+              807,
+              1481
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              801,
+              48
+            ],
+            "face_crop_bounds": [
+              193,
+              31,
+              833,
+              671
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "confusion",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/confusion.png",
+            "body_alpha_bounds": [
+              241,
+              42,
+              852,
+              1478
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              1157,
+              45
+            ],
+            "face_crop_bounds": [
+              204,
+              19,
+              847,
+              662
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "love",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/love.png",
+            "body_alpha_bounds": [
+              211,
+              40,
+              841,
+              1480
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              1513,
+              44
+            ],
+            "face_crop_bounds": [
+              219,
+              17,
+              864,
+              662
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "desire",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/desire.png",
+            "body_alpha_bounds": [
+              213,
+              58,
+              855,
+              1482
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              71,
+              599
+            ],
+            "face_crop_bounds": [
+              215,
+              35,
+              853,
+              673
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "excitement",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/excitement.png",
+            "body_alpha_bounds": [
+              211,
+              42,
+              897,
+              1487
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              424,
+              592
+            ],
+            "face_crop_bounds": [
+              194,
+              19,
+              842,
+              666
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "sadness",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/sadness.png",
+            "body_alpha_bounds": [
+              228,
+              67,
+              806,
+              1478
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              802,
+              604
+            ],
+            "face_crop_bounds": [
+              202,
+              44,
+              834,
+              676
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "fear",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/fear.png",
+            "body_alpha_bounds": [
+              191,
+              32,
+              838,
+              1513
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              1151,
+              580
+            ],
+            "face_crop_bounds": [
+              202,
+              8,
+              866,
+              671
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          },
+          {
+            "emotion": "embarrassment",
+            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/sprites/Yaoyao/embarrassment.png",
+            "body_alpha_bounds": [
+              229,
+              25,
+              806,
+              1499
+            ],
+            "body_uniform_scale": 0.337609723160027,
+            "body_placement_xy": [
+              1522,
+              582
+            ],
+            "face_crop_bounds": [
+              187,
+              1,
+              848,
+              662
+            ],
+            "face_output_dimensions": [
+              300,
+              300
+            ]
+          }
+        ],
+        "source_sprites_modified": false
+      }
+    }
+  },
+  "technical_verification": {
+    "pngs": 40,
+    "new_expressions": 36,
+    "approved_neutrals": 4,
+    "all_pngs_have_alpha": true,
+    "all_neutral_hashes_preserved": true,
+    "all_expression_references_are_approved_neutrals_only": true,
+    "all_sprite_hashes_unique": true,
+    "visual_review": "pending user review; no autonomous defect audit"
+  },
+  "overview_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/previews/all-four-outfit-sets.png",
+  "delivery": {
+    "combined_archive": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/packs/four-outfit-sprite-candidates.zip",
+    "character_archives": {
+      "Nilou": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/packs/Nilou-outfit-candidate-pack.zip",
+      "Neuvillette": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/packs/Neuvillette-outfit-candidate-pack.zip",
+      "Citlali": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/packs/Citlali-outfit-candidate-pack.zip",
+      "Yaoyao": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-approved-outfit-expression-sets/packs/Yaoyao-outfit-candidate-pack.zip"
+    },
+    "installation": "not installed; artwork only"
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "characters": {
+    "Nilou": {
+      "outfit": "Breeze of Sabaa",
+      "neutral_approval": {
+        "status": "approved",
+        "message": "Nilhou and Neuvillette approved.",
+        "date": "2026-11-15"
+      },
+      "files": {
+        "neutral": {
+          "path": "sprites/Nilou/neutral.png",
+          "sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
+          "approval": "approved"
+        },
+        "joy": {
+          "path": "sprites/Nilou/joy.png",
+          "sha256": "d8a73bf5aeaad5f01700ffbcd16c43134378e81eb42b9d881d34a8d98db32bca",
+          "approval": "pending user review"
+        },
+        "annoyance": {
+          "path": "sprites/Nilou/annoyance.png",
+          "sha256": "5ef8e8ab29fc439f30e9994870782f674f68a8941a455babdd6e1da888ee21d0",
+          "approval": "pending user review"
+        },
+        "confusion": {
+          "path": "sprites/Nilou/confusion.png",
+          "sha256": "339925ff4e548d30c697ca028edcc5e4d1788c43c49ed5599e62fcf91874cb5d",
+          "approval": "pending user review"
+        },
+        "love": {
+          "path": "sprites/Nilou/love.png",
+          "sha256": "dad55931d30a2cef60cb73b996f41c9d1f08c2e203cb451df0e8a3aa995bee99",
+          "approval": "pending user review"
+        },
+        "desire": {
+          "path": "sprites/Nilou/desire.png",
+          "sha256": "d59f87c49eb488f4c061c513f4e7bc14d17ea3b85d6b5052b600e3804e1d32cf",
+          "approval": "pending user review"
+        },
+        "excitement": {
+          "path": "sprites/Nilou/excitement.png",
+          "sha256": "169f7e8df9a5de329a02241a74bba7995a0044303fc1d80ee162d2beb1d53851",
+          "approval": "pending user review"
+        },
+        "sadness": {
+          "path": "sprites/Nilou/sadness.png",
+          "sha256": "194aad0d27ef3bead391370a7d197b84b545831ad74b7ac5cc2b2c81c8018dbe",
+          "approval": "pending user review"
+        },
+        "fear": {
+          "path": "sprites/Nilou/fear.png",
+          "sha256": "f3abe0a9c423b7e59653500849ed034c69ce26f91f20e8828988ed9e0ef5353b",
+          "approval": "pending user review"
+        },
+        "embarrassment": {
+          "path": "sprites/Nilou/embarrassment.png",
+          "sha256": "3f8dcf79509e7f34f5fc0ae9faf9caf1d977464c3aec4ec311a87b1d3c14b45d",
+          "approval": "pending user review"
+        }
+      }
+    },
+    "Neuvillette": {
+      "outfit": "Melusent Gift",
+      "neutral_approval": {
+        "status": "approved",
+        "message": "Nilhou and Neuvillette approved.",
+        "date": "2026-11-15"
+      },
+      "files": {
+        "neutral": {
+          "path": "sprites/Neuvillette/neutral.png",
+          "sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
+          "approval": "approved"
+        },
+        "joy": {
+          "path": "sprites/Neuvillette/joy.png",
+          "sha256": "919d9ef45735929294fd144127ffb484bcd8f434dfeda93a526d2bbe04a1c97c",
+          "approval": "pending user review"
+        },
+        "annoyance": {
+          "path": "sprites/Neuvillette/annoyance.png",
+          "sha256": "25ffd169df360a3da26e803301723c66936a337438121c6306eb55038bf56e0e",
+          "approval": "pending user review"
+        },
+        "confusion": {
+          "path": "sprites/Neuvillette/confusion.png",
+          "sha256": "ace07b88bedc5212f345053b93cb62c88f0a0c7e90aabfdf84078684884bbddf",
+          "approval": "pending user review"
+        },
+        "love": {
+          "path": "sprites/Neuvillette/love.png",
+          "sha256": "bbb532827799be3e2f3a3492ccf163fc335696a46a052cbcff33251667a8d103",
+          "approval": "pending user review"
+        },
+        "desire": {
+          "path": "sprites/Neuvillette/desire.png",
+          "sha256": "027b09158a2feece83213f01568db48e06a79b6cb80dd64eb761b27e4c9c0c1d",
+          "approval": "pending user review"
+        },
+        "excitement": {
+          "path": "sprites/Neuvillette/excitement.png",
+          "sha256": "528f15fedd61aea760a6cd7f5f5b7fdd7de5adb6856044649cac06db90ca979a",
+          "approval": "pending user review"
+        },
+        "sadness": {
+          "path": "sprites/Neuvillette/sadness.png",
+          "sha256": "8d9048cbe4f233e967e2c51c307afc78cf96e9ed2bbe94cfb7a64a435e3eeaf2",
+          "approval": "pending user review"
+        },
+        "fear": {
+          "path": "sprites/Neuvillette/fear.png",
+          "sha256": "36b38aa396c92ca7a2e840d9b9c26ced11f028b244c750a7060c76559b7be08e",
+          "approval": "pending user review"
+        },
+        "embarrassment": {
+          "path": "sprites/Neuvillette/embarrassment.png",
+          "sha256": "0c23058c8a8e2356b29ef2f3743cc3ba766c618e16c49bf0a12ce593a933b4b5",
+          "approval": "pending user review"
+        }
+      }
+    },
+    "Citlali": {
+      "outfit": "Whispers of Stars and Smoke",
+      "neutral_approval": {
+        "status": "approved",
+        "message": "this yaoyao and this citlali are accepted.",
+        "date": "2026-11-15"
+      },
+      "files": {
+        "neutral": {
+          "path": "sprites/Citlali/neutral.png",
+          "sha256": "3105b66ac9258dea7d455847253796b67dbcbedd06b2fc3cfd4016f0acce6085",
+          "approval": "approved"
+        },
+        "joy": {
+          "path": "sprites/Citlali/joy.png",
+          "sha256": "d9182ffb2a8e68e33300e158daefebdab6381668a70766cb2bab87cc5b7ef5c6",
+          "approval": "pending user review"
+        },
+        "annoyance": {
+          "path": "sprites/Citlali/annoyance.png",
+          "sha256": "7ec7d1ff582884bfc82e29e1efd7922396b089d8af7fc3b8491ee3b76c803175",
+          "approval": "pending user review"
+        },
+        "confusion": {
+          "path": "sprites/Citlali/confusion.png",
+          "sha256": "1e14d99d3bc0e15f323bc48995cac194d84c631f9277bec8b3bf37e84ba7eb46",
+          "approval": "pending user review"
+        },
+        "love": {
+          "path": "sprites/Citlali/love.png",
+          "sha256": "3433be00772f36b472f3342620e345565cc4f8c6240395ee3a2097d44f33df42",
+          "approval": "pending user review"
+        },
+        "desire": {
+          "path": "sprites/Citlali/desire.png",
+          "sha256": "8df5b3f7e425c8135c4fc7b9c48a3db296c1ebc87dee827ee5f4d42c7775e6c4",
+          "approval": "pending user review"
+        },
+        "excitement": {
+          "path": "sprites/Citlali/excitement.png",
+          "sha256": "442234af50fb926c1975b6ad636fd0708de59394adf0379687a73bb1479700ea",
+          "approval": "pending user review"
+        },
+        "sadness": {
+          "path": "sprites/Citlali/sadness.png",
+          "sha256": "b6b28394ec987ef1b44906faeddc52ba8b87bdecfe5bf158122da1122c7117a3",
+          "approval": "pending user review"
+        },
+        "fear": {
+          "path": "sprites/Citlali/fear.png",
+          "sha256": "ac7b3fe391cecbbefab41c5d165ec6ee0e27e854f9f062a17218b7e2d1fc106c",
+          "approval": "pending user review"
+        },
+        "embarrassment": {
+          "path": "sprites/Citlali/embarrassment.png",
+          "sha256": "545693e89d90cfdf93a656032b95a6bbbd2055ca17b2409cecec778348e5bbef",
+          "approval": "pending user review"
+        }
+      }
+    },
+    "Yaoyao": {
+      "outfit": "Rainlit Bamboo Reverie",
+      "neutral_approval": {
+        "status": "approved",
+        "message": "this yaoyao and this citlali are accepted.",
+        "date": "2026-11-15"
+      },
+      "files": {
+        "neutral": {
+          "path": "sprites/Yaoyao/neutral.png",
+          "sha256": "eea375baef0f2869fdaf22f4409661bd0f448d26710ab123d79d5598f54c8a21",
+          "approval": "approved"
+        },
+        "joy": {
+          "path": "sprites/Yaoyao/joy.png",
+          "sha256": "c08a8d007816cee47fede83d9fbf583076969d0ca8d20bd4d9096bba1f36e7d5",
+          "approval": "pending user review"
+        },
+        "annoyance": {
+          "path": "sprites/Yaoyao/annoyance.png",
+          "sha256": "6fd52f2f3ffc0b0141047f419d61d9f013c76ce97ed2404239053fd687326509",
+          "approval": "pending user review"
+        },
+        "confusion": {
+          "path": "sprites/Yaoyao/confusion.png",
+          "sha256": "d167d93544a4b165ff5165ff86c94d2b7e14ad7ddf0923e7e9094a73bec6c2c5",
+          "approval": "pending user review"
+        },
+        "love": {
+          "path": "sprites/Yaoyao/love.png",
+          "sha256": "000753b053b13b43ad61f48e95c400c585385058ed3b51bcced78b12ca6b4c49",
+          "approval": "pending user review"
+        },
+        "desire": {
+          "path": "sprites/Yaoyao/desire.png",
+          "sha256": "41ea7453d86a059b7f0d663ec6c7e83b8600f58a9d8b742d635ad72b8241a67f",
+          "approval": "pending user review"
+        },
+        "excitement": {
+          "path": "sprites/Yaoyao/excitement.png",
+          "sha256": "0a69190bb8f99e3b55b0112ae34f4f2b3a8a2e276899c54a8198e72896f06c43",
+          "approval": "pending user review"
+        },
+        "sadness": {
+          "path": "sprites/Yaoyao/sadness.png",
+          "sha256": "f8243325761d0c8235cd77d3d427a25eb84f9e60ad5df741fe2a306d51836f2f",
+          "approval": "pending user review"
+        },
+        "fear": {
+          "path": "sprites/Yaoyao/fear.png",
+          "sha256": "034aa51741b14f3ee825e70dccd4d42b9f40342f888d83ed6d63037aa7a9bd30",
+          "approval": "pending user review"
+        },
+        "embarrassment": {
+          "path": "sprites/Yaoyao/embarrassment.png",
+          "sha256": "2987b21d7ae0df56517a38d06d3a03b759552555ab4158cdb62cf4665afb26cd",
+          "approval": "pending user review"
+        }
+      }
+    }
+  },
+  "expression_order": [
+    "neutral",
+    "joy",
+    "annoyance",
+    "confusion",
+    "love",
+    "desire",
+    "excitement",
+    "sadness",
+    "fear",
+    "embarrassment"
+  ],
+  "method": "built-in image_gen.imagegen",
+  "record": "run.json"
+}

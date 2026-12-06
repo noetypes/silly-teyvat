@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-a9362d44-56d6-48bf-88c5-40c9a264d095.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/disgust.png",
+      "sha256": "48b914a290219ef7bea7eef9789f82ecdca95c5ae417adf7b7467bdb690506de",
+      "dimensions": [
+        1205,
+        1306
+      ]
+    }
+  ]
+}

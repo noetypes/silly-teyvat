@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-fd58d59f-1eae-4420-b0d8-c50d9dd269ba.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/admiration.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/admiration.png",
+      "sha256": "0943afdeae2778f2c396027790c8e3bc8ab52aaaa4b816a0a2118558fbd07af2",
+      "dimensions": [
+        948,
+        1659
+      ]
+    }
+  ]
+}

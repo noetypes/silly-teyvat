@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "status": "candidate_pending_user_review",
+      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f9308110-5601-4796-bf86-a4fb3524016e.png",
+      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Rosaria/disgust.png",
+      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Rosaria/disgust.png",
+      "sha256": "317c60871d9014542ce4dd47d3edb4888d41492b1deca3986f8239a849e9d8d1",
+      "dimensions": [
+        991,
+        1587
+      ]
+    }
+  ]
+}
