@@ -188,7 +188,7 @@ export async function downloadRelease(release,{fetcher=fetch,report=()=>{},signa
             if(grouped>=GROUP_BYTES){groups.push(new Blob(group));group=[];grouped=0;}
         }
         const blob=new Blob([...groups,...group]);
-        if(chunkBytes!==chunk.size)throw new Error(`The game data download was ${formatBytes(received)} instead of ${formatBytes(release.bytes)}. Try again later.`);
+        if(chunkBytes!==chunk.size)throw new Error(`${release.chunks?'A game data download part':'The game data download'} was ${formatBytes(chunkBytes)} instead of ${formatBytes(chunk.size)}. Try again later.`);
         if(chunk.sha256&&await sha256(blob)!==chunk.sha256)throw new Error('A game data download part did not match the published checksum. Try again later.');
         blobs.push(blob);
     }

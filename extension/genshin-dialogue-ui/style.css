@@ -166,8 +166,7 @@ body.gi-enabled {
 #gi-toolbar button[aria-pressed="true"] { color: #f7d67e; background: #e9c66d18; }
 #gi-toolbar button[data-gi-action="toggle"] { border-color: #e5ca8760; }
 
-#gi-status,
-.gi-visually-hidden {
+#gi-status {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;
@@ -925,12 +924,6 @@ body.gi-scene.gi-hidden.gi-generating #form_sheld :is(#qr--bar, #gi-choices) {
     line-height: 1.5;
 }
 
-#gi-settings .gi-settings-intro {
-    margin: 5px 0 16px;
-    opacity: .8;
-    font-size: .92em;
-}
-
 #gi-settings label {
     gap: 10px;
     align-items: center;
@@ -946,26 +939,10 @@ body.gi-scene.gi-hidden.gi-generating #form_sheld :is(#qr--bar, #gi-choices) {
     accent-color: #b89354;
 }
 
-#gi-settings .gi-settings-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 12px 0 5px;
-}
-
 #gi-settings output {
     min-width: 40px;
     text-align: right;
     font-variant-numeric: tabular-nums;
-}
-
-#gi-settings :is(.gi-settings-note, .gi-compatibility) {
-    margin: 14px 0 5px;
-    padding-top: 12px;
-    border-top: 1px solid #bdab7b40;
-    opacity: .78;
-    font-size: .88em;
 }
 
 #gi-settings a {
@@ -1309,10 +1286,6 @@ body.gi-scene:not(.gi-history) #mes_stop:focus-visible { outline:2px solid #f3d8
 #gi-background-stage { position:fixed; inset:0; z-index:1; pointer-events:none; background-color:#192536; background-size:cover; background-position:center; background-repeat:no-repeat; }
 #gi-background-stage[hidden] { display:none !important; }
 
-#gi-settings label.gi-location-setting {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0 6px;}
-#gi-settings .gi-location-setting input {flex:none;width:76px;min-height:36px;border:1px solid #cdb98c60;border-radius:8px;padding:7px;color:inherit;background:#243242;}
-#gi-settings .gi-location-help {display:block;line-height:1.55;margin:0 0 16px;opacity:.85;}
-
 /* Wilderness & combat */
 .gi-wilderness-editor .gi-enemy-pool{max-height:320px;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));margin:12px 0}
 .gi-enemy-pool button[aria-pressed="true"]{background:#416b9b!important;border-color:#a1d5ff!important;box-shadow:0 0 0 2px #90caff80}
@@ -1322,7 +1295,7 @@ body.gi-scene:not(.gi-history) #mes_stop:focus-visible { outline:2px solid #f3d8
 .gi-enemy-health{display:grid;grid-template-columns:38px 1fr;gap:2px 10px;background:linear-gradient(110deg,#303544e8,#192534c9);border:1px solid #c5a97999;border-radius:4px;padding:9px 12px;box-shadow:0 3px 14px #0005;text-shadow:0 1px 2px #000}
 .gi-enemy-health img{width:38px;height:44px;object-fit:cover;grid-row:span 3;border-radius:3px}.gi-enemy-health strong{font-size:.9rem}.gi-enemy-health span{font-size:.75rem}.gi-enemy-health meter{width:100%;height:7px;accent-color:#d57571}.gi-enemy-health meter::-webkit-meter-optimum-value{background:#d57571}
 #gi-elemental-roll{width:min(820px,92vw);max-height:94dvh;box-sizing:border-box;padding:25px;border:2px solid #d2b88a;border-radius:6px;background:radial-gradient(ellipse at 50% 65%,#536578 0%,#263348 65%,#1b273b 100%);color:#f5e9cd;text-align:center;font-family:"Silly Teyvat Dialogue",sans-serif;box-shadow:0 0 0 5px #243047,0 16px 80px #0008;overflow:auto}
-#gi-elemental-roll::backdrop{background:#101928b8;backdrop-filter:blur(5px)}#gi-elemental-roll h2{font-size:1.6rem;margin:9px 0}#gi-elemental-roll canvas{display:block;width:100%;height:min(36vh,320px);margin:8px 0}#gi-elemental-roll small{text-transform:uppercase;letter-spacing:.18em;color:#d7c59c}.gi-dice-caption{color:#d4dce6;font-size:.9rem}.gi-dice-results{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:32px}.gi-dice-results span{font-size:.8rem;padding:4px 9px;border:1px solid #cbb27e55;border-radius:20px;background:#17243880}.gi-dice-results .gi-die-match{border-color:currentColor;background:#5d706b70}.gi-dice-total{font-size:1.05rem;min-height:24px}#gi-elemental-roll button{border:1px solid #d9c499;border-radius:24px;padding:9px 38px;background:#ece5d5;color:#364153;font:inherit;cursor:pointer}
+#gi-elemental-roll::backdrop{background:#101928b8;backdrop-filter:blur(5px)}#gi-elemental-roll h2{font-size:1.6rem;margin:9px 0}#gi-elemental-roll canvas{display:block;width:100%;height:min(36vh,320px);margin:8px 0}#gi-elemental-roll small{text-transform:uppercase;letter-spacing:.18em;color:#d7c59c}.gi-dice-results{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:32px}.gi-dice-results span{font-size:.8rem;padding:4px 9px;border:1px solid #cbb27e55;border-radius:20px;background:#17243880}.gi-dice-results .gi-die-match{border-color:currentColor;background:#5d706b70}.gi-dice-total{font-size:1.05rem;min-height:24px}#gi-elemental-roll button{border:1px solid #d9c499;border-radius:24px;padding:9px 38px;background:#ece5d5;color:#364153;font:inherit;cursor:pointer}
 @media(max-width:600px){#gi-combat{right:12px;top:calc(env(safe-area-inset-top) + 65px);max-width:51vw}.gi-enemy-health{padding:6px 8px;grid-template-columns:26px 1fr;gap:2px 6px}.gi-enemy-health img{width:26px;height:35px}.gi-enemy-health strong{font-size:.72rem}.gi-enemy-health span{font-size:.65rem}#gi-elemental-roll{padding:16px}#gi-elemental-roll canvas{height:30vh}.gi-dice-results span{font-size:.7rem}}
 @media(max-height:500px) and (orientation:landscape){#gi-combat{top:65px;right:15px}.gi-enemy-health{padding:5px 8px}#gi-elemental-roll{padding:10px}#gi-elemental-roll h2{font-size:1.1rem;margin:2px}#gi-elemental-roll canvas{height:30vh}#gi-elemental-roll p{margin:5px}.gi-dice-results{min-height:20px}#gi-elemental-roll button{padding:5px 25px}}
 /* The sword arms an attack on the next sent messages without consuming a reply. */
@@ -1379,7 +1352,6 @@ body.gi-menu-open #gi-menu-scrim { opacity: 1; pointer-events: auto; }
 #gi-toolbar.gi-paimon.gi-open > :nth-child(2) { transition-delay: 60ms; }
 #gi-toolbar.gi-paimon.gi-open > :nth-child(3) { transition-delay: 110ms; }
 #gi-toolbar.gi-paimon.gi-open > :nth-child(4) { transition-delay: 160ms; }
-.gi-pm-profile { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--ty-line); }
 .gi-pm-avatar { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: conic-gradient(from 210deg, var(--ty-gold), #fff4d6, var(--ty-gold), #8d7b58, var(--ty-gold)); box-shadow: 0 0 0 1px #0006, 0 4px 14px #0007; }
 .gi-pm-avatar { border: 0; cursor: pointer; } .gi-pm-avatar:focus-visible { outline: 2px solid #fff4d6; outline-offset: 2px; }
 .gi-pm-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: radial-gradient(circle at 50% 35%, #4a5a7a, #222b3d); }
@@ -1403,19 +1375,14 @@ body.gi-menu-open #gi-menu-scrim { opacity: 1; pointer-events: auto; }
 #gi-toolbar .gi-pm-grid button:disabled { opacity: .35; }
 #gi-toolbar .gi-pm-grid button:focus-visible { outline: none; background: none; }
 #gi-toolbar .gi-pm-grid button:focus-visible svg { outline: 2px solid var(--ty-gold-hi); outline-offset: 3px; }
-.gi-pm-bar { display: flex; align-items: center; justify-content: space-between; margin-top: auto !important; padding: 18px 0 22px; border-top: 1px solid var(--ty-line); }
-#gi-toolbar .gi-pm-bar button { width: 46px; height: 46px; min-height: 0; padding: 11px; border: 0; border-radius: 50%; background: var(--ty-cream); color: var(--ty-ink); box-shadow: 0 3px 10px #0006; text-shadow: none; transition: transform 260ms var(--ty-ease); }
-#gi-toolbar .gi-pm-bar button:hover { background: #fff; color: var(--ty-ink); transform: rotate(45deg); }
-#gi-toolbar .gi-pm-bar button span { display: none; }
 .gi-pm-version { font-size: 11px; letter-spacing: .12em; color: var(--ty-cream-2); opacity: .45; }
 @media (max-height: 560px) {
     #gi-toolbar.gi-paimon { padding-top: calc(env(safe-area-inset-top, 0px) + 56px); width: min(520px, 80vw); }
-    .gi-pm-profile { padding-bottom: 10px; } .gi-pm-avatar { width: 46px; height: 46px; }
+    .gi-pm-avatar { width: 46px; height: 46px; }
     #gi-toolbar .gi-pm-switch { min-height: 40px; margin-top: 10px; }
     .gi-pm-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 14px; gap: 8px 4px; }
     #gi-toolbar .gi-pm-grid button svg { width: 20px; height: 20px; padding: 11px; }
     #gi-toolbar .gi-pm-grid button { font-size: 10.5px; }
-    .gi-pm-bar { padding: 10px 0 12px; }
 }
 
 /* ---------- Dialogue chrome: soft entrances ---------- */
@@ -1526,7 +1493,7 @@ body.gi-scene:not(.gi-history) #chat > .mes.gi-current .mes_block { animation: t
 #gi-wardrobe[data-element="Pyro"] { --el-c: var(--ty-pyro); } #gi-wardrobe[data-element="Hydro"] { --el-c: var(--ty-hydro); } #gi-wardrobe[data-element="Anemo"] { --el-c: var(--ty-anemo); } #gi-wardrobe[data-element="Electro"] { --el-c: var(--ty-electro); } #gi-wardrobe[data-element="Dendro"] { --el-c: var(--ty-dendro); } #gi-wardrobe[data-element="Cryo"] { --el-c: var(--ty-cryo); } #gi-wardrobe[data-element="Geo"] { --el-c: var(--ty-geo); }
 #gi-wardrobe[open] { animation: ty-fade 280ms ease both; }
 #gi-wardrobe::backdrop { background: #070b14; }
-#gi-wardrobe small, #gi-wardrobe .gi-compatibility, #gi-wardrobe .gi-help { display: none !important; }
+#gi-wardrobe small { display: none !important; }
 #gi-wardrobe header { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 22px 10px; border: 0; background: linear-gradient(#0d1220cc, #0000); }
 .gi-cs-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .gi-cs-emblem { width: 34px; height: 34px; rotate: 45deg; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #fff9, var(--el-c) 45%, color-mix(in srgb, var(--el-c) 60%, #000)); box-shadow: 0 0 0 2px #0006, 0 0 18px color-mix(in srgb, var(--el-c) 60%, transparent); transition: background 400ms ease, box-shadow 400ms ease; }
@@ -2223,7 +2190,6 @@ body.gi-hud-enabled #rightNavHolder { order: 9; }
 /* ---------- Attack toggle: a labelled pill that lights up when armed ---------- */
 #gi-attack-controls { width: max-content; }
 /* Older nav rules visually hide button spans; this label is meant to be seen. */
-#gi-attack-controls #gi-attack-toggle .gi-attack-label { position: static; flex: none; width: auto; height: auto; overflow: visible; clip: auto; }
 #gi-attack-controls #gi-attack-toggle {
     display: inline-flex; align-items: center; gap: 8px; width: auto; min-width: 0; height: var(--gi-action-size, 44px); max-height: 46px;
     padding: 3px 14px 3px 3px; border: 0; border-radius: 999px;
@@ -2233,7 +2199,6 @@ body.gi-hud-enabled #rightNavHolder { order: 9; }
 }
 #gi-attack-controls #gi-attack-toggle svg { box-sizing: content-box; flex: none; width: 18px; height: 18px; padding: calc((min(var(--gi-action-size, 44px), 46px) - 6px - 18px) / 2); border-radius: 50%; background: #ece5d824; }
 #gi-attack-controls #gi-attack-toggle:hover:not(:disabled) { background: #2a3348e6; box-shadow: inset 0 0 0 1.5px var(--ty-cream), 0 4px 14px #0009; transform: translateY(-1px); }
-#gi-attack-controls #gi-attack-toggle .gi-attack-pip { width: 7px; height: 7px; border-radius: 50%; background: #ece5d84d; transition: background 200ms ease, box-shadow 200ms ease; }
 #gi-attack-controls #gi-attack-toggle[aria-pressed="true"] {
     color: #fff8ea; background: linear-gradient(90deg, #a83a22f2, #e07436f2);
     box-shadow: inset 0 0 0 1.5px #ffd59a, 0 0 18px #ef7a35a6, 0 3px 10px #0008;
@@ -2241,9 +2206,8 @@ body.gi-hud-enabled #rightNavHolder { order: 9; }
 }
 #gi-attack-controls #gi-attack-toggle[aria-pressed="true"] svg { background: #fff3; }
 #gi-attack-controls #gi-attack-toggle[aria-pressed="true"] svg path:first-child { fill: #fff5; }
-#gi-attack-controls #gi-attack-toggle[aria-pressed="true"] .gi-attack-pip { background: #fff2c4; box-shadow: 0 0 8px #ffe08a; }
 @keyframes gi-attack-armed { 50% { box-shadow: inset 0 0 0 1.5px #ffe7bd, 0 0 28px #ef7a35d9, 0 3px 10px #0008; } }
-@media (max-width: 360px) { #gi-attack-controls #gi-attack-toggle .gi-attack-label { display: none; } #gi-attack-controls #gi-attack-toggle { padding-right: 9px; } }
+@media (max-width: 360px) { #gi-attack-controls #gi-attack-toggle { padding-right: 9px; } }
 
 /* ---------- Reroll Phase ---------- */
 #gi-elemental-roll .gi-roll-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 14px 0 max(18px, 3vh); }
@@ -2535,25 +2499,12 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
 .tb-intent[data-kind="buff"], .tb-intent[data-kind="shield"], .tb-intent[data-kind="heal"], .tb-intent[data-kind="summon"], .tb-intent[data-kind="debuff"] { background: linear-gradient(#3a3020, #241b10); box-shadow: 0 0 0 1.5px #f2dca0; }
 
 /* Card states */
-.tb-party.tb-active { transform: translateY(calc(var(--gap) * -.8)); }
-.tb-active .tb-art { box-shadow: 0 0 0 3px #fff6d8, 0 0 24px 6px var(--el), 0 10px 22px #000a; }
 .tb-end.tb-go:not(:disabled) { animation: tb-go 900ms ease-in-out infinite alternate; }
 @keyframes tb-go { to { transform: scale(1.07); box-shadow: inset 0 0 0 3px #fff3cf, inset 0 0 0 7px #b8863a, 0 0 0 3px #6b4a22, 0 0 54px #ffd780, 0 8px 18px #0009; } }
-.tb-order { position: absolute; right: calc(72px + 2vw); bottom: calc(2.4% + 124px); z-index: 6; display: flex; align-items: center; gap: 6px; padding: 3px; border-radius: 18px; color: #3a2a08; background: #f6e7bdee; box-shadow: 0 0 0 1px #8a6a43, 0 4px 10px #0009; }
-.tb-order[hidden] { display: none; }
-.tb-order span { min-width: 72px; font-size: 13px; text-align: center; }
-.tb-order button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; color: #fff4d6; background: radial-gradient(circle at 50% 35%, #c9a46c, #8a6a43 60%, #5b4128); }
-.tb-order button:disabled { opacity: .35; cursor: default; }
-.tb-order button:not(:disabled):hover { filter: brightness(1.15); }
-.tb-ally-target .tb-art { box-shadow: 0 0 0 3px #fff, 0 0 26px 6px #9dff9a, 0 10px 22px #000a; }
 /* The enemy you are aiming at grows a little and glows; the glow breathes slowly while it stays selected. */
 .tb-enemy { transition: transform 380ms cubic-bezier(.22, 1, .36, 1), filter 240ms; }
-.tb-enemy.tb-targeted { transform: scale(1.08); z-index: 3; }
-.tb-enemy.tb-targeted .tb-art { box-shadow: 0 0 0 3px #fff4ea, 0 0 0 6px #ff7a5c99, 0 0 38px 12px #ff6a48cc, 0 12px 26px #000b; animation: tb-aim 1.6s ease-in-out 380ms infinite alternate; }
 @keyframes tb-aim { to { box-shadow: 0 0 0 3px #fff4ea, 0 0 0 7px #ff8a6cbb, 0 0 52px 18px #ff6a48ee, 0 12px 26px #000b; } }
 @keyframes tb-choose { to { box-shadow: 0 0 0 3px #fff, 0 0 30px 8px #f6e7bd; } }
-.tb-card.tb-down, .tb-card.tb-downed { filter: grayscale(1) brightness(.55); }
-.tb-card.tb-down:not(.tb-choosable) { cursor: default; }
 .tb-frozen .tb-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #e6fbffb0, #9fe3f540 45%, #e6fbff99); box-shadow: inset 0 0 22px #e6fbff; }
 .tb-enraged .tb-art { box-shadow: 0 0 0 3px #ffb3a6, 0 0 30px 8px #ff4a3a, 0 10px 22px #000a; }
 .tb-defeated { animation: tb-dissolve 760ms ease forwards; pointer-events: none; }
@@ -2566,7 +2517,6 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
 @keyframes tb-hurt { 15% { transform: translateX(-6px) rotate(-1.5deg); } 35% { transform: translateX(5px) rotate(1deg); } 55% { transform: translateX(-3px); } 75% { transform: translateX(2px); } }
 @keyframes tb-flash { 0% { opacity: .9; background: #fff; } 40% { opacity: .55; background: #ff4a3a; } to { opacity: 0; } }
 .tb-glow-heal .tb-art { box-shadow: 0 0 0 3px #d9ffd6, 0 0 28px 6px #9dff9a; }
-#gi-battle.tb-fleeing .tb-party .tb-art { filter: saturate(.6) brightness(.85); }
 .tb-shake { animation: tb-shake 320ms ease; }
 @keyframes tb-shake { 25% { translate: -6px 0; } 50% { translate: 6px 0; } 75% { translate: -3px 0; } }
 @keyframes tb-pop { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.2); opacity: 1; } to { transform: scale(1); } }
@@ -2689,12 +2639,9 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
 .tb-tip { position: absolute; z-index: 30; max-width: 290px; padding: 10px 13px; border-radius: 10px; pointer-events: none; color: #f4ead2; background: #142a30f2; box-shadow: 0 0 0 1px #d3bc8e88, 0 10px 30px #000b; animation: ty-fade 140ms ease both; }
 .tb-tip[hidden] { display: none; }
 .tb-tip small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #d7c59c; }
-.tb-tip-icon { float: left; width: 42px; height: 42px; margin: 0 10px 4px 0; border-radius: 50%; box-shadow: 0 0 0 2px #e9d7a8; }
 .tb-tip strong { display: inline-block; margin: 2px 8px 2px 0; font-size: 16px; font-weight: 400; color: #fff; }
 .tb-tip .tb-cost { width: 20px; height: 22px; vertical-align: -5px; } .tb-tip .tb-cost b { font-size: 12px; }
 .tb-tip p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
-.tb-tip-forecast svg { width: 13px; height: 13px; vertical-align: -2px; }
-.tb-tip .tb-heal { color: #9dff9a; }
 .tb-tip-intent b { color: #ffb3a6; font-weight: 400; }
 
 /* Effects shared by playback */
@@ -2740,7 +2687,6 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
     #gi-battle { --ch: min(29dvh, 12vw, var(--fit)); --gap: 3dvh; --lane-l: calc(1.4% + 78px + var(--ch) * .7); --lane-r: max(calc(70px + var(--ch) * .95), 236px);
         --fit: calc((100vw - 2 * max(8px, 1.2vmin) - 1.4vw - 314px - (var(--n) - 1) * var(--rg)) / (var(--n) * .583 + .7)); }
     .tb-played { left: calc(1.4% + 66px); }
-    .tb-order { right: 58px; bottom: calc(2.4% + 92px); }
     .tb-skills { right: 58px; gap: 8px; } .tb-summons-foe, .tb-summons-you { right: 58px; } .tb-hand { --hh: calc(var(--ch) * .5); }
     .tb-plate { padding-right: 24px; } .tb-plate-img { width: 36px; height: 36px; } .tb-plate strong { font-size: 14px; } .tb-plate small { font-size: 11px; }
     .tb-end { width: 64px; height: 64px; } .tb-end svg { width: 30px; height: 30px; } .tb-auto, .tb-flee { width: 36px; height: 36px; }
@@ -2755,8 +2701,7 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
     #gi-battle { --rg: 16px; --ch: min(18dvh, calc((100vw - 44px - (max(var(--n), 4) - 1) * var(--rg)) / max(var(--n), 4) / .583)); --gap: 0px; }
     #gi-battle[data-crowd] .tb-hp { scale: .8; transform-origin: 0 0; } #gi-battle[data-crowd] .tb-energy { scale: .8; transform-origin: 100% 0; }
     .tb-board { inset: 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto minmax(10px, 1fr) auto auto auto auto auto; grid-template-areas: "plate skip" "foe foe" "fsum fsum" "mid mid" "you you" "ysum ysum" "dice dice" "hand hand" "turn skills"; row-gap: 8px; padding: 10px 10px max(10px, env(safe-area-inset-bottom)); border-radius: 16px; }
-    .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm, .tb-order) { position: static !important; translate: none !important; }
-    .tb-order { right: 10px; bottom: 88px; }
+    .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm) { position: static !important; translate: none !important; }
     .tb-crest, .tb-midline, .tb-emblem, .tb-plate-you, .tb-res { display: none; }
     .tb-plate-foe { grid-area: plate; justify-self: start; max-width: 100%; min-width: 0; padding-right: 30px; } .tb-plate strong { overflow: hidden; text-overflow: ellipsis; } .tb-plate-img { width: 34px; height: 34px; } .tb-plate strong { font-size: 15px; } .tb-plate small { font-size: 11px; }
     .tb-skip { grid-area: skip; width: 38px; height: 38px; }
@@ -2793,7 +2738,7 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
 .gb-float.gb-debuff { font-size: 16px; color: #d6b6ff; --c: #b183ff; margin-top: -28px; }
 .gb-float.gb-shield-text { font-size: 16px; margin-top: -28px; }
 .gb-float.gb-hpcost { font-size: 16px; color: #ff9a8a; --c: #ff6f6f; }
-.gb-float.gb-enrage, .gb-float.gb-defeat-text { font-size: 22px; color: #ff9a8a; --c: #ff4a3a; letter-spacing: .08em; }
+.gb-float.gb-enrage { font-size: 22px; color: #ff9a8a; --c: #ff4a3a; letter-spacing: .08em; }
 @keyframes gb-float { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 12% { opacity: 1; transform: translateY(-6px) scale(1.15); } 25% { transform: translateY(-10px) scale(1); } 75% { opacity: 1; } to { opacity: 0; transform: translateY(-46px); } }
 @keyframes gb-float-reaction { 0% { opacity: 0; transform: scale(1.8); filter: blur(3px); } 15% { opacity: 1; transform: scale(1); filter: none; } 75% { opacity: 1; } to { opacity: 0; transform: translateY(-30px); } }
 
@@ -2908,7 +2853,6 @@ body:not(.gi-scene):not(.gi-classic) #gi-party-health, body.gi-history #gi-party
 .gi-effect input, .gi-effect select, .gi-move-row input, .gi-move-row select, .gi-moveset-head input, .gi-moveset-head select { min-width: 0; }
 .gi-effect label[hidden] { display: none; }
 .gi-move-desc { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #d9cfbd; }
-.gi-moveset-note { margin: 0; font-size: 12px; color: #b9b3a3; }
 @media (max-width: 760px) { .gi-effect { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 
@@ -3679,7 +3623,7 @@ body.gi-shell .welcomePanel .chatStats { flex: 0 0 auto; }
     /* Five or more on a side: narrower cards, so the row still fits across the screen. */
     #gi-battle { --rg: 16px; --ch: min(19dvh, calc((100vw - 78px) / 4.4 / .583), calc((100vw - 30px - (var(--n) - 1) * var(--rg)) / var(--n) / .583)); --gap: 56px; }
     #gi-battle .tb-board { display: block; padding: 0; }
-    #gi-battle .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm, .tb-order) { position: absolute !important; }
+    #gi-battle .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm) { position: absolute !important; }
     #gi-battle .tb-midline { display: block; }
     #gi-battle .tb-emblem { display: block; width: 100px; translate: -50% -50% !important; }
     #gi-battle .tb-row { left: 50%; translate: -50% 0 !important; margin: 0; gap: var(--rg); }
@@ -3692,7 +3636,6 @@ body.gi-shell .welcomePanel .chatStats { flex: 0 0 auto; }
     #gi-battle .tb-dice-list { max-width: 140px; justify-content: flex-end; }
     #gi-battle .tb-hand { --hh: clamp(96px, 15dvh, 128px); min-height: 0; width: calc(100% - 174px); left: 10px; bottom: -4px; translate: none !important; padding: 10px 12px 0; justify-content: safe center; touch-action: pan-x; }
     #gi-battle .tb-skills { right: 10px; bottom: 16px; }
-    #gi-battle .tb-order { right: 10px; left: auto; bottom: clamp(118px, 17dvh, 148px); }
     #gi-battle .tb-plate-foe { top: 12px; left: 12px; max-width: calc(100% - 60px); }
     #gi-battle .tb-skip { right: 8px; top: 12px; }
     #gi-battle .tb-summons-foe, #gi-battle .tb-summons-you { right: 10px; left: 10px; justify-content: flex-end; }
@@ -3707,15 +3650,11 @@ body.gi-shell .welcomePanel .chatStats { flex: 0 0 auto; }
     #gi-battle { --ch: min(14dvh, calc((100vw - 78px) / 4.4 / .583), calc((100vw - 30px - (var(--n) - 1) * var(--rg)) / var(--n) / .583)); --gap: 50px; }
     #gi-battle .tb-hand { --hh: 94px; }
     #gi-battle .tb-skills { bottom: 16px; }
-    #gi-battle .tb-order { bottom: 114px; }
     #gi-battle .tb-summons-you { bottom: 108px; }
     #gi-battle .tb-zone .tb-summon { flex-basis: 34px; }
     #gi-battle .tb-medal { width: 36px; height: 36px; } #gi-battle .tb-move-burst .tb-medal { width: 42px; height: 42px; }
 }
 
-@media (max-aspect-ratio: 4/5), (max-height: 560px) {
-    #gi-battle .tb-party.tb-active { transform: translateY(-8px); }
-}
 
 /* ---------- 1.44: quieter combat HUD ---------- */
 /* Attack: a small circle with a sword beside the refresh button. No text. */
@@ -4071,7 +4010,7 @@ body.gi-keyboard :is(#gi-background-stage,#gi-sprite-stage,#gi-cg-stage,#gi-lett
 #gi-wardrobe:focus { outline: none; }
 #gi-wardrobe .gi-move-edit { border: 1px solid #ffffff26; border-left: 3px solid var(--cs-hi); background: #0000002e; }
 #gi-wardrobe :is(.gi-moveset-head label, .gi-move-edit label, .gi-move-head small) { color: #ffffffd8; }
-#gi-wardrobe :is(.gi-moveset-note, .gi-move-desc) { color: #ffffffe6; }
+#gi-wardrobe .gi-move-desc { color: #ffffffe6; }
 
 /* ---------- Bottom: character list button, status ---------- */
 #gi-wardrobe footer { position: relative; z-index: 5; flex: none; gap: 14px; justify-content: flex-start; text-shadow: 0 1px 4px #0008; color: #fff; }
@@ -4266,7 +4205,6 @@ body.gi-keyboard :is(#gi-background-stage,#gi-sprite-stage,#gi-cg-stage,#gi-lett
     #gi-wardrobe .gi-wardrobe-tabs button { justify-content: center; width: auto; min-height: 40px; padding: 0 12px; font-size: 13px; }
     #gi-wardrobe .gi-expression-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
 }
-#gi-wardrobe .gi-cs-note { margin: 10px 0; font-size: 13px; color: #c1cada; }
 @media (max-width: 600px) and (max-height: 650px) and (orientation: portrait) {
     #gi-wardrobe .gi-wardrobe-body { grid-template-rows: auto minmax(80px, 20dvh) minmax(0, 1fr); }
 }
@@ -4431,13 +4369,6 @@ body.gi-keyboard :is(#gi-background-stage,#gi-sprite-stage,#gi-cg-stage,#gi-lett
 /* A field switched off by the checkbox above it looks switched off (not while the editor is loading). */
 #gi-wardrobe:not([aria-busy]) label:has(> :is(input, select, textarea):disabled) { opacity: .5; }
 /* Moveset rules fold away so the moves themselves come first. */
-#gi-wardrobe .gi-wardrobe-controls details.gi-moveset-rules { margin: 0 0 12px; padding: 0; border: 1px solid #d3bc8e36; border-radius: 8px; background: #ffffff04; }
-#gi-wardrobe .gi-moveset-rules > summary { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 6px 10px; color: #ead6a3; line-height: 20px; list-style: none; cursor: pointer; }
-#gi-wardrobe .gi-moveset-rules > summary::-webkit-details-marker { display: none; }
-#gi-wardrobe .gi-moveset-rules > summary::before { content: ''; flex: none; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid currentColor; transform-origin: 2px 50%; }
-#gi-wardrobe .gi-moveset-rules[open] > summary::before { transform: rotate(90deg); }
-#gi-wardrobe .gi-moveset-rules > summary b { margin-left: auto; padding: 1px 8px; border-radius: 10px; background: #f2dca024; color: #f2dca0; font-size: 12px; font-weight: normal; }
-#gi-wardrobe .gi-moveset-rules > .gi-moveset-note { padding: 0 12px 12px; font-size: 13px; line-height: 1.45; }
 /* "Play as" is pinned under the Profile editor: a divider keeps it from reading as part of the form. */
 #gi-wardrobe[data-tab="attributes"] .gi-cs-actions { padding-top: 12px; border-top: 1px solid #d3bc8e30; }
 #gi-wardrobe .gi-cs-actions .gi-takeover { margin: 0; }
@@ -4873,7 +4804,6 @@ body.gi-card-art-on #gi-wardrobe .gi-card-portrait.gi-card-portrait-tcg img { as
 #gi-battle[data-mode] .tb-turn { opacity: 1; pointer-events: auto; }
 #gi-battle .tb-turn button:disabled { filter: grayscale(.85) brightness(.75); cursor: not-allowed; }
 #gi-battle .tb-confirm { background: #1f2446f4; box-shadow: 0 0 0 1px #b9bdf088, 0 10px 30px #000b; }
-#gi-battle .tb-confirm-end .tb-confirm-yes { background: linear-gradient(#5e6ab4, #343c7c); box-shadow: inset 0 0 0 1.5px #c9cdf8; }
 #gi-battle .tb-dice { opacity: 1; }
 #gi-battle[data-mode] .tb-dice { opacity: 1; }
 
@@ -5201,7 +5131,6 @@ body.gi-card-art-on #gi-wardrobe .gi-card-portrait.gi-card-portrait-tcg img { as
     #gi-battle .tb-hand { --hh: var(--hand-h); left: 10px; right: 10px; width: auto; }
     #gi-battle .tb-skills { bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--hand-h) + 26px); }
     #gi-battle .tb-summons-you { bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--hand-h) + 30px); max-width: calc(100% - 190px); }
-    #gi-battle .tb-order { bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--hand-h) + 120px); }
 }
 /* Short upright phones: the skills stay beside the hand. */
 @media (max-aspect-ratio: 4/5) and (max-height: 699.98px) {
@@ -5370,40 +5299,16 @@ body #gi-attack-controls #gi-attack-toggle[aria-pressed="true"]::after {
 #gi-battle .tb-cinema .tb-cine { animation: tb-cine-2 1250ms linear both; }
 #gi-battle .tb-cine > img { clip-path: circle(0% at 50% 42%); }
 #gi-battle .tb-cinema .tb-cine > img { animation: tb-cine-iris 1250ms cubic-bezier(.3, .7, .2, 1) both, tb-cine-pan-2 1250ms ease-out both; }
-#gi-battle .tb-cine-icon { position: absolute; left: 50%; top: 42%; z-index: 2; width: 58%; aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; opacity: 0;
-    color: #fff; background: radial-gradient(circle, color-mix(in srgb, var(--el) 35%, #1a1430) 0 58%, #0000 60%); box-shadow: 0 0 0 2px #fff8, 0 0 24px 6px var(--el); }
-#gi-battle .tb-cine-icon :is(img, svg) { position: static; width: 82%; height: 82%; max-width: none; translate: none; border-radius: 50%; object-fit: cover; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px var(--el)); }
-#gi-battle .tb-cine-icon::before, #gi-battle .tb-cine-icon::after { content: ""; position: absolute; inset: -6%; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--el) 50%, #fff); opacity: 0; }
-#gi-battle .tb-cinema .tb-cine-icon { animation: tb-cine-icon 1250ms cubic-bezier(.2, .8, .3, 1) both; }
-#gi-battle .tb-cinema .tb-cine-icon::before { animation: tb-cine-ring 1250ms ease-out both; }
-#gi-battle .tb-cinema .tb-cine-icon::after { animation: tb-cine-ring 1250ms 90ms ease-out both; }
-/* The iris rim rides the edge of the opening, in the element's colour. */
-#gi-battle .tb-cine-iris { position: absolute; left: 50%; top: 42%; z-index: 3; width: 10%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
-    border: 4px solid #fff; box-shadow: 0 0 14px 4px var(--el), inset 0 0 14px 4px var(--el); }
-#gi-battle .tb-cinema .tb-cine-iris { animation: tb-cine-rim 1250ms cubic-bezier(.3, .7, .2, 1) both; }
-#gi-battle .tb-cine-flash { position: absolute; inset: 0; z-index: 4; background: radial-gradient(circle at 50% 42%, #fff, color-mix(in srgb, var(--el) 60%, #fff0) 70%); opacity: 0; mix-blend-mode: screen; }
-#gi-battle .tb-cinema .tb-cine-flash { animation: tb-cine-flash 1250ms ease-out both; }
 #gi-battle .tb-cinema .tb-cine::after { animation: tb-cine-lines 1250ms linear both, tb-cine-lines-in 1250ms linear both; }
-/* The card itself kicks back as the icon lands and again as the art bursts out. */
+/* The card itself kicks back as the Burst begins and again as the art bursts out. */
 #gi-battle .tb-party.tb-cinema .tb-art { animation: tb-cine-kick 1250ms ease-out both; }
 
 @keyframes tb-cine-2 { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; filter: none; } 95% { opacity: 1; filter: brightness(1.6); } to { opacity: 0; filter: brightness(1); } }
-@keyframes tb-cine-icon {
-    0% { opacity: 0; transform: scale(2.6) rotate(-120deg); filter: blur(4px); }
-    12% { opacity: 1; transform: scale(.9) rotate(8deg); filter: none; }
-    17% { transform: scale(1.06) rotate(-3deg); }
-    22%, 32% { transform: scale(1) rotate(0); }
-    36% { opacity: 1; transform: scale(1.12); filter: brightness(1.8); }
-    48% { opacity: 0; transform: scale(2.4); filter: brightness(2.5) blur(2px); }
-    to { opacity: 0; transform: scale(2.4); } }
-@keyframes tb-cine-ring { 0%, 11% { opacity: 0; transform: scale(.8); } 13% { opacity: 1; } 34% { opacity: 0; transform: scale(2.1); } to { opacity: 0; transform: scale(2.1); } }
 @keyframes tb-cine-iris { 0%, 34% { clip-path: circle(0% at 50% 42%); } 52% { clip-path: circle(85% at 50% 42%); } to { clip-path: circle(85% at 50% 42%); } }
-@keyframes tb-cine-rim { 0%, 33% { opacity: 0; width: 10%; } 35% { opacity: 1; width: 22%; } 52% { opacity: 0; width: 230%; } to { opacity: 0; width: 230%; } }
 @keyframes tb-cine-pan-2 { 0%, 34% { transform: translate(-4%, 14%) scale(1.35); } 55% { transform: translate(-1%, 6%) scale(1.15); } to { transform: translate(4%, -4%) scale(1); } }
-@keyframes tb-cine-flash { 0%, 9% { opacity: 0; } 12% { opacity: .9; } 22% { opacity: 0; } 34% { opacity: 0; } 38% { opacity: 1; } 50% { opacity: 0; } 92% { opacity: 0; } 96% { opacity: .8; } to { opacity: 0; } }
 @keyframes tb-cine-lines-in { 0%, 40% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes tb-cine-kick { 0%, 10% { translate: 0 0; } 13% { translate: 0 4px; } 18% { translate: 0 0; } 36% { translate: 0 0; scale: 1; } 40% { translate: 0 -3px; scale: 1.03; } 50% { translate: 0 0; scale: 1; } }
-#gi-battle.gb-reduced :is(.tb-cine-icon, .tb-cine-iris, .tb-cine-flash, .tb-cine > img, .tb-art) { animation-duration: 1ms !important; }
+#gi-battle.gb-reduced :is(.tb-cine > img, .tb-art) { animation-duration: 1ms !important; }
 
 /* ==========================================================================
    Victory: a gold crest spins in behind the title and the beams break out
@@ -5963,7 +5868,6 @@ body.gi-gfx-low #gi-elemental-roll .gi-roll-picks .gi-die-pick[aria-pressed="tru
 body.gi-gfx-low .tb-card.tb-ready .tb-energy i,
 body.gi-gfx-low .tb-aura-el.tb-innate,
 body.gi-gfx-low .tb-end.tb-go:not(:disabled),
-body.gi-gfx-low .tb-enemy.tb-targeted .tb-art,
 body.gi-gfx-low .tb-end:not(:disabled),
 body.gi-gfx-low .tb-move-burst:not(.tb-unaffordable) .tb-medal,
 body.gi-gfx-low .tb-card.tb-bursting::before,

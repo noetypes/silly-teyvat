@@ -276,7 +276,7 @@ body.gi-shell .welcomePanel .chatStats { flex: 0 0 auto; }
     /* Five or more on a side: narrower cards, so the row still fits across the screen. */
     #gi-battle { --rg: 16px; --ch: min(19dvh, calc((100vw - 78px) / 4.4 / .583), calc((100vw - 30px - (var(--n) - 1) * var(--rg)) / var(--n) / .583)); --gap: 56px; }
     #gi-battle .tb-board { display: block; padding: 0; }
-    #gi-battle .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm, .tb-order) { position: absolute !important; }
+    #gi-battle .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm) { position: absolute !important; }
     #gi-battle .tb-midline { display: block; }
     #gi-battle .tb-emblem { display: block; width: 100px; translate: -50% -50% !important; }
     #gi-battle .tb-row { left: 50%; translate: -50% 0 !important; margin: 0; gap: var(--rg); }
@@ -289,7 +289,6 @@ body.gi-shell .welcomePanel .chatStats { flex: 0 0 auto; }
     #gi-battle .tb-dice-list { max-width: 140px; justify-content: flex-end; }
     #gi-battle .tb-hand { --hh: clamp(96px, 15dvh, 128px); min-height: 0; width: calc(100% - 174px); left: 10px; bottom: -4px; translate: none !important; padding: 10px 12px 0; justify-content: safe center; touch-action: pan-x; }
     #gi-battle .tb-skills { right: 10px; bottom: 16px; }
-    #gi-battle .tb-order { right: 10px; left: auto; bottom: clamp(118px, 17dvh, 148px); }
     #gi-battle .tb-plate-foe { top: 12px; left: 12px; max-width: calc(100% - 60px); }
     #gi-battle .tb-skip { right: 8px; top: 12px; }
     #gi-battle .tb-summons-foe, #gi-battle .tb-summons-you { right: 10px; left: 10px; justify-content: flex-end; }
@@ -304,12 +303,8 @@ body.gi-shell .welcomePanel .chatStats { flex: 0 0 auto; }
     #gi-battle { --ch: min(14dvh, calc((100vw - 78px) / 4.4 / .583), calc((100vw - 30px - (var(--n) - 1) * var(--rg)) / var(--n) / .583)); --gap: 50px; }
     #gi-battle .tb-hand { --hh: 94px; }
     #gi-battle .tb-skills { bottom: 16px; }
-    #gi-battle .tb-order { bottom: 114px; }
     #gi-battle .tb-summons-you { bottom: 108px; }
     #gi-battle .tb-zone .tb-summon { flex-basis: 34px; }
     #gi-battle .tb-medal { width: 36px; height: 36px; } #gi-battle .tb-move-burst .tb-medal { width: 42px; height: 42px; }
 }
 
-@media (max-aspect-ratio: 4/5), (max-height: 560px) {
-    #gi-battle .tb-party.tb-active { transform: translateY(-8px); }
-}

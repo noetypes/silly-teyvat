@@ -182,7 +182,7 @@ const dual=await foreignCards({characters:[{avatar:'Amber.png',name:'Klee',data:
 assert.deepEqual(dual.map(group=>group.avatar).sort(),['Amber.png','Klee.png'],'the filename and display name may collide with different game cards');
 // Kept characters: none of the game's files, tags, expression folders or settings for them arrive.
 const gameManifest={settings:{outfits:{'Klee.png':[{folder:'Klee/Summer'}],'Venti.png':[]},deep:{list:[{'klee.png':1,other:2}]},volume:1},
-    tagMap:{'Klee.png':['t'],'Venti.png':['t']},overrides:[{name:'Klee',path:'Klee/Official Art'},{name:'Venti',path:'Venti/Art'}],characterLore:[{name:'Klee.png',extraBooks:['x']}]};
+    tagMap:{'Klee.png':['t'],'Venti.png':['t']},overrides:[{name:'Klee',path:'Klee/Official Art'},{name:'Venti',path:'Venti/Art'}],characterLore:[{name:'Klee',extraBooks:['x']},{name:'Klee.png',extraBooks:['y']},{name:'Venti',extraBooks:['z']}]};
 const left=leaveCharacters(gameManifest,['Klee.png']);
 for(const name of ['cards/Klee.png','cards/klee.png','sprites/Klee/joy.png','sprites/Klee/Official Art/joy.png'])assert.ok(left(name),name);
 for(const name of ['cards/Venti.png','sprites/Kleeish/joy.png','files/Klee.png'])assert.ok(!left(name),name);
@@ -191,7 +191,7 @@ assert.deepEqual(gameManifest.settings.deep.list,[{other:2}]);
 assert.equal(gameManifest.settings.volume,1);
 assert.deepEqual(Object.keys(gameManifest.tagMap),['Venti.png']);
 assert.deepEqual(gameManifest.overrides.map(item=>item.name),['Venti']);
-assert.deepEqual(gameManifest.characterLore,[]);
+assert.deepEqual(gameManifest.characterLore,[{name:'Venti',extraBooks:['z']}],'SillyTavern names character lore by the card file name without its extension');
 const untouched={settings:{a:{'Klee.png':1}}};leaveCharacters(untouched,[]);
 assert.deepEqual(untouched,{settings:{a:{'Klee.png':1}}},'nothing is stripped when every character is the game\'s');
 
@@ -226,7 +226,7 @@ const nativeFetch=globalThis.fetch;
 try{
     const realBooks=['Genshin Impact Lorebook','Paimon - Companion Notes','Card Scene Notes'];
     const privateBooks=['Personal Campaign Notes','My Paimon Homebrew'];
-    const world={globalSelect:[...realBooks,...privateBooks],charLore:[{name:'Klee.png',extraBooks:[...realBooks,...privateBooks]}]};
+    const world={globalSelect:[...realBooks,...privateBooks],charLore:[{name:'Klee',extraBooks:[...realBooks,...privateBooks]},{name:'Amber',extraBooks:realBooks}]};
     const bookReads=[];
     const exporter={characters:[{name:'Klee',avatar:'Klee.png',tags:['Genshin'],data:{extensions:{world:realBooks.at(-1)}}}],
         extensionSettings:{genshin_dialogue_ui:{}},getRequestHeaders:()=>({})};
@@ -247,7 +247,7 @@ try{
     const metadata=JSON.parse(await (await exported.read(exported.entries.get('silly-teyvat-game-data.json'))).text());
     assert.deepEqual(bookReads,realBooks,'the exporter never reads unrelated lorebooks');
     assert.deepEqual(metadata.activeLorebooks,realBooks);
-    assert.deepEqual(metadata.characterLore,[{name:'Klee.png',extraBooks:realBooks}]);
+    assert.deepEqual(metadata.characterLore,[{name:'Klee',extraBooks:realBooks}],'only exported cards\' lore, keyed as SillyTavern keys it');
 
     const custom={name:'Amber',avatar:'Amber-player.png',shallow:true};
     const native={name:'Venti',avatar:'Venti.png',shallow:true};

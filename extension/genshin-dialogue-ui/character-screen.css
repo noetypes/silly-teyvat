@@ -121,7 +121,7 @@
 #gi-wardrobe:focus { outline: none; }
 #gi-wardrobe .gi-move-edit { border: 1px solid #ffffff26; border-left: 3px solid var(--cs-hi); background: #0000002e; }
 #gi-wardrobe :is(.gi-moveset-head label, .gi-move-edit label, .gi-move-head small) { color: #ffffffd8; }
-#gi-wardrobe :is(.gi-moveset-note, .gi-move-desc) { color: #ffffffe6; }
+#gi-wardrobe .gi-move-desc { color: #ffffffe6; }
 
 /* ---------- Bottom: character list button, status ---------- */
 #gi-wardrobe footer { position: relative; z-index: 5; flex: none; gap: 14px; justify-content: flex-start; text-shadow: 0 1px 4px #0008; color: #fff; }
@@ -316,7 +316,6 @@
     #gi-wardrobe .gi-wardrobe-tabs button { justify-content: center; width: auto; min-height: 40px; padding: 0 12px; font-size: 13px; }
     #gi-wardrobe .gi-expression-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
 }
-#gi-wardrobe .gi-cs-note { margin: 10px 0; font-size: 13px; color: #c1cada; }
 @media (max-width: 600px) and (max-height: 650px) and (orientation: portrait) {
     #gi-wardrobe .gi-wardrobe-body { grid-template-rows: auto minmax(80px, 20dvh) minmax(0, 1fr); }
 }
@@ -481,13 +480,6 @@
 /* A field switched off by the checkbox above it looks switched off (not while the editor is loading). */
 #gi-wardrobe:not([aria-busy]) label:has(> :is(input, select, textarea):disabled) { opacity: .5; }
 /* Moveset rules fold away so the moves themselves come first. */
-#gi-wardrobe .gi-wardrobe-controls details.gi-moveset-rules { margin: 0 0 12px; padding: 0; border: 1px solid #d3bc8e36; border-radius: 8px; background: #ffffff04; }
-#gi-wardrobe .gi-moveset-rules > summary { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 6px 10px; color: #ead6a3; line-height: 20px; list-style: none; cursor: pointer; }
-#gi-wardrobe .gi-moveset-rules > summary::-webkit-details-marker { display: none; }
-#gi-wardrobe .gi-moveset-rules > summary::before { content: ''; flex: none; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid currentColor; transform-origin: 2px 50%; }
-#gi-wardrobe .gi-moveset-rules[open] > summary::before { transform: rotate(90deg); }
-#gi-wardrobe .gi-moveset-rules > summary b { margin-left: auto; padding: 1px 8px; border-radius: 10px; background: #f2dca024; color: #f2dca0; font-size: 12px; font-weight: normal; }
-#gi-wardrobe .gi-moveset-rules > .gi-moveset-note { padding: 0 12px 12px; font-size: 13px; line-height: 1.45; }
 /* "Play as" is pinned under the Profile editor: a divider keeps it from reading as part of the form. */
 #gi-wardrobe[data-tab="attributes"] .gi-cs-actions { padding-top: 12px; border-top: 1px solid #d3bc8e30; }
 #gi-wardrobe .gi-cs-actions .gi-takeover { margin: 0; }

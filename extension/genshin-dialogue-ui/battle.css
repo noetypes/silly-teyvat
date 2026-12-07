@@ -97,25 +97,12 @@
 .tb-intent[data-kind="buff"], .tb-intent[data-kind="shield"], .tb-intent[data-kind="heal"], .tb-intent[data-kind="summon"], .tb-intent[data-kind="debuff"] { background: linear-gradient(#3a3020, #241b10); box-shadow: 0 0 0 1.5px #f2dca0; }
 
 /* Card states */
-.tb-party.tb-active { transform: translateY(calc(var(--gap) * -.8)); }
-.tb-active .tb-art { box-shadow: 0 0 0 3px #fff6d8, 0 0 24px 6px var(--el), 0 10px 22px #000a; }
 .tb-end.tb-go:not(:disabled) { animation: tb-go 900ms ease-in-out infinite alternate; }
 @keyframes tb-go { to { transform: scale(1.07); box-shadow: inset 0 0 0 3px #fff3cf, inset 0 0 0 7px #b8863a, 0 0 0 3px #6b4a22, 0 0 54px #ffd780, 0 8px 18px #0009; } }
-.tb-order { position: absolute; right: calc(72px + 2vw); bottom: calc(2.4% + 124px); z-index: 6; display: flex; align-items: center; gap: 6px; padding: 3px; border-radius: 18px; color: #3a2a08; background: #f6e7bdee; box-shadow: 0 0 0 1px #8a6a43, 0 4px 10px #0009; }
-.tb-order[hidden] { display: none; }
-.tb-order span { min-width: 72px; font-size: 13px; text-align: center; }
-.tb-order button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; color: #fff4d6; background: radial-gradient(circle at 50% 35%, #c9a46c, #8a6a43 60%, #5b4128); }
-.tb-order button:disabled { opacity: .35; cursor: default; }
-.tb-order button:not(:disabled):hover { filter: brightness(1.15); }
-.tb-ally-target .tb-art { box-shadow: 0 0 0 3px #fff, 0 0 26px 6px #9dff9a, 0 10px 22px #000a; }
 /* The enemy you are aiming at grows a little and glows; the glow breathes slowly while it stays selected. */
 .tb-enemy { transition: transform 380ms cubic-bezier(.22, 1, .36, 1), filter 240ms; }
-.tb-enemy.tb-targeted { transform: scale(1.08); z-index: 3; }
-.tb-enemy.tb-targeted .tb-art { box-shadow: 0 0 0 3px #fff4ea, 0 0 0 6px #ff7a5c99, 0 0 38px 12px #ff6a48cc, 0 12px 26px #000b; animation: tb-aim 1.6s ease-in-out 380ms infinite alternate; }
 @keyframes tb-aim { to { box-shadow: 0 0 0 3px #fff4ea, 0 0 0 7px #ff8a6cbb, 0 0 52px 18px #ff6a48ee, 0 12px 26px #000b; } }
 @keyframes tb-choose { to { box-shadow: 0 0 0 3px #fff, 0 0 30px 8px #f6e7bd; } }
-.tb-card.tb-down, .tb-card.tb-downed { filter: grayscale(1) brightness(.55); }
-.tb-card.tb-down:not(.tb-choosable) { cursor: default; }
 .tb-frozen .tb-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #e6fbffb0, #9fe3f540 45%, #e6fbff99); box-shadow: inset 0 0 22px #e6fbff; }
 .tb-enraged .tb-art { box-shadow: 0 0 0 3px #ffb3a6, 0 0 30px 8px #ff4a3a, 0 10px 22px #000a; }
 .tb-defeated { animation: tb-dissolve 760ms ease forwards; pointer-events: none; }
@@ -128,7 +115,6 @@
 @keyframes tb-hurt { 15% { transform: translateX(-6px) rotate(-1.5deg); } 35% { transform: translateX(5px) rotate(1deg); } 55% { transform: translateX(-3px); } 75% { transform: translateX(2px); } }
 @keyframes tb-flash { 0% { opacity: .9; background: #fff; } 40% { opacity: .55; background: #ff4a3a; } to { opacity: 0; } }
 .tb-glow-heal .tb-art { box-shadow: 0 0 0 3px #d9ffd6, 0 0 28px 6px #9dff9a; }
-#gi-battle.tb-fleeing .tb-party .tb-art { filter: saturate(.6) brightness(.85); }
 .tb-shake { animation: tb-shake 320ms ease; }
 @keyframes tb-shake { 25% { translate: -6px 0; } 50% { translate: 6px 0; } 75% { translate: -3px 0; } }
 @keyframes tb-pop { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.2); opacity: 1; } to { transform: scale(1); } }
@@ -251,12 +237,9 @@
 .tb-tip { position: absolute; z-index: 30; max-width: 290px; padding: 10px 13px; border-radius: 10px; pointer-events: none; color: #f4ead2; background: #142a30f2; box-shadow: 0 0 0 1px #d3bc8e88, 0 10px 30px #000b; animation: ty-fade 140ms ease both; }
 .tb-tip[hidden] { display: none; }
 .tb-tip small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #d7c59c; }
-.tb-tip-icon { float: left; width: 42px; height: 42px; margin: 0 10px 4px 0; border-radius: 50%; box-shadow: 0 0 0 2px #e9d7a8; }
 .tb-tip strong { display: inline-block; margin: 2px 8px 2px 0; font-size: 16px; font-weight: 400; color: #fff; }
 .tb-tip .tb-cost { width: 20px; height: 22px; vertical-align: -5px; } .tb-tip .tb-cost b { font-size: 12px; }
 .tb-tip p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
-.tb-tip-forecast svg { width: 13px; height: 13px; vertical-align: -2px; }
-.tb-tip .tb-heal { color: #9dff9a; }
 .tb-tip-intent b { color: #ffb3a6; font-weight: 400; }
 
 /* Effects shared by playback */
@@ -302,7 +285,6 @@
     #gi-battle { --ch: min(29dvh, 12vw, var(--fit)); --gap: 3dvh; --lane-l: calc(1.4% + 78px + var(--ch) * .7); --lane-r: max(calc(70px + var(--ch) * .95), 236px);
         --fit: calc((100vw - 2 * max(8px, 1.2vmin) - 1.4vw - 314px - (var(--n) - 1) * var(--rg)) / (var(--n) * .583 + .7)); }
     .tb-played { left: calc(1.4% + 66px); }
-    .tb-order { right: 58px; bottom: calc(2.4% + 92px); }
     .tb-skills { right: 58px; gap: 8px; } .tb-summons-foe, .tb-summons-you { right: 58px; } .tb-hand { --hh: calc(var(--ch) * .5); }
     .tb-plate { padding-right: 24px; } .tb-plate-img { width: 36px; height: 36px; } .tb-plate strong { font-size: 14px; } .tb-plate small { font-size: 11px; }
     .tb-end { width: 64px; height: 64px; } .tb-end svg { width: 30px; height: 30px; } .tb-auto, .tb-flee { width: 36px; height: 36px; }
@@ -317,8 +299,7 @@
     #gi-battle { --rg: 16px; --ch: min(18dvh, calc((100vw - 44px - (max(var(--n), 4) - 1) * var(--rg)) / max(var(--n), 4) / .583)); --gap: 0px; }
     #gi-battle[data-crowd] .tb-hp { scale: .8; transform-origin: 0 0; } #gi-battle[data-crowd] .tb-energy { scale: .8; transform-origin: 100% 0; }
     .tb-board { inset: 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto minmax(10px, 1fr) auto auto auto auto auto; grid-template-areas: "plate skip" "foe foe" "fsum fsum" "mid mid" "you you" "ysum ysum" "dice dice" "hand hand" "turn skills"; row-gap: 8px; padding: 10px 10px max(10px, env(safe-area-inset-bottom)); border-radius: 16px; }
-    .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm, .tb-order) { position: static !important; translate: none !important; }
-    .tb-order { right: 10px; bottom: 88px; }
+    .tb-board > :not(.tb-tip, .tb-banner, .tb-combo, .tb-confirm) { position: static !important; translate: none !important; }
     .tb-crest, .tb-midline, .tb-emblem, .tb-plate-you, .tb-res { display: none; }
     .tb-plate-foe { grid-area: plate; justify-self: start; max-width: 100%; min-width: 0; padding-right: 30px; } .tb-plate strong { overflow: hidden; text-overflow: ellipsis; } .tb-plate-img { width: 34px; height: 34px; } .tb-plate strong { font-size: 15px; } .tb-plate small { font-size: 11px; }
     .tb-skip { grid-area: skip; width: 38px; height: 38px; }
@@ -355,7 +336,7 @@
 .gb-float.gb-debuff { font-size: 16px; color: #d6b6ff; --c: #b183ff; margin-top: -28px; }
 .gb-float.gb-shield-text { font-size: 16px; margin-top: -28px; }
 .gb-float.gb-hpcost { font-size: 16px; color: #ff9a8a; --c: #ff6f6f; }
-.gb-float.gb-enrage, .gb-float.gb-defeat-text { font-size: 22px; color: #ff9a8a; --c: #ff4a3a; letter-spacing: .08em; }
+.gb-float.gb-enrage { font-size: 22px; color: #ff9a8a; --c: #ff4a3a; letter-spacing: .08em; }
 @keyframes gb-float { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 12% { opacity: 1; transform: translateY(-6px) scale(1.15); } 25% { transform: translateY(-10px) scale(1); } 75% { opacity: 1; } to { opacity: 0; transform: translateY(-46px); } }
 @keyframes gb-float-reaction { 0% { opacity: 0; transform: scale(1.8); filter: blur(3px); } 15% { opacity: 1; transform: scale(1); filter: none; } 75% { opacity: 1; } to { opacity: 0; transform: translateY(-30px); } }
 
@@ -470,7 +451,6 @@
 .gi-effect input, .gi-effect select, .gi-move-row input, .gi-move-row select, .gi-moveset-head input, .gi-moveset-head select { min-width: 0; }
 .gi-effect label[hidden] { display: none; }
 .gi-move-desc { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #d9cfbd; }
-.gi-moveset-note { margin: 0; font-size: 12px; color: #b9b3a3; }
 @media (max-width: 760px) { .gi-effect { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 

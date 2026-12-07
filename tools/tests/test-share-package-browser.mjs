@@ -210,7 +210,7 @@ try{
         await zip.add('sprites/Personas/tester/neutral.png','private sprite');
         await zip.add(GAME_MANIFEST,JSON.stringify({format:1,settings,theme:{name:'Test look',custom_css:'new'},
             expressions:['game'],overrides:[{name:'Klee',path:'Klee/Game'}],tags:[{name:'Game tag',id:'game'}],tagMap:{'Klee.png':['game']},
-            characterLore:[{name:'Klee.png',extraBooks:['Teyvat']}],activeLorebooks:['Teyvat']}));
+            characterLore:[{name:'Klee',extraBooks:['Teyvat']}],activeLorebooks:['Teyvat']}));
         await zip.close();
         const file=new Blob(parts),own={'persona:player.png':{card:'/user/files/private.webp'}};
         const ctx={characters:[],extensionSettings:{genshin_dialogue_ui:{combatArt:own},expressions:{custom:['player']},

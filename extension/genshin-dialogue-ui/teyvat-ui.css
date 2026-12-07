@@ -42,7 +42,6 @@ body.gi-menu-open #gi-menu-scrim { opacity: 1; pointer-events: auto; }
 #gi-toolbar.gi-paimon.gi-open > :nth-child(2) { transition-delay: 60ms; }
 #gi-toolbar.gi-paimon.gi-open > :nth-child(3) { transition-delay: 110ms; }
 #gi-toolbar.gi-paimon.gi-open > :nth-child(4) { transition-delay: 160ms; }
-.gi-pm-profile { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--ty-line); }
 .gi-pm-avatar { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: conic-gradient(from 210deg, var(--ty-gold), #fff4d6, var(--ty-gold), #8d7b58, var(--ty-gold)); box-shadow: 0 0 0 1px #0006, 0 4px 14px #0007; }
 .gi-pm-avatar { border: 0; cursor: pointer; } .gi-pm-avatar:focus-visible { outline: 2px solid #fff4d6; outline-offset: 2px; }
 .gi-pm-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: radial-gradient(circle at 50% 35%, #4a5a7a, #222b3d); }
@@ -66,19 +65,14 @@ body.gi-menu-open #gi-menu-scrim { opacity: 1; pointer-events: auto; }
 #gi-toolbar .gi-pm-grid button:disabled { opacity: .35; }
 #gi-toolbar .gi-pm-grid button:focus-visible { outline: none; background: none; }
 #gi-toolbar .gi-pm-grid button:focus-visible svg { outline: 2px solid var(--ty-gold-hi); outline-offset: 3px; }
-.gi-pm-bar { display: flex; align-items: center; justify-content: space-between; margin-top: auto !important; padding: 18px 0 22px; border-top: 1px solid var(--ty-line); }
-#gi-toolbar .gi-pm-bar button { width: 46px; height: 46px; min-height: 0; padding: 11px; border: 0; border-radius: 50%; background: var(--ty-cream); color: var(--ty-ink); box-shadow: 0 3px 10px #0006; text-shadow: none; transition: transform 260ms var(--ty-ease); }
-#gi-toolbar .gi-pm-bar button:hover { background: #fff; color: var(--ty-ink); transform: rotate(45deg); }
-#gi-toolbar .gi-pm-bar button span { display: none; }
 .gi-pm-version { font-size: 11px; letter-spacing: .12em; color: var(--ty-cream-2); opacity: .45; }
 @media (max-height: 560px) {
     #gi-toolbar.gi-paimon { padding-top: calc(env(safe-area-inset-top, 0px) + 56px); width: min(520px, 80vw); }
-    .gi-pm-profile { padding-bottom: 10px; } .gi-pm-avatar { width: 46px; height: 46px; }
+    .gi-pm-avatar { width: 46px; height: 46px; }
     #gi-toolbar .gi-pm-switch { min-height: 40px; margin-top: 10px; }
     .gi-pm-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 14px; gap: 8px 4px; }
     #gi-toolbar .gi-pm-grid button svg { width: 20px; height: 20px; padding: 11px; }
     #gi-toolbar .gi-pm-grid button { font-size: 10.5px; }
-    .gi-pm-bar { padding: 10px 0 12px; }
 }
 
 /* ---------- Dialogue chrome: soft entrances ---------- */
@@ -189,7 +183,7 @@ body.gi-scene:not(.gi-history) #chat > .mes.gi-current .mes_block { animation: t
 #gi-wardrobe[data-element="Pyro"] { --el-c: var(--ty-pyro); } #gi-wardrobe[data-element="Hydro"] { --el-c: var(--ty-hydro); } #gi-wardrobe[data-element="Anemo"] { --el-c: var(--ty-anemo); } #gi-wardrobe[data-element="Electro"] { --el-c: var(--ty-electro); } #gi-wardrobe[data-element="Dendro"] { --el-c: var(--ty-dendro); } #gi-wardrobe[data-element="Cryo"] { --el-c: var(--ty-cryo); } #gi-wardrobe[data-element="Geo"] { --el-c: var(--ty-geo); }
 #gi-wardrobe[open] { animation: ty-fade 280ms ease both; }
 #gi-wardrobe::backdrop { background: #070b14; }
-#gi-wardrobe small, #gi-wardrobe .gi-compatibility, #gi-wardrobe .gi-help { display: none !important; }
+#gi-wardrobe small { display: none !important; }
 #gi-wardrobe header { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 22px 10px; border: 0; background: linear-gradient(#0d1220cc, #0000); }
 .gi-cs-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .gi-cs-emblem { width: 34px; height: 34px; rotate: 45deg; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #fff9, var(--el-c) 45%, color-mix(in srgb, var(--el-c) 60%, #000)); box-shadow: 0 0 0 2px #0006, 0 0 18px color-mix(in srgb, var(--el-c) 60%, transparent); transition: background 400ms ease, box-shadow 400ms ease; }

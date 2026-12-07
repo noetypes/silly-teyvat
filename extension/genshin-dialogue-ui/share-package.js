@@ -179,7 +179,9 @@ export async function exportGameData({ctx,sink,report=()=>{},signal,version=''})
         ...cards.map(card=>card.data?.extensions?.world).filter(name=>typeof name==='string'&&name),
     ]);
     const activeLorebooks=(world.globalSelect || []).filter(name=>lorebookNames.has(name));
-    const characterLore=(world.charLore || []).filter(item=>avatars.has(item.name))
+    // SillyTavern names a character's extra lorebooks by the card's file name without its extension.
+    const loreNames=new Set(cards.map(card=>stem(card.avatar)));
+    const characterLore=(world.charLore || []).filter(item=>loreNames.has(item.name))
         .map(item=>({...item,extraBooks:(item.extraBooks || []).filter(name=>lorebookNames.has(name))}))
         .filter(item=>item.extraBooks.length);
     const files=[
@@ -408,7 +410,7 @@ export function leaveCharacters(manifest,avatars){
         manifest.settings=withoutKeys(manifest.settings,name=>avatar(name)||sprite(name));
         manifest.tagMap=withoutKeys(manifest.tagMap || {},avatar);
         manifest.overrides=(manifest.overrides || []).filter(item=>!avatar(`${item.name}.png`));
-        manifest.characterLore=(manifest.characterLore || []).filter(item=>!avatar(item.name));
+        manifest.characterLore=(manifest.characterLore || []).filter(item=>!avatar(`${item.name}.png`)&&!avatar(item.name));
     }
     return path=>(path.startsWith('cards/')&&cards.has(path.slice(6)))||(path.startsWith('sprites/')&&sprite(path.slice(8)));
 }

@@ -62,7 +62,6 @@ body.gi-gfx-low #gi-elemental-roll .gi-roll-picks .gi-die-pick[aria-pressed="tru
 body.gi-gfx-low .tb-card.tb-ready .tb-energy i,
 body.gi-gfx-low .tb-aura-el.tb-innate,
 body.gi-gfx-low .tb-end.tb-go:not(:disabled),
-body.gi-gfx-low .tb-enemy.tb-targeted .tb-art,
 body.gi-gfx-low .tb-end:not(:disabled),
 body.gi-gfx-low .tb-move-burst:not(.tb-unaffordable) .tb-medal,
 body.gi-gfx-low .tb-card.tb-bursting::before,

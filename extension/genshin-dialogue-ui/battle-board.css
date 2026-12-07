@@ -113,7 +113,6 @@
 #gi-battle[data-mode] .tb-turn { opacity: 1; pointer-events: auto; }
 #gi-battle .tb-turn button:disabled { filter: grayscale(.85) brightness(.75); cursor: not-allowed; }
 #gi-battle .tb-confirm { background: #1f2446f4; box-shadow: 0 0 0 1px #b9bdf088, 0 10px 30px #000b; }
-#gi-battle .tb-confirm-end .tb-confirm-yes { background: linear-gradient(#5e6ab4, #343c7c); box-shadow: inset 0 0 0 1.5px #c9cdf8; }
 #gi-battle .tb-dice { opacity: 1; }
 #gi-battle[data-mode] .tb-dice { opacity: 1; }
 

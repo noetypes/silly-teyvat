@@ -98,7 +98,6 @@
     #gi-battle .tb-hand { --hh: var(--hand-h); left: 10px; right: 10px; width: auto; }
     #gi-battle .tb-skills { bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--hand-h) + 26px); }
     #gi-battle .tb-summons-you { bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--hand-h) + 30px); max-width: calc(100% - 190px); }
-    #gi-battle .tb-order { bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--hand-h) + 120px); }
 }
 /* Short upright phones: the skills stay beside the hand. */
 @media (max-aspect-ratio: 4/5) and (max-height: 699.98px) {
@@ -267,40 +266,16 @@ body #gi-attack-controls #gi-attack-toggle[aria-pressed="true"]::after {
 #gi-battle .tb-cinema .tb-cine { animation: tb-cine-2 1250ms linear both; }
 #gi-battle .tb-cine > img { clip-path: circle(0% at 50% 42%); }
 #gi-battle .tb-cinema .tb-cine > img { animation: tb-cine-iris 1250ms cubic-bezier(.3, .7, .2, 1) both, tb-cine-pan-2 1250ms ease-out both; }
-#gi-battle .tb-cine-icon { position: absolute; left: 50%; top: 42%; z-index: 2; width: 58%; aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; opacity: 0;
-    color: #fff; background: radial-gradient(circle, color-mix(in srgb, var(--el) 35%, #1a1430) 0 58%, #0000 60%); box-shadow: 0 0 0 2px #fff8, 0 0 24px 6px var(--el); }
-#gi-battle .tb-cine-icon :is(img, svg) { position: static; width: 82%; height: 82%; max-width: none; translate: none; border-radius: 50%; object-fit: cover; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px var(--el)); }
-#gi-battle .tb-cine-icon::before, #gi-battle .tb-cine-icon::after { content: ""; position: absolute; inset: -6%; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--el) 50%, #fff); opacity: 0; }
-#gi-battle .tb-cinema .tb-cine-icon { animation: tb-cine-icon 1250ms cubic-bezier(.2, .8, .3, 1) both; }
-#gi-battle .tb-cinema .tb-cine-icon::before { animation: tb-cine-ring 1250ms ease-out both; }
-#gi-battle .tb-cinema .tb-cine-icon::after { animation: tb-cine-ring 1250ms 90ms ease-out both; }
-/* The iris rim rides the edge of the opening, in the element's colour. */
-#gi-battle .tb-cine-iris { position: absolute; left: 50%; top: 42%; z-index: 3; width: 10%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
-    border: 4px solid #fff; box-shadow: 0 0 14px 4px var(--el), inset 0 0 14px 4px var(--el); }
-#gi-battle .tb-cinema .tb-cine-iris { animation: tb-cine-rim 1250ms cubic-bezier(.3, .7, .2, 1) both; }
-#gi-battle .tb-cine-flash { position: absolute; inset: 0; z-index: 4; background: radial-gradient(circle at 50% 42%, #fff, color-mix(in srgb, var(--el) 60%, #fff0) 70%); opacity: 0; mix-blend-mode: screen; }
-#gi-battle .tb-cinema .tb-cine-flash { animation: tb-cine-flash 1250ms ease-out both; }
 #gi-battle .tb-cinema .tb-cine::after { animation: tb-cine-lines 1250ms linear both, tb-cine-lines-in 1250ms linear both; }
-/* The card itself kicks back as the icon lands and again as the art bursts out. */
+/* The card itself kicks back as the Burst begins and again as the art bursts out. */
 #gi-battle .tb-party.tb-cinema .tb-art { animation: tb-cine-kick 1250ms ease-out both; }
 
 @keyframes tb-cine-2 { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; filter: none; } 95% { opacity: 1; filter: brightness(1.6); } to { opacity: 0; filter: brightness(1); } }
-@keyframes tb-cine-icon {
-    0% { opacity: 0; transform: scale(2.6) rotate(-120deg); filter: blur(4px); }
-    12% { opacity: 1; transform: scale(.9) rotate(8deg); filter: none; }
-    17% { transform: scale(1.06) rotate(-3deg); }
-    22%, 32% { transform: scale(1) rotate(0); }
-    36% { opacity: 1; transform: scale(1.12); filter: brightness(1.8); }
-    48% { opacity: 0; transform: scale(2.4); filter: brightness(2.5) blur(2px); }
-    to { opacity: 0; transform: scale(2.4); } }
-@keyframes tb-cine-ring { 0%, 11% { opacity: 0; transform: scale(.8); } 13% { opacity: 1; } 34% { opacity: 0; transform: scale(2.1); } to { opacity: 0; transform: scale(2.1); } }
 @keyframes tb-cine-iris { 0%, 34% { clip-path: circle(0% at 50% 42%); } 52% { clip-path: circle(85% at 50% 42%); } to { clip-path: circle(85% at 50% 42%); } }
-@keyframes tb-cine-rim { 0%, 33% { opacity: 0; width: 10%; } 35% { opacity: 1; width: 22%; } 52% { opacity: 0; width: 230%; } to { opacity: 0; width: 230%; } }
 @keyframes tb-cine-pan-2 { 0%, 34% { transform: translate(-4%, 14%) scale(1.35); } 55% { transform: translate(-1%, 6%) scale(1.15); } to { transform: translate(4%, -4%) scale(1); } }
-@keyframes tb-cine-flash { 0%, 9% { opacity: 0; } 12% { opacity: .9; } 22% { opacity: 0; } 34% { opacity: 0; } 38% { opacity: 1; } 50% { opacity: 0; } 92% { opacity: 0; } 96% { opacity: .8; } to { opacity: 0; } }
 @keyframes tb-cine-lines-in { 0%, 40% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes tb-cine-kick { 0%, 10% { translate: 0 0; } 13% { translate: 0 4px; } 18% { translate: 0 0; } 36% { translate: 0 0; scale: 1; } 40% { translate: 0 -3px; scale: 1.03; } 50% { translate: 0 0; scale: 1; } }
-#gi-battle.gb-reduced :is(.tb-cine-icon, .tb-cine-iris, .tb-cine-flash, .tb-cine > img, .tb-art) { animation-duration: 1ms !important; }
+#gi-battle.gb-reduced :is(.tb-cine > img, .tb-art) { animation-duration: 1ms !important; }
 
 /* ==========================================================================
    Victory: a gold crest spins in behind the title and the beams break out

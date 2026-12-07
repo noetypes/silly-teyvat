@@ -5,7 +5,7 @@ Run with the bundled Python (Pillow required). By default this prepares battle W
 and importable character PNGs only. --install also backs up and replaces the matching
 native portraits, after verifying every card and all embedded metadata.
 """
-import argparse, base64, hashlib, json, os, shutil, struct, tempfile
+import argparse, base64, hashlib, json, os, struct, tempfile
 from datetime import datetime
 from pathlib import Path
 from PIL import Image
