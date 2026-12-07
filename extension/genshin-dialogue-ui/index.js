@@ -1,7 +1,7 @@
 import {activeGroup,inPartyChat,noChatOpen} from './party.js';
 import {createMachine} from './machine.js';
 import {normalizeSpriteKeys} from './sprite-files.js';
-import {loadCharacterProperties,registerGenshinTags} from './character-properties.js';
+import {loadCharacterProperties,loadCharacterOwnership,registerGenshinTags} from './character-properties.js';
 import {invalidateCardLibrary} from './card-index.js';
 import {registerOfficialArt} from './official-art.js';
 import {mountCombat} from './combat.js';
@@ -20,10 +20,10 @@ import { createUiSound, mountUiSound } from './ui-sound.js';
 import { mountSceneMedia } from './scene-media.js';
 import { stagingDefaults, mountStageEffects } from './staging.js';
 import { regenerationState, regenerateReply } from './regeneration.js';
-import {holdGroupReply,releaseGroupReply,forgetGroupReply,repairGroupTrimming,startGroupRound,draftGroupMember,endGroupRound,skipSpokenMember,splitReceivedReply,finishSplitReply,restoreSwipedSpeaker,rewriteGroupNudge} from './group-reply.js';
+import {holdGroupReply,releaseGroupReply,forgetGroupReply,repairGroupTrimming,startGroupRound,draftGroupMember,endGroupRound,skipSpokenMember,splitReceivedReply,finishSplitReply,discardSplitReplies,restoreSwipedSpeaker,rewriteGroupNudge} from './group-reply.js';
 import { CG_DISPLAY_MODES, defaultCGPrompt, localMediaPath, mediaSettings, migrateCGDisplay } from './media-store.js';
-import {clearPromptOrder} from './prompt-order.js';
-import {syncRoleplayPrompts,noteGeneration,paintRoleplayPrompts,bindRoleplayPrompts,dropRoleplayPrompts,renderPromptLibrary} from './roleplay-prompts.js';
+import {clearPromptOrder,installPromptFilter,noteGeneration} from './prompt-order.js';
+import {syncRoleplayPrompts,paintRoleplayPrompts,bindRoleplayPrompts,renderPromptLibrary} from './roleplay-prompts.js';
 import { mountBackgrounds, backgroundRegions, travelState } from './backgrounds.js';
 import {mountBackgroundMenu} from './background-menu.js';
 import {worldWaypoints} from './world-data.js';
@@ -31,7 +31,7 @@ import { mountWorldMap } from './world-map.js';
 import { mountStatueResonance } from './statue-resonance.js';
 import {beginOpeningScene} from './opening-scene.js';
 import {enemySpeaker} from './enemy-actions.js';
-import {hostileSpeaker,syncEnemyPersonaPrompt,enemyPersonaPrompt} from './enemy-persona.js';
+import {hostileSpeaker,syncEnemyPersonaPrompt} from './enemy-persona.js';
 import { mountLocationCast, castIdentity, defaultCharacterLocation } from './location-cast.js';
 import { loadCharacterHomes } from './character-homes.js';
 import { followGreeting, startCharacterAtHome } from './character-location.js';
@@ -39,13 +39,13 @@ import { loadStarterLocations } from './starter-locations.js';
 import { loadStarterCGs } from './starter-cgs.js';
 import { alignEnemyPools, addNewEnemies } from './enemy-regions.js';
 import { setLocationCharacterLimit } from './location-capacity.js';
-import { createJourneyLibraryAdapter, purgeLegacyJourneys, isLegacyJourneyGroup } from './journey-library.js';
+import { createJourneyLibraryAdapter } from './journey-library.js';
 import { mountCardArt } from './card-art.js';
 import { mountInventory } from './inventory.js';
 import { mountCardSearch, QUEST_MENU_ICON } from './card-search.js';
-import {trustEnabled,presentCharacters,syncTrustPrompt,trustPrompt,stripPromptTrustTags} from './trust.js';
-import {hideTrustTags} from './trust-tags.js';
-import {abyssGreeting,freshenTwinPersonas,keepAbyssGreeting,restoreTwinCards,syncTwinPrompt,twinRolesPrompt,wearTwinCards} from './twin-roles.js';
+import {trustEnabled,presentCharacters,syncTrustPrompt,stripPromptTrustTags} from './trust.js';
+import {maskRenderedTrustTags,restoreRenderedTrustTags} from './trust-tags.js';
+import {abyssGreeting,freshenTwinPersonas,keepAbyssGreeting,restoreTwinCards,syncTwinPrompt,wearTwinCards} from './twin-roles.js';
 import {mountTrust} from './trust-ui.js';
 import {giveGift} from './gifts.js';
 import {namecardsReady,namecards,namecardUrl,chooseNamecard} from './namecards.js';
@@ -65,11 +65,11 @@ import {loadRelease} from './game-data-update.js';
 import {mountShare} from './share-ui.js';
 import * as fullscreen from './fullscreen.js';
 import {FRAME_CAP_OPTIONS,FRAME_CAP_MIN,FRAME_CAP_MAX,frameCapFps,setFrameCap} from './frame-rate.js';
-import {GRAPHICS_OPTIONS,GRAPHICS_LABELS,applyGraphics,removeGraphics,detectGraphics,graphicsLevel} from './graphics.js';
+import {GRAPHICS_OPTIONS,GRAPHICS_LABELS,applyGraphics,removeGraphics,detectGraphics} from './graphics.js';
 const KEY = 'genshin_dialogue_ui';
 // A GitHub install takes the repository's name, so the folder is read from where this file is served.
 const FOLDER = `third-party/${decodeURIComponent(new URL('./', import.meta.url).pathname.split('/').filter(Boolean).at(-1))}`;
-const defaults = Object.freeze({ ...stagingDefaults, enabled: false, choices: true, hud: true, shell: true, worldEnabled: true, battles: true, groupReplies: true, composer: true, frameCap: 'unlimited', frameCapCustom: 90, graphics: 'auto', textScale: 1, scrim: 0.8, revealSpeed: 45, tapAdvance: true, pageExpressions: true, narration: false, narrationMode: 'quotes', narrationKeyword: 'Narrator:', hideDialogueQuotes:false, nameTagFilter:true, nameTagScope:'all', nameTagExtra:'', guestSpeakers:false, wardrobe: true, locationEncounters:true, locationCharacterLimit:5, randomEncounters:true, encounterRate:40, allowMainDeparture:false, worldPromptAllRegions:false, roleplayPromptsEnabled:true, wildernessEncounters:true, maxEnemies:3, combatDamageMin:1, combatDamageMax:6, enemyStrikeBack:true,combatTriggerPhrase:'[start_combat]', enemyDamageMin:2, enemyDamageMax:6, enemyDice:4, userMaxHp:30, combatDifficulty:'normal', battleEffects:true, battleSound:true,uiSound:true,uiSoundVolume:.7,masterVolume:1,locationMusicEnabled:true,locationMusicVolume:.45,voiceVolume:.8,cgVolume:.8,effectsVolume:.8, personaSpriteClassify:false, soloGreeting:'standard', personaIcon: 'Aether', personaIconMode:'auto', hudTopIcons:'auto', namecard:'', signature:'', trimSprites:true, cgEnabled:true, cgClassifier:'main', cgProfile:'', choicesProfile:'', cgBypassReasoning:true, choicesBypassReasoning:true, cgPrompt:defaultCGPrompt, cgDisplayMode:'each', cgCooldown:10, cgAudio:true, spriteAudio:true, burstAudio:true, diceSound:true, trustSystem:false, travelerTwin:'Aether', master:true, cardArt:true, paimonLinks:PAIMON_LINKS, paimonLinksVersion:2, paimonRestore:{} });
+const defaults = Object.freeze({ ...stagingDefaults, enabled: false, choices: true, hud: true, shell: true, worldEnabled: true, battles: true, groupReplies: true, composer: true, frameCap: 'unlimited', frameCapCustom: 90, graphics: 'auto', textScale: 1, scrim: 0.8, revealSpeed: 45, tapAdvance: true, pageExpressions: true, narration: false, narrationMode: 'quotes', narrationKeyword: 'Narrator:', hideDialogueQuotes:false, nameTagFilter:true, nameTagScope:'all', nameTagExtra:'', guestSpeakers:false, wardrobe: true, locationEncounters:true, locationCharacterLimit:5, randomEncounters:true, encounterRate:40, allowMainDeparture:false, worldPromptAllRegions:false, roleplayPromptsEnabled:true, wildernessEncounters:true, maxEnemies:3, enemyStrikeBack:true,combatTriggerPhrase:'[start_combat]', combatDifficulty:'normal', battleEffects:true, battleSound:true,uiSound:true,uiSoundVolume:.7,masterVolume:1,locationMusicEnabled:true,locationMusicVolume:.45,voiceVolume:.8,cgVolume:.8,effectsVolume:.8, personaSpriteClassify:false, soloGreeting:'standard', personaIcon: 'Aether', personaIconMode:'auto', hudTopIcons:'auto', namecard:'', signature:'', trimSprites:true, cgEnabled:true, cgClassifier:'main', cgProfile:'', choicesProfile:'', cgBypassReasoning:true, choicesBypassReasoning:true, cgPrompt:defaultCGPrompt, cgDisplayMode:'each', cgCooldown:10, cgAudio:true, spriteAudio:true, burstAudio:true, diceSound:true, trustSystem:false, travelerTwin:'Aether', master:true, cardArt:true, paimonLinks:PAIMON_LINKS, paimonLinksVersion:2, paimonRestore:{} });
 const bodyClasses = ['gi-menu-open', 'gi-enabled', 'gi-scene', 'gi-history', 'gi-hidden', 'gi-compose', 'gi-generating', 'gi-reading', 'gi-hud-enabled', 'gi-native-staging', 'gi-sprite-idle', 'gi-hud-top-off', 'gi-welcome', 'gi-classic'];
 const icons = {
     compass: '<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="m12 8 4 4-4 4-4-4Z"/>',
@@ -161,21 +161,25 @@ let wardrobeUI,inventoryUI,trustUI,cardSearchUI;
 let personaSession,soloChatUI,loadingUI,keyboardFrame,lastPlaceId='',backgroundMenuUI,openPlace=async()=>{};
 let mediaUI,shareUI,uiSound;
 let stageEffects;
+let trustTagsMasked=false;
 let visit = 0;
 const reveal = createTextReveal(schedule);
 
-const hideChatTrustTags=()=>{for(const text of document.querySelectorAll('#chat .mes:not([is_user="true"]) .mes_text'))hideTrustTags(text);};
+function hideChatTrustTags(){
+    if(!trustEnabled(context()))return;
+    for(const text of document.querySelectorAll('#chat .mes:not([is_user="true"]) .mes_text'))maskRenderedTrustTags(text);
+}
 function pageState(message) {
     const source = message?.querySelector('.mes_text');
     if (!source) return { index: 0, pages: [], source: null };
-    if (message.getAttribute('is_user') !== 'true') hideTrustTags(source);
+    const prefs = preferences();
+    if (prefs.trustSystem && message.getAttribute('is_user') !== 'true') maskRenderedTrustTags(source);
     let state = pageStates.get(source);
     if (!state) { state = { source, index: 0 }; pageStates.set(source, state); }
-    const prefs = preferences();
     const entry = context().chat?.[Number(message.getAttribute('mesid'))], hint = soloHintFor(entry);
     const nameTags = message.getAttribute('is_user') === 'true' ? [] : nameTagNames(context(), entry, prefs);
     const guestNames = prefs.guestSpeakers && message.getAttribute('is_user') !== 'true' && entry ? guestNamesFor(ownTagNames(context(), entry, prefs), prefs) : null;
-    const mode = `${prefs.narration}:${prefs.narrationKeyword}:${prefs.combatTriggerPhrase}:${hint}:${nameTags.join('|')}:${guestNames ? guestNames.own.join('|') : ''}`;
+    const mode = `${prefs.narration}:${prefs.narrationKeyword}:${prefs.combatTriggerPhrase}:${prefs.trustSystem}:${hint}:${nameTags.join('|')}:${guestNames ? guestNames.own.join('|') : ''}`;
     if (state.html !== source.innerHTML || state.mode !== mode) {
         state.mode = mode;
         state.html = source.innerHTML;
@@ -261,7 +265,8 @@ function preferences() {
     store[KEY].frameCapCustom = Math.max(FRAME_CAP_MIN,Math.min(FRAME_CAP_MAX,Math.round(Number(store[KEY].frameCapCustom) || 90)));
     if (!GRAPHICS_OPTIONS.includes(store[KEY].graphics)) store[KEY].graphics = 'auto';
     // Graphics quality can lower the frame cap, and marks <body> for performance.css. Switched off, nothing is marked.
-    if (mounted && store[KEY].master !== false) applyGraphics(store[KEY]); else setFrameCap(frameCapFps(store[KEY]));
+    if (mounted && store[KEY].master !== false && anyFeatureOn(store[KEY])) applyGraphics(store[KEY]);
+    else { removeGraphics(); setFrameCap(frameCapFps(store[KEY])); }
     store[KEY].textScale = Math.min(1.4, Math.max(0.85, Number(store[KEY].textScale) || 1));
     store[KEY].revealSpeed = Math.min(150, Math.max(0, Number(store[KEY].revealSpeed) || 0));
     store[KEY].scrim = Math.min(0.95, Math.max(0.4, Number(store[KEY].scrim) || 0.8));
@@ -420,7 +425,6 @@ function refresh({passive=false}={}) {
     // Native Stop visibility is the source of truth, including pending or
     // non-streaming generation and events emitted by other extensions.
     if (stop) generating = !stop.hidden && !stop.classList.contains('displayNone') && getComputedStyle(stop).display !== 'none';
-    const list = messages();
     const inChat = ctx.characterId !== undefined && ctx.characterId !== null || Boolean(ctx.groupId);
     // The place and neutral roster exist before a quiet opening narration has
     // returned. Dialogue controls still wait for an actual rendered message.
@@ -429,7 +433,13 @@ function refresh({passive=false}={}) {
     // Story view only decides how the messages are shown: as dialogue pages over the scene, or, off, as the
     // classic chat in a box over it.
     const feature = featureState(prefs, inChat), placed = feature.world;
+    if(prefs.trustSystem!==trustTagsMasked){
+        trustTagsMasked=prefs.trustSystem;
+        if(trustTagsMasked)hideChatTrustTags();
+        else restoreRenderedTrustTags(document.querySelector('#chat'));
+    }
     const world = feature.scene, classic = world && !prefs.enabled;
+    const list = world ? messages() : [];
     const sceneActive = prefs.enabled && world;
     const active = sceneActive && list.length > 0, live = world && list.length > 0;
     if ((editing() || deleting()) && active) { view.send('OPEN_REVIEW'); stopAuto(); }
@@ -463,7 +473,7 @@ function refresh({passive=false}={}) {
     for (const el of Array.from(chatWith('gi-current'))) if (el.parentElement?.id === 'chat' && (el !== selected || !active)) el.classList.remove('gi-current');
     if (active && selected) selected.classList.add('gi-current');
     // The welcome page is styled by this class rather than by #chat:has(> .welcomePanel): a :has() on #chat is re-checked on every text change in it, and re-styles every message with it.
-    const flags = { 'gi-welcome': Boolean(document.querySelector('#chat > .welcomePanel')), 'gi-native-staging': prefs.nativeStaging, 'gi-sprite-idle': prefs.spriteIdle !== false, 'gi-hud-top-off': prefs.hud && topIconsHidden(prefs), 'gi-enabled': true, 'gi-scene': sceneActive, 'gi-classic': classic, 'gi-history': active && history, 'gi-hidden': active && hidden, 'gi-compose': active && (composing || history), 'gi-generating': active && generating, 'gi-reading': active && (morePages || index < list.length - 1 || generating || reveal.revealing) };
+    const flags = { 'gi-welcome': prefs.shell && Boolean(document.querySelector('#chat > .welcomePanel')), 'gi-native-staging': prefs.nativeStaging, 'gi-sprite-idle': feature.stage && prefs.spriteIdle !== false, 'gi-hud-top-off': prefs.hud && topIconsHidden(prefs), 'gi-enabled': true, 'gi-scene': sceneActive, 'gi-classic': classic, 'gi-history': active && history, 'gi-hidden': active && hidden, 'gi-compose': active && (composing || history), 'gi-generating': active && generating, 'gi-reading': active && (morePages || index < list.length - 1 || generating || reveal.revealing) };
     const wasClassic = document.body.classList.contains('gi-classic');
     for (const [name, value] of Object.entries(flags)) document.body.classList.toggle(name, Boolean(value));
     // The box opens on the newest message, as SillyTavern's own chat does, with every avatar shown as its card.
@@ -500,6 +510,7 @@ function refresh({passive=false}={}) {
     locationMusicUI?.sync({on:Boolean(placed&&!openingHome),viewed:placeNow?.location || null,combat:Boolean(placed&&feature.battles&&!openingHome&&(combatUI?.busy||combatUI?.engaged||activeEnemies(ctx).some(enemy=>!activeGroup(ctx)?.disabled_members?.includes(enemy.avatar))))});
     soloChatUI?.sync({on:placed});
     choiceUI?.sync({ on: Boolean(feature.choices && !soloChatUI?.solo), suggested:prefs.choices, generating:generating||groupGenerating||Boolean(combatUI?.busy)||Boolean(locationCastUI?.busy) });
+    if(!feature.any)clearPromptOrder(ctx);
     if (active && !history) {
         const height = document.querySelector('#chat').getBoundingClientRect().height;
         document.body.style.setProperty('--gi-dialogue-height', `${Math.round(height)}px`);
@@ -617,10 +628,14 @@ function paintNamecards() {
 }
 // Tags and Official Art sets need the character list, which can load after this extension starts.
 async function prepareCardData() {
-    if (!context().characters?.length) return;
-    syncPersonaSettings(context());
-    try { await registerGenshinTags(context()); } catch (error) { console.warn('[Silly Teyvat] Genshin tag', error); }
-    try { await registerOfficialArt(context()); } catch (error) { console.warn('[Silly Teyvat] Official Art', error); }
+    const ctx=context(),version=mountVersion;
+    if(!ctx.characters?.length||!anyFeatureOn(preferences()))return;
+    await loadCharacterOwnership(ctx);
+    if(!mounted||version!==mountVersion||!anyFeatureOn(preferences()))return;
+    syncPersonaSettings(ctx);
+    cardArtUI?.refresh();
+    try { await registerGenshinTags(ctx); } catch (error) { console.warn('[Silly Teyvat] Genshin tag', error); }
+    try { await registerOfficialArt(ctx); } catch (error) { console.warn('[Silly Teyvat] Official Art', error); }
 }
 // Story view changes only how the chat is shown. The scene, map, HUD and battles stay as they are.
 function setEnabled(value) {
@@ -638,7 +653,7 @@ function setEnabled(value) {
 function togglePaimon() {
     const prefs = preferences(), keys = paimonKeys(prefs);
     if (!keys.length) { announce('No features are linked to this switch. Link them in Silly Teyvat settings → Features.'); return; }
-    const on = !paimonOn(prefs), missing = setSettings(document.querySelector('#gi-settings'), paimonValues(prefs, on));
+    const on = !paimonOn(prefs), missing = setSettings(document.querySelector('#gi-settings'), paimonValues(prefs, on), prefs);
     for (const [key, value] of Object.entries(missing)) { if (key === 'enabled') setEnabled(value); else prefs[key] = value; }
     context().saveSettingsDebounced(); refresh();
     if (!keys.includes('enabled')) announce(on ? 'Silly Teyvat features on.' : 'Silly Teyvat features off.');
@@ -914,23 +929,38 @@ let mountOptions = {};
 export async function initialize(options = {}) {
     if (mounted) return;
     if (!document.querySelector('#chat') || !document.querySelector('#extensions_settings2')) return;
-    const { choicesAdapter, spriteAdapter, wardrobeAdapter, personaAdapter, personaSessionAdapter, soloAdapter, mediaAdapter, castAdapter, combatAdapter, diceAdapter, journeyAdapter=createJourneyLibraryAdapter(), sound } = options;
     mountOptions = options;
     mounted = true;
     const version = ++mountVersion;
     abort = new AbortController();
+    try { await mount(options, version); }
+    catch (error) {
+        if (version === mountVersion) dispose();
+        throw error;
+    }
+}
+
+async function mount(options, version) {
+    const { choicesAdapter, spriteAdapter, wardrobeAdapter, personaAdapter, personaSessionAdapter, soloAdapter, mediaAdapter, castAdapter, combatAdapter, diceAdapter, journeyAdapter=createJourneyLibraryAdapter(), sound } = options;
+    const worldCurrent=()=>mounted&&version===mountVersion&&preferences().worldEnabled;
+    const loadPersona=async()=>{
+        const ctx=context();freshenTwinPersonas(ctx);await loadPersonaSupport(ctx);
+        if(mounted&&version===mountVersion&&anyFeatureOn(preferences()))syncPersonaSettings(context());
+    };
     // Inspect the stored switch without filling defaults: that would make a fresh install
     // look configured already and prevent applyPackagedSettings from loading the game defaults.
     if (context().extensionSettings[KEY]?.master === false) { await mountDormant(version); return; }
-    try{await applyPackagedSettings(context());}catch(error){console.warn('[Silly Teyvat] Packaged settings',error);}
+    try{await applyPackagedSettings(context(),{loadRelease});}catch(error){console.warn('[Silly Teyvat] Packaged settings',error);}
+    if(!mounted||version!==mountVersion)return;
     if(migrateCGDisplay(mediaSettings(context())))context().saveSettingsDebounced();
     // 1.73: per-sprite settings are keyed by name, not file extension, so sprites can be converted to WebP.
     if(normalizeSpriteKeys(mediaSettings(context())))context().saveSettingsDebounced();
-    freshenTwinPersonas(context());
-    if(!mounted || version!==mountVersion)return;
-    await loadPersonaSupport(context());
-    if(!mounted || version!==mountVersion)return;
-    syncPersonaSettings(context());
+    if(anyFeatureOn(preferences())){
+        await loadPersona();
+        if(!mounted || version!==mountVersion)return;
+    }
+    await loadCharacterProperties();
+    if(!mounted||version!==mountVersion)return;
     composing = preferences().composer;
     const opening=context();if(preferences().worldEnabled&&!inPartyChat(opening)&&opening.characters?.[opening.characterId])beginOpeningScene(opening,opening.characters[opening.characterId].avatar,opening.chatMetadata?.silly_teyvat_world?.location?.id);
     const host = document.createElement('div');
@@ -973,8 +1003,6 @@ export async function initialize(options = {}) {
     manifest.then(m => { host.querySelector('.gi-pm-version').textContent = m.version || ''; }).catch(() => {});
     characterAvatarsReady.then(()=>{if(mounted&&menuIsOpen())paintProfile();});
     namecardsReady.then(() => { if (menuIsOpen()) paintProfile(); });
-    await loadCharacterProperties();
-    if(!mounted||version!==mountVersion)return;
     stageEffects=mountStageEffects({host,getContext:context});
     if(preferences().cardArt)cardArtUI=mountCardArt({getContext:context});
     loadingUI=createLoadingScreen({isReady:stageReady,onChange:schedule});
@@ -1024,11 +1052,32 @@ export async function initialize(options = {}) {
     }
     if (!mounted || version !== mountVersion) return;
     shareUI=mountShare({getContext:context,announce,signal:abort.signal});shareUI.bind();
+    async function loadScenes(){
+        if(!preferences().cgEnabled)return;
+        try{
+            await loadCharacterOwnership(context());
+            if(mounted&&version===mountVersion&&preferences().cgEnabled)await loadStarterCGs(context());
+        }
+        catch(error){console.warn('[Silly Teyvat] Starter scenes',error);}
+        if(mounted&&version===mountVersion&&preferences().cgEnabled)schedule();
+    }
+    let installingJourneyFilter=false;
+    async function syncJourneyFilter(){
+        if(!preferences().worldEnabled){removeJourneyFilter?.();removeJourneyFilter=undefined;return;}
+        if(removeJourneyFilter||installingJourneyFilter)return;
+        installingJourneyFilter=true;
+        try{
+            const remove=await journeyAdapter.install();
+            if(!mounted||version!==mountVersion||!preferences().worldEnabled){remove?.();return;}
+            removeJourneyFilter=remove;
+        }catch(error){console.warn('[Silly Teyvat] Journey library',error);announce(error.message);}
+        finally{installingJourneyFilter=false;}
+    }
     // The activate hook can mount this before SillyTavern has loaded its characters, which made every
     // card look missing. APP_READY comes after they load, and fires at once for a late listener.
     let gameDataChecked=false;
     subscribe('APP_READY',()=>{
-        if(gameDataChecked||version!==mountVersion)return;gameDataChecked=true;
+        if(gameDataChecked||version!==mountVersion||!anyFeatureOn(preferences()))return;gameDataChecked=true;
         void shareUI?.checkGameData({startup:true}).catch(error=>console.warn('[Silly Teyvat] Game data check',error));
     });
     uiSound=createUiSound({getVolume:()=>preferences().uiSound?volumeLevel(preferences(),'ui'):0});mountUiSound({sound:uiSound,signal:abort.signal});
@@ -1042,22 +1091,16 @@ export async function initialize(options = {}) {
     document.addEventListener('change', masterChanged, { signal: abort.signal });
     document.addEventListener('change', event => {
         const group = event.target.closest?.('#gi-settings [data-gi-group]');
-        if (group) { setGroup(document.querySelector('#gi-settings'), group.dataset.giGroup, group.checked); refresh(); return; }
+        if (group) { setGroup(document.querySelector('#gi-settings'), group.dataset.giGroup, group.checked, preferences()); refresh(); return; }
         const input = event.target.closest('#gi-settings [data-gi-setting]');
         if (!input) return;
         const key = input.dataset.giSetting;
+        const hadFeatures=anyFeatureOn(preferences());
         const value = input.type === 'checkbox' ? input.checked : (['SELECT', 'TEXTAREA'].includes(input.tagName) || input.type === 'text') ? input.value : Number(input.value);
         if (key === 'enabled') setEnabled(value);
         else {
             if(key==='locationCharacterLimit'){
                 try{setLocationCharacterLimit(context(),value);}catch(error){input.value=preferences().locationCharacterLimit;announce(error.message);globalThis.toastr?.error?.(error.message,'Silly Teyvat');return;}
-            }else if(['enemyDamageMin','enemyDamageMax','enemyDice','userMaxHp'].includes(key)){
-                const limits={enemyDamageMin:[1,100],enemyDamageMax:[1,100],enemyDice:[1,8],userMaxHp:[1,100000]}[key];
-                if(!Number.isInteger(value)||value<limits[0]||value>limits[1]||key==='enemyDamageMin'&&value>preferences().enemyDamageMax||key==='enemyDamageMax'&&value<preferences().enemyDamageMin){input.value=preferences()[key];announce(`Enter a whole number from ${limits[0]} to ${limits[1]}.`);return;}
-                preferences()[key]=value;
-            }else if(['combatDamageMin','combatDamageMax'].includes(key)){
-                if(!Number.isInteger(value)||value<1||value>100||key==='combatDamageMin'&&value>preferences().combatDamageMax||key==='combatDamageMax'&&value<preferences().combatDamageMin){input.value=preferences()[key];announce('Damage must be whole numbers from 1 to 100, with maximum at least minimum.');return;}
-                preferences()[key]=value;
             }else if(key==='cgCooldown'){
                 if(!Number.isInteger(value)||value<0||value>200){input.value=preferences().cgCooldown;announce('Choose from 0 to 200 messages.');return;}
                 preferences()[key]=value;
@@ -1076,16 +1119,30 @@ export async function initialize(options = {}) {
             if (key === 'composer') composing = value;
             if(Object.hasOwn(stagingDefaults,key))spriteUI?.relayout?.();if(Object.hasOwn(stagingDefaults,key))void spriteUI?.refreshPresentation().catch(error=>{console.warn('[Silly Teyvat] Stage controls unavailable',error);announce('Could not update sprite staging. Keeping the recorded scene.');});
             if(['cgClassifier','cgProfile','cgPrompt','cgBypassReasoning','cgEnabled'].includes(key))mediaUI?.refresh();
+            if(key==='cgEnabled'&&value)void loadScenes();
             if(key==='choicesProfile')choiceUI?.reset();
-            if(key==='cardArt'){if(value)cardArtUI??=mountCardArt({getContext:context});else{cardArtUI?.dispose();cardArtUI=undefined;}}
+            if(key==='cardArt'){
+                if(value){cardArtUI??=mountCardArt({getContext:context});void prepareCardData();}
+                else{cardArtUI?.dispose();cardArtUI=undefined;}
+            }
             if(key==='roleplayPromptsEnabled')syncRoleplayPrompts(context(),true);
-            if(key==='trustSystem'){syncTrustPrompt(context(),true);if(!value)trustUI?.close();}
+            if(key==='trustSystem'){
+                syncTrustPrompt(context(),true);
+                if(!value)trustUI?.close();
+            }
             // A set switched in an open chat takes effect there and then: the place is found, or cleared, and its prompts follow.
-            if(key==='worldEnabled'){if(value)void openPlace();else{worldMapUI?.syncPrompt(false);syncTwinPrompt(context(),false);restoreTwinCards();}}
+            if(key==='worldEnabled'){
+                void syncJourneyFilter();
+                if(value)void openPlace();
+                else{homeOpenRevision++;openingHome=false;worldMapUI?.syncPrompt(false);syncTwinPrompt(context(),false);restoreTwinCards();}
+            }
             if(key==='battles'&&!value){combatUI?.cancelPending?.();syncCombatPrompt(context(),false);}
-            if(key==='groupReplies'&&!value){forgetGroupReply();endGroupRound();}
+            if(key==='groupReplies'&&!value){forgetGroupReply();discardSplitReplies();endGroupRound();}
             context().saveSettingsDebounced(); refresh();
         }
+        if(!hadFeatures&&anyFeatureOn(preferences()))void loadPersona().then(()=>{
+            if(mounted&&version===mountVersion&&anyFeatureOn(preferences())){personaSession?.request();schedule();}
+        }).catch(fail);
     }, { signal: abort.signal });
     window.addEventListener('resize', schedule, { passive: true, signal: abort.signal });
     document.querySelector('#chat').addEventListener('scroll', schedule, { capture: true, passive: true, signal: abort.signal });
@@ -1130,32 +1187,44 @@ export async function initialize(options = {}) {
         else if(persona)await spriteUI?.refreshSprite(persona);
         refresh();schedule();
     });
-    subscribe('MESSAGE_RECEIVED',(id,type)=>{try{if(preferences().groupReplies)splitReceivedReply(context(),id,type);}finally{forgetGroupReply();}tagNarratorMessage(context(),id);cleanMessageNameTags(context(),id,preferences());});
+    subscribe('MESSAGE_RECEIVED',(id,type)=>{
+        const prefs=preferences(),ctx=context();
+        try{if(prefs.groupReplies)splitReceivedReply(ctx,id,type);}finally{forgetGroupReply();}
+        if(prefs.worldEnabled)tagNarratorMessage(ctx,id);
+        if(prefs.nameTagFilter)cleanMessageNameTags(ctx,id,prefs);
+    });
     subscribe('CHARACTER_MESSAGE_RENDERED',id=>trustUI?.noteMessage(Number(id)));
     // Dialogue pages hide tags as they are shown. This covers the native chat, for when Story view is off.
     for(const key of ['CHARACTER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MORE_MESSAGES_LOADED','CHAT_CHANGED','CHAT_LOADED'])subscribe(key,hideChatTrustTags);
     subscribe('USER_MESSAGE_RENDERED',async id=>{if(preferences().battles)await combatUI?.onUserMessage(id);schedule();});
-    subscribe('APP_READY',()=>{void prepareCardData();void loadStarterCGs(context()).catch(error=>console.warn('[Silly Teyvat] Starter scenes',error));});
+    subscribe('APP_READY',()=>{void prepareCardData();loadScenes();});
     subscribe('CHAT_CHANGED',async()=>{
-        void prepareCardData();void loadStarterCGs(context()).catch(error=>console.warn('[Silly Teyvat] Starter scenes',error));
+        void prepareCardData();loadScenes();
         await openPlace();
     });
     // Puts the open chat in its place: its saved location or the character's home, with the people who are there.
     // Run when a chat opens and when World map & travel is switched on in one. Off, the chat has no place.
     openPlace=async()=>{
         if(!preferences().worldEnabled){openingHome=false;schedule();return;}
-        const ctx=context(),freshSource=freshJourneySource(ctx);lastPlaceId='';
+        const ctx=context(),freshSource=freshJourneySource(ctx),revision=++homeOpenRevision,key=castIdentity(ctx);
+        const isCurrent=()=>mounted&&version===mountVersion&&revision===homeOpenRevision&&preferences().worldEnabled&&castIdentity(context())===key;
+        lastPlaceId='';
         // Cover the stage at once, so the previous chat's place never shows, until this chat has settled.
         const release=loadingUI?.hold(loadingPlace(ctx,freshSource),{instant:true});
         bridgeRelease?.();
         try{
-            if(freshSource){try{if(await openFreshSoloChat(ctx,freshSource))return;}catch(error){console.warn('[Silly Teyvat] Fresh solo chat',error);}}
-            const key=castIdentity(ctx),revision=++homeOpenRevision;openingHome=true;locationCastUI?.sync({on:false});
+            if(freshSource){try{if(await openFreshSoloChat(ctx,freshSource,{isCurrent,isEnabled:worldCurrent}))return;}catch(error){console.warn('[Silly Teyvat] Fresh solo chat',error);}}
+            if(!isCurrent())return;
+            openingHome=true;locationCastUI?.sync({on:false});
             if(!inPartyChat(ctx)&&ctx.characters?.[ctx.characterId])beginOpeningScene(ctx,ctx.characters[ctx.characterId].avatar,ctx.chatMetadata?.silly_teyvat_world?.location?.id);
-            try{await loadStarterLocations(ctx);alignEnemyPools(ctx);addNewEnemies(ctx);await loadCharacterHomes(ctx);if(ctx.characters?.length)await ensureNarrator(ctx);if(revision===homeOpenRevision&&castIdentity(context())===key)startCharacterAtHome(ctx);}
-            catch(error){console.warn('[Silly Teyvat] Character homes',error);}
-            finally{if(revision===homeOpenRevision)openingHome=false;schedule();}
-        }finally{release?.();}
+            await Promise.all([loadStarterLocations(ctx,isCurrent),loadCharacterOwnership(ctx)]);
+            if(!isCurrent())return;
+            alignEnemyPools(ctx);addNewEnemies(ctx);
+            await loadCharacterHomes(ctx,isCurrent);
+            if(isCurrent()&&ctx.characters?.length)await ensureNarrator(ctx);
+            if(isCurrent())startCharacterAtHome(ctx);
+        }catch(error){if(isCurrent())console.warn('[Silly Teyvat] Character homes',error);}
+        finally{if(revision===homeOpenRevision)openingHome=false;release?.();schedule();}
     };
     subscribe('CHAT_CREATED',async()=>{
         // A random greeting starts the chat at that greeting's own waypoint, with its scenario.
@@ -1164,42 +1233,76 @@ export async function initialize(options = {}) {
         try{await ctx.saveChat?.();await ctx.reloadCurrentChat?.();}finally{release?.();}
     });
     for (const key of ['CHAT_CHANGED', 'CHAT_LOADED']) subscribe(key, () => {
-        personaSession?.request();
+        if(anyFeatureOn(preferences()))personaSession?.request();
         trustUI?.close();choiceUI?.reset(); spriteUI?.reset(); mediaUI?.reset();backgroundUI?.reset(); reveal.reset(); visit++; pageStates = new WeakMap(); current = null; followLatest = true; view.send('RESET'); generating = false; stopAuto(); schedule();
     });
     // A reply may voice everyone present, one part per speaker (group-reply.js). SillyTavern's cut at
     // another member's name is held off while it is written, and MESSAGE_RECEIVED splits it instead.
     subscribe('GENERATION_STARTED',(type,params,dryRun)=>{if(preferences().groupReplies)holdGroupReply(context(),type,dryRun);});
     subscribe('GENERATION_ENDED',releaseGroupReply);
-    for(const key of ['GENERATION_STOPPED','CHAT_CHANGED'])subscribe(key,forgetGroupReply);
-    subscribe('CHARACTER_MESSAGE_RENDERED',id=>{if(preferences().groupReplies)finishSplitReply(context(),id);});
-    subscribe('MESSAGE_SWIPED',id=>{restoreSwipedSpeaker(context(),id);
+    for(const key of ['GENERATION_STOPPED','CHAT_CHANGED','CHAT_LOADED'])subscribe(key,()=>{forgetGroupReply();discardSplitReplies();});
+    subscribe('CHARACTER_MESSAGE_RENDERED',id=>{
+        if(!preferences().groupReplies)return;
+        const ctx=context(),chat=castIdentity(ctx);
+        return finishSplitReply(ctx,id,()=>mounted&&version===mountVersion&&castIdentity(context())===chat&&preferences().groupReplies);
+    });
+    subscribe('MESSAGE_SWIPED',id=>{if(preferences().groupReplies)restoreSwipedSpeaker(context(),id);
         // Swiping to another greeting moves the opening scene to that greeting's waypoint, with its music and scenario.
         if(Number(id)===0&&preferences().worldEnabled&&followGreeting(context()))schedule();});
     subscribe('GENERATION_STARTED', type => { if (type === 'quiet') return; generating = true; followLatest = true; view.send('SHOW'); stopAuto(); schedule(); announce('Reply is being written. The native Stop button is available.'); });
     // AI Config edits and preset switches flow back into Settings → Prompts.
     for (const key of ['SETTINGS_UPDATED', 'OAI_PRESET_CHANGED_AFTER', 'MAIN_API_CHANGED']) subscribe(key, () => syncRoleplayPrompts(context(), true));
-    subscribe('CHAT_COMPLETION_PROMPT_READY', data => { if (data?.dryRun) return; dropRoleplayPrompts(context(), true, data?.chat, [trustPrompt(context()),twinRolesPrompt(context()),enemyPersonaPrompt(context())]); stripPromptTrustTags(data?.chat); if (preferences().groupReplies) rewriteGroupNudge(data?.chat,context().name1); });
-    subscribe('GENERATION_AFTER_COMMANDS',(type,params)=>{const prefs=preferences(),placed=prefs.worldEnabled,game=placed||prefs.battles;worldMapUI?.syncPrompt(placed);syncCombatPrompt(context(),prefs.battles);syncTrustPrompt(context(),true);syncTwinPrompt(context(),placed);syncEnemyPersonaPrompt(context(),game);noteGeneration(type,params);syncRoleplayPrompts(context(),true);if(placed)wearTwinCards(context());});
+    subscribe('CHAT_COMPLETION_PROMPT_READY',data=>{
+        const prefs=preferences();if(data?.dryRun||!anyFeatureOn(prefs))return;
+        const ctx=context();
+        if(prefs.trustSystem)stripPromptTrustTags(data?.chat);
+        if(prefs.groupReplies)rewriteGroupNudge(data?.chat,ctx.name1);
+    });
+    let removePromptFilter;
+    subscribe('GENERATION_AFTER_COMMANDS',async(type,params)=>{
+        if(!anyFeatureOn(preferences()))return;
+        if(context().mainApi==='openai'&&!removePromptFilter){
+            // SillyTavern has finished loading the prompt manager by its first generation.
+            const {promptManager}=await import('/scripts/openai.js');
+            if(!mounted||version!==mountVersion||!anyFeatureOn(preferences()))return;
+            removePromptFilter ??= installPromptFilter(promptManager,context);
+            if(removePromptFilter)abort.signal.addEventListener('abort',removePromptFilter,{once:true});
+        }
+        noteGeneration(type,params);
+        const ctx=context(),prefs=preferences(),placed=prefs.worldEnabled;
+        worldMapUI?.syncPrompt(placed);
+        syncCombatPrompt(ctx,prefs.battles);
+        syncTrustPrompt(ctx,true);
+        syncTwinPrompt(ctx,placed);
+        syncEnemyPersonaPrompt(ctx,placed||prefs.battles);
+        syncRoleplayPrompts(ctx,true);
+        if(placed)wearTwinCards(ctx);
+    });
     for(const key of ['GENERATE_AFTER_DATA','GENERATION_ENDED','GENERATION_STOPPED','CHAT_CHANGED'])subscribe(key,restoreTwinCards);
     subscribe('CHARACTER_FIRST_MESSAGE_SELECTED',args=>{if(!preferences().worldEnabled)return;const text=abyssGreeting(context(),args?.character);if(text)args.output=text;});
     subscribe('GROUP_WRAPPER_STARTED',args=>{groupGenerating=true;if(preferences().groupReplies)startGroupRound(context(),args?.type);schedule();});
     subscribe('GROUP_MEMBER_DRAFTED',id=>{if(preferences().groupReplies)draftGroupMember(context(),Number(id));});
-    repairGroupTrimming(context());
+    if(preferences().groupReplies)repairGroupTrimming(context());
     // manifest.json names this as the generation interceptor. It skips a character who already spoke this round.
     globalThis.sillyTeyvatGenerateInterceptor=async(chat,contextSize,abort,type)=>{if(preferences().groupReplies)skipSpokenMember(context(),type,abort);};
-    subscribe('GROUP_WRAPPER_FINISHED',()=>{groupGenerating=false;endGroupRound();forgetGroupReply();repairGroupTrimming(context());schedule();});
-    subscribe('GROUP_UPDATED',()=>{personaSession?.request();schedule();});
-    for (const key of ['GENERATION_STOPPED', 'GENERATION_ENDED']) subscribe(key, () => { if(key==='GENERATION_STOPPED')combatUI?.cancelPending();generating = false;personaSession?.request();schedule(); announce('Reply ready.'); });
+    subscribe('GROUP_WRAPPER_FINISHED',()=>{groupGenerating=false;endGroupRound();forgetGroupReply();if(preferences().groupReplies)repairGroupTrimming(context());schedule();});
+    subscribe('GROUP_UPDATED',()=>{if(anyFeatureOn(preferences()))personaSession?.request();schedule();});
+    for (const key of ['GENERATION_STOPPED', 'GENERATION_ENDED']) subscribe(key, () => { if(key==='GENERATION_STOPPED')combatUI?.cancelPending();generating = false;if(anyFeatureOn(preferences())){personaSession?.request();announce('Reply ready.');}schedule(); });
     await prepareCardData();
-    try{await loadStarterLocations(context());alignEnemyPools(context());addNewEnemies(context());await loadCharacterHomes(context());}catch(error){console.warn('[Silly Teyvat] Starter locations',error);fail(error);}
-    try{await loadStarterCGs(context());}catch(error){console.warn('[Silly Teyvat] Starter scenes',error);}
-    try{if(preferences().journeysPurged!==true&&context().getRequestHeaders){const ctx=context(),removed=await purgeLegacyJourneys(ctx);if(removed.length){ctx.groups?.splice(0,ctx.groups.length,...ctx.groups.filter(g=>!removed.includes(g.id)));await ctx.getCharacters?.();}if(!(ctx.groups || []).some(isLegacyJourneyGroup))preferences().journeysPurged=true,ctx.saveSettingsDebounced();}if(context().getRequestHeaders)await repairSoloPortraits(context());}catch(error){console.warn('[Silly Teyvat] Journey cleanup',error);}
-    try{const remove=await journeyAdapter.install();if(!mounted||version!==mountVersion){remove?.();return;}removeJourneyFilter=remove;}catch(error){console.warn('[Silly Teyvat] Journey library',error);announce(error.message);}
+    if(worldCurrent())try{
+        const ctx=context();
+        await loadStarterLocations(ctx,worldCurrent);
+        if(worldCurrent()){alignEnemyPools(ctx);addNewEnemies(ctx);await loadCharacterHomes(ctx,worldCurrent);}
+    }catch(error){if(worldCurrent()){console.warn('[Silly Teyvat] Starter locations',error);fail(error);}}
+    await loadScenes();
+    if(preferences().worldEnabled){
+        try{if(context().getRequestHeaders)await repairSoloPortraits(context());}catch(error){console.warn('[Silly Teyvat] Journey portraits',error);}
+        if(mounted&&version===mountVersion)await syncJourneyFilter();
+    }
     if(!mounted||version!==mountVersion)return;
     if(preferences().worldEnabled)startCharacterAtHome(context());
     openingHome=false;
-    personaSession?.request();
+    if(anyFeatureOn(preferences()))personaSession?.request();
     refresh();
 }
 
@@ -1236,8 +1339,9 @@ export function dispose() {
     choiceUI?.dispose();
     choiceUI = undefined;
     disposeHudIcons();
-    syncRoleplayPrompts(context(),false);syncTrustPrompt(context(),false);syncTwinPrompt(context(),false);syncEnemyPersonaPrompt(context(),false);restoreTwinCards();forgetGroupReply();endGroupRound();delete globalThis.sillyTeyvatGenerateInterceptor;clearPromptOrder(context());
-    abort?.abort();
+    restoreTwinCards();forgetGroupReply();discardSplitReplies();endGroupRound();delete globalThis.sillyTeyvatGenerateInterceptor;clearPromptOrder(context());
+    noteGeneration('normal');
+    abort?.abort();shareUI=undefined;
     for (const [source, type, handler] of subscriptions) source.removeListener(type, handler);
     subscriptions = [];
     document.querySelector('#gi-root')?.remove();
@@ -1249,6 +1353,8 @@ export function dispose() {
     document.querySelectorAll('#chat .gi-current').forEach(el => el.classList.remove('gi-current'));
     document.querySelectorAll('#chat .gi-page').forEach(el => el.remove());
     document.querySelectorAll('#chat .gi-paginated').forEach(el => el.classList.remove('gi-paginated'));
+    const chat=document.querySelector('#chat');if(chat)restoreRenderedTrustTags(chat);
+    trustTagsMasked=false;
     pageStates = new WeakMap();
     current = null; followLatest = true; menu.send('CLOSE'); view.send('RESET'); generating = false;
     // Switched back on later, the place is read afresh rather than compared with one from before it was off.
@@ -1260,7 +1366,7 @@ export function dispose() {
 // reloads after the hook, and gives it five seconds.
 export async function uninstall() {
     dispose();
-    try { await restoreSillyTavern(context(), {release: await loadRelease()}); }
+    try { await restoreSillyTavern(context()); }
     catch (error) { console.error('[Silly Teyvat] Uninstall', error); }
 }
 

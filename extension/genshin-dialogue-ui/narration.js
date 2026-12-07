@@ -1,6 +1,6 @@
 import {enemyDialoguePages} from './enemy-actions.js';
 import { splitDialoguePages } from './dialogue-pages.js';
-import { hideTrustTags } from './trust-tags.js';
+import { hasTrustTagText, hideTrustTags } from './trust-tags.js';
 import { hideNameTagPages, markGuestPages, ownTagNames, guestNamesFor } from './name-tags.js';
 // Quotes in HTML attributes are excluded by the caller. Apostrophes inside
 // words aren't speech marks. One double quote also counts while streaming.
@@ -19,7 +19,9 @@ export function plainMessage(message) {
     return node.textContent || '';
 }
 export function dialoguePages(root, prefs, message = {}) {
-    if (!message.is_user) hideTrustTags(root);
+    if (!message.is_user && prefs.trustSystem !== false && hasTrustTagText(root)){
+        root=root.cloneNode(true);hideTrustTags(root);
+    }
     let pages = enemyDialoguePages(splitDialoguePages(root),message,typeof prefs.combatTriggerPhrase === 'string' ? prefs.combatTriggerPhrase.trim() : undefined);
     // Guest speakers: a tag for someone else ("Oz:") gives them the pages after it (name-tags.js).
     // A chat message (read back for sprites) carries its speaker's name; the live view passes the names.

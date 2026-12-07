@@ -2707,8 +2707,7 @@
   },
   "Foreign Frostglint": {
    "file": "foreign-frostglint.webp",
-   "kind": "talent",
-   "glyph": "foreign-ironwind.webp"
+   "kind": "talent"
   },
   "Forest Friend": {
    "file": "authored-forest-friend.webp",

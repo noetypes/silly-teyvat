@@ -1,9 +1,8 @@
-import {linkedCard} from './persona-link.js';
 import {isEnemy} from './character-properties.js';
 import {activeGroup} from './party.js';
 import {newLocalId} from './local-id.js';
 import {mediaSettings} from './media-store.js';
-import {activeEnemies,sceneMembers,combatIdentity,combatState,syncCombatPrompt,partyStatus,partyMember,partyStore,userDefeated,USER_KEY} from './combat-state.js';
+import {activeEnemies,sceneMembers,combatIdentity,combatState,syncCombatPrompt,partyStatus,partyMember,partyStore,USER_KEY} from './combat-state.js';
 import {combatSpeaker,combatTrigger,hasCombatTrigger} from './enemy-actions.js';
 import {createLocationCastAdapter,locationCastState} from './location-cast.js';
 import {saveTravel} from './backgrounds.js';
@@ -28,26 +27,27 @@ import {volumeLevel} from './audio-levels.js';
 import {cardByAvatar,hasCard} from './card-index.js';
 import {effectsAllowed} from './graphics.js';
 
-export async function appendCombatMessage(ctx,{name='Narrator',text,avatar,event}){
+export async function appendCombatMessage(ctx,{name='Narrator',text,avatar,event},isCurrent=()=>true){
+    if(!isCurrent())return null;
     const message={name,is_user:false,is_system:false,send_date:new Date().toISOString(),mes:text,extra:{silly_teyvat_combat:event,silly_teyvat_combat_scene:structuredClone(activeEnemies(ctx))}};
     if(avatar){message.original_avatar=avatar;message.force_avatar=ctx.getThumbnailUrl?.('avatar',avatar) || `/characters/${encodeURIComponent(avatar)}`;}else message.extra.type='narrator';
     ctx.chat.push(message);const id=ctx.chat.length-1;
     ctx.addOneMessage?.(message);
     if(avatar&&ctx.eventTypes?.MESSAGE_RECEIVED)await ctx.eventSource?.emit?.(ctx.eventTypes.MESSAGE_RECEIVED,id,'normal');
-    if(avatar&&ctx.eventTypes?.CHARACTER_MESSAGE_RENDERED)await ctx.eventSource?.emit?.(ctx.eventTypes.CHARACTER_MESSAGE_RENDERED,id,'normal');
-    await ctx.saveChat?.();return message;
+    if(isCurrent()&&avatar&&ctx.eventTypes?.CHARACTER_MESSAGE_RENDERED)await ctx.eventSource?.emit?.(ctx.eventTypes.CHARACTER_MESSAGE_RENDERED,id,'normal');
+    if(isCurrent())await ctx.saveChat?.();return message;
 }
 export function createCombatAdapter({loadScript=()=>import('/script.js')}={}){
     return {append:appendCombatMessage,defeat:async ctx=>resolveDefeat(ctx),
         // A party member beaten in a duel who is not revived leaves the group and is untied from this place in this chat.
-        async removeAlly(ctx,avatar){
+        async removeAlly(ctx,avatar,isCurrent=()=>true){
             const group=activeGroup(ctx);if(!group?.members?.includes(avatar))return false;
             const state=locationCastState(ctx);
             state.placements ??= {};state.placements[avatar]='';
             state.core=(state.core || group.members.filter(a=>!state.managed?.includes(a))).filter(a=>a!==avatar);
             state.managed=(state.managed || []).filter(a=>a!==avatar);
             saveTravel(ctx);
-            return Boolean(await createLocationCastAdapter(()=>ctx,{loadScript}).apply(ctx,{members:group.members.filter(a=>a!==avatar)},()=>true));
+            return Boolean(await createLocationCastAdapter(()=>ctx,{loadScript}).apply(ctx,{members:group.members.filter(a=>a!==avatar)},isCurrent));
         },async finishSend(ctx,event,isCurrent){
         const fallen=event.defeatedAvatars || (event.defeated?[event.avatar]:[]);
         if(!fallen.length||!isCurrent())return;
@@ -68,7 +68,7 @@ export function createCombatAdapter({loadScript=()=>import('/script.js')}={}){
         const result=event.damage?renderPrompt(ctx,'reaction_hurt',{subject:event.duel?card.name:'This enemy',damage:event.damage,hp:event.hpAfter,max_hp:event.maxHp,its:event.duel?'their':'its'}):renderPrompt(ctx,'reaction_unhurt',{attackers:event.duel?'The attacks':'The party\'s attacks',target:event.duel?card.name:'it'});
         const text=String(await ctx.generateQuietPrompt({quietPrompt:renderPrompt(ctx,'reaction',{character:card.name,result}),quietToLoud:true,forceChId:ctx.characters.indexOf(card),responseLength:300,removeReasoning:true}) || '').trim();
         if(!isCurrent())return false;if(!text)throw new Error('Combat result saved, but no enemy reaction was returned. You can keep talking or attack again.');
-        await appendCombatMessage(getContext(),{name:card.name,avatar:card.avatar,text,event:{id:event.id,kind:'reaction'}});return true;
+        await appendCombatMessage(getContext(),{name:card.name,avatar:card.avatar,text,event:{id:event.id,kind:'reaction'}},isCurrent);return true;
     }};
 }
 // Round summaries stay in the chat for the model but are never shown as dialogue, so a fight that
@@ -176,7 +176,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         const group=activeGroup(ctx);if(!duel&&group?.disabled_members?.includes(avatar))return;
         const identity=combatIdentity(ctx),token=++revision,visitKey=enemy.key,id=attackId || newLocalId(duel?'duel':'attack');fight.send('BEGIN');paintControls();onChange();
         const stillThere=ctx=>duel?duel.every(a=>duelCandidates(ctx).includes(a)):activeEnemies(ctx).some(e=>e.key===visitKey&&e.avatar===avatar);
-        const valid=()=>current(identity,token)&&stillThere(getContext());
+        const active=()=>current(identity,token),valid=()=>active()&&stillThere(getContext());
         try{
             const snapshot=battleSnapshot(ctx,{portrait:fullPortrait,duel,includeEnemies:Boolean(duel&&playingEnemy(ctx)&&duel.some(a=>!isEnemy(ctx,a)))});
             if(enemyFirst)snapshot.enemyFirst=true;
@@ -204,14 +204,17 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             const result=await battle.run(snapshot,{...options,player,roll,onReroll,enemyFirst,strikeBack:prefs(ctx).enemyStrikeBack!==false});
             if(!result||!valid()){battle.cancel?.();return;}
             const used=result.played.filter(id=>ITEMS[id]);
-            const enemies=snapshot.units.filter(u=>u.side==='enemy'&&u.hp>0);
-            const fallen=result.state.units.filter(u=>u.side==='enemy'&&u.hp<=0);
-            const visitStore=duel?null:combatState(ctx).visits[visitKey],pool=locationCardPool(ctx,visitStore?.locationId);
             // Playing an enemy card, the characters you beat drop cards the way enemies do for a party.
-            const asEnemy=duel&&Boolean(linkedCard(ctx))&&isEnemy(ctx,linkedCard(ctx));
-            const duelDrops=asEnemy?snapshot.units.filter(u=>u.side==='enemy'):snapshot.units.filter(u=>u.side==='enemy'&&npcKit(u.card));
-            const loot=duel?(result.victory?rollLoot(duelDrops,{pool:locationCardPool(ctx,ctx.chatMetadata?.silly_teyvat_world?.location?.id),size:duelDrops.length}):[]):result.victory?rollLoot([...enemies,...unpaidEnemies(visitStore)],{pool,size:Object.keys(visitStore?.enemies || {}).length}):rollBossLoot(enemies.filter(u=>fallen.some(f=>f.id===u.id)),{pool});
-            const saved=commitRound(getContext(),snapshot,result,id,{items:used,loot});if(!saved){battle.cancel?.();return;}
+            const asEnemy=playingEnemy(ctx);
+            const eligible=snapshot.units.filter(u=>u.side==='enemy'&&u.hp>0&&(!u.duel||asEnemy||npcKit(u.card)));
+            const fallen=eligible.filter(u=>result.state.units.some(after=>after.id===u.id&&after.hp<=0));
+            const visits=combatState(ctx).visits,visitStore=visits[snapshot.visit];
+            const pool=locationCardPool(ctx,visitStore?.locationId ?? ctx.chatMetadata?.silly_teyvat_world?.location?.id);
+            const spoils=[...unpaidEnemies(visitStore),...snapshot.duelSpoils];
+            const size=Math.max(fallen.length+spoils.length,Object.keys(visitStore?.enemies || {}).length);
+            const loot=result.victory?rollLoot([...fallen,...spoils],{pool,size}):result.fled?[]:rollBossLoot(fallen,{pool});
+            const saved=commitRound(getContext(),snapshot,result,id,{items:used,loot,duelDrops:fallen.filter(u=>u.duel)});if(!saved){battle.cancel?.();return;}
+            if(duel&&!result.victory&&!result.fled&&!result.wiped)lastFoes=lastFoes.filter(foe=>!saved.defeated.includes(foe));
             if(duel&&(result.victory||result.fled||result.wiped))endDuelMusic(true);
             // A searched card in the loot is found: its Quest markers go, and the search ends with the last one.
             const quest=completeCardSearch(getContext(),loot);
@@ -219,21 +222,28 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             const gone=[...saved.defeated,...saved.fled];
             const event={...saved,avatar,key:visitKey,damage:before.hp-target.hp,hpBefore:before.hp,hpAfter:target.hp,maxHp:before.maxHp,defeated:target.hp<=0,fled:saved.fled,defeatedAvatars:gone};
             for(const u of result.state.units.filter(u=>u.side==='enemy'))hits.set(u.id,result.timeline.filter(e=>e.type==='hit'&&e.target===u.id).map(e=>({face:e.element,damage:e.amount+e.shieldHit})));
-            await adapter.append(getContext(),{text:roundNarration(snapshot,result),event:{...event,kind:'round'}});syncCombatPrompt(getContext(),enabled);
+            await adapter.append(ctx,{text:roundNarration(snapshot,result),event:{...event,kind:'round'}},active);
+            if(!active())return event;
+            syncCombatPrompt(ctx,enabled);
             for(const fallen of saved.defeated.filter(a=>!snapshot.units.find(u=>u.id===a)?.duel)){
-                const unit=snapshot.units.find(u=>u.id===fallen),info=activeEnemiesAll(getContext(),fallen) || {};
-                const death=String(info.deathMessage || '{name} falls still. The threat has passed.').replaceAll('{name}',unit?.name || 'Enemy');
-                await adapter.append(getContext(),{text:death,event:{id,kind:'death',avatar:fallen}});
+                const unit=snapshot.units.find(u=>u.id===fallen),info=visits[unit?.visit]?.enemies?.[fallen];
+                const death=String(info?.deathMessage || '{name} falls still. The threat has passed.').replaceAll('{name}',unit?.name || 'Enemy');
+                await adapter.append(ctx,{text:death,event:{id,kind:'death',avatar:fallen}},active);
+                if(!active())return event;
             }
             onChange();
             await battle.result(snapshot,result,{loot});
+            if(!active())return event;
             if(quest.found.length){const text=foundMessage(quest);announce(text);globalThis.toastr?.success?.(text,'Adventurers\' Guild');onChange({cardSearch:quest});}
             // The battle screen has closed: wounded enemies flinch on the stage, fallen ones leave it.
             for(const u of result.state.units.filter(u=>u.side==='enemy'&&u.hp>0&&!gone.includes(u.id)))if(hits.get(u.id)?.some(h=>h.damage>0))onChange(u.duel?{hurt:u.id}:{hit:u.id});
             // Party members on the stage: a shake for anyone who ended the round hurt, a glow for anyone healed.
             for(const u of result.state.units.filter(u=>u.side==='party')){const was=snapshot.units.find(x=>x.id===u.id);if(!was)continue;if(u.hp<was.hp)onChange({hurt:u.id});else if(u.hp>was.hp)onChange({healed:u.id});}
             for(const fallen of saved.defeated){
-                if(snapshot.units.find(u=>u.id===fallen)?.duel){if(current(identity,token))await settleAlly(snapshot,fallen,id);}
+                if(snapshot.units.find(u=>u.id===fallen)?.duel){
+                    await settleAlly(ctx,snapshot,fallen,id,active);
+                    if(!active())return event;
+                }
                 else{announce(`${snapshot.units.find(u=>u.id===fallen)?.name || 'Enemy'} defeated.`);onChange({defeated:fallen,slain:true});}
             }
             for(const left of saved.fled)onChange({defeated:left});
@@ -242,13 +252,11 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
                 announce(`${before.name}: ${target.hp} HP.`);onChange();
                 if(react&&!result.wiped)await adapter.react(getContext,event,()=>current(identity,token)&&stillThere(getContext()));
             }
-            if(current(identity,token)&&(result.wiped||userDefeated(getContext())))await defeat(identity,token);
+            if(active()&&result.wiped)await defeat(ctx,active);
             return event;
         }catch(error){battle.cancel?.();if(current(identity,token)){announce(error.message);globalThis.toastr?.error?.(error.message,'Silly Teyvat');console.warn('[Silly Teyvat] Combat',error);}}
         finally{fight.send(fight.context.forced?'END_FORCED':'END');paintControls();onChange({roundSettled:true});}
     }
-    // Saved encounter record for an enemy, including one that has just been defeated.
-    const activeEnemiesAll=(ctx,avatar)=>Object.values(ctx.chatMetadata?.silly_teyvat_combat?.visits || {}).map(v=>v.enemies?.[avatar]).find(Boolean);
     // Battle cards are larger than SillyTavern's thumbnails, so they use the full portrait.
     const fullPortrait=(ctx,avatar)=>{const url=portrait(ctx,avatar),m=/\/thumbnail\?type=(avatar|persona)&file=([^&]+)/.exec(url);return m?(m[1]==='avatar'?`/characters/${m[2]}`:`/User%20Avatars/${m[2]}`):url;};
     // The circular icon the Sprite wardrobe shows for a character, for every round cutout.
@@ -268,23 +276,23 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         return foes;
     }
     // A party member you beat: revive them with a Teyvat Fried Egg if you have one and want to, otherwise they leave.
-    async function settleAlly(snapshot,fallen,id){
-        const ctx=getContext(),name=snapshot.units.find(u=>u.id===fallen)?.name || 'Your friend',user=ctx.name1 || 'You',bag=partyBag(ctx);
-        if(defeatGuildStaff(ctx,fallen)){
-            await adapter.removeAlly?.(ctx,fallen);
-            await adapter.append(getContext(),{text:`${user} defeated ${name}. The receptionist falls silent behind the counter.`,event:{id,kind:'ally',avatar:fallen,revived:false}});
-            saveTravel(ctx);syncCombatPrompt(getContext(),enabled);onChange({defeated:fallen,removed:[fallen]});return;
-        }
-        if(playingEnemy(ctx)&&!isEnemy(ctx,fallen)){
-            await adapter.removeAlly?.(ctx,fallen);
-            await adapter.append(getContext(),{text:`${user} defeated ${name}.`,event:{id,kind:'death',avatar:fallen}});
-            saveTravel(ctx);syncCombatPrompt(getContext(),enabled);onChange({defeated:fallen,removed:[fallen],slain:true});return;
+    async function settleAlly(ctx,snapshot,fallen,id,isCurrent){
+        const name=snapshot.units.find(u=>u.id===fallen)?.name || 'Your friend',user=ctx.name1 || 'You',bag=partyBag(ctx);
+        const guildStaff=defeatGuildStaff(ctx,fallen),slain=!guildStaff&&playingEnemy(ctx)&&!isEnemy(ctx,fallen);
+        if(guildStaff||slain){
+            await adapter.removeAlly?.(ctx,fallen,isCurrent);
+            if(!isCurrent())return;
+            const text=`${user} defeated ${name}.${guildStaff?' The receptionist falls silent behind the counter.':''}`;
+            const event=slain?{id,kind:'death',avatar:fallen}:{id,kind:'ally',avatar:fallen,revived:false};
+            await adapter.append(ctx,{text,event},isCurrent);
+            if(!isCurrent())return;
+            saveTravel(ctx);syncCombatPrompt(ctx,enabled);onChange({defeated:fallen,removed:[fallen],...(slain?{slain:true}:{})});return;
         }
         const [itemId,item]=Object.entries(ITEMS).find(([key,value])=>value.target==='downed'&&bag[key]>0) || [];
         let revive=false;
         if(item){
             const answer=await ask({title:`${name} is down`,buttons:[{label:`Use ${item.name}`,value:'revive',primary:true},{label:`Let ${name} go`,value:'leave'}]});
-            if(disposed)return;
+            if(!isCurrent())return;
             revive=answer?.value==='revive';
         }
         let text;
@@ -294,12 +302,13 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             text=`${user} defeated ${name} in the duel, then used ${item.name} to bring ${name} back on their feet. ${name} is still with the party.`;
             announce(`${name} was revived.`);
         }else{
-            const gone=await adapter.removeAlly?.(ctx,fallen);
+            const gone=await adapter.removeAlly?.(ctx,fallen,isCurrent);
+            if(!isCurrent())return;
             text=gone?`${user} defeated ${name} in the duel and ${name} left the party. They no longer belong to this place in this story.`:`${user} defeated ${name} in the duel. ${name} is down and cannot go on until healed.`;
             announce(gone?`${name} left the party.`:`${name} is down.`);
         }
-        await adapter.append(getContext(),{text,event:{id,kind:'ally',avatar:fallen,revived:revive}});
-        syncCombatPrompt(getContext(),enabled);onChange(revive?{healed:fallen}:{defeated:fallen,removed:[fallen]});
+        await adapter.append(ctx,{text,event:{id,kind:'ally',avatar:fallen,revived:revive}},isCurrent);
+        if(isCurrent()){syncCombatPrompt(ctx,enabled);onChange(revive?{healed:fallen}:{defeated:fallen,removed:[fallen]});}
     }
     // Any AI participant can write the trigger: after the reply is read, its side strikes first.
     const hashOf=text=>{let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return (h>>>0).toString(36);};
@@ -313,31 +322,29 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         return message.extra?.silly_teyvat_forced?.key===key?null:{message,card,key};
     }
     async function forceStart({message,card,key}){
+        const ctx=getContext(),identity=combatIdentity(ctx);
         fight.context.forced=true;fight.send('FORCE');
         const record={key,avatar:card.avatar,status:'rolling'};message.extra ??= {};message.extra.silly_teyvat_forced=record;
         try{
             announce(`${card.name} attacks first.`);
-            const ctx=getContext(),hostiles=hostileCharacters(ctx);
+            const hostiles=hostileCharacters(ctx);
             // The marker is authoritative even when a normally friendly card attacks.
             const foes=hostiles.includes(card.avatar)?hostiles:eligibleEnemies(ctx).some(e=>e.avatar===card.avatar)?null:[card.avatar];
-            duelMusic=true;
+            if(foes)duelMusic=true;
             const event=await attack(card.avatar,{enemyFirst:true,attackId:newLocalId('forced'),duel:foes});
             record.status=event?'resolved':'cancelled';
-        }finally{fight.context.forced=false;fight.send('DONE');}
-        await getContext().saveChat?.();
+        }finally{fight.context.forced=false;fight.send('DONE');onChange();}
+        if(combatIdentity(getContext())===identity&&getContext().chat.includes(message))await ctx.saveChat?.();
     }
-    async function defeat(identity,token){
-        if(!current(identity,token))return;
-        const ctx=getContext(),result=await adapter.defeat?.(ctx);
-        if(!result)return;
-        await adapter.append(getContext(),{text:defeatNarration(result,result.name),event:{id:newLocalId('defeat'),kind:'defeat',guild:result.guild.id}});
-        syncCombatPrompt(getContext(),enabled);announce(`${result.name} was carried to ${result.guild.label} and healed.`);onChange({defeated:USER_KEY,moved:true});
+    async function defeat(ctx,isCurrent){
+        const result=await adapter.defeat?.(ctx);
+        if(!result||!isCurrent())return;
+        await adapter.append(ctx,{text:defeatNarration(result,result.name),event:{id:newLocalId('defeat'),kind:'defeat',guild:result.guild.id}},isCurrent);
+        if(isCurrent()){syncCombatPrompt(ctx,enabled);announce(`${result.name} was carried to ${result.guild.label} and healed.`);onChange({defeated:USER_KEY,moved:true});}
     }
     return {
         get busy(){return busy();},get engaged(){return engaged();},attack,
         get armed(){return armed;},setArmed,
-        // Kept as an empty compatibility surface. Attacks are never reply choices.
-        actions(){return [];},
         cancelPending(){revision++;dice.cancel?.();battle.cancel?.();if(settle)closeAsk(null);},
         async onUserMessage(id){
             const ctx=getContext(),index=Number.isInteger(Number(id))?Number(id):ctx.chat.length-1,message=ctx.chat[index];
@@ -374,8 +381,9 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         },
         sync({on,id,generating=false,show=true,idle=true}={}){
             burstVoice.sync({enabled:on});
+            const hadCombat=enabled;
             const ctx=getContext(),nextKey=combatIdentity(ctx);if(nextKey!==key){revision++;dice.cancel?.();battle.cancel?.();if(settle&&key)closeAsk(null);key=nextKey;paint='';armed=false;target='';visit='';duelMusic=false;calmedFor='';}if(enabled&&!on){revision++;dice.cancel?.();battle.cancel?.();armed=false;}enabled=Boolean(on);writing=generating;lastId=id;lastView={show,idle};
-            syncCombatPrompt(ctx,enabled);
+            if(hadCombat||enabled)syncCombatPrompt(ctx,enabled);
             const here=sceneKey(ctx);if(sceneFor!==here){sceneFor=here;if(!busy())duelMusic=false;calmedFor='';}
             const disabled=activeGroup(ctx)?.disabled_members || [];
             const currentEnemies=enabled?activeEnemies(ctx).filter(e=>!disabled.includes(e.avatar)):[],message=ctx.chat?.[id];

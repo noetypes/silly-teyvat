@@ -8,7 +8,7 @@
 //
 // Prints, per encounter kind: win rate, rounds to win (median and 90th percentile), party health lost and
 // how often a character falls. The targets this build is tuned to are in COMBAT.md (Balance notes).
-import {startRound,enemyTurn,endPhase,finishRound,bestAction,autoAction,takeAction,switchTo,preparedDue,usePrepared,chooseCard,rollFuel,rerollFuel,encounterHp,drawCards,HAND_START,resonanceOf,planIntent,applyInfusion} from '../extension/genshin-dialogue-ui/battle-engine.js';
+import {startRound,enemyTurn,endPhase,finishRound,bestAction,autoAction,takeAction,switchTo,preparedDue,usePrepared,chooseCard,rollFuel,rerollFuel,encounterHp,drawCards,HAND_START,resonanceOf,planIntent} from '../extension/genshin-dialogue-ui/battle-engine.js';
 import {defaultKit,defaultKitHp} from '../extension/genshin-dialogue-ui/combat-kits.js';
 import {CARD_DEFS,STARTER_BAG} from '../extension/genshin-dialogue-ui/battle-items.js';
 import {isTcgBoss} from '../extension/genshin-dialogue-ui/boss-kits.js';

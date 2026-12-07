@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {battleSnapshot,commitRound,partyBag} from '../../extension/genshin-dialogue-ui/battle-state.js';
+import {battleSnapshot,commitRound,partyBag,unpaidEnemies} from '../../extension/genshin-dialogue-ui/battle-state.js';
 import {startRound,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,flee} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 import {combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
@@ -11,6 +11,7 @@ player.element='Anemo';
 const generated='shadowhunt-shell',regular=['starsigns','sweet-madame','toss-up'];
 const options={dice:[{face:'Hydro'}],hand:[generated],deck:regular,items:CARD_DEFS,random:()=>0,strikeBack:false};
 const round=startRound(before,options);
+assert.equal(round.strikeBack,undefined,'startRound does not keep unused strikeBack state on the round');
 assert.ok(tuneDie(round,0,0).ok);
 assert.ok(declareEnd(round).ok);
 if(round.phase==='action')enemyTurn(round);
@@ -48,4 +49,73 @@ assert.equal(rematch.units.find(unit=>unit.id===USER_KEY).shield,0);
 // A victory or escape committed by an older version may already be stored on disk.
 combatState(ctx).battles[next.key]={round:1,units:{[USER_KEY]:{energy:2,shield:3}},summons:[{name:'Oz'}],supports:[]};
 assert.deepEqual(snapshot().summons,[],'a legacy completed duel is cleared before a rematch');
+const groupCtx={...ctx,characterId:undefined,groupId:'journey',chatMetadata:{},
+    characters:[{name:'Klee',avatar:'Klee.png'},{name:'Nahida',avatar:'Nahida.png'}],
+    groups:[{id:'journey',members:['Klee.png','Nahida.png']}]};
+const duel=battleSnapshot(groupCtx,{duel:['Klee.png','Nahida.png']});
+const board=structuredClone(duel),klee=board.units.find(unit=>unit.id==='Klee.png'),nahida=board.units.find(unit=>unit.id==='Nahida.png');
+const priorStatus=[{stat:'frozen',rounds:1}],priorAura={element:'Hydro',elements:['Hydro']},priorIntent={move:0,target:USER_KEY};
+Object.assign(klee,{shield:8,aura:priorAura,statuses:priorStatus,cooldowns:{2:0},enraged:true,usedRage:true,intent:priorIntent});
+nahida.hp=0;
+board.round=2;
+board.active={party:USER_KEY,enemy:klee.id};
+const spent='starsigns';
+commitRound(groupCtx,duel,{state:board,first:'enemy',hand:['sweet-madame']},'multi-duel',{items:[spent]});
+const resumed=battleSnapshot(groupCtx,{duel:['Klee.png']});
+const opponent=resumed.units.find(unit=>unit.id===klee.id);
+assert.equal(resumed.round,2);
+assert.equal(resumed.fresh,false);
+assert.equal(resumed.first,'enemy');
+assert.deepEqual(resumed.hand,['sweet-madame']);
+assert.equal(resumed.bag[spent],undefined,'a played card remains spent when the duel roster shrinks');
+assert.equal(combatState(groupCtx).battles[duel.key],undefined,'the previous roster does not retain an independent copy');
+assert.deepEqual([opponent.shield,opponent.aura,opponent.statuses,opponent.cooldowns,opponent.enraged,opponent.usedRage,opponent.intent],
+    [8,priorAura,priorStatus,{2:0},true,true,priorIntent]);
+const mage={name:'Pyro Abyss Mage',avatar:'Pyro Abyss Mage.png',data:{extensions:{silly_teyvat:{role:'enemy'}}}};
+const mageCtx={...ctx,characters:[mage],chatMetadata:{}};
+const mageUnit=state=>state.units.find(unit=>unit.id===mage.avatar);
+assert.equal(mageUnit(battleSnapshot(mageCtx)).shield,14);
+const retried=battleSnapshot(mageCtx);
+assert.equal(mageUnit(retried).shield,14,'saving intent alone does not consume a starting shield');
+const resolved=structuredClone(retried);
+mageUnit(resolved).shield=0;
+commitRound(mageCtx,retried,{state:resolved},'shield-broken');
+assert.equal(mageUnit(battleSnapshot(mageCtx)).shield,0,'a broken shield stays broken in the next round');
+
+// Mixed enemy-persona multi-round fight: spoils survive roster shrinkage and clean up on victory/flee.
+{
+    const hili={name:'Hilichurl Fighter',avatar:'Hilichurl Fighter.png',data:{extensions:{silly_teyvat:{role:'enemy'}}}};
+    const boss={name:'Azhdaha',avatar:'Azhdaha.png',data:{extensions:{silly_teyvat:{role:'enemy'}}}};
+    const klee={name:'Klee',avatar:'Klee.png',data:{extensions:{silly_teyvat:{role:'character'}}}};
+    const mixedCtx={userAvatar:'me.png',name1:'Grunt',characterId:undefined,groupId:'mix',
+        characters:[hili,boss,klee],groups:[{id:'mix',members:[boss.avatar,klee.avatar],disabled_members:[]}],
+        chat:[],chatMetadata:{silly_teyvat_world:{location:{id:'arena'}},silly_teyvat_cast:{encounter:{key:'mix-visit',locationId:'arena',enemies:[boss.avatar],present:[klee.avatar],travellers:[]}}},
+        extensionSettings:{genshin_dialogue_ui:{personaCharacters:{'me.png':hili.avatar}}},saveMetadataDebounced(){}};
+    const r1=battleSnapshot(mixedCtx,{duel:[klee.avatar],includeEnemies:true});
+    const after1=structuredClone(r1);
+    after1.units.find(u=>u.id===boss.avatar).hp=0;
+    commitRound(mixedCtx,r1,{state:after1,victory:false,fled:false,wiped:false},'mix-r1');
+    const r2=battleSnapshot(mixedCtx,{duel:[klee.avatar],includeEnemies:true});
+    assert.equal(r2.visit,'mix-visit','surviving duel round remembers the mixed fight visit');
+    assert.equal(unpaidEnemies(combatState(mixedCtx).visits['mix-visit']).length,1,'defeated boss spoils wait for victory');
+    const after2=structuredClone(r2);
+    after2.units.find(u=>u.id===klee.avatar).hp=0;
+    commitRound(mixedCtx,r2,{state:after2,victory:true,fled:false,wiped:false},'mix-r2');
+    assert.deepEqual(unpaidEnemies(combatState(mixedCtx).visits['mix-visit']),[],'mixed victory clears visit spoils');
+
+    // Reversed order: hostile character falls in Round 1, lone boss falls in Round 2.
+    mixedCtx.chatMetadata.silly_teyvat_combat=undefined;
+    const rev1=battleSnapshot(mixedCtx,{duel:[klee.avatar],includeEnemies:true});
+    const revAfter1=structuredClone(rev1);
+    const fallenKlee=revAfter1.units.find(u=>u.id===klee.avatar);
+    fallenKlee.hp=0;
+    commitRound(mixedCtx,rev1,{state:revAfter1,victory:false,fled:false,wiped:false},'rev-r1',{duelDrops:[fallenKlee]});
+    const rev2=battleSnapshot(mixedCtx);
+    assert.equal(rev2.duelSpoils.length,1,'earlier defeated duel character carries spoils into the lone boss round');
+    assert.equal(rev2.duelSpoils[0].name,'Klee');
+    const revAfter2=structuredClone(rev2);
+    revAfter2.units.find(u=>u.id===boss.avatar).hp=0;
+    commitRound(mixedCtx,rev2,{state:revAfter2,victory:true,fled:false,wiped:false},'rev-r2');
+    assert.equal(combatState(mixedCtx).battles[rev2.key],undefined,'victory clears carried duel spoils');
+}
 console.log('Duel rematches and generated-card persistence: all checks passed.');

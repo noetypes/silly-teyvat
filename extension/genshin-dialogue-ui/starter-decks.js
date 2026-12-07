@@ -9,7 +9,7 @@ import {mediaSettings} from './media-store.js';
 import {activeGroup} from './party.js';
 import {escapeHtml,defaultKit,kitOverrides} from './combat-kits.js';
 import {characterProperties,isEnemy} from './character-properties.js';
-import {baseName} from './card-name.js';
+import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar,hasCard} from './card-index.js';
 
 export const STARTER_SIZE=20;
@@ -59,12 +59,12 @@ const swap=(deck,from,to)=>{if(!to||!ITEMS[to]||!deck[from]||to===from)return;de
 export function characterDeck(ctx,avatar){
     const deck={...STARTER_BAG},card=avatar?cardByAvatar(ctx,avatar):null;
     if(!card)return deck;
-    const props=characterProperties(ctx,card),element=props.element;
-    let weapon='';try{weapon=kitOverrides(ctx)[avatar]?.weapon || defaultKit(baseName(card),{element}).weapon || '';}catch{weapon='';}
+    const props=characterProperties(ctx,card),element=props.element,known=bundledCharacterName(ctx,card);
+    let weapon='';try{weapon=kitOverrides(ctx)[avatar]?.weapon || defaultKit(known,{element}).weapon || '';}catch{weapon='';}
     const [woven,artifact,resonance]=ELEMENT_CARDS[element] || [];
     swap(deck,'treasure-seelie',woven);swap(deck,'capricious-visage',artifact);swap(deck,'heavy-strike',resonance);
     swap(deck,'thundering-poise',WEAPON_CARD[weapon]);
-    const summon=OWN_SUMMON[baseName(card)] || Object.entries(ITEMS).find(([,item])=>item.kind==='summon'&&item.rarity<=2&&item.effects?.some(e=>e.element===element))?.[0];
+    const summon=OWN_SUMMON[known] || Object.entries(ITEMS).find(([,item])=>item.kind==='summon'&&item.rarity<=2&&item.effects?.some(e=>e.element===element))?.[0];
     swap(deck,'toy-guard',summon);
     return deck;
 }

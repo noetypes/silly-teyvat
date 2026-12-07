@@ -83,7 +83,7 @@ export function castMembership(ctx){
     const original=(group?group.members:[ctx.characters?.[ctx.characterId]?.avatar]).filter(a=>a&&a!==NARRATOR_AVATAR),played=playedAvatars(ctx);
     const members=original.filter(a=>!played.has(a)),taken=original.filter(a=>played.has(a));
     const opening=openingCharacter(ctx);
-    if(opening){const next=members.includes(opening)?[opening]:hasCard(ctx,opening)?[opening]:members.slice(0,1);const removed=original.filter(a=>!next.includes(a)),added=next.filter(a=>!members.includes(a));return {core:[...next],members:next,managed:[],added,removed,changed:added.length>0||removed.length>0,forced:null};}
+    if(opening){const next=members.includes(opening)?[opening]:hasCard(ctx,opening)?[opening]:members.slice(0,1);const removed=original.filter(a=>!next.includes(a)),added=next.filter(a=>!members.includes(a));return {core:[...next],members:next,managed:[],added,removed,changed:added.length>0||removed.length>0};}
     let core=[...(state.core || members.filter(a=>!state.managed.includes(a)))].filter(a=>companionSide(ctx,a)&&!played.has(a));
     const wanted=[...(mediaSettings(ctx).locationEncounters===false?members.filter(a=>companionSide(ctx,a)):residentsAt(ctx,travelState(ctx).location?.id).map(c=>c.avatar)),...activeEnemies(ctx).map(e=>e.avatar),...friendlyEnemies(ctx)].filter(a=>!played.has(a));
     // Katheryne is part of the scene only at a Guild branch, even when a chat began with her.
@@ -91,12 +91,11 @@ export function castMembership(ctx){
     let removed=[...taken,...members.filter(a=>(state.managed.includes(a)||!companionSide(ctx,a)||isEnemy(ctx,a)||isGuildStaff(ctx,a))&&!wanted.includes(a)&&!core.includes(a))];
     const added=wanted.filter(a=>!members.includes(a));
     let next=[...new Set([...members.filter(a=>!removed.includes(a)),...added])];
-    const forced=null; // The player is a complete party even with no NPC members.
     const managed=[...new Set([...state.managed.filter(a=>wanted.includes(a)&&!core.includes(a)),...added.filter(a=>!core.includes(a))])];
     // The Narrator is the party only while no other card is in it, and is never one of its members in any other sense.
     const narrator=narratorAvatar(ctx),alone=Boolean(narrator&&!next.length&&(group||state.guildStaffDefeatedAt)),had=Boolean(group?.members?.includes(NARRATOR_AVATAR));
     if(alone){next=[narrator];if(!had)added.push(narrator);}else if(had)removed=[...removed,NARRATOR_AVATAR];
-    return {core:[...core],members:next,managed,added,removed,changed:added.length>0||removed.length>0,forced};
+    return {core:[...core],members:next,managed,added,removed,changed:added.length>0||removed.length>0};
 }
 // Non-core companions are asked first. Every companion may stay behind; an
 // empty NPC roster is a valid player-only journey.
@@ -115,11 +114,10 @@ export async function planTeleportParty(ctx,destination,ask,isCurrent=()=>true){
     const main=[ctx.characters?.[ctx.characterId]?.avatar,state.source?.avatar,...(state.core || []),members[0]].find(a=>members.includes(a));
     const guestAvatars=residentsAt(ctx,from).filter(c=>state.managed.includes(c.avatar)&&!state.core?.includes(c.avatar)).map(c=>c.avatar);
     const candidates=(ctx.characters || []).filter(c=>members.includes(c.avatar)&&goes(c.avatar)&&(playingEnemy(ctx)||flexible||guestAvatars.includes(c.avatar))).sort((a,b)=>Number(a.avatar===main)-Number(b.avatar===main));
-    for(let index=0;index<candidates.length;index++){
-        const character=candidates[index],forced=false;
+    for(const character of candidates){
         const answer=await ask(character,destination);
         if(answer==null||!isCurrent())return null;
-        base.decisions.push({avatar:character.avatar,from,to:destination.id,take:answer,forced});
+        base.decisions.push({avatar:character.avatar,from,to:destination.id,take:answer});
     }
     base.travellers=members.filter(a=>goes(a)&&!base.decisions.some(d=>d.avatar===a&&!d.take));
     base.flexible=flexible;return base;
@@ -230,9 +228,9 @@ export function mountLocationCast({host,getContext,adapter=createLocationCastAda
             enabled=nextEnabled;generating=writing;
             if(generating)finishAnswer(null);
             const ctx=getContext(),key=castIdentity(ctx);
-            const state=locationCastState(ctx),avatar=ctx.characters?.[ctx.characterId]?.avatar;if(!inPartyChat(ctx)&&avatar&&!state.opening&&!state.encounter&&!state.arrival)beginOpeningScene(ctx,avatar,travelState(ctx).location?.id);
             if(api.chatKey&&key!==api.chatKey){revision++;finishAnswer(null);failed='';signature='';}api.chatKey=key;
             if(!enabled){finishAnswer(null);return;}
+            const state=locationCastState(ctx),avatar=ctx.characters?.[ctx.characterId]?.avatar;if(!inPartyChat(ctx)&&avatar&&!state.opening&&!state.encounter&&!state.arrival)beginOpeningScene(ctx,avatar,travelState(ctx).location?.id);
             // Nothing is reconciled while a reply is written or a change is under way, so the roster (every
             // waypoint and card) is not read on each streamed frame.
             if(busy||generating)return;
@@ -258,7 +256,7 @@ export function mountLocationCast({host,getContext,adapter=createLocationCastAda
                     if(!applied)return;
                     if(applied.converted){signature='';onChange({converted:true});return;}
                     if(!current(key,token))return;
-                    state.core=plan.core;state.managed=plan.managed;if(plan.forced)state.placements[plan.forced]=travelState(ctx).location.id;
+                    state.core=plan.core;state.managed=plan.managed;
                     const names=list=>list.filter(a=>a!==NARRATOR_AVATAR).map(a=>cardByAvatar(ctx,a)?.name || a).join(', ');
                     announce([names(plan.added)?`${names(plan.added)} joined the party.`:'',names(plan.removed)?`${names(plan.removed)} left the scene.`:''].filter(Boolean).join(' '));
                     onChange({added:plan.added,removed:plan.removed});

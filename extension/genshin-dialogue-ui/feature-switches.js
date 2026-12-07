@@ -33,7 +33,7 @@ export const anyFeatureOn=prefs=>FEATURE_KEYS.some(key=>prefs[key]===true);
 export function featureState(prefs,inChat=true){
     const on=key=>inChat&&prefs[key]===true;
     const world=on('worldEnabled'),stage=on('nativeStaging')||on('pageExpressions'),story=on('enabled'),battles=on('battles'),cgs=on('cgEnabled'),choices=on('choices');
-    return {world,stage,story,battles,cgs,choices,scene:world||stage||story||battles||cgs||choices,replies:prefs.groupReplies===true,any:anyFeatureOn(prefs)};
+    return {world,stage,story,battles,cgs,choices,scene:world||stage||story||battles||cgs||choices,any:anyFeatureOn(prefs)};
 }
 export function paimonGroups(prefs){
     const links=Array.isArray(prefs.paimonLinks)?prefs.paimonLinks:PAIMON_LINKS;
@@ -90,17 +90,20 @@ export function paintFeatureSwitches(root,prefs){
 }
 // Each setting goes through the panel's own change handling, so a set does exactly what flipping its
 // switches one by one would.
-export function setGroup(root,id,value){
+export function setGroup(root,id,value,current){
     const group=FEATURE_GROUPS.find(g=>g.id===id);if(!group)return;
-    setSettings(root,Object.fromEntries(group.keys.map(key=>[key,value])));
+    setSettings(root,Object.fromEntries(group.keys.map(key=>[key,value])),current);
 }
 // Returns the settings that have no switch in the panel, for the caller to set itself.
-export function setSettings(root,values){
+export function setSettings(root,values,current){
     const missing={};
     for(const [key,value] of Object.entries(values)){
         const input=root?.querySelector(`[data-gi-setting="${key}"]`);
         if(!input){missing[key]=value;continue;}
-        if(input.checked!==value){input.checked=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
+        // A closed settings panel may still carry its original HTML values.
+        const previous=current?.[key] ?? input.checked;
+        input.checked=value;
+        if(previous!==value)input.dispatchEvent(new Event('change',{bubbles:true}));
     }
     return missing;
 }

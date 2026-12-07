@@ -16,6 +16,16 @@ verification and adding assets. Never commit media binaries or research caches.
 6. Commit without changing the version: describe the change in the commit message, not the README. The version in `manifest.json` moves only when pushing to GitHub, in one release commit per push that follows the `0.NNa` scheme in [AGENTS.md](../../AGENTS.md#versions-and-release-notes) (`0.50a`, `0.51a`, `0.52a`, …) and carries the release notes for everything since the last push. Update the feature overview in both `README.md` files (repository root and extension) only when a feature is added, removed or changes what players see.
 7. To release to players, run `python3 tools/build-dist.py --commit` and push the distribution repository. See [GAME-DATA.md](GAME-DATA.md#publish-the-extension).
 
+The browser fixtures live in `tools/preview/`. The development sync copies them alongside the
+extension so they still run under the same URLs. Distribution builds and Share exports omit them.
+To run the browser checks without the live SillyTavern profile, stage a fresh preview on port 8765:
+
+```sh
+preview_dir=$(mktemp -d)
+python3 tools/sync-live.py --live "$preview_dir"
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$preview_dir"
+```
+
 ## Switching Silly Teyvat off
 
 The **Silly Teyvat** switch at the top of its settings calls `dispose()` and remounts only the settings panel, so SillyTavern runs as if the extension were not installed. Anything `initialize()` adds — elements, body classes, observers, event listeners, extension prompts, prompt order — must be removed again in `dispose()`. SillyTavern still loads `style.css`, so scope every rule to a `body.gi-*` class, a `#gi-` element or one of the extension's own class prefixes, never to SillyTavern's elements alone. The feature sets below that switch are listed in `feature-switches.js`; each turns a group of existing settings on or off together. **With every set off the extension must add nothing but the Paimon menu**: no body class that restyles SillyTavern (`gi-enabled` stays, and only carries the menu's design variables), no prompt, no handler that changes a chat. Anything new belongs to a set: gate it in `refresh()` and in its event handlers by the set's setting, read through `featureState(prefs, inChat)`, and hide its Paimon menu tile while it is off. A feature drawn around the chat (background, sprites, CGs, Choices, Attack) needs the scene layout, so it must count towards `scene` there; with none of them on the chat is SillyTavern's own. Two settings that cannot work apart go in one set. The Paimon menu's Silly Teyvat switch turns off the sets linked to it, by default all of them. `node` cannot check this: after changing a set, load a real SillyTavern, switch every set off, then each on alone and each off alone, and look for console errors and anything left on screen.
@@ -90,12 +100,11 @@ A character's own image (the card PNG) is their icon: the same circular portrait
 
 ## Battle icons and native card thumbnails
 
-Run `python3 tools/build-missing-attack-icons.py` (Pillow and Node), then
-`python3 tools/build-skill-glyphs.py --missing` to complete move art. Both colored
-icons and white glyphs belong in `assets/battle/skills/` and `assets/battle/glyphs/`;
-`index.json` links move names to them. Migrate new media with `tools/game-data.py`
-before installing. `node tools/tests/test-battle-icon-coverage.mjs` checks the full
-roster, played-enemy Bursts, boss forms and every Traveler element.
+Run `python3 tools/build-missing-attack-icons.py` (Pillow and Node) to complete move art.
+Icons belong in `assets/battle/skills/`. The battle index links move names to them.
+Migrate new media with `tools/game-data.py` before installing.
+`node tools/tests/test-battle-icon-coverage.mjs` checks the full roster, played-enemy
+Bursts, boss forms and every Traveler element.
 
 Native Character List portraits come from character PNGs, independently of the
 extension's circular head icons. Replacing a card on disk does not invalidate

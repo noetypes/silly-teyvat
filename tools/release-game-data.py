@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import struct
 import zipfile
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 REPO = Path(__file__).resolve().parent.parent
 EXTENSION = REPO / 'extension/genshin-dialogue-ui'
@@ -24,6 +24,7 @@ FORMAT = 1
 SHA_DIGITS = 16
 # Only the Travelers' personas ship (extension/genshin-dialogue-ui/bundled-personas.js).
 BUNDLED_PERSONAS = {'teyvat-persona-aether.png', 'teyvat-persona-lumine.png'}
+PERSONA_MAPS = ('personaCharacters', 'personaSprites', 'personaPortraitVersions')
 
 
 DEVICE_PREFERENCES = ('masterVolume', 'locationMusicVolume', 'voiceVolume', 'cgVolume', 'effectsVolume', 'uiSoundVolume',
@@ -72,6 +73,33 @@ def named_parts(manifest):
         parts['quick-replies'] = canonical(manifest['quickReplies'])
     return {name: {'sha256': short_sha(data)} for name, data in parts.items()}
 
+def validate_personas(manifest, files):
+    settings = manifest.get('settings') or {}
+    shared = {'Aether', 'Lumine'}
+    for avatar, sprite in (settings.get('personaSprites') or {}).items():
+        if avatar in BUNDLED_PERSONAS and sprite.get('folder'):
+            shared.add(sprite['folder'])
+
+    def private_reference(value):
+        if isinstance(value, dict):
+            return any(private_reference(key) or private_reference(item) for key, item in value.items())
+        if isinstance(value, list):
+            return any(map(private_reference, value))
+        if not isinstance(value, str):
+            return False
+        if value.startswith('persona:'):
+            return value[8:] not in BUNDLED_PERSONAS
+        path = unquote(value.removeprefix('/characters/').split('?')[0].split('#')[0])
+        return path.startswith('Personas/') and not any(path == folder or path.startswith(folder + '/') for folder in shared)
+
+    if (any(set(settings.get(key) or {}) - BUNDLED_PERSONAS for key in PERSONA_MAPS)
+            or any(item.get('avatar') not in BUNDLED_PERSONAS for item in manifest.get('personas') or [])
+            or any(name.startswith('avatars/') and name[8:] not in BUNDLED_PERSONAS
+                   or name.startswith('sprites/') and private_reference(name[8:]) for name in files)
+            or settings.get('personaSpriteFolder') not in (shared | {None, ''})
+            or private_reference(settings)):
+        raise ValueError('This game data contains player-owned personas. Export game data again with the updated extension.')
+
 
 def carry_since(current, previous, version):
     for name, entry in current.items():
@@ -90,6 +118,8 @@ def build(zip_path, url, version, previous):
         manifest = json.loads(archive.read(manifest_name))
     if manifest.get('format') != 1:
         raise ValueError('This export was made by a different version of Silly Teyvat.')
+    root = manifest_name[:-len(MANIFEST)]
+    validate_personas(manifest, (name[len(root):] for name in files if name.startswith(root)))
     digest = hashlib.sha256()
     with zip_path.open('rb') as raw:
         for block in iter(lambda: raw.read(1 << 20), b''):
@@ -247,9 +277,9 @@ def main():
     # applyPackagedSettings leaves an existing user's preferences completely untouched.
     # Private choices, and the developer's own device preferences (sound levels, frame rate, motion),
     # which a new player gets from the extension's defaults instead.
-    for key in ('choicesProfile', 'cgProfile', 'signature', 'gameData', *DEVICE_PREFERENCES):
+    for key in ('choicesProfile', 'cgProfile', 'signature', 'gameData', 'promptOrderPlacement', *DEVICE_PREFERENCES):
         settings.pop(key, None)
-    for key in ('personaCharacters', 'personaSprites'):
+    for key in PERSONA_MAPS:
         settings[key] = {avatar: value for avatar, value in (settings.get(key) or {}).items() if avatar in BUNDLED_PERSONAS}
     settings.update({'master': True, 'enabled': True, 'personaSprite': False,
                      'personaSpriteFolder': 'Aether', 'personaSpriteExpression': 'neutral'})

@@ -110,12 +110,12 @@
 .tb-dice-left { background: linear-gradient(160deg, #e8c472, #a8742a); color: #3a2a08; }
 .tb-turn-tools { display: flex; gap: 8px; }
 #gi-battle .tb-end:not(.tb-go) { animation: none; }
-#gi-battle:not([data-mode="plan"]) .tb-turn { opacity: 1; pointer-events: auto; }
+#gi-battle[data-mode] .tb-turn { opacity: 1; pointer-events: auto; }
 #gi-battle .tb-turn button:disabled { filter: grayscale(.85) brightness(.75); cursor: not-allowed; }
 #gi-battle .tb-confirm { background: #1f2446f4; box-shadow: 0 0 0 1px #b9bdf088, 0 10px 30px #000b; }
 #gi-battle .tb-confirm-end .tb-confirm-yes { background: linear-gradient(#5e6ab4, #343c7c); box-shadow: inset 0 0 0 1.5px #c9cdf8; }
 #gi-battle .tb-dice { opacity: 1; }
-#gi-battle:not([data-mode="plan"]) .tb-dice { opacity: 1; }
+#gi-battle[data-mode] .tb-dice { opacity: 1; }
 
 /* Deck: the card pile at the left edge. */
 .tb-deck { position: absolute; left: 1.4%; bottom: calc(1.6% + 76px); z-index: 3; width: calc(var(--ch) * .36); aspect-ratio: .6; }
@@ -134,7 +134,7 @@
 #gi-battle .tb-item { margin: 0 calc(var(--hh) * -.1); }
 #gi-battle .tb-hand:not(.tb-open):not(:has(.tb-held)) .tb-item { margin: 0 calc(var(--hh) * -.12); }
 #gi-battle .tb-item.tb-held { transform: translateY(-34%) scale(1.12) rotate(0); }
-#gi-battle:not([data-mode="plan"]) .tb-hand { opacity: 1; pointer-events: auto; transform: none; }
+#gi-battle[data-mode] .tb-hand { opacity: 1; pointer-events: auto; transform: none; }
 #gi-battle:is([data-mode="enemy"], [data-mode="intro"]) .tb-hand { opacity: .6; pointer-events: none; }
 
 /* Banners: the game's strips across the middle of the table, a big round banner and a hold for prompts. */

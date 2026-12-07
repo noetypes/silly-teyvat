@@ -2,19 +2,30 @@ import {mediaSettings} from './media-store.js';
 import {defaultKitHp,enemyElement} from './combat-kits.js';
 import {isTcgBoss} from './boss-kits.js';
 import {newUuid} from './local-id.js';
-import {baseName} from './card-name.js';
+import {BUNDLED_PERSONAS} from './bundled-personas.js';
 import {cardByAvatar} from './card-index.js';
+import {bundledCharacterName,cardFileStem,gameCardMetadata,verifyGameCards} from './game-character-ownership.js';
 export const ELEMENTS=['Pyro','Hydro','Anemo','Electro','Dendro','Cryo','Geo'];
 export const MODEL_SCALE_MIN=30,MODEL_SCALE_MAX=110;
 export const MODEL_TYPES=['small female','medium female','medium male','tall female','tall male'];
+const PROPERTY_FIELDS=['role','playable','element','modelType','region','maxHp','modelScale','deathMessage','hpCustom'];
+const editableProperties=values=>Object.fromEntries(PROPERTY_FIELDS.filter(key=>Object.hasOwn(values,key)).map(key=>[key,values[key]]));
 let bundled={};
-export async function loadCharacterProperties(){const response=await fetch(new URL('./assets/character-properties.json',import.meta.url));if(!response.ok)throw new Error('Character properties unavailable.');bundled=await response.json();}
+export async function loadCharacterProperties(){
+    const response=await fetch(new URL('./assets/character-properties.json',import.meta.url));
+    if(!response.ok)throw new Error('Character properties unavailable.');
+    bundled=Object.fromEntries(Object.entries(await response.json()).map(([name,properties])=>[name,editableProperties(properties)]));
+}
+export const loadCharacterOwnership=ctx=>verifyGameCards(ctx,Object.keys(bundled));
 export function characterProperties(ctx,card){
     if(typeof card==='string')card=cardByAvatar(ctx,card);
     if(!card)return {role:'character',playable:false,element:'None',maxHp:30};
     const base={role:'character',playable:false,element:'None',modelType:'',region:'',maxHp:30,modelScale:90,deathMessage:'{name} falls still. The threat has passed.'};
-    const fromCard=card.data?.extensions?.silly_teyvat || {},saved=mediaSettings(ctx).characterProperties?.[card.avatar] || {};
-    const known=baseName(card),data={...base,...bundled[known],...fromCard,...saved};
+    const native=card.isPersona?cardByAvatar(ctx,card.avatar):card;
+    const twin=card.isPersona&&!native&&Object.hasOwn(BUNDLED_PERSONAS,card.personaAvatar)?BUNDLED_PERSONAS[card.personaAvatar]:'';
+    const known=bundledCharacterName(ctx,native)||cardFileStem(twin),fromCard=gameCardMetadata(native) || {};
+    const saved=mediaSettings(ctx).characterProperties?.[card.avatar] || {};
+    const data={...base,...(Object.hasOwn(bundled,known)?bundled[known]:{}),...fromCard,...saved};
     data.role=data.role==='enemy'?'enemy':'character';data.playable=data.role!=='enemy'&&data.playable===true;
     if(!ELEMENTS.includes(data.element))data.element='None';
     if(data.role==='enemy'&&data.element==='None'&&ELEMENTS.includes(enemyElement(known)))data.element=enemyElement(known);
@@ -65,7 +76,7 @@ export function saveCharacterProperties(ctx,card,values){
     next.hpCustom=Boolean(before.hpCustom||Number(next.maxHp)!==Number(before.maxHp));
     const prefs=mediaSettings(ctx);prefs.characterProperties ??= {};
     if(card.isPersona){const canonical=cardByAvatar(ctx,card.avatar);if(canonical){const npc=characterProperties(ctx,canonical);next.role=npc.role;next.playable=npc.playable;}}
-    prefs.characterProperties[card.avatar]=next;ctx.saveSettingsDebounced();return next;
+    const saved=editableProperties(next);prefs.characterProperties[card.avatar]=saved;ctx.saveSettingsDebounced();return saved;
 }
 // Maximum HP is edited with the moveset in Character Customization → Combat. Resetting it there
 // returns it to the moveset's or card author's value.

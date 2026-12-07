@@ -37,18 +37,21 @@ export function libraryMemo(ctx,key,find){
     if(!memo.has(key))memo.set(key,find(list));
     return memo.get(key);
 }
-// Every card with exactly this name, in library order. Several cards can share a name.
-export function cardsByName(ctx,name){
-    const matches=()=>libraryMemo(ctx,'names',list=>{
+// Every card with this name, in library order. Callers that already support
+// normalized names can cache a second index using their existing comparison.
+const exactName=name=>name;
+export function cardsByName(ctx,name,normalize=exactName){
+    const key=normalize(name);
+    const matches=()=>libraryMemo(ctx,normalize,list=>{
         const names=new Map();
         for(let i=0;i<list.length;i++){
-            const name=list[i]?.name,known=names.get(name);
+            const name=normalize(list[i]?.name),known=names.get(name);
             if(known)known.push(i);else names.set(name,[i]);
         }
         return names;
-    }).get(name) || [];
+    }).get(key) || [];
     let positions=matches();
-    if(positions.some(i=>ctx.characters[i]?.name!==name)){invalidateCardLibrary(ctx);positions=matches();}
+    if(positions.some(i=>normalize(ctx.characters[i]?.name)!==key)){invalidateCardLibrary(ctx);positions=matches();}
     return positions.map(i=>ctx.characters[i]);
 }
 export const cardByName=(ctx,name)=>cardsByName(ctx,name)[0];

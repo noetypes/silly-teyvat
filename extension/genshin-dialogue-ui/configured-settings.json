@@ -30401,8 +30401,6 @@
   "randomEncounters": true,
   "encounterRate": 50,
   "wildernessEncounters": true,
-  "combatDamageMin": 2,
-  "combatDamageMax": 10,
   "diceSound": true,
   "personaSprites": {
    "teyvat-persona-aether.png": {
@@ -31425,15 +31423,10 @@
   },
   "personaWardrobeMigrated": true,
   "enemyStrikeBack": true,
-  "enemyDamageMin": 2,
-  "enemyDamageMax": 6,
-  "enemyDice": 4,
-  "userMaxHp": 30,
   "combatDifficulty": "normal",
   "battleEffects": true,
   "battleSound": true,
   "trimSprites": true,
-  "journeysPurged": true,
   "officialArtOffered": [
    "Aether.png",
    "Aino.png",
@@ -33691,7 +33684,6 @@
    "sprites": 33,
    "waypoints": 0
   },
-  "hudAllButtons": false,
   "namecard": "achievement-endpoint",
   "hudTopIcons": "auto",
   "personaIconMode": "auto",

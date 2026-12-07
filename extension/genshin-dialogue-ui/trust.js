@@ -6,7 +6,7 @@ import {mediaSettings} from './media-store.js';
 import {isEnemy} from './character-properties.js';
 import {partyMembers,USER_KEY} from './combat-state.js';
 import {linkedCard,playedAvatars} from './persona-link.js';
-import {syncPromptOrder} from './prompt-order.js';
+import {generationPrompt,syncPromptOrder} from './prompt-order.js';
 import {ITEMS} from './battle-items.js';
 import {giftTastes} from './gift-tastes.js';
 import {trustChange,stripTrustTags} from './trust-tags.js';
@@ -79,7 +79,7 @@ export function trustPrompt(ctx){
         levels:TRUST_BANDS.map((band,i)=>`- ${band.min} to ${i===TRUST_BANDS.length-1?TRUST_MAX:band.min+.9} (${band.name}): ${bandMeaning(ctx,band)}`).join('\n')});
 }
 export function syncTrustPrompt(ctx,on=true){
-    const text=on?trustPrompt(ctx):'',injected=syncPromptOrder(ctx,{silly_teyvat_trust:text})?'':text;
+    const text=on?trustPrompt(ctx):'',injected=syncPromptOrder(ctx,{silly_teyvat_trust:text})?'':generationPrompt(text);
     if(ctx.extensionPrompts?.silly_teyvat_trust?.value!==injected)ctx.setExtensionPrompt?.('silly_teyvat_trust',injected,0,0,false,0);
     return text;
 }

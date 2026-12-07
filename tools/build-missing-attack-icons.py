@@ -3,9 +3,8 @@
 
 No network or image-generation service. Extends the existing white-pictogram icon
 system with hand-drawn geometric motifs chosen from each move's name and effects.
-Keeps official icons, creates both colored discs and transparent medallion glyphs,
-and records provenance. Run build-skill-glyphs.py --missing afterward for older
-official icons whose glyph was never installed, then migrate the new media.
+Keeps official icons, creates colored discs, and records provenance.
+Migrate the new media after generating the icons.
 Requires Pillow and Node. Never overwrites different existing media.
 """
 import hashlib
@@ -221,7 +220,6 @@ def render(move,shape):
         for x,y in [(16,26),(84,26),(16,74),(84,74)]:pen.star(x,y,4)
     elif move['kind']=='skill':
         pen.arc((13,13,87,87),210,280,2);pen.arc((13,13,87,87),30,100,2)
-    glyph=pen.image.resize((96,96),Image.Resampling.LANCZOS)
     disc=Image.new('RGBA',(512,512));d=ImageDraw.Draw(disc)
     base=PALETTE.get(move['element'],PALETTE['Physical'])
     for r in range(246,0,-1):
@@ -229,7 +227,7 @@ def render(move,shape):
         d.ellipse((256-r,256-r,256+r,256+r),fill=color)
     d.ellipse((12,12,500,500),outline=tuple(min(255,c+38) for c in base)+(255,),width=4)
     disc.alpha_composite(pen.image)
-    return disc.resize((128,128),Image.Resampling.LANCZOS),glyph
+    return disc.resize((128,128),Image.Resampling.LANCZOS)
 
 
 def encoded(image):
@@ -256,16 +254,16 @@ def main():
         if base!=name and base in index['skills']:
             index['skills'][name]={**index['skills'][base],'aliasOf':base};continue
         stem=builder.slug(name)
-        # Traveler discs already exist; they use the shared white sword glyph.
+        # Reuse any discs that already exist, including the Travelers’ elemental variants.
         if (ASSETS/'skills'/f'{stem}.webp').is_file():
-            index['skills'][name]={'file':f'{stem}.webp','kind':'talent',**({'glyph':'foreign-ironwind.webp'} if name.startswith('Foreign ') else {})};continue
+            index['skills'][name]={'file':f'{stem}.webp','kind':'talent'};continue
         move=uses[0];shape=motif(move);file=f'authored-{stem}.webp'
-        colored,white=render(move,shape);color_bytes,white_bytes=encoded(colored),encoded(white)
-        write_new(ASSETS/'skills'/file,color_bytes);write_new(ASSETS/'glyphs'/file,white_bytes)
+        color_bytes=encoded(render(move,shape))
+        write_new(ASSETS/'skills'/file,color_bytes)
         index['skills'][name]={'file':file,'kind':'authored'}
         entries.append({'move':name,'characters':sorted(set(u['character'] for u in uses)),
                         'kind':move['kind'],'element':move['element'],'motif':shape,'file':file,
-                        'skillSHA256':hashlib.sha256(color_bytes).hexdigest(),'glyphSHA256':hashlib.sha256(white_bytes).hexdigest()})
+                        'skillSHA256':hashlib.sha256(color_bytes).hexdigest()})
     # An alias can sort before its base; make its registration independent of sort order.
     for name in grouped:
         if name.endswith(': Unleashed'):
@@ -274,14 +272,15 @@ def main():
     index_path.write_text(json.dumps(index,indent=1,ensure_ascii=False)+'\n')
     RUN.mkdir(parents=True,exist_ok=True)
     record=RUN/'manifest.json'
-    previous=json.loads(record.read_text()).get('icons',[]) if record.exists() else []
+    prior=json.loads(record.read_text()) if record.exists() else {}
+    previous=prior.get('icons',[])
     all_entries={e['move']:e for e in [*previous,*entries]}
     record.write_text(json.dumps({'date':'2026-11-14','tool':'tools/build-missing-attack-icons.py',
         'method':'Hand-drawn geometric pictograms; no AI generation. Motifs follow move names and gameplay effects. Existing official art is preserved.',
         'skillsFolder':'extension/genshin-dialogue-ui/assets/battle/skills',
-        'glyphsFolder':'extension/genshin-dialogue-ui/assets/battle/glyphs',
+        **({'glyphsFolder':prior['glyphsFolder']} if 'glyphsFolder' in prior else {}),
         'icons':list(all_entries.values())},indent=2,ensure_ascii=False)+'\n')
-    print(f'Created {len(entries)} colored icons and {len(entries)} matching white glyphs; registered {len(grouped)} distinct move names.')
+    print(f'Created {len(entries)} colored icons; registered {len(grouped)} distinct move names.')
 
 
 if __name__=='__main__':main()

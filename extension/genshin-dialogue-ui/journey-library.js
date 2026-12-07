@@ -6,20 +6,6 @@ export function isJourneyGroup(group){
     return Boolean(group?.silly_teyvat_journey?.version===1 ||
         (/^Teyvat journey:/.test(group?.name || '')&&[group.chat_id,...(group.chats || [])].some(id=>String(id).startsWith('Silly-Teyvat-'))));
 }
-// Groups made before the single updating group per chat are leftovers. A solo group can be missing
-// its marker after a failed save, but its native chat still belongs in Saved journeys.
-export const isLegacyJourneyGroup=group=>isJourneyGroup(group)&&group.silly_teyvat_journey?.managed!==true&&
-    ![group.chat_id,...(group.chats || [])].some(id=>String(id).startsWith('Silly-Teyvat-solo-'));
-// Delete journey groups made before the single updating group per chat. Returns the ids removed; the open group is left alone.
-export async function purgeLegacyJourneys(ctx,fetchImpl=fetch){
-    const removed=[];
-    for(const group of [...(ctx.groups || [])].filter(isLegacyJourneyGroup)){
-        if(ctx.groupId!=null&&String(group.id)===String(ctx.groupId))continue;
-        const response=await fetchImpl('/api/groups/delete',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({id:group.id})});
-        if(response.ok)removed.push(group.id);
-    }
-    return removed;
-}
 export const filterJourneyEntities=entities=>entities.filter(entity=>entity.type==='group'?!isJourneyGroup(entity.item):!isNarrator(entity.item));
 export function createJourneyLibraryAdapter({loadScript=()=>import('/script.js'),loadGroups=()=>import('/scripts/group-chats.js')}={}){
     return {

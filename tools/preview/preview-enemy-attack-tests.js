@@ -5,6 +5,7 @@ import {battleSnapshot,commitRound,partyBag,partyDeck} from './battle-state.js';
 import {resolveRound} from './battle-engine.js';
 import {nearestGuild,resolveDefeat,findKatheryne,isGuildLocation} from './defeat.js';
 import {travelState} from './backgrounds.js';
+import {combatTrigger} from './enemy-actions.js';
 import {locationCastState,commitTeleportParty} from './location-cast.js';
 
 // Party health, enemy moves in the battle round and the Guild rescue after a defeat.
@@ -13,24 +14,24 @@ export async function runEnemyAttackTests(){
     const host=document.createElement('div');host.style.cssText='position:fixed;left:-200vw';document.body.append(host);const originalRandom=Math.random;let ui;
     const path=new URL('preview-landscape.svg',location.href).pathname;
     const place=(id,label,x,y,extra={})=>({id,label,path,blank:false,residents:[],waypoint:{mapId:'teyvat',x,y},...extra});
-    function fixture({element='Pyro',userMaxHp=30,klee=30,solo=false}={}){
+    function fixture({element='Pyro',klee=30,solo=false}={}){
         const card=(name,props)=>({name,avatar:name+'.png',data:{extensions:{silly_teyvat:props}}});
         const ctx={name1:'Traveler',characterId:0,groupId:'g',chatId:'enemy-attack-fixture',
             characters:[card('Klee',{role:'character',playable:true,element:'Pyro',maxHp:klee}),card('Slime',{role:'enemy',maxHp:50,element}),card('Katheryne',{role:'character',playable:false})],
             groups:[{id:'g',members:solo?['Slime.png']:['Klee.png','Slime.png'],disabled_members:[]}],
             chat:[{name:'Slime',mes:'“Grr.”',is_user:false,original_avatar:'Slime.png'}],
             chatMetadata:{silly_teyvat_world:{regionId:'wild-region',location:place('wild','Wilds',0,0,{wilderness:true})},silly_teyvat_cast:{core:['Klee.png'],managed:['Slime.png'],placements:{},encounter:{key:'visit-a',locationId:'wild',present:[],travellers:['Klee.png'],enemies:['Slime.png']}}},
-            extensionSettings:{genshin_dialogue_ui:{combatDamageMin:1,combatDamageMax:1,enemyDamageMin:2,enemyDamageMax:2,enemyDice:4,userMaxHp,backgroundRegions:[
+            extensionSettings:{genshin_dialogue_ui:{backgroundRegions:[
                 {id:'wild-region',name:'Wilds',locations:[place('wild','Wilds',0,0,{wilderness:true})]},
                 {id:'far',name:'Far',locations:[place('guild-far',"Adventurers' Guild, Far Harbor",5000,5000)]},
                 {id:'near',name:'Near',locations:[place('guild-near',"Adventurers' Guild, Nearby City",300,200),place('shop','Shop',10,10)]}]}},
             extensionPrompts:{},saveChat:async()=>{},saveSettingsDebounced(){},setExtensionPrompt(key,value){this.extensionPrompts[key]={value};},getThumbnailUrl:()=>path};
         return ctx;
     }
-    function mount(ctx,{defeats=[]}={}){
+    function mount(ctx,{defeats=[],run}={}){
         const rolls=[],messages=[];
         const adapter={async append(c,record){messages.push(record);c.chat.push({name:record.name||'Narrator',mes:record.text,is_user:false,extra:{type:'narrator',silly_teyvat_combat:record.event}});},async react(){},async finishSend(){},async defeat(c){const r=resolveDefeat(c);defeats.push(r);return r;}};
-        const plans=[];const instance=mountCombat({instant:true,host,getContext:()=>ctx,adapter,diceAdapter:{async roll(roll,options){rolls.push({roll,options});return true;},cancel(){},dispose(){}},battleAdapter:autoBattle({log:plans})});
+        const plans=[];const instance=mountCombat({instant:true,host,getContext:()=>ctx,adapter,diceAdapter:{async roll(roll,options){rolls.push({roll,options});return true;},cancel(){},dispose(){}},battleAdapter:run?{...autoBattle({log:plans}),run}:autoBattle({log:plans})});
         instance.sync({on:true,id:ctx.chat.length-1});ui=instance;return {ui:instance,rolls,messages,defeats,plans};
     }
     try{
@@ -83,6 +84,35 @@ export async function runEnemyAttackTests(){
         ctx=fixture();ctx.extensionSettings.genshin_dialogue_ui.enemyStrikeBack=false;c=mount(ctx);c.ui.setArmed(true);
         ctx.chat.push({name:'Traveler',is_user:true,is_system:false,mes:'“Hey.”'});c.ui.sync({on:true,id:ctx.chat.length-1,generating:true});await c.ui.onUserMessage(ctx.chat.length-1);
         check('enemies only strike back when enabled',c.rolls.length===1&&partyStatus(ctx).every(m=>m.hp===m.maxHp)&&!/Enemies strike back/.test(c.messages.at(-1).text));c.ui.dispose();ui=null;
+
+        ctx=fixture();combatState(ctx).party={[USER_KEY]:{hp:1,maxHp:34}};
+        c=mount(ctx,{run(snapshot){snapshot.active.party=USER_KEY;return resolveRound(snapshot,[],{random:()=>.5,enemyFirst:true});}});
+        await c.ui.attack('Slime.png',{react:false});
+        check('the player can fall without ending a fight with a standing ally',partyStatus(ctx).some(m=>m.avatar===USER_KEY&&m.hp===0)&&partyStatus(ctx).some(m=>m.avatar==='Klee.png'&&m.hp>0)&&!c.defeats.length);
+        c.ui.dispose();ui=null;
+
+        {const origin=fixture(),other=fixture(),recorded=[];other.chatId='another-chat';let current=origin;
+        const board=autoBattle();board.run=snapshot=>{
+            const state=structuredClone(snapshot);state.units.find(unit=>unit.side==='enemy').hp=0;
+            return {state,victory:true,wiped:false,fled:false,played:[],timeline:[],stats:{reactions:[]}};
+        };
+        ui=mountCombat({host,getContext:()=>current,battleAdapter:board,diceAdapter:{cancel(){},dispose(){}},adapter:{async append(c,record){
+            recorded.push([c.chatId,record.event.kind]);current=other;
+        }}});
+        ui.sync({on:true,id:0});await ui.attack('Slime.png',{react:false});
+        check('switching away during a round save never writes combat narration to the new chat',recorded.length===1&&recorded[0][0]===origin.chatId&&recorded[0][1]==='round');
+        ui.dispose();ui=null;}
+
+        ctx=fixture();
+        const trigger=ctx.chat[0];trigger.mes+=` ${combatTrigger(ctx)}`;
+        c=mount(ctx,{run(snapshot){
+            const state=structuredClone(snapshot);state.units.find(unit=>unit.side==='enemy').hp=0;
+            return {state,victory:true,wiped:false,fled:false,played:[],timeline:[],stats:{reactions:[]}};
+        }});
+        for(let attempt=0;attempt<20&&trigger.extra?.silly_teyvat_forced?.status!=='resolved';attempt++)await new Promise(resolve=>setTimeout(resolve,10));
+        c.ui.sync({on:true,id:ctx.chat.length-1});
+        check('victory after a hostile enemy attacks ends combat without another message',trigger.extra?.silly_teyvat_forced?.status==='resolved'&&!c.ui.engaged);
+        c.ui.dispose();ui=null;
 
         // Running out of HP.
         ctx=fixture({solo:true});combatState(ctx).party={[USER_KEY]:{hp:2,maxHp:34}};const defeats=[];c=mount(ctx,{defeats});c.ui.setArmed(true);

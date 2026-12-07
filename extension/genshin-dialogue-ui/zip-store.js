@@ -3,7 +3,24 @@
 const LOCAL=0x04034b50,CENTRAL=0x02014b50,END=0x06054b50,UTF8_NAMES=0x0800,ZIP_LIMIT=0xffffffff;
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 const crcTable=Uint32Array.from({length:256},(_,index)=>{let c=index;for(let bit=0;bit<8;bit++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
-export function crc32(bytes){let crc=0xffffffff;for(let i=0,n=bytes.length;i<n;i++)crc=crcTable[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xffffffff)>>>0;}
+function updateCrc(crc,bytes){
+    for(let i=0;i<bytes.length;i++)crc=crcTable[(crc^bytes[i])&255]^(crc>>>8);
+    return crc;
+}
+export const crc32=bytes=>(updateCrc(0xffffffff,bytes)^0xffffffff)>>>0;
+async function verifyEntry(entry,blob){
+    const damaged=()=>new Error(`ZIP entry ${entry.name} is damaged.`);
+    if(blob.size!==entry.size)throw damaged();
+    const reader=blob.stream().getReader();
+    let crc=0xffffffff;
+    for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        crc=updateCrc(crc,value);
+    }
+    if(((crc^0xffffffff)>>>0)!==entry.crc)throw damaged();
+    return blob;
+}
 function header(size,fill){const bytes=new Uint8Array(size),view=new DataView(bytes.buffer);fill(view);return bytes;}
 function dosStamp(date){return {time:date.getHours()<<11|date.getMinutes()<<5|date.getSeconds()>>1,day:Math.max(0,date.getFullYear()-1980)<<9|date.getMonth()+1<<5|date.getDate()};}
 function tooLarge(){return new Error('This export is over the 4 GB ZIP limit.');}
@@ -34,25 +51,39 @@ export function createZipWriter(sink,now=new Date()){
 async function view(blob){return new DataView(await blob.arrayBuffer());}
 export async function readZip(file){
     const tailStart=Math.max(0,file.size-65557),tail=await view(file.slice(tailStart));
-    let end=-1;for(let at=tail.byteLength-22;at>=0;at--)if(tail.getUint32(at,true)===END){end=at;break;}
+    let end=-1;
+    for(let at=tail.byteLength-22;at>=0;at--){
+        if(tail.getUint32(at,true)!==END)continue;
+        if(at+22+tail.getUint16(at+20,true)!==tail.byteLength)continue;
+        const disk=tail.getUint16(at+4,true),cdDisk=tail.getUint16(at+6,true),diskCount=tail.getUint16(at+8,true),count=tail.getUint16(at+10,true);
+        const size=tail.getUint32(at+12,true),start=tail.getUint32(at+16,true);
+        if(disk===0&&cdDisk===0&&diskCount===count&&start+size<=tailStart+at){end=at;break;}
+    }
     if(end<0)throw new Error('This is not a ZIP file.');
     const count=tail.getUint16(end+10,true),size=tail.getUint32(end+12,true),start=tail.getUint32(end+16,true);
     const directory=await view(file.slice(start,start+size)),entries=new Map();
     for(let at=0,index=0;index<count;index++){
         if(at+46>directory.byteLength||directory.getUint32(at,true)!==CENTRAL)throw new Error('This ZIP file is damaged.');
-        const nameLength=directory.getUint16(at+28,true),name=decoder.decode(new Uint8Array(directory.buffer,directory.byteOffset+at+46,nameLength));
-        if(!name.endsWith('/'))entries.set(name,{name,method:directory.getUint16(at+10,true),compressed:directory.getUint32(at+20,true),offset:directory.getUint32(at+42,true)});
-        at+=46+nameLength+directory.getUint16(at+30,true)+directory.getUint16(at+32,true);
+        const nameLength=directory.getUint16(at+28,true);
+        const next=at+46+nameLength+directory.getUint16(at+30,true)+directory.getUint16(at+32,true);
+        if(next>directory.byteLength)throw new Error('This ZIP file is damaged.');
+        const name=decoder.decode(new Uint8Array(directory.buffer,directory.byteOffset+at+46,nameLength));
+        if(!name.endsWith('/'))entries.set(name,{name,method:directory.getUint16(at+10,true),crc:directory.getUint32(at+16,true),
+            compressed:directory.getUint32(at+20,true),size:directory.getUint32(at+24,true),offset:directory.getUint32(at+42,true)});
+        at=next;
     }
     return {
         entries,
         async read(entry){
             const local=await view(file.slice(entry.offset,entry.offset+30));
-            if(local.getUint32(0,true)!==LOCAL)throw new Error('This ZIP file is damaged.');
-            const start=entry.offset+30+local.getUint16(26,true)+local.getUint16(28,true),data=file.slice(start,start+entry.compressed);
-            if(entry.method===0)return data;
+            if(local.byteLength!==30||local.getUint32(0,true)!==LOCAL)throw new Error('This ZIP file is damaged.');
+            const dataStart=entry.offset+30+local.getUint16(26,true)+local.getUint16(28,true),dataEnd=dataStart+entry.compressed;
+            if(dataEnd>start)throw new Error(`ZIP entry ${entry.name} is damaged.`);
+            const data=file.slice(dataStart,dataEnd);
+            if(entry.method===0)return verifyEntry(entry,data);
             if(entry.method!==8)throw new Error(`Unsupported compression in ${entry.name}.`);
-            return new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+            const content=await new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+            return verifyEntry(entry,content);
         },
     };
 }

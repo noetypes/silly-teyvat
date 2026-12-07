@@ -4,6 +4,8 @@ import {greetingIndex,normalizeScenes} from '../../extension/genshin-dialogue-ui
 import {writtenGreetings} from '../../extension/genshin-dialogue-ui/location-greetings.js';
 import {cardUpdate} from '../../extension/genshin-dialogue-ui/card-profile.js';
 import {setCharacterHome} from '../../extension/genshin-dialogue-ui/location-cast.js';
+import {seedCharacterHomes} from '../../extension/genshin-dialogue-ui/character-homes.js';
+import {readFileSync} from 'node:fs';
 globalThis.location=new URL('http://localhost/');
 const point=(id,residents=[])=>({id,label:id,path:'/background.webp',waypoint:{mapId:'teyvat',x:1,y:1},residents});
 const klee={name:'Klee',avatar:'Klee.png',first_mes:'At HQ.',data:{first_mes:'At HQ.',alternate_greetings:['At the lake.','Also at HQ.'],extensions:{silly_teyvat:{greetings:[null,{location:'lake',scenario:'Fish blasting at Starfell Lake.'}]}}}};
@@ -67,3 +69,15 @@ assert.deepEqual(regions.find(l=>l.id==='hq').residents,[]);
 assert.equal(ctx.extensionSettings.genshin_dialogue_ui.defaultCharacterLocations['Klee.png'],'winery');
 startCharacterAtHome(ctx);assert.equal(at(ctx),'winery');
 console.log('PASS setting a home from Profile moves the resident and the default start');
+
+const catalog=JSON.parse(readFileSync(new URL('../../extension/genshin-dialogue-ui/assets/world-locations/character-homes.json',import.meta.url),'utf8'));
+const move=catalog.relocations.find(item=>item.name==='Aether');
+for(const hadOldHome of [false,true]){
+    const aether={name:'Aether',avatar:'Aether.png',data:{extensions:{silly_teyvat:{role:'character'}}}};
+    const prefs={homeBindingsVersion:catalog.version-1,backgroundRegions:[{locations:[point(move.to)]}],
+        defaultCharacterLocations:hadOldHome?{'Aether.png':move.from}:{}};
+    const traveler={characters:[aether],extensionSettings:{genshin_dialogue_ui:prefs},saveSettingsDebounced(){}};
+    seedCharacterHomes(traveler,catalog);
+    assert.equal(prefs.homeBindingsVersion,catalog.version,'a missing source does not strand the migration');
+    if(hadOldHome)assert.deepEqual(prefs.backgroundRegions[0].locations[0].residents,['Aether.png']);
+}

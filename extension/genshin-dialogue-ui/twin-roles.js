@@ -4,7 +4,7 @@
 // in memory only while a prompt is built, so sprites, kits and homes keep working and the file is never overwritten.
 import {mediaSettings} from './media-store.js';
 import {linkedCard} from './persona-link.js';
-import {syncPromptOrder} from './prompt-order.js';
+import {generationPrompt,syncPromptOrder} from './prompt-order.js';
 import {promptText,renderPrompt} from './prompt-templates.js';
 import {cardByName} from './card-index.js';
 
@@ -26,7 +26,7 @@ export function twinRolesPrompt(ctx){
     return played?'':renderPrompt(ctx,'twin_roles',{traveler,abyss});
 }
 export function syncTwinPrompt(ctx,on=true){
-    const text=on?twinRolesPrompt(ctx):'',injected=syncPromptOrder(ctx,{silly_teyvat_twins:text})?'':text;
+    const text=on?twinRolesPrompt(ctx):'',injected=syncPromptOrder(ctx,{silly_teyvat_twins:text})?'':generationPrompt(text);
     if(ctx.extensionPrompts?.silly_teyvat_twins?.value!==injected)ctx.setExtensionPrompt?.('silly_teyvat_twins',injected,0,0,false,0);
     return text;
 }

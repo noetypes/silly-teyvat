@@ -8,7 +8,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {createZipWriter} from '../../extension/genshin-dialogue-ui/zip-store.js';
 import {shareableSettings} from '../../extension/genshin-dialogue-ui/share-package.js';
-import {RangeUnsupported,adjustPlan,characterFolders,characterPaths,chunkedArchive,compareVersions,downloadRelease,formatBytes,localPlan,localUrl,missingCards,rangedArchive,updatePlan,validRelease,wholeDownload} from '../../extension/genshin-dialogue-ui/game-data-update.js';
+import {RangeUnsupported,adjustPlan,characterFolders,characterPaths,chunkedArchive,compareVersions,downloadRelease,formatBytes,localPlan,localUrl,missingCards,rangedArchive,releaseArchive,repairPublishedSettings,updatePlan,validRelease,wholeDownload} from '../../extension/genshin-dialogue-ui/game-data-update.js';
 
 const folder=fs.mkdtempSync(path.join(os.tmpdir(),'teyvat-release-')),tool=new URL('../release-game-data.py',import.meta.url).pathname;
 async function exportZip(name,files){
@@ -38,6 +38,7 @@ assert.equal(one.bytes,fs.statSync(first).size);
 assert.deepEqual(Object.keys(one.parts).sort(),['lorebooks/Teyvat','theme']);
 assert.deepEqual(updatePlan(one,undefined),{kind:'install',paths:Object.keys(one.files),bytes:one.bytes},'a player without game data downloads all of it');
 assert.equal(updatePlan(one,'1.0.0').kind,'none');
+assert.equal(updatePlan(one,'1.1.0',{complete:true}).kind,'none','a manual check cannot repair a newer installation with an older release');
 assert.equal(updatePlan(null,undefined).kind,'none','a source checkout never asks');
 
 // A new card, a changed card and a changed lorebook; the sprite and theme stay as they were.
@@ -68,8 +69,24 @@ const same=await localPlan(two,plan,{present:new Set(['cards/Klee.png','cards/Hu
 assert.deepEqual(same.need,['cards/Hu Tao.png'],'an update skips a changed file whose local copy already matches');
 assert.deepEqual(same.have,['cards/Klee.png']);
 assert.ok(same.paths.includes('silly-teyvat-game-data.json'));
-const nothing=await localPlan({...two,parts:{}},{...plan,parts:[]},{present:new Set(['cards/Klee.png','cards/Hu Tao.png']),fetcher:served({'/characters/Klee.png':changedKlee,'/characters/Hu%20Tao.png':'new'})});
+const nothing=await localPlan({...two,parts:{}},{...plan,parts:[],manifestChanged:false},{present:new Set(['cards/Klee.png','cards/Hu Tao.png']),fetcher:served({'/characters/Klee.png':changedKlee,'/characters/Hu%20Tao.png':'new'})});
 assert.deepEqual([nothing.need,nothing.paths,nothing.bytes],[[],[],0],'an update the player already has downloads nothing');
+const fischlRelease=JSON.parse(fs.readFileSync(new URL('../../extension/genshin-dialogue-ui/game-data-release.json',import.meta.url)));
+const settingsUpdate=await localPlan(fischlRelease,updatePlan(fischlRelease,'1.87.0'),{present:new Set()});
+assert.deepEqual(settingsUpdate.need,[]);
+assert.deepEqual(settingsUpdate.paths,[fischlRelease.manifest],'the settings-only 1.87.1 release must still download the export manifest');
+const oldGift={'sweet-madame':2,'fried-egg':1},changedGift={'sweet-madame':1.3};
+const migrated={gameData:{version:'1.87.1'},giftTrust:{'Fischl.png':{...oldGift},'Klee.png':{...oldGift}}};
+assert.ok(repairPublishedSettings(migrated,'1.87.1'),'also repairs an install that had recorded the missed update');
+assert.deepEqual(migrated.giftTrust,{'Fischl.png':{'fried-egg':1},'Klee.png':oldGift});
+migrated.giftTrust['Fischl.png']['sweet-madame']=2;
+assert.equal(repairPublishedSettings(migrated,'1.87.1'),false);
+assert.equal(migrated.giftTrust['Fischl.png']['sweet-madame'],2,'a subsequent user edit is preserved');
+for(const [gift,kept] of [[changedGift,[]],[oldGift,['fischl.png']]]){
+    const prefs={gameData:{version:'1.87.0',kept},giftTrust:{'Fischl.png':{...gift}}};
+    assert.ok(repairPublishedSettings(prefs,'1.87.1'));
+    assert.deepEqual(prefs.giftTrust['Fischl.png'],gift,'a different value or a player-owned Fischl is preserved');
+}
 assert.ok(wholeDownload(one,updatePlan(one,undefined))&&!wholeDownload(one,fresh),'a first install downloads one ZIP only when it needs most of it');
 
 // A player who deleted the game's characters gets them back. Check for game data (complete) finds
@@ -122,6 +139,28 @@ const wrong={...two,files:{...two.files,'cards/Klee.png':{...two.files['cards/Kl
 await assert.rejects(rangedArchive(wrong,['cards/Klee.png'],{fetcher:local}).read({name:'cards/Klee.png',...wrong.files['cards/Klee.png']}),/did not match/,'a replaced hosted file is caught');
 ranges=false;
 await assert.rejects(rangedArchive(two,plan.paths,{fetcher:local}).read(ranged.entries.get('cards/Klee.png')),RangeUnsupported);
+
+const hash=data=>createHash('sha256').update(data).digest('hex');
+const firstPart=Buffer.from('manifest and first file'),secondPart=Buffer.from('second file and third file');
+const entry=(data,offset)=>({offset,size:data.length,sha256:hash(data).slice(0,16)});
+const mixed={url:'https://data.example/first',bytes:firstPart.length+secondPart.length,files:{
+    [fischlRelease.manifest]:entry(firstPart.subarray(0,8),0),
+    'cards/first.png':entry(firstPart.subarray(13),13),
+    'cards/second.png':entry(secondPart.subarray(0,11),firstPart.length),
+    'cards/third.png':entry(secondPart.subarray(16),firstPart.length+16),
+},chunks:[{url:'https://data.example/first',offset:0,size:firstPart.length,sha256:hash(firstPart)},
+    {url:'https://data.example/second',offset:firstPart.length,size:secondPart.length,sha256:hash(secondPart)}]};
+const mixedCalls=[];let fallbackCount=0;
+const mixedArchive=await releaseArchive(mixed,{kind:'update',paths:Object.keys(mixed.files)},{fetcher:async(url,options)=>{
+    const range=options.headers?.Range;mixedCalls.push([url,range]);
+    if(url===mixed.url){const [,start,end]=range.match(/^bytes=(\d+)-(\d+)$/);return new Response(firstPart.subarray(Number(start),Number(end)+1),{status:206});}
+    return new Response(secondPart);
+}},()=>fallbackCount++);
+const content=[];
+for(const record of mixedArchive.entries.values())content.push(await (await mixedArchive.read(record)).text());
+assert.deepEqual(content,['manifest','first file','second file','third file']);
+assert.deepEqual(mixedCalls,[[mixed.url,'bytes=0-7'],[mixed.url,'bytes=13-22'],[mixed.chunks[1].url,'bytes=0-10'],[mixed.chunks[1].url,undefined]]);
+assert.equal(fallbackCount,1,'a media range failure falls back in place and reuses the verified part');
 const progress=[],full=await downloadRelease(two,{fetcher:local,report:done=>progress.push(done)});
 assert.equal(progress.at(-1),bytes.length);
 assert.deepEqual(new Uint8Array(await (await full.read(full.entries.get('cards/Klee.png'))).arrayBuffer()),changedKlee);

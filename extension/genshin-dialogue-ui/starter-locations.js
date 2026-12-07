@@ -147,18 +147,20 @@ async function mapLimit(list,limit,fn){
     await Promise.all(Array.from({length:Math.min(limit,list.length)},async()=>{while(next<list.length){const i=next++;out[i]=await fn(list[i]);}}));
     return out;
 }
-export async function loadStarterLocations(ctx){
+export async function loadStarterLocations(ctx,isCurrent=()=>true){
     if(mediaSettings(ctx).starterLocationsVersion>=starterCatalogVersion)return 0;
     const response=await fetch(new URL('assets/world-locations/catalog.json',import.meta.url));
     if(!response.ok)throw new Error('Starter location catalog could not be loaded. Your existing map is unchanged.');
     const catalog=await response.json();
+    if(!isCurrent())return 0;
     const candidates=(catalog.defaultMusicLibrary || []).filter(track=>/^music-game-[0-9a-f]{20}$/.test(track?.id || '')&&/^\/user\/files\/[a-z0-9-]+\.m4a$/.test(track?.path || ''));
     // About two hundred tracks: asked a few at a time, so a phone hosting SillyTavern is not hit by all of them at once.
     const available=await mapLimit(candidates,6,async track=>{
+        if(!isCurrent())return null;
         try{
             const res=await fetch(track.path,{method:'HEAD'});
             return res.ok&&!res.redirected&&/^audio\//i.test(res.headers.get('content-type') || '')?track:null;
         }catch{return null;}
     });
-    return seedWorldLocations(ctx,catalog,available.filter(Boolean));
+    return isCurrent()?seedWorldLocations(ctx,catalog,available.filter(Boolean)):0;
 }

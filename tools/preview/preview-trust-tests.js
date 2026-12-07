@@ -11,8 +11,8 @@ import {ABYSS_HOME,abyssAvatar,abyssGreeting,freshenTwinPersonas,keepAbyssGreeti
 import {locationResidents} from './location-encounters.js';
 import {defaultCharacterLocation,homeDefaults} from './location-cast.js';
 import {CHARACTER_TASTES,tastesOf} from './character-tastes.js';
-import {ITEMS,addToBag,applyDiceItem,itemArt,kindLabel,rollLoot} from './battle-items.js';
-import {resolveRound,resonanceOf} from './battle-engine.js';
+import {ITEMS,addToBag,itemArt,kindLabel,rollLoot} from './battle-items.js';
+import {playCard,startRound,resolveRound,resonanceOf} from './battle-engine.js';
 import {defaultKit} from './combat-kits.js';
 import {dialoguePages} from './narration.js';
 import {mountInventory} from './inventory.js';
@@ -161,7 +161,9 @@ export async function runTrustTests(){
             const after=result.state.units.find(u=>u.id==='k');
             check(`${item.name} does something in battle`,result.timeline.some(e=>e.type==='item')&&(item.target==='none'||after.hp!==before.hp||after.shield!==before.shield||after.energy!==before.energy||after.statuses.length>0||result.timeline.some(e=>e.type==='buff')));
         }
-        check('item text promises Omni dice that really arrive',applyDiceItem(ITEMS['treasure-seelie'],[],new Set()).length===1&&applyDiceItem(ITEMS['parametric-transformer'],[],new Set()).filter(d=>d.face==='Omni').length===2);
+        {const diceRound=startRound(board(),{dice:[],hand:['treasure-seelie','parametric-transformer'],items:ITEMS,first:'party'});
+        check('Treasure-Seeking Seelie adds one Omni die',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Omni');
+        check('Parametric Transformer adds two more Omni dice',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Omni,Omni,Omni');}
         let seed=7;const random=()=>(seed=seed*16807%2147483647)/2147483647;
         const dropped=new Set(Array.from({length:4000},()=>rollLoot([{element:'Physical',maxHp:60}],{random})).flat());
         check('the new cards drop as loot',added.every(([id])=>dropped.has(id))&&Object.keys(addToBag({},['sashimi-platter'])).length===1);

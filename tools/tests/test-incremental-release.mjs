@@ -2,7 +2,7 @@
 // uploads only files whose contents no earlier part holds, and the extension's own downloader
 // installs it whole and updates to it by range, reading files from old and new parts alike.
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -86,6 +86,14 @@ const {release: moved} = release(await exportZip('five.zip', third), '1.5.0', 'h
 assert.equal(moved.chunks.every(chunk => chunk.url.startsWith('https://other.example/v1.5.0/')), true, 'parts on another host are not reused');
 const fresh = chunkedArchive(moved, Object.keys(moved.files), {fetcher});
 assert.deepEqual(await read(fresh, 'cards/Klee.png'), klee2);
+
+const leaked=await exportZip('personal.zip',{'files/personal.webp':'private','silly-teyvat-game-data.json':JSON.stringify({
+    format:1,settings:{combatArt:{'persona:personal.png':{card:'/user/files/personal.webp'}}},
+})});
+const rejected=spawnSync('python3',[tool,leaked,'--version','1.6.0','--url','https://data.example/game.zip','--output',output],{encoding:'utf8'});
+assert.notEqual(rejected.status,0);
+assert.match(rejected.stderr,/player-owned personas/);
+assert.equal(JSON.parse(fs.readFileSync(output,'utf8')).version,'1.5.0','a rejected release does not replace the published index');
 
 fs.rmSync(folder, {recursive: true, force: true});
 console.log('Incremental releases: only new contents uploaded, old parts reused, installs and updates read across them; --repack and new hosts start fresh');

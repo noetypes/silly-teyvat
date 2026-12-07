@@ -1,7 +1,7 @@
 // Deleting the extension gives SillyTavern back as it was: the player's own look instead of the game's
 // theme, and the game's lorebooks no longer active in every chat. A look the player chose later is kept.
 import assert from 'node:assert/strict';
-import {restoreSillyTavern,usingGameTheme} from '../../extension/genshin-dialogue-ui/share-package.js';
+import {restoreSillyTavern} from '../../extension/genshin-dialogue-ui/share-package.js';
 import fs from 'node:fs';
 
 const KEY='genshin_dialogue_ui',calls=[];
@@ -14,7 +14,6 @@ const context=(power,prefs)=>({powerUserSettings:power,extensionSettings:{[KEY]:
 let power={theme:'Teyvat Slate',custom_css:'/* game */',blur_tint_color:'rgba(24, 30, 45, 0.97)',shadow_width:1,font_scale:1.1};
 let prefs={nativeLook:{theme:'My Theme',values:{custom_css:'/* mine */',blur_tint_color:'red',shadow_width:null}},activatedLorebooks:['Genshin Impact Lorebook']};
 let info=world(),ctx=context(power,prefs);
-assert.equal(usingGameTheme(ctx),true);
 let done=await restoreSillyTavern(ctx,{fetcher,loadWorldInfo:async()=>info});
 assert.deepEqual(power,{theme:'My Theme',custom_css:'/* mine */',blur_tint_color:'red',font_scale:1.1});
 assert.deepEqual(done,{look:true,lorebooks:['Genshin Impact Lorebook']});
@@ -22,14 +21,16 @@ assert.deepEqual(done,{look:true,lorebooks:['Genshin Impact Lorebook']});
 assert.deepEqual(info.selected_world_info,['My Lore','Paimon - Companion Notes']);
 assert.equal(info.world_info.globalSelect,info.selected_world_info);
 assert.deepEqual(calls.at(-1),['/api/themes/delete',{name:'Teyvat Slate'}]);
-assert.equal('nativeLook' in prefs||'activatedLorebooks' in prefs,false);
+assert.equal('nativeLook' in prefs,false);
+assert.deepEqual(prefs.activatedLorebooks,[]);
+assert.deepEqual(await restoreSillyTavern(ctx,{fetcher,loadWorldInfo:async()=>info}),{look:false,lorebooks:[]});
+assert.deepEqual(info.selected_world_info,['My Lore','Paimon - Companion Notes']);
 
-// An install from before looks were recorded falls back to SillyTavern's default theme and the published lorebooks.
+// An install without tracking uses the default theme and preserves existing lorebook selections.
 power={theme:'Teyvat Slate',custom_css:'/* game */',blur_tint_color:'x'};prefs={};info=world();
-const release={parts:{'lorebooks/Genshin Impact Lorebook':{},'lorebooks/Paimon - Companion Notes':{},theme:{}}};
-done=await restoreSillyTavern(context(power,prefs),{fetcher,loadWorldInfo:async()=>info,release});
+done=await restoreSillyTavern(context(power,prefs),{fetcher,loadWorldInfo:async()=>info});
 assert.equal(power.theme,'Dark Lite');assert.equal(power.custom_css,'');assert.equal(power.blur_tint_color,'rgba(23, 23, 23, 1)');
-assert.deepEqual(info.selected_world_info,['My Lore']);
+assert.deepEqual(info.selected_world_info,['My Lore','Genshin Impact Lorebook','Paimon - Companion Notes']);
 
 // No default theme on the server either: the game's styling still comes off.
 power={theme:'Teyvat Slate',custom_css:'/* game */'};themes.length=0;

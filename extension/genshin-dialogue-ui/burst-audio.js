@@ -5,6 +5,8 @@ import {personaCard} from './persona-wardrobe.js';
 import {characterProperties,ELEMENTS} from './character-properties.js';
 import {volumeLevel} from './audio-levels.js';
 import {cardByAvatar} from './card-index.js';
+import {BUNDLED_PERSONAS} from './bundled-personas.js';
+import {bundledCharacterName,cardFileStem} from './game-character-ownership.js';
 
 let defaults={};
 export const burstAudioReady=fetch(new URL('./assets/burst-audio/index.json',import.meta.url))
@@ -12,7 +14,10 @@ export const burstAudioReady=fetch(new URL('./assets/burst-audio/index.json',imp
 export const burstAudioKey=(ctx,card)=>card?.isPersona?(linkedCard(ctx,card.personaAvatar)?.avatar || card.avatar):card?.avatar;
 export function burstAudioFiles(ctx,card){
     const key=burstAudioKey(ctx,card),overrides=mediaSettings(ctx).burstAudioFiles;
-    return (overrides&&Object.hasOwn(overrides,key)?overrides[key]:defaults[card?.name] || defaults[key?.replace(/\.[^.]+$/,'')] || []).filter(file=>localMediaPath(file.path));
+    if(overrides&&Object.hasOwn(overrides,key))return overrides[key].filter(file=>localMediaPath(file.path));
+    const canonical=card?.isPersona?linkedCard(ctx,card.personaAvatar):card;
+    const known=bundledCharacterName(ctx,canonical)||(!canonical&&card?.isPersona?cardFileStem(BUNDLED_PERSONAS[card.personaAvatar] || ''):'');
+    return (known&&(defaults[known] || defaults[cardFileStem(key)]) || []).filter(file=>localMediaPath(file.path));
 }
 export function setBurstAudioFiles(ctx,card,files){
     const key=burstAudioKey(ctx,card);if(!key)throw new Error('Choose a character first.');

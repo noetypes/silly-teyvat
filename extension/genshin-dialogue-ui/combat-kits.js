@@ -352,11 +352,11 @@ export function playableKit(kit){
 // Beings made of their element fight with it built in, like an infused Normal Attack in Genius Invokation.
 const ELEMENTAL_BEING=/slime|abyss (mage|herald|lector)|hypostasis|whopperflower|shroom|specter|phantasm|manifestation|tulpa|rhodeia|primal fire|cicin|rifthound|wolflord|oceanid|lawachurl/i;
 export const defaultInfusion=(name,element)=>ELEMENTS.includes(element)&&ELEMENTAL_BEING.test(String(name || ''));
-export function defaultKit(name,{element='None',enemy=false}={}){
-    if(enemy){const row=enemyTable.get(keyOf(name)),kit=row?enemyKit(row):genericEnemy(name,element==='None'?'Physical':element);kit.infusion ??= defaultInfusion(name,kit.element);return kit;}
-    const npc=npcKit(name);if(npc)return structuredClone(npc);
-    if(/^(aether|lumine|traveler)$/i.test(String(name).trim()))return {...travelerKit(element),name};
-    const row=characterTable.get(keyOf(name));
+export function defaultKit(name,{element='None',enemy=false,bundled=true}={}){
+    if(enemy){const row=bundled&&enemyTable.get(keyOf(name)),kit=row?enemyKit(row):genericEnemy(name,element==='None'?'Physical':element);kit.infusion ??= bundled&&defaultInfusion(name,kit.element);return kit;}
+    const npc=bundled&&npcKit(name);if(npc)return structuredClone(npc);
+    if(bundled&&isTravelerName(name))return {...travelerKit(element),name};
+    const row=bundled&&characterTable.get(keyOf(name));
     if(row)return kitFromRow(row,element);
     const kit=travelerKit('');kit.name=name;kit.moves[0].name='Normal Attack';
     if(element!=='None'){kit.moves[0].element='Physical';}

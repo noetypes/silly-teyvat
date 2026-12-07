@@ -5,6 +5,8 @@
 // two-way: an edit in AI Config becomes the Silly Teyvat setting and the other way round.
 // World scale, Combat state, Trust and Twin roles are rewritten every turn; only their place and toggle are the user's.
 // Text Completion has no prompt order, so it keeps the extension-prompt injections.
+import {FEATURE_KEYS} from './feature-switches.js';
+
 export const ORDERED = [
     {key:'silly_teyvat_rp_character',name:'Silly Teyvat: Characterization',editable:'character',after:'main'},
     {key:'silly_teyvat_rp_systems',name:'Silly Teyvat: Game systems',editable:'systems',after:'silly_teyvat_rp_character'},
@@ -16,11 +18,70 @@ export const ORDERED = [
     {key:'silly_teyvat_combat',name:'Silly Teyvat: Combat state (updates each turn)',after:'silly_teyvat_world_scale'},
 ];
 const GLOBAL_ORDER_ID = 100001;
-const written = new Map();
+const written = new WeakMap();
+const ownKeys=new Set(ORDERED.map(item=>item.key));
+const editableKeys=new Set(ORDERED.filter(item=>item.editable).map(item=>item.key));
+const isOurs=entry=>ownKeys.has(entry?.identifier);
+const prefsOf=ctx=>ctx.extensionSettings?.genshin_dialogue_ui;
+const sessionPlacement=new WeakMap();
+let quietOnly=false;
+
+export function noteGeneration(type,params={}){
+    quietOnly=type==='quiet'&&!params?.quietToLoud;
+}
+export const generationPrompt=text=>quietOnly?'':text;
+
+// The manager still owns placement and enable switches. Filter by identifier before
+// it builds messages, when Teyvat entries are distinct from the player's native text.
+export function installPromptFilter(manager,getContext){
+    const shouldTrigger=manager?.shouldTrigger;
+    if(typeof shouldTrigger!=='function')return;
+    const hadOwnTrigger=Object.hasOwn(manager,'shouldTrigger');
+    let active=true;
+    function filter(prompt,type){
+        if(active&&isOurs(prompt)){
+            if(type==='quiet'&&quietOnly)return false;
+            if(editableKeys.has(prompt.identifier)&&prefsOf(getContext())?.roleplayPromptsEnabled===false)return false;
+        }
+        return shouldTrigger.call(this,prompt,type);
+    }
+    manager.shouldTrigger=filter;
+    return ()=>{
+        active=false;
+        if(manager.shouldTrigger!==filter)return;
+        if(hadOwnTrigger)manager.shouldTrigger=shouldTrigger;
+        else delete manager.shouldTrigger;
+    };
+}
 
 const settingsOf = ctx => ctx?.chatCompletionSettings;
-// The prompt order is in use only for Chat Completion with a prompt list.
-export const usesPromptOrder = ctx => ctx?.mainApi === 'openai' && Array.isArray(settingsOf(ctx)?.prompts) && Array.isArray(settingsOf(ctx)?.prompt_order);
+const hasPromptOrder=settings=>Array.isArray(settings?.prompts)&&Array.isArray(settings?.prompt_order);
+const presetKey=settings=>`preset:${settings.preset_settings_openai || ''}`;
+
+function restorePlacement(ctx,settings){
+    const prefs=prefsOf(ctx),key=presetKey(settings),saved=prefs?.promptOrderPlacement?.[key] || sessionPlacement.get(settings);
+    if(!Array.isArray(saved?.prompts)||!Array.isArray(saved?.orders))return false;
+    for(const prompt of saved.prompts){
+        if(!isOurs(prompt)||promptOf(settings,prompt.identifier))continue;
+        settings.prompts.push(prompt);
+        written.set(prompt,prompt.content);
+    }
+    for(const {id,entries} of saved.orders){
+        let list=settings.prompt_order.find(item=>item.character_id===id);
+        if(!list){list={character_id:id,order:[]};settings.prompt_order.push(list);}
+        for(const {entry,index,next} of [...entries].reverse()){
+            if(!isOurs(entry)||list.order.some(item=>item.identifier===entry.identifier))continue;
+            const anchor=list.order.findIndex(item=>item.identifier===next);
+            list.order.splice(anchor<0?index:anchor,0,entry);
+        }
+    }
+    if(prefs?.promptOrderPlacement){
+        delete prefs.promptOrderPlacement[key];
+        if(!Object.keys(prefs.promptOrderPlacement).length)delete prefs.promptOrderPlacement;
+    }
+    sessionPlacement.delete(settings);
+    return true;
+}
 
 function orderList(settings) {
     let list = settings.prompt_order.find(entry => String(entry.character_id) === String(GLOBAL_ORDER_ID));
@@ -52,19 +113,25 @@ const promptOf = (settings, key) => settings.prompts.find(p => p.identifier === 
  * Returns true when the prompt order is in use (callers then blank their extension prompts).
  */
 export function syncPromptOrder(ctx, values = {}, editable = null) {
-    if (!usesPromptOrder(ctx)) return false;
+    const prefs=prefsOf(ctx);
+    if(prefs&&(prefs.master===false||FEATURE_KEYS.every(key=>prefs[key]===false))){
+        clearPromptOrder(ctx);
+        return true;
+    }
     const settings = settingsOf(ctx);
-    let changed = ensureEntries(settings);
+    if(ctx?.mainApi!=='openai'||!hasPromptOrder(settings))return false;
+    const restored=restorePlacement(ctx,settings);
+    let changed = ensureEntries(settings)||restored;
     for (const item of ORDERED) {
         const prompt = promptOf(settings, item.key);
         if (!prompt) continue;
         if (item.editable && editable) {
             const mine = editable.read(item.editable), theirs = typeof prompt.content === 'string' ? prompt.content : '';
-            const last = written.get(item.key);
+            const last = written.get(prompt);
             // Edited in AI Config since we last wrote it (or a preset brought its own text): adopt it.
-            if (theirs !== mine && (last === undefined ? theirs !== '' : theirs !== last)) { editable.write(item.editable, theirs); written.set(item.key, theirs); continue; }
+            if (theirs !== mine && (last === undefined ? theirs !== '' : theirs !== last)) { editable.write(item.editable, theirs); written.set(prompt, theirs); continue; }
             if (theirs !== mine) { prompt.content = mine; changed = true; }
-            written.set(item.key, mine);
+            written.set(prompt, mine);
         } else if (item.key in values && prompt.content !== values[item.key]) {
             prompt.content = values[item.key]; changed = true;
         }
@@ -73,29 +140,18 @@ export function syncPromptOrder(ctx, values = {}, editable = null) {
     return true;
 }
 
-// Removes Silly Teyvat prompt text from a finished Chat Completion prompt when it should not be sent
-// (quiet summaries, Silly Teyvat off). Handles squashed system messages too.
-export function stripPrompts(chat, texts) {
-    const drop = texts.map(t => String(t || '').trim()).filter(Boolean);
-    if (!drop.length || !Array.isArray(chat)) return;
-    for (let i = chat.length - 1; i >= 0; i--) {
-        const message = chat[i];
-        if (typeof message?.content !== 'string') continue;
-        let content = message.content;
-        for (const text of drop) content = content.split(text).join('');
-        if (content === message.content) continue;
-        if (content.trim()) message.content = content.replace(/\n{3,}/g, '\n\n').trim(); else chat.splice(i, 1);
-    }
-}
-
-// On unload, blank the entries so a disabled extension sends nothing; the next load writes them again.
+// Keep the player's placement and enable switches in extension settings while the native entries are absent.
 export function clearPromptOrder(ctx) {
-    if (!usesPromptOrder(ctx)) return;
-    let changed = false;
-    for (const item of ORDERED) {
-        const prompt = promptOf(settingsOf(ctx), item.key);
-        if (prompt && prompt.content) { prompt.content = ''; changed = true; }
-        written.set(item.key, '');
-    }
-    if (changed) ctx.saveSettingsDebounced?.();
+    for(const key of ownKeys)if(ctx.extensionPrompts)delete ctx.extensionPrompts[key];
+    const settings=settingsOf(ctx);
+    if(!hasPromptOrder(settings))return;
+    const prompts=settings.prompts.filter(isOurs).map(prompt=>({...prompt,content:ORDERED.some(item=>item.key===prompt.identifier&&item.editable)?prompt.content:''}));
+    const orders=settings.prompt_order.map(({character_id:id,order})=>({id,entries:order.flatMap((entry,index)=>isOurs(entry)?[{entry:{...entry},index,next:order[index+1]?.identifier}]:[])})).filter(item=>item.entries.length);
+    if(!prompts.length&&!orders.length)return;
+    const saved={prompts,orders},prefs=prefsOf(ctx);
+    if(prefs)(prefs.promptOrderPlacement ??= {})[presetKey(settings)]=saved;
+    else sessionPlacement.set(settings,saved);
+    settings.prompts.splice(0,settings.prompts.length,...settings.prompts.filter(entry=>!isOurs(entry)));
+    for(const {order} of settings.prompt_order)order.splice(0,order.length,...order.filter(entry=>!isOurs(entry)));
+    ctx.saveSettingsDebounced?.();
 }

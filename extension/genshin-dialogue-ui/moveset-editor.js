@@ -2,7 +2,7 @@
 // their effects. Saved per card (or per persona) and used from the next battle round.
 import {WEAPONS,ROLES,EFFECT_TYPES,BUFF_STATS,DEBUFF_STATS,TARGETS,KIND_LABEL,describeMove,describeEffect,escapeHtml,saveKitOverride,resetKitOverride,kitOverrideKey} from './combat-kits.js';
 import {TRAVELER_ELEMENTS,isTravelerCard,setTravelerElement} from './statue-resonance.js';
-import {baseName} from './card-name.js';
+import {bundledCharacterName} from './game-character-ownership.js';
 import {kitForCard} from './battle-state.js';
 import {characterProperties,saveCharacterProperties,hasCustomMaxHp,resetMaxHp} from './character-properties.js';
 import {linkedCard} from './persona-link.js';
@@ -20,9 +20,9 @@ export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},
     const plainKey=()=>card?.isPersona?(linkedCard(getContext(),card.personaAvatar)?.avatar || card.avatar):card?.avatar;
     // The card a persona plays: Aether and Lumine choose their element here, as at a Statue of The Seven.
     const gameCard=()=>card?.isPersona?linkedCard(getContext(),card.personaAvatar):card;
-    const traveler=()=>isTravelerCard(gameCard());
+    const traveler=()=>isTravelerCard(getContext(),gameCard());
     // The Travelers' edits are saved for the element they resonate with (combat-kits.js kitOverrideKey).
-    const saveKey=()=>kitOverrideKey(plainKey(),traveler()?baseName(gameCard()):'',characterProperties(getContext(),card).element);
+    const saveKey=()=>kitOverrideKey(plainKey(),traveler()?bundledCharacterName(getContext(),gameCard()):'',characterProperties(getContext(),card).element);
     function effectRow(effect,moveIndex,effectIndex){
         // Genius Invokation mechanics the form cannot edit (Nightsoul, Techniques, created cards…) are shown as text and kept as they are.
         if(!EFFECT_TYPES.includes(effect.type))return `<div class="gi-effect gi-effect-fixed" data-move="${moveIndex}" data-effect="${effectIndex}" data-fixed="true"><p>${esc(describeEffect(effect,kit?.element) || effect.type)}</p><button type="button" data-remove-effect aria-label="Remove effect">×</button></div>`;

@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
-import {createPersonaAdapter} from '../../extension/genshin-dialogue-ui/persona-wardrobe.js';
+import {readFileSync} from 'node:fs';
+import {createPersonaAdapter,personaCard,personaSpriteSettings} from '../../extension/genshin-dialogue-ui/persona-wardrobe.js';
+import {kitForCard} from '../../extension/genshin-dialogue-ui/battle-state.js';
 import {createPersonaSessionAdapter} from '../../extension/genshin-dialogue-ui/persona-session.js';
 import {linkedCardAvatar} from '../../extension/genshin-dialogue-ui/persona-link.js';
-import {isJourneyGroup,isLegacyJourneyGroup} from '../../extension/genshin-dialogue-ui/journey-library.js';
+import {isJourneyGroup,filterJourneyEntities} from '../../extension/genshin-dialogue-ui/journey-library.js';
 import {NARRATOR_AVATAR} from '../../extension/genshin-dialogue-ui/narrator.js';
 
 const nativeFetch=globalThis.fetch;
@@ -28,6 +30,33 @@ try{
     assert.equal(ctx.powerUserSettings.persona_descriptions[first].description,'First description');
     assert.equal(await personas.takeOver(characters[0]),first,'an existing link is reused without another upload');
     assert.equal(portraits.size,3);
+
+    const klee={avatar:'Klee.png',name:'Klee',data:{extensions:{silly_teyvat:{role:'character',element:'Pyro'}}}};
+    const avatar='test-player.png',writes=[];
+    const rename={userAvatar:avatar,characters:[klee],powerUserSettings:{},getRequestHeaders:()=>({}),saveSettingsDebounced(){},
+        extensionSettings:{genshin_dialogue_ui:{personaCharacters:{[avatar]:klee.avatar}}}};
+    const editor=createPersonaAdapter(()=>rename),profile={name:'Spark Knight',description:'Description',position:4,depth:2,role:0};
+    globalThis.fetch=async(url,options)=>{
+        if(url==='/api/characters/merge-attributes'){writes.push(JSON.parse(options.body));return Response.json({});}
+        if(url instanceof URL&&url.pathname.endsWith('/burst-audio/index.json'))return new Response(readFileSync(url));
+        return new Response(null,{status:404});
+    };
+    await assert.rejects(editor.saveProfile(personaCard(rename),{...profile,depth:10000}),/Depth/);
+    assert.equal(writes.length,0,'invalid persona fields do not write the linked card');
+    const kit=kitForCard(rename,klee);
+    await editor.saveProfile(personaCard(rename),profile);
+    assert.equal(writes[0].data.extensions.silly_teyvat.baseName,'Klee');
+    assert.equal(personaSpriteSettings(rename).folder,'Klee');
+    assert.deepEqual(kitForCard(rename,klee).moves,kit.moves,'a persona rename preserves the linked moveset');
+    globalThis.location=new URL('http://localhost/');
+    const {burstAudioReady,burstAudioFiles}=await import('../../extension/genshin-dialogue-ui/burst-audio.js');
+    await burstAudioReady;
+    assert.ok(burstAudioFiles(rename,klee).length,'a renamed bundled card keeps its own Burst clips');
+    const sameName={name:'Klee',avatar:'personal-klee.png',data:{extensions:{}}};
+    assert.deepEqual(burstAudioFiles(rename,sameName),[],'a same-named player card has no bundled Burst clips');
+    const ownClip={path:'/user/files/custom.ogg'};
+    rename.extensionSettings.genshin_dialogue_ui.burstAudioFiles={[sameName.avatar]:[ownClip]};
+    assert.deepEqual(burstAudioFiles(rename,sameName),[ownClip],'the player’s own Burst audio remains available');
 
     const journey={userAvatar:'',name1:'Traveler',characters:[{avatar:NARRATOR_AVATAR}],groups:[],chat:[],chatMetadata:{},chatId:'welcome',extensionSettings:{genshin_dialogue_ui:{}},getRequestHeaders:()=>({}),getCharacters:async()=>{},saveSettingsDebounced(){}};
     const groups=[],chats=new Map(),journal=new Map(),calls=[];let failEdit=true,loseCreate=false,failOpen=false;
@@ -60,7 +89,12 @@ try{
     });
     await assert.rejects(adapter().createSolo(journey,()=>true,{startAt:'first'}),/503/);
     assert.equal(chats.size,1);assert.equal(groups.length,1);
-    assert.ok(isJourneyGroup(groups[0]));assert.ok(!isLegacyJourneyGroup(groups[0]),'startup must preserve a markerless solo group');
+    assert.ok(isJourneyGroup(groups[0]),'a markerless solo journey stays in Saved journeys');
+    const legacy={id:'legacy',name:'Teyvat journey: Amber',chats:['Silly-Teyvat-legacy']};
+    const markerless={id:'travel',name:'Teyvat journey: Amber',chat_id:'Silly-Teyvat-travel'};
+    assert.ok(isJourneyGroup(legacy)&&isJourneyGroup(markerless));
+    assert.deepEqual(filterJourneyEntities([groups[0],legacy,markerless].map(item=>({type:'group',item}))),[]);
+    assert.equal(chats.size,1,'filtering the native character list preserves the saved chat');
     failEdit=false;
     await adapter().createSolo(journey,()=>true,{startAt:'first'});
     assert.equal(calls.filter(path=>path==='/api/chats/group/save').length,1);

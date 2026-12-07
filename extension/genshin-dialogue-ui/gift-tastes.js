@@ -6,6 +6,7 @@ import {characterProperties,ELEMENTS} from './character-properties.js';
 import {defaultKit,hasBundledKit,WEAPONS} from './combat-kits.js';
 import {mediaSettings} from './media-store.js';
 import {baseName} from './card-name.js';
+import {bundledCharacterName} from './game-character-ownership.js';
 import {TRUST_MAX} from './relationship-trust.js';
 
 // Opposites for gift gameplay; other off-element dice and summons remain neutral.
@@ -77,11 +78,13 @@ export function giftTastes(ctx,card){
 }
 function baseTastes(ctx,card){
     if(!card)return null;
-    const base=tastesOf(baseName(card)),likes=new Set(base?.likes),dislikes=new Set(base?.dislikes);
+    // Catalog lookups by name are also used without a card in the library.
+    const known=card.avatar?bundledCharacterName(ctx,card):baseName(card);
+    const base=tastesOf(known),likes=new Set(base?.likes),dislikes=new Set(base?.dislikes);
     const element=ctx?characterProperties(ctx,card).element:'None';
     const saved=ctx&&card.avatar?mediaSettings(ctx).combatKits?.[card.avatar]:null;
     // Unknown characters do not inherit the generic fallback's sword preference.
-    const weapon=WEAPONS.includes(saved?.weapon)?saved.weapon:hasBundledKit(baseName(card))?defaultKit(baseName(card),{element}).weapon:null;
+    const weapon=WEAPONS.includes(saved?.weapon)?saved.weapon:hasBundledKit(known)?defaultKit(known,{element}).weapon:null;
     for(const [id,item] of Object.entries(ITEMS)){
         if(likes.has(id)||dislikes.has(id))continue;
         if(item.kind==='weapon'&&weapon){

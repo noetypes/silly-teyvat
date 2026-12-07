@@ -4,7 +4,7 @@
 //   node tools/tests/bench-perf.mjs [--cpu 4] [--url http://127.0.0.1:8765] [--only menu,map] [--json]
 //
 // Needs Playwright on NODE_PATH (see DEVELOPMENT.md) and the preview served, e.g.
-//   python3 -m http.server 8765 --directory extension/genshin-dialogue-ui
+//   Stage the preview on port 8765 as described in docs/development/DEVELOPMENT.md.
 // Each scenario prints its main-thread cost (script, style, layout and whole tasks, in ms at the chosen slowdown),
 // how many long tasks (over 50 ms) it caused, and frame times where frames matter. A line ends with OVER when a
 // budget below is missed; the process then exits 1, so this can sit in a check script.

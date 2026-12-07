@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import {giftTastes,giftChange} from '../../extension/genshin-dialogue-ui/gift-tastes.js';
 import {tastesOf,CHARACTER_TASTES} from '../../extension/genshin-dialogue-ui/character-tastes.js';
+import {startingTrustList,setStartingTrust} from '../../extension/genshin-dialogue-ui/relationship-trust.js';
 import {giftVerdict,giveGift,giftReplyPrompt} from '../../extension/genshin-dialogue-ui/gifts.js';
 import {ITEMS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 import {trustOf,trustPrompt} from '../../extension/genshin-dialogue-ui/trust.js';
 import {requiredCGTrust,sceneTrustLevels,cgTrustAllowed} from '../../extension/genshin-dialogue-ui/scene-trust.js';
 import {sceneCGs} from '../../extension/genshin-dialogue-ui/scene-media.js';
 
-const character=(name,element)=>({name,avatar:`${name}.png`,data:{extensions:{silly_teyvat:{element,playable:true}}}});
+const character=(name,element)=>({name,avatar:`${name}.png`,data:{extensions:{silly_teyvat:{role:'character',element,playable:true}}}});
 const klee=character('Klee','Pyro'),albedo=character('Albedo','Geo'),unknown=character('My character','None');
-const ctx={name1:'Traveler',characterId:0,characters:[klee,albedo,unknown],chat:[],chatMetadata:{},
+const ownKlee={name:'Klee',avatar:'player-Klee.png',data:{description:'Relationships:\n\nAlbedo: Rival.',extensions:{}}};
+const ctx={name1:'Traveler',characterId:0,characters:[klee,albedo,unknown,ownKlee],chat:[],chatMetadata:{},
     extensionSettings:{genshin_dialogue_ui:{trustSystem:true}},saveSettingsDebounced(){},saveMetadataDebounced(){},saveChat(){},addOneMessage(){},getCurrentChatId:()=>'gift-tests'};
 const prefs=ctx.extensionSettings.genshin_dialogue_ui;
 const verdict=id=>giftVerdict(klee,id,ctx);
@@ -31,7 +33,14 @@ assert.equal(verdict('butter-crab'),'disliked','written food dislikes stay disli
 assert.equal(giftVerdict('Raiden Shogun','thunder-eternity',ctx),'liked','named event preferences remain');
 assert.equal(giftVerdict(unknown,'travelers-handy-sword',ctx),'neutral','unknowns never inherit the fallback sword');
 assert.equal(giftTastes(null,unknown),null);
-prefs.combatKits={[unknown.avatar]:{weapon:'bow'}};
+assert.equal(giftTastes(ctx,ownKlee),null,'unowned same-named cards do not inherit canon gift tastes or weapon preferences');
+assert.deepEqual(startingTrustList(ctx,ownKlee),[{name:'Albedo',value:1}],'unowned same-named cards read their own Relationships section instead of canon Trust');
+setStartingTrust(ctx,ownKlee,'Traveler',2.5);
+assert.deepEqual(startingTrustList(ctx,ownKlee),[{name:'Traveler',value:2.5},{name:'Albedo',value:1}],'explicit starting Trust overrides still apply to unowned cards');
+delete prefs.startingTrust;
+prefs.combatKits={[unknown.avatar]:{weapon:'bow'},[ownKlee.avatar]:{weapon:'bow'}};
+assert.equal(giftVerdict(ownKlee,'raven-bow',ctx),'liked','explicit weapon customization still applies to unowned same-named cards');
+delete prefs.combatKits[ownKlee.avatar];
 assert.equal(giftVerdict(unknown,'raven-bow',ctx),'liked','saved weapons work for custom characters');
 prefs.combatKits[klee.avatar]={weapon:'sword'};
 assert.equal(verdict('magic-guide'),'disliked','saved movesets override bundled weapons');

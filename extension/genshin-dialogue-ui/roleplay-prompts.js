@@ -2,7 +2,7 @@
 // Each is editable in Settings → Prompts. A saved null means "use the bundled
 // default", so improvements to a default reach anyone who never edited it.
 // An empty string turns that prompt off. The other prompts are in prompt-templates.js.
-import {syncPromptOrder,stripPrompts} from './prompt-order.js';
+import {generationPrompt,syncPromptOrder} from './prompt-order.js';
 import {PROMPT_GROUPS,promptText,setPromptText} from './prompt-templates.js';
 
 export const DEFAULT_STYLE_PROMPT = `[Silly Teyvat: Writing style]
@@ -117,34 +117,18 @@ export function setRoleplayPrompt(ctx, id, value) {
     store(ctx)[id] = value == null || value === slot.text ? null : String(value);
 }
 
-// Pure quiet generations (summaries, classifiers) are not roleplay replies, but
-// in-character quiet replies such as enemy reactions and greetings are.
-let quietOnly = false;
-export function noteGeneration(type, params = {}) { quietOnly = type === 'quiet' && !params?.quietToLoud; }
-const filter = () => !quietOnly;
-
 const editable = ctx => ({read: id => roleplayPromptText(ctx, id), write: (id, text) => { setRoleplayPrompt(ctx, id, text); paintRoleplayPrompts(ctx); }});
-const active = (ctx, enabled) => enabled && !quietOnly && settingsOf(ctx)?.roleplayPromptsEnabled !== false;
 export function syncRoleplayPrompts(ctx, enabled = true) {
-    // Chat Completion: the prompts are entries in AI Config's prompt order (two-way with Settings → Prompts);
-    // their text stays there and is left out of a prompt by dropRoleplayPrompts when it should not be sent.
+    // Chat Completion filters ordered entries in the prompt manager.
     const ordered = syncPromptOrder(ctx, {}, editable(ctx));
-    // getExtensionPrompt ignores async-style filters, so blank the text as well.
-    const on = !ordered && active(ctx, enabled);
+    const on = !ordered && enabled && settingsOf(ctx)?.roleplayPromptsEnabled !== false;
     for (const slot of SLOTS) {
-        const value = on ? roleplayPromptText(ctx, slot.id).trim() : '';
+        const value = on ? generationPrompt(roleplayPromptText(ctx, slot.id).trim()) : '';
         const current = ctx.extensionPrompts?.[slot.key];
-        if (current?.value === value && current?.filter === filter) continue;
+        if (current?.value === value) continue;
         // IN_PROMPT=0 sits with the card; IN_CHAT=1 at depth 1 keeps style fresh. SYSTEM role, no WI scan.
-        ctx.setExtensionPrompt?.(slot.key, value, slot.position, slot.depth, false, 0, filter);
+        ctx.setExtensionPrompt?.(slot.key, value, slot.position, slot.depth, false, 0);
     }
-}
-
-// CHAT_COMPLETION_PROMPT_READY: quiet summaries, or Silly Teyvat or its prompts switched off, get none of them.
-export function dropRoleplayPrompts(ctx, enabled, chat, also = []) {
-    if (active(ctx, enabled)) return;
-    const expand = text => ctx.substituteParams ? ctx.substituteParams(text) : text;
-    stripPrompts(chat, [...SLOTS.map(slot => expand(roleplayPromptText(ctx, slot.id))), ...also]);
 }
 
 // The rest of the Prompts tab, drawn from the same list the game reads.

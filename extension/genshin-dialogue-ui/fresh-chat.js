@@ -12,11 +12,12 @@ export function freshJourneySource(ctx){
     if(!journey?.managed||ctx.chatMetadata?.silly_teyvat_cast?.source||(ctx.chat || []).some(m=>m.is_user))return null;
     return journey.source?.avatar || null;
 }
-export async function openFreshSoloChat(ctx,avatar,{loadScript=()=>import('/script.js')}={}){
+export async function openFreshSoloChat(ctx,avatar,{loadScript=()=>import('/script.js'),isCurrent=()=>true,isEnabled=()=>true}={}){
     const id=ctx.characters?.findIndex(c=>c.avatar===avatar);if(id==null||id<0)return false;
     const script=await loadScript();
+    if(!isCurrent())return false;
     await script.selectCharacterById(id);
-    await script.doNewChat();
+    if(isEnabled())await script.doNewChat();
     return true;
 }
 

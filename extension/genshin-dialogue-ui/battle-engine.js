@@ -241,7 +241,7 @@ export function startRound(snapshot,{dice=null,first='party',hand=[],deck=[],ite
     for(const u of state.units)applyInfusion(u);
     for(const enemy of side(state,'enemy').filter(alive))if(!enemy.intent)planIntent(state,enemy,random);
     const round={state,dice:dice?dice.map(d=>({face:d.face})):null,hand:[...hand],deck:[...deck],items,turn:first==='enemy'?'enemy':'party',first:first==='enemy'?'enemy':'party',
-        ended:{party:false,enemy:false},firstEnded:null,enemyActions:strikeBack?enemyActions:0,strikeBack,fed:[],played:[],freeSwitch:state.resonance.includes('Anemo'),
+        ended:{party:false,enemy:false},firstEnded:null,enemyActions:strikeBack?enemyActions:0,fed:[],played:[],freeSwitch:state.resonance.includes('Anemo'),
         phase:'action',over:null,needsActive:null,timeline:[],stats:{dealt:{},reactions:[],healed:{}},forecast,step:0};
     Object.defineProperty(round,'rng',{value:random,writable:true,enumerable:false});
     // When the Action Phase starts with her at 40% HP or less, the seal breaks.
@@ -1044,7 +1044,7 @@ export function playCard(round,handIndex,{target=null,dice}={}){
     if(discount){discount.n=(discount.n || 0)+1;core(round).spendSupport(discount);}
     if(item.kind==='food'&&target)round.fed.push(target);
     if(item.kind==='dice'){
-        if(item.dice==='add'&&round.dice)round.dice.push({face:item.element});
+        if(item.dice==='add'&&round.dice)round.dice.push(...Array.from({length:item.count ?? 1},()=>({face:item.element})));
         else if(item.dice==='omni'&&round.dice)round.dice=round.dice.map(()=>({face:'Omni'}));
         round.timeline.push({type:'item',item:id,name:item.name,target:null,dice:item.dice,element:item.element || null});
         if(item.dice==='reroll')round.pendingReroll=true;

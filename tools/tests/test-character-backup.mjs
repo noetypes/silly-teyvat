@@ -15,8 +15,8 @@ const incoming=new Map([[cardPath,'game card'],[gameJoy,'game joy'],[gameFear,'g
 const replacePaths=[...incoming.keys()],backupName='player-backup.zip';
 const groups=[{avatar:'Klee.png',cards:[card]}];
 
-function setup(){
-    const files=new Map(originals),parts=[],writes=[],restoredState=[];
+function setup(originalCard=card,input=originals,extensionSettings={}){
+    const local={...ctx,characters:[originalCard],extensionSettings},files=new Map(input),parts=[],writes=[],restoredState=[];
     const server={closed:false,failDelete:'',failUpload:'',afterDelete:()=>{}};
     const response=()=>Response.json({ok:true});
     function removeByStem(path){
@@ -28,7 +28,8 @@ function setup(){
         if(path==='/api/avatars/get')return Response.json([]);
         if(path==='/api/sprites/get'){
             const prefix=`sprites/${request.searchParams.get('name')}/`;
-            return Response.json([...files.keys()].filter(name=>name.startsWith(prefix)).map(name=>({path:name.replace('sprites/','/characters/')})));
+            return Response.json([...files.keys()].filter(name=>name.startsWith(prefix)&&!name.slice(prefix.length).includes('/'))
+                .map(name=>({path:name.replace('sprites/','/characters/')})));
         }
         if(path.startsWith('/characters/')){
             const name=decodeURIComponent(path.slice(12)),file=`${name.includes('/')?'sprites':'cards'}/${name}`;
@@ -40,6 +41,11 @@ function setup(){
             const {name,spriteName}=JSON.parse(options.body),slot=`sprites/${name}/${spriteName}`;
             if(server.failDelete===slot)return new Response(null,{status:503});
             removeByStem(slot);server.afterDelete();return response();
+        }
+        if(path==='/api/characters/delete'){
+            const {avatar_url,delete_chats}=JSON.parse(options.body);
+            assert.equal(delete_chats,false);
+            files.delete(`cards/${avatar_url}`);server.afterDelete();return response();
         }
         if(path==='/api/sprites/upload'){
             const form=options.body,file=form.get('avatar'),name=`sprites/${form.get('name')}/${file.name}`;
@@ -53,7 +59,7 @@ function setup(){
         if(path==='/api/characters/merge-attributes'){restoredState.push(JSON.parse(options.body));return response();}
         throw new Error(`Unexpected API request ${path}`);
     };
-    const backUp=()=>setAsideCards(ctx,groups,{sink:{write:async blob=>parts.push(blob),close:async()=>{server.closed=true;}},folders:['Klee'],replacePaths,backupName});
+    const backUp=()=>setAsideCards(local,[{...groups[0],cards:[originalCard]}],{sink:{write:async blob=>parts.push(blob),close:async()=>{server.closed=true;}},folders:['Klee'],replacePaths,backupName});
     return {files,writes,restoredState,server,backUp,backupFile:()=>new Blob(parts)};
 }
 
@@ -99,6 +105,29 @@ try{
     assert.deepEqual(restored,{added:3,skipped:0,failed:[],restored:true});
     assert.deepEqual(fixture.files,originals,'the checked replace control restores existing originals');
     assert.deepEqual(fixture.restoredState,[state],'manual import restores the native card state too');
+
+    const alias={...card,avatar:'my-klee.png'},aliasPath=`cards/${alias.avatar}`,custom='sprites/Klee/Original Outfit/neutral.webp';
+    const aliasFiles=new Map([[aliasPath,'my own Klee'],[joy,'my own sprite'],[custom,'my own outfit']]);
+    const aliasSettings={genshin_dialogue_ui:{outfits:{[alias.avatar]:[{folder:'Klee/Original Outfit'}]}}};
+    fixture=setup(alias,aliasFiles,aliasSettings);backup=await fixture.backUp();
+    const aliasArchive=await readZip(fixture.backupFile());
+    assert.equal(await (await aliasArchive.read(aliasArchive.entries.get(aliasPath))).text(),'my own Klee');
+    assert.equal(await (await aliasArchive.read(aliasArchive.entries.get(custom))).text(),'my own outfit');
+    await assert.rejects(backup.replace(async()=>{
+        assert.equal(fixture.files.has(aliasPath),false,'the player’s duplicate was set aside');
+        throw new Error('Install could not finish');
+    }),/Install could not finish/);
+    assert.deepEqual(fixture.files,aliasFiles,'a failed replacement restores an alternate filename and its sprites');
+    assert.deepEqual(fixture.restoredState,[{...state,avatar:alias.avatar}],'the original chat pointer survived');
+    fixture=setup(alias,aliasFiles,aliasSettings);backup=await fixture.backUp();
+    await backup.replace(async trackUpload=>{
+        assert.equal(trackUpload(cardPath),true);
+        const form=new FormData();form.append('preserved_name',card.avatar);
+        form.append('avatar',new File(['game card'],card.avatar));
+        await fetch('/api/characters/import',{body:form});
+    });
+    assert.deepEqual([...fixture.files],[[custom,'my own outfit'],[cardPath,'game card']],
+        'a successful replacement leaves only the game card and keeps folders the release does not use');
 }finally{globalThis.fetch=nativeFetch;globalThis.location=nativeLocation;}
 
 console.log('Character backup, failed ownership checks, rollback and manual recovery: all checks passed.');

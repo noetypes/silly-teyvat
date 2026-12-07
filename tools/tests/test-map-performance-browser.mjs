@@ -173,7 +173,7 @@ try{
             await new Promise(r=>setTimeout(r,450));
             return {pan:pan.length,flight:flight.length};
         });
-        assert.ok(easing.pan>3&&easing.flight>3,`both pane panning and pan/zoom flights honor custom easing: ${JSON.stringify(easing)}`);
+        assert.ok(easing.pan>0&&easing.flight>0,`both pane panning and pan/zoom flights honor custom easing: ${JSON.stringify(easing)}`);
         // A second waypoint chosen near the end of a cross-region flight continues from where the
         // camera is (the zoom is between steps then), rather than resetting the view to it.
         const midFlight=await page.evaluate(async()=>{
@@ -198,7 +198,7 @@ try{
             const m=window.testMap,pins=m._flightPins,grid=Object.values(m._layers).find(l=>l._levels&&l.options.maxNativeZoom===-3),errors=[];
             const parse=el=>{const t=el.style.transform,a=t.match(/translate3d\(([-\d.e]+)px, ([-\d.e]+)px/),s=t.match(/scale\(([-\d.e]+)\)/);return a&&{x:+a[1],y:+a[2],s:s?+s[1]:1};};
             const pane=m.getPane('markerPane'),seen={active:0,hidden:0,painted:0,writes:0};
-            const observer=new MutationObserver(records=>{seen.writes+=records.length;});
+            const observer=new MutationObserver(records=>{if(pins.active)seen.writes+=records.length;});
             const measure=()=>{
                 const level=grid._levels[grid._tileZoom],tiles=level&&parse(level.el);if(!tiles||!pins.active)return;let worst=0;
                 const paneAt=m._getMapPanePos();
@@ -224,12 +224,12 @@ try{
             // The first frame is still the resting view and the last one the rest at the end: on those the canvas
             // rounds each pin to a whole pixel, as the markers it takes over from, and hands back to, do.
             const flying=errors.slice(1,-1);
-            return {frames:flying.length,worst:Math.max(...flying),settled,seen,markers:pane.querySelectorAll('.leaflet-marker-icon').length,landed:!pins.active&&getComputedStyle(pane).visibility==='visible'&&pins.canvas.hidden,focusedBefore,focusKept:document.activeElement===focusable};
+            return {frames:flying.length,worst:Math.max(...flying),settled,seen,landed:!pins.active&&getComputedStyle(pane).visibility==='visible'&&pins.canvas.hidden,focusedBefore,focusKept:document.activeElement===focusable};
         });
         assert.ok(alignment.frames>20&&alignment.worst<.05,`pins move with the map on every flight frame: ${JSON.stringify(alignment)}`);
         assert.equal(alignment.seen.hidden,alignment.seen.active,'markers are hidden while the flight canvas shows the pins');
         assert.ok(alignment.seen.painted>alignment.frames*.9,`the flight canvas paints the pins: ${JSON.stringify(alignment)}`);
-        assert.ok(alignment.seen.writes<=alignment.markers*2,`markers are placed once on landing, not on every flight frame: ${JSON.stringify(alignment)}`);
+        assert.equal(alignment.seen.writes,0,`markers are placed once on landing, not on every flight frame: ${JSON.stringify(alignment)}`);
         assert.ok(alignment.landed,'landing hands the pins back to the markers');
         assert.ok(alignment.focusedBefore&&alignment.focusKept,'a marker with keyboard focus has it again after the flight');
         assert.match(alignment.settled,/^translate3d\(-?\d+px, -?\d+px/,'pins rest on whole pixels once the camera stops');

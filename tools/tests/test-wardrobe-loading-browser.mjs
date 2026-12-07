@@ -108,7 +108,11 @@ try{
     assert.ok(await page.locator('.gi-wardrobe-preview img').evaluate(el=>el.dataset.art.endsWith('Nahida/neutral.png')),'a late inventory must not replace the selected character');
 
     await page.locator('.gi-roster [data-avatar="Klee.png"]').click();
-    await page.evaluate(()=>window.fixture.close());
+    await page.evaluate(()=>{
+        window.wardrobeClosed=new Promise(resolve=>document.querySelector('#gi-wardrobe').addEventListener('close',resolve,{once:true}));
+        window.fixture.close();
+        return window.wardrobeClosed;
+    });
     await page.evaluate(()=>window.pendingInventories[2].resolve([{label:'neutral',path:'/wardrobe-loading-fixture/Klee/neutral.png'}]));
     await page.waitForTimeout(50);
     assert.equal(await page.locator('.gi-expression-grid button').count(),0,'a closed screen must not populate from a late inventory');
@@ -118,6 +122,18 @@ try{
     assert.equal(await page.locator('.gi-wardrobe-preview img').evaluate(el=>el.hidden&&!el.hasAttribute('src')),true);
     assert.equal(await page.locator('.gi-expression-grid .gi-add-tile').count(),1,'an empty folder remains editable');
     console.log('PASS late inventories cannot replace a newer selection or closed screen; empty folders remain editable');
+
+    await page.evaluate(async()=>{
+        const closed=new Promise(resolve=>document.querySelector('#gi-wardrobe').addEventListener('close',resolve,{once:true}));
+        window.fixture.close();
+        const reopened=window.fixture.open();
+        await closed;
+        window.pendingInventories[4].resolve([]);
+        await reopened;
+    });
+    assert.equal(await page.locator('.gi-expression-grid [data-w="add-blank-sprite"]').count(),1,'a queued close cannot invalidate the reopened folder');
+    assert.equal(await page.locator('.gi-wardrobe-controls').evaluate(el=>el.inert),false);
+    console.log('PASS reopening before the previous close event keeps the expression editor available');
     await page.evaluate(()=>window.fixture.dispose());
 }finally{
     await page.close();await browser.close();

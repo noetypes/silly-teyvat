@@ -2,20 +2,19 @@ import {activeGroup} from './party.js';
 import {combatTrigger,combatTriggerPrompt} from './enemy-actions.js';
 import {promptText,renderPrompt} from './prompt-templates.js';
 import {mediaSettings} from './media-store.js';
-import {isEnemy,characterProperties,ELEMENTS} from './character-properties.js';
+import {isEnemy,characterProperties} from './character-properties.js';
 import {playedAvatars,linkedCard} from './persona-link.js';
 import {NARRATOR_AVATAR} from './narrator.js';
 import {personaCard} from './persona-wardrobe.js';
-import {syncPromptOrder} from './prompt-order.js';
+import {generationPrompt,syncPromptOrder} from './prompt-order.js';
 import {DIFFICULTY,encounterHp} from './battle-engine.js';
 import {isTcgBoss} from './boss-kits.js';
 import {restockBag} from './battle-items.js';
 import {journeyBag} from './starter-decks.js';
 import {COMBAT_COMPANIONS,defaultKit} from './combat-kits.js';
 import {hostileEnemy,playingEnemy} from './enemy-persona.js';
-import {baseName} from './card-name.js';
+import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar,hasCard} from './card-index.js';
-export const DICE_FACES=[...ELEMENTS,'Omni'];
 export const combatIdentity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
 // Version 2 is the turn-based system. Health and battles saved by the older dice combat are discarded.
 const COMBAT_VERSION=2;
@@ -42,7 +41,7 @@ export const defeatedHere=(ctx,avatar)=>Boolean(ctx.chatMetadata?.silly_teyvat_c
 export function enemyFormSprite(ctx,card){
     const entry=card&&ctx.chatMetadata?.silly_teyvat_combat?.visits?.[visitKey(ctx)]?.enemies?.[card.avatar];
     if(!entry?.form)return '';
-    const form=defaultKit(baseName(card),{enemy:true})?.transform;
+    const form=defaultKit(bundledCharacterName(ctx,card),{enemy:true}).transform;
     return form?.name===entry.form&&/^[a-z][a-z0-9_]{0,59}$/.test(form.sprite || '')?form.sprite:'';
 }
 // Second forms taken by enemies still standing in the current encounter (for the arena's phase 2 music).
@@ -76,7 +75,7 @@ export function friendlyEnemies(ctx){
 }
 // Enemy health is set when it first appears, scaled by difficulty and the size of the party it meets.
 export const combatDifficulty=ctx=>DIFFICULTY[mediaSettings(ctx).combatDifficulty]?mediaSettings(ctx).combatDifficulty:'normal';
-export function enemyMaxHp(ctx,avatar){const card=cardByAvatar(ctx,avatar);return encounterHp(characterProperties(ctx,avatar).maxHp,{boss:isTcgBoss(card?.name),members:combatAllies(ctx).length,difficulty:combatDifficulty(ctx)});}
+export function enemyMaxHp(ctx,avatar){const card=cardByAvatar(ctx,avatar);return encounterHp(characterProperties(ctx,avatar).maxHp,{boss:isTcgBoss(bundledCharacterName(ctx,card)),members:combatAllies(ctx).length,difficulty:combatDifficulty(ctx)});}
 // The player's own character fights too: their element comes from the persona, or from the card they are playing.
 export const userAlly=ctx=>({avatar:USER_KEY,name:ctx.name1 || 'You',isUser:true});
 export function allyElement(ctx,ally){
@@ -86,7 +85,7 @@ export function allyElement(ctx,ally){
 }
 export function combatAllies(ctx){const disabled=activeGroup(ctx)?.disabled_members || [],played=playedAvatars(ctx);// An enemy fights alone: the characters around it are hostile to it.
     return [userAlly(ctx),...(playingEnemy(ctx)?[]:combatCompanions(ctx,disabled,played))];}
-function combatCompanions(ctx,disabled,played){return sceneMembers(ctx).filter(a=>!disabled.includes(a)&&!played.has(a)&&!isEnemy(ctx,a)).map(a=>cardByAvatar(ctx,a)).filter(c=>c&&(characterProperties(ctx,c).playable||COMBAT_COMPANIONS.has(String(c.name).trim().toLowerCase())));}
+function combatCompanions(ctx,disabled,played){return sceneMembers(ctx).filter(a=>!disabled.includes(a)&&!played.has(a)&&!isEnemy(ctx,a)).map(a=>cardByAvatar(ctx,a)).filter(c=>c&&(characterProperties(ctx,c).playable||COMBAT_COMPANIONS.has(bundledCharacterName(ctx,c).trim().toLowerCase())));}
 // ---- Party health -------------------------------------------------------------
 // You and every non-hostile scene member have health. Enemies strike back with their
 // own elemental dice; health is saved per chat and restored at an Adventurers' Guild.
@@ -109,11 +108,10 @@ export function partyMember(ctx,avatar){
 }
 export const partyStatus=ctx=>partyMembers(ctx).map(a=>partyMember(ctx,a));
 export function healParty(ctx){for(const avatar of partyMembers(ctx)){const m=partyMember(ctx,avatar);partyStore(ctx)[avatar].hp=m.maxHp;}for(const entry of Object.values(partyStore(ctx)))entry.hp=entry.maxHp;const store=combatState(ctx);store.battles={};restockBag(journeyBag(ctx,store),store.starter);}
-export const userDefeated=ctx=>partyMember(ctx,USER_KEY).hp<=0;
 const partyLine=ctx=>partyStatus(ctx).map(m=>`${m.name}: ${m.hp}/${m.maxHp} HP${m.downed?' (downed)':''}`).join('; ');
 export function combatPrompt(ctx){
     const disabled=activeGroup(ctx)?.disabled_members || [],enemies=activeEnemies(ctx).filter(e=>!disabled.includes(e.avatar));if(!enemies.length)return '';
     const phrase=combatTrigger(ctx);
     return renderPrompt(ctx,'combat',{trigger_exception:phrase?' except through the combat trigger phrase below':'',enemy_poses:promptText(ctx,'combat_poses'),trigger:combatTriggerPrompt(phrase,ctx),enemies:enemies.map(e=>`${cardByAvatar(ctx,e.avatar)?.name}: ${e.hp}/${e.maxHp} HP. Openly hostile to the party, aggressive and threatening, though still able to communicate.`).join('\n'),party:partyLine(ctx)});
 }
-export function syncCombatPrompt(ctx,on=true){const text=on?combatPrompt(ctx):'';const injected=syncPromptOrder(ctx,{silly_teyvat_combat:text})?'':text;if(ctx.extensionPrompts?.silly_teyvat_combat?.value!==injected)ctx.setExtensionPrompt?.('silly_teyvat_combat',injected,1,0,false,0);return text;}
+export function syncCombatPrompt(ctx,on=true){const text=on?combatPrompt(ctx):'';const injected=syncPromptOrder(ctx,{silly_teyvat_combat:text})?'':generationPrompt(text);if(ctx.extensionPrompts?.silly_teyvat_combat?.value!==injected)ctx.setExtensionPrompt?.('silly_teyvat_combat',injected,1,0,false,0);return text;}

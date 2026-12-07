@@ -5,7 +5,7 @@
 // Nod-Krai's Statue of the New Moon is a statue too (`statue: 'New Moon'`) but grants no element, as in the game.
 import {characterProperties,saveCharacterProperties} from './character-properties.js';
 import {TRAVELER_KITS} from './tcg-special-kits.js';
-import {baseName} from './card-name.js';
+import {bundledCharacterName} from './game-character-ownership.js';
 import {linkedCard} from './persona-link.js';
 import {activeGroup} from './party.js';
 import {abyssAvatar} from './twin-roles.js';
@@ -19,12 +19,12 @@ export const TRAVELER_ELEMENTS=Object.freeze(Object.keys(TRAVELER_KITS));
 export const isStatue=location=>Boolean(location?.statue);
 export const statueElement=location=>TRAVELER_ELEMENTS.includes(location?.statue)?location.statue:'';
 export const statueIcon=new URL('assets/icons/map-statue.webp',import.meta.url).href;
-export const isTravelerCard=card=>/^(aether|lumine)$/i.test(baseName(card).trim());
+export const isTravelerCard=(ctx,card)=>/^(aether|lumine)$/i.test(bundledCharacterName(ctx,card).trim());
 
 // Aether or Lumine as the player's own character, then any of them in the party. The Abyss twin is never yours.
 export function resonanceTravelers(ctx){
     const out=[],seen=new Set();
-    const add=(card,played)=>{if(!card||seen.has(card.avatar)||!isTravelerCard(card))return;seen.add(card.avatar);out.push({card,played,element:characterProperties(ctx,card).element});};
+    const add=(card,played)=>{if(!card||seen.has(card.avatar)||!isTravelerCard(ctx,card))return;seen.add(card.avatar);out.push({card,played,element:characterProperties(ctx,card).element});};
     add(linkedCard(ctx),true);
     const group=activeGroup(ctx),abyss=abyssAvatar(ctx);
     const members=group?(group.members || []).filter(avatar=>!(group.disabled_members || []).includes(avatar)):[ctx.characters?.[ctx.characterId]?.avatar].filter(Boolean);
@@ -33,7 +33,7 @@ export function resonanceTravelers(ctx){
 }
 // Saved on the card, which a persona playing it shares, so the party, the battle and the moveset all follow.
 export function setTravelerElement(ctx,card,element){
-    if(!isTravelerCard(card))throw new Error('Only Aether and Lumine resonate with the Statues of The Seven.');
+    if(!isTravelerCard(ctx,card))throw new Error('Only Aether and Lumine resonate with the Statues of The Seven.');
     if(!TRAVELER_ELEMENTS.includes(element))throw new Error('Choose one of the Traveler’s elements.');
     const before=characterProperties(ctx,card).element;if(before===element)return false;
     // A moveset edit saved before kits were kept per element belongs to the element it was made for.

@@ -22,7 +22,7 @@ export function mountBackgrounds({host,getContext,onChange=()=>{}}){
     let chatKey='',active=false,current=null,paintKey='';
     const identity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
     const cached=(message)=>message?.extra?.silly_teyvat?.backgrounds?.[String(message.swipe_id ?? 0)];
-    function paint(location,regionId=travelState(getContext()).regionId){const path=localMediaPath(location?.path);layer.hidden=!active||!path;layer.style.backgroundImage=path?`url(${JSON.stringify(path)})`:'';layer.dataset.location=location?.label || '';current=active&&location?{location,regionId}:null;const key=JSON.stringify(current);if(key!==paintKey){paintKey=key;onChange();}}
+    function paint(location,regionId=getContext().chatMetadata?.silly_teyvat_world?.regionId){const path=localMediaPath(location?.path);layer.hidden=!active||!path;layer.style.backgroundImage=path?`url(${JSON.stringify(path)})`:'';layer.dataset.location=location?.label || '';current=active&&location?{location,regionId}:null;const key=JSON.stringify(current);if(key!==paintKey){paintKey=key;onChange();}}
     function previous(ctx,id,state){
         const latest=id===ctx.chat.length-1,travel=i=>ctx.chat[i]?.extra?.silly_teyvat_travel;
         if(!latest&&travel(id)?.to)return travel(id).to;
@@ -43,10 +43,11 @@ export function mountBackgrounds({host,getContext,onChange=()=>{}}){
     const api={
         get current(){return current;},
         sync({on,id,generating}){
-            const ctx=getContext(),prefs=mediaSettings(ctx),state=travelState(ctx),nextChat=identity(ctx);
+            const ctx=getContext(),prefs=mediaSettings(ctx),nextChat=identity(ctx);
             if(nextChat!==chatKey){api.reset();chatKey=nextChat;}
             active=on&&prefs.backgroundsEnabled!==false;
             if(!active){paint(null);return;}
+            const state=travelState(ctx);
             const message=ctx.chat[id];if(!message){paint(state.location);return;}
             const signature=pageSignature(message.mes || '');
             const record=cached(message),latest=id===ctx.chat.length-1;

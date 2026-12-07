@@ -35,6 +35,7 @@ try{
     assert(await page.locator('#gi-location-music').evaluate(dialog=>dialog.scrollWidth<=dialog.clientWidth+1));
     await page.screenshot({path:path.join(output,'waypoint-music-mobile.png'),animations:'disabled'});
 
+    await page.setViewportSize({width:1280,height:900});
     // Actual HTMLAudioElement decoding and ended events, with a real click.
     await page.goto(base+'/preview-music-tests.html');
     await page.waitForFunction(()=>document.body.dataset.result==='passed');

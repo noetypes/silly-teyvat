@@ -117,16 +117,21 @@ class ExternalDataTests(unittest.TestCase):
         data.migrate(self.pack)
         tools = self.repo / 'tools'
         tools.mkdir()
-        for name in ['game-data.py', 'sync-live.py']:
+        for name in ['game-data.py', 'build-css.py', 'sync-live.py']:
             (tools / name).write_bytes((self.old_repo / 'tools' / name).read_bytes())
         extension = self.repo / 'extension/genshin-dialogue-ui'
         (extension / 'index.js').write_text('export const test = true;\n')
+        (extension / 'paimon-menu.css').write_text('.gi-test {}\n')
         live = self.base / 'live'
         live.mkdir()
         command = ['python3', str(tools / 'sync-live.py'), '--data-root', str(self.pack), '--live', str(live)]
         subprocess.run(command, check=True, capture_output=True)
         self.assertTrue((live / 'assets/test.png').is_symlink())
         self.assertEqual((live / 'index.js').read_text(), 'export const test = true;\n')
+        self.assertTrue((live / 'paimon-menu.css').is_file())
+        inventory = json.loads((live / 'package-files.json').read_text())['files']
+        self.assertIn('index.js', inventory)
+        self.assertNotIn('paimon-menu.css', inventory)
         subprocess.run(command + ['--check'], check=True, capture_output=True)
 
 

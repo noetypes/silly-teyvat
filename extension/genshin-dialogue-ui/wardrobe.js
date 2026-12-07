@@ -914,7 +914,12 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         getContext().saveSettingsDebounced();void onChange(character,classification?{classification:true}:{presentation:true}).then(()=>status(trustChanged?'Required Trust saved.':classification?'Sprite classification mode saved.':'Scale and placement saved for this scene and future scenes.')).catch(e=>status(e.message));
     },{signal:abort.signal});
     $('#gi-outfit').addEventListener('change', () => { closeSetEditor(); if (!busy()) load().catch(e => status(e.message)); }, {signal:abort.signal});
-    dialog.addEventListener('close', () => { clearTimeout(pinchTimer); dialog.classList.remove('gi-pinching'); revision++; trimmer.reset(); content.send('CLOSE'); arrival=false;dialog.classList.remove('gi-cs-arrive','gi-cs-sweep');setZoom(false);backdrop.stop(); showArchive(false); opener?.focus(); }, {signal:abort.signal});
+    dialog.addEventListener('close', () => {
+        // The browser queues this event. An already reopened dialog owns its new load.
+        if(dialog.open)return;
+        clearTimeout(pinchTimer);dialog.classList.remove('gi-pinching');revision++;trimmer.reset();content.send('CLOSE');
+        arrival=false;dialog.classList.remove('gi-cs-arrive','gi-cs-sweep');setZoom(false);backdrop.stop();showArchive(false);opener?.focus();
+    }, {signal:abort.signal});
     // Q/E change character and W/S change section, as in the game. Text fields keep their letters.
     dialog.addEventListener('keydown', event => {
         // Escape leaves the character list before it leaves the screen, even from its search box.

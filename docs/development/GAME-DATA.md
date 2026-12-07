@@ -64,7 +64,12 @@ The **Share** tab in the extension settings makes two ZIP files. Testers need bo
 2. **Export game data** contains the game's character cards and settings, sprite sets, scenes,
    referenced uploads, lorebooks, the Aether and Lumine personas, tags, the Teyvat Slate theme and Teyvat Choices. The
    tester chooses **Import game data** and reloads when it finishes. Import adds whatever is new
-   and keeps the rest unless told to replace it.
+   and keeps the rest unless told to replace it. With replacement off, a same-named
+   player character is kept together with their sprites and settings. Existing
+   sprite names count as present across image formats.
+
+The export includes the two bundled lorebooks and lorebooks directly linked to an
+exported card. It carries active selections and extra-book links for those books.
 
 Chats, saved journeys, API keys, connection profiles, the namecard signature and cards unrelated to
 the game are left out. Files stay uncompressed, up to the 4 GB ZIP limit. Large downloads need a
@@ -80,8 +85,8 @@ Players install from a separate distribution repository. SillyTavern installs an
 cloning a repository with `manifest.json` at its root, so this one holds the installed extension:
 source files plus real copies of the extension's media from the pack (about 780 MB, most of it TCG
 card animations, location backgrounds and birthday CGs). The CSS design layers stay out, since
-`style.css` already contains them. It never
-holds the art workspace, character cards or other game data. SillyTavern names the installed
+`style.css` already contains them. The development previews stay in `tools/preview/` with the
+other testing tools. The distribution holds no art workspace, character cards or other game data. SillyTavern names the installed
 folder after the repository, and the extension works under any folder name.
 
 ```sh
@@ -91,7 +96,9 @@ git -C ../silly-teyvat-dist push
 
 Run it after committing a release here, including any new `game-data-release.json` (below). It
 validates the extension's media against `game-data.json`, copies only what changed and removes
-files that left the extension. Pass `--out` for another location. Every push is an update that
+obsolete files listed in the destination's previous `package-files.json`. Pass `--out` for an empty
+destination or an existing Silly Teyvat distribution. `--commit` stages and commits distribution
+files only. Every push is an update that
 SillyTavern offers to players.
 
 ## Publish game data with a release
@@ -110,32 +117,37 @@ recorded in the player's settings:
 
 Either way it first checks the player's server. A first install skips files that are already there
 and reads only the export's manifest when every file is. An update skips a changed file whose local
-copy already matches the release's checksum, and when nothing is left it records the release and
-says **Already have it**. A first install that still needs more than 60% of the export downloads the
-whole ZIP; anything smaller is read by byte range. The popup counts files and tallies those added,
+copy already matches the release's checksum. It still reads a changed export manifest to apply
+settings and other manifest contents when every media file is already present. When neither files
+nor the manifest need updating, it records the release and says **Already have it**. A first install
+that still needs more than 60% of the export downloads the whole ZIP; anything smaller is read by
+byte range. The popup counts files and tallies those added,
 already present and failed.
 
 **Check for game data** also looks for files deleted since they were installed, so a player who
 removed the game's characters can get them back without reinstalling anything. With the recorded
-release current, this is a repair: every file is checked for presence and the missing ones are
-offered. With an older one, the update also adds back unchanged files that are missing. At startup
+release current, this is a repair. It offers missing media, lorebook files and the Teyvat Slate
+theme file. Repair preserves the player's active theme and global lorebook selections. With an
+older release, the update also adds back unchanged files that are missing. At startup
 only the character list is consulted (no requests); the same complete check runs when more than
 half of the release's cards are gone from it. Uninstalling the extension does not clear the
 recorded release, so this is what brings deleted data back after a reinstall.
 
-Every game card carries `data.extensions.silly_teyvat`. Before installing, the check looks for the
-player's own cards (without it) that have a game card's file name or a game character's name.
+Every game card declares a gameplay role in `data.extensions.silly_teyvat.role`. Before installing,
+the check looks for cards without a gameplay role that have a game card's file name or a game
+character's name. Profile edits to a name or greeting leave that role unset on the player's own cards.
 SillyTavern keeps sprites in a folder named after the character, so installing beside them would
 put the game's sprites in the player's folder and the game's settings and tags on the player's
-card. The player chooses:
+card. A filename and display name can match two different game cards. In that case both are held
+back pending the choice, and the first-run settings omit assignments for either match. The player chooses:
 
 - **Keep mine:** the game's versions of those characters are left out (card, sprite folders, tags,
   expression folders and any settings keyed by the card's file name). The choice is saved as
   `gameData.kept` and applies to every later install, update and repair.
 - **Back up and use the game's:** the player's cards and every sprite in the game character's
   folders are saved to `silly-teyvat-backup-<date>.zip`, the sprites are removed, and the game's
-  character is installed in full. A card with the same file name is replaced; one with another
-  file name stays. If the replacement stops after it starts changing files, Silly Teyvat tries to
+  character is installed in full. Cards with a different file name are set aside from the
+  library. Their chats stay on the server. If the replacement stops after it starts changing files, Silly Teyvat tries to
   restore the player's originals. To recover them from the backup ZIP, choose **Import game data**
   in Share. Enable **Replace what I already have** to restore originals over files already on the server.
 

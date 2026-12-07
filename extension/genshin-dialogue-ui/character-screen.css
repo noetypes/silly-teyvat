@@ -157,7 +157,6 @@
 @media (max-width: 1280px) { #gi-wardrobe header { grid-template-columns: minmax(0, 3fr) auto minmax(0, auto) auto minmax(44px, 1fr); } }
 
 /* ---------- Wide screens: the game's own layout ---------- */
-.gi-cs-step { display: none; }
 @media (min-width: 901px) and (min-height: 551px) {
     #gi-wardrobe { --cs-floor: clamp(64px, 9dvh, 100px); }
     #gi-wardrobe .gi-wardrobe-body { grid-template-columns: var(--cs-side) minmax(0, 1fr) var(--cs-side); grid-template-rows: minmax(0, 1fr); }
@@ -177,11 +176,6 @@
     #gi-wardrobe .gi-cs-side { padding: clamp(14px, 3.2dvh, 34px) calc(env(safe-area-inset-right, 0px) + var(--cs-gutter)) 76px 8px; }
     #gi-wardrobe footer { position: absolute; left: 0; right: 0; bottom: 0; min-height: 0; padding: 0 calc(env(safe-area-inset-right, 0px) + 28px) calc(env(safe-area-inset-bottom, 0px) + 16px) calc(env(safe-area-inset-left, 0px) + 22px); pointer-events: none; }
     #gi-wardrobe footer > * { pointer-events: auto; }
-    #gi-wardrobe .gi-cs-step { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 6px); top: 50%; z-index: 5; display: grid; place-items: center; width: 44px; height: 60px; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: none; color: #ffffffd0; translate: 0 -50%; filter: drop-shadow(0 1px 3px #0007); }
-    #gi-wardrobe .gi-cs-step svg { width: 38px; height: 38px; fill: currentColor; }
-    #gi-wardrobe .gi-cs-step:hover { background: none; box-shadow: none; color: #fff; }
-    #gi-wardrobe .gi-cs-step-next { left: auto; right: calc(env(safe-area-inset-right, 0px) + 6px); }
-    #gi-wardrobe .gi-cs-step-next svg { rotate: 180deg; }
 }
 
 /* ---------- Narrow screens keep their stacked layout, on a darker glass so forms stay readable ---------- */

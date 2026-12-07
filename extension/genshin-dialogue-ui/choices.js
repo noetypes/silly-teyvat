@@ -122,7 +122,7 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
     }
     refresh.addEventListener('click', generate);
     return {
-        sync, regenerate: generate,
+        sync,
         reset() { cancel(); key = ''; eligible = false; choices = []; error = ''; delete panel.dataset.attempted; render(); },
         dispose() { cancel(); enabled = false; panel.remove(); },
     };

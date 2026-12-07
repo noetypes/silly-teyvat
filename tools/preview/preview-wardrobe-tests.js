@@ -5,7 +5,7 @@ import {nextSlotName,spriteDrafts} from './wardrobe-slots.js';
 import {mountPageSprites} from './page-sprites.js';
 import {mountSceneMedia} from './scene-media.js';
 import {regenerationState,regenerateReply} from './regeneration.js';
-import {holdGroupReply,releaseGroupReply,forgetGroupReply,replySections,sceneSpeakers,splitReceivedReply,finishSplitReply,restoreSwipedSpeaker,rewriteGroupNudge,repairGroupTrimming,startGroupRound,draftGroupMember,endGroupRound,skipSpokenMember} from './group-reply.js';
+import {holdGroupReply,releaseGroupReply,forgetGroupReply,replySections,sceneSpeakers,splitReceivedReply,finishSplitReply,discardSplitReplies,restoreSwipedSpeaker,rewriteGroupNudge,repairGroupTrimming,startGroupRound,draftGroupMember,endGroupRound,skipSpokenMember} from './group-reply.js';
 export async function runWardrobeAndCanvasTests(){
     const results=[],pause=ms=>new Promise(r=>setTimeout(r,ms));
     const check=(name,ok)=>{results.push(`${ok?'PASS':'FAIL'} ${name}`);if(!ok)throw new Error(name);};
@@ -152,6 +152,21 @@ export async function runWardrobeAndCanvasTests(){
         try{await regenerateReply(ctx,regenerationState(ctx,{id:4}));}catch(error){kept=error.message;}
         check('an empty regeneration puts the reply\'s other parts back',deleted===2&&ctx.chat.length===5&&ctx.chat[4].name==='Narrator'&&/kept/.test(kept));
         ctx.generate=priorGen;ctx.chat.length=2;delete ctx.deleteLastMessage;delete ctx.addOneMessage;delete ctx.eventSource;delete ctx.eventTypes;delete ctx.name1;
+        // Pending split fragments cannot leak into a fresh chat at the same index, and duplicate names keep their own original_avatar.
+        {
+            const dupChars=[{name:'Klee',avatar:'original.png'},{name:'Klee',avatar:'Klee.png'},{name:'Venti',avatar:'Venti.png'}];
+            const dupCtx={groupId:'dup',characters:dupChars,groups:[{id:'dup',members:dupChars.map(c=>c.avatar),disabled_members:[]}],chat:[{name:'Klee',original_avatar:'original.png',mes:'Klee: My turn!\nVenti: Sure.'}]};
+            holdGroupReply(dupCtx,'normal');
+            check('duplicate exact names preserve the speaking card avatar on split',splitReceivedReply(dupCtx,0,'normal')&&dupCtx.chat[0].original_avatar==='original.png'&&dupCtx.chat[0].mes==='My turn!');
+            const freshChat={...dupCtx,chat:[{name:'Venti',original_avatar:'Venti.png',mes:'Brand new chat.'}]};
+            check('a fresh chat message at the same index never consumes another chat\'s pending split',!(await finishSplitReply(freshChat,0))&&freshChat.chat.length===1);
+            discardSplitReplies();
+            check('discardSplitReplies cancels pending split fragments',!(await finishSplitReply(dupCtx,0))&&dupCtx.chat.length===1);
+            const ambig={...dupCtx,chat:[{name:'Venti',original_avatar:'Venti.png',mes:'Venti: Hello.\nKlee: Boom!'}]};
+            holdGroupReply(ambig,'normal');
+            check('an ambiguous duplicate name spoken by another member stays unsplit',!splitReceivedReply(ambig,0,'normal'));
+            forgetGroupReply();
+        }
         const nudge=[{role:'system',content:'[Write the next reply only as Nahida.]'}];
         check('the group nudge lets everyone present join in under their own name',rewriteGroupNudge(nudge,'Traveler')&&/Nahida is next/.test(nudge[0].content)&&/Never write a part for Traveler/.test(nudge[0].content));
         startGroupRound(ctx,undefined);ctx.chat.push({name:'Klee',original_avatar:'Klee.png',mes:'Hi!'},{name:'Nahida',original_avatar:'Nahida.png',mes:'Hello.'});

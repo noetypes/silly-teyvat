@@ -9,8 +9,10 @@ const EXT=new URL('../../extension/genshin-dialogue-ui/',import.meta.url);
 globalThis.fetch=async url=>{const path=fileURLToPath(new URL(url));return {ok:existsSync(path),json:async()=>JSON.parse(readFileSync(path,'utf8'))};};
 const {TRAVELER_KITS}=await import(new URL('tcg-special-kits.js',EXT));
 const {defaultKit,describeMove,kitOverrideKey,kitOverrideFor,burstSplashName,mergeKit}=await import(new URL('combat-kits.js',EXT));
-const {loadCharacterProperties,characterProperties}=await import(new URL('character-properties.js',EXT));
+const {loadCharacterProperties,characterProperties,saveCharacterProperties}=await import(new URL('character-properties.js',EXT));
 const {TRAVELER_ELEMENTS,statueElement,isStatue,resonanceTravelers,setTravelerElement}=await import(new URL('statue-resonance.js',EXT));
+const {kitForCard}=await import(new URL('battle-state.js',EXT));
+const {gameCardOwned}=await import(new URL('game-character-ownership.js',EXT));
 await loadCharacterProperties();
 
 const ELEMENTS=['Anemo','Geo','Electro','Dendro','Hydro','Pyro','Cryo'];
@@ -73,4 +75,19 @@ assert.equal(kitOverrideKey('Klee.png','Klee','Pyro'),'Klee.png','other characte
 assert.equal(setTravelerElement(ctx,aether,'Geo'),false,'resonating with the same element changes nothing');
 assert.throws(()=>setTravelerElement(ctx,characters[2],'Geo'),/Aether and Lumine/);
 assert.throws(()=>setTravelerElement(ctx,aether,'Physical'));
-console.log('Traveler resonance: kits, splashes, statues and element changes OK');
+// A matching name supplies bundled defaults only when the actual card is game-owned.
+const privateGuard={name:'Ruin Guard',avatar:'my-guard.png',data:{extensions:{}}};
+const nativeGuard={name:'Renamed Sentinel',avatar:'Ruin Guard.png',shallow:true};
+const nativeCtx={characters:[privateGuard,nativeGuard],getRequestHeaders(){return {};},saveSettingsDebounced(){},
+    extensionSettings:{genshin_dialogue_ui:{gameData:{kept:['Ruin Guard.png']},characterProperties:{'my-guard.png':{sources:['old research']}}}}};
+assert.equal(characterProperties(nativeCtx,privateGuard).role,'character');
+assert.equal(characterProperties(nativeCtx,privateGuard).maxHp,30);
+assert.equal(kitForCard(nativeCtx,privateGuard).moves[0].name,'Normal Attack');
+saveCharacterProperties(nativeCtx,privateGuard,{role:'enemy',maxHp:37});
+assert.equal(characterProperties(nativeCtx,privateGuard).maxHp,37);
+assert.equal(kitForCard(nativeCtx,privateGuard).moves[0].name,'Strike');
+assert.equal(nativeCtx.extensionSettings.genshin_dialogue_ui.characterProperties[privateGuard.avatar].sources,undefined);
+await gameCardOwned(nativeGuard,async()=>({extensions:{silly_teyvat:{baseName:'Ruin Guard',role:'enemy'}}}));
+assert.equal(characterProperties(nativeCtx,nativeGuard).role,'enemy');
+assert.equal(kitForCard(nativeCtx,nativeGuard).moves[0].name,'Stomp');
+console.log('Traveler resonance, character ownership and saved combat properties OK');

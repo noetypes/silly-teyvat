@@ -5,7 +5,6 @@
 import {linkedCard} from './persona-link.js';
 import {cardByAvatar} from './card-index.js';
 import {cardArtFor,cardArtReady} from './card-art-store.js';
-export {cardShape} from './card-art-store.js';
 
 const CARD_RATIO = 208 / 248;
 

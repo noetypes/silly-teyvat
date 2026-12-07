@@ -507,10 +507,11 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             const ctx=getContext(),nextChat=identity(ctx),promptStale=nextChat!==chatKey||Boolean(on)!==enabled;if(chatKey&&nextChat!==chatKey){close();signature='';lastRegion=null;pendingBanner='';}chatKey=nextChat;enabled=Boolean(on);visible=Boolean(on&&show);viewLocation=location || null;mini.hidden=!visible;
             // This runs on every refresh, so the World scale text is rebuilt only here and before each generation.
             if(promptStale)api.syncPrompt(enabled);rosterPicker.sync();
+            if(!enabled&&!dialog.open){pendingBanner='';return;}
             const current=currentForView(),key=JSON.stringify([current?.point,current?.location.label,visible]);
             if(key!==miniKey){miniKey=key;mini.dataset.location=current?.location.id || '';mini.dataset.mapX=current?.point.x ?? '';mini.dataset.mapY=current?.point.y ?? '';mini.classList.toggle('gi-minimap-unlocated',!current);mini.querySelector('.gi-minimap-label').textContent=current?.location.label || 'World map';mini.setAttribute('aria-label',current?`Open world map. ${current.location.label}`:'Open world map. Current background is not mapped.');if(visible){minimap ??= makeMap(mini.querySelector('.gi-minimap-canvas'),{interactive:false});minimap.invalidateSize();minimap.setView(current?toLatLng(current.point):[1700,500],current?-1.5:-3);}}
             // Region-entry banner, only for real travel (not history browsing or the first look at a chat).
-            const regionId=travelState(ctx).regionId || '';
+            const regionId=ctx.chatMetadata?.silly_teyvat_world?.regionId || '';
             if(enabled&&lastRegion!==null&&regionId&&regionId!==lastRegion&&visible){const name=backgroundRegions(ctx).find(r=>r.id===regionId)?.name;if(name)pendingBanner=name;}
             // Behind a loading screen the banner waits, so it plays once the new place is visible.
             if(pendingBanner&&!loading&&visible){showRegionBanner(pendingBanner);pendingBanner='';}else if(!enabled)pendingBanner='';

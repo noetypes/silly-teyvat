@@ -2,7 +2,7 @@
 // Checks the Genius Invokation mechanics in battle-engine.js with the real kits: Nightsoul's Blessing and
 // Techniques, Fighting Spirit, Serpent's Subtlety, Bond of Life, Lunar reactions, created cards and choices,
 // card Cost Reduction, Agile Switch, Charged and Plunging Attacks, prepared skills and Piercing damage.
-import {startRound,useSkill,switchTo,playCard,chooseCard,enemyTurn,endPhase,preparedDue,usePrepared,movesOf,nightsoulOf,bondOf,cardCost,moveCheck,burstReady,takeAction,bestAction} from '../../extension/genshin-dialogue-ui/battle-engine.js';
+import {startRound,useSkill,switchTo,playCard,chooseCard,preparedDue,usePrepared,movesOf,nightsoulOf,bondOf,cardCost,moveCheck,burstReady,bestAction} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {defaultKit,mergeKit} from '../../extension/genshin-dialogue-ui/combat-kits.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 

@@ -56,6 +56,14 @@ export function keepSpriteFolder(ctx,card){
     ctx.saveSettingsDebounced?.();return true;
 }
 
+export async function writeCardFields(ctx,card,values){
+    const update=cardUpdate(card,values);
+    const response=await fetch('/api/characters/merge-attributes',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(update)});
+    if(!response.ok)throw new Error(`${card.name} could not be saved (${response.status}).`);
+    if(update.name!==undefined&&update.name!==card.name)keepSpriteFolder(ctx,card);
+    return update;
+}
+
 export function createCardProfileAdapter(getContext){
     const find=avatar=>cardByAvatar(getContext(),avatar);
     async function reload(card){
@@ -80,10 +88,7 @@ export function createCardProfileAdapter(getContext){
             return find(card.avatar) || card;
         },
         async save(card,values){
-            const ctx=getContext(),update=cardUpdate(card,values),renamed=update.name!==undefined&&update.name!==card.name;
-            const response=await fetch('/api/characters/merge-attributes',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(update)});
-            if(!response.ok)throw new Error(`${card.name} could not be saved (${response.status}).`);
-            if(renamed)keepSpriteFolder(ctx,card);
+            await writeCardFields(getContext(),card,values);
             return reload(card);
         },
         async uploadPortrait(card,file){
@@ -117,7 +122,7 @@ export function mountCardProfile({panel,getContext,getCharacter,adapter=createCa
     const details=panel.querySelector('.gi-card-details'),greetingBox=panel.querySelector('.gi-card-greetings'),name=field('name'),portrait=panel.querySelector('.gi-card-portrait img');
     let loaded='',token=0;
     const portraitUrl=card=>getContext().getThumbnailUrl?.('avatar',card.avatar) || `/characters/${encodeURIComponent(card.avatar)}`;
-    const portraitBox=panel.querySelector('.gi-card-portrait'),uploaded=new Map();let shown='';
+    const uploaded=new Map();let shown='';
     // The portrait is the character's icon. Their card art is a picture of its own (card-art-store.js).
     function paintPortrait(card,version=uploaded.get(card.avatar) || ''){
         const thumb=portraitUrl(card),key=`${card.avatar}|${version}`;

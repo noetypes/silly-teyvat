@@ -8,7 +8,7 @@ import {mountWildernessEditor,wildernessEncounterRate} from './wilderness.js';
 import {enemySpeaker} from './enemy-actions.js';
 import {rollLocationEncounter,encountersBypassed,toggleEncounterBypass} from './location-encounters.js';
 import {recordTravel} from './travel-history.js';
-import {cardPortrait,cardShape,mountCardArt} from './card-art.js';
+import {cardPortrait,mountCardArt} from './card-art.js';
 import {cardArtFor,cardArtState,cardKind,removeCardArt,restoreCardArt,setBundledCardArt} from './card-art-store.js';
 function encounterRuleChecks(check){
  const names=['Amber','Barbara','Chongyun','Diona','Eula'],enemies=['Slime','Shooter','Whopper','Mage'];
@@ -66,7 +66,7 @@ function encounterRuleChecks(check){
  check('removing a picture of your own leaves a card with no art',cardArtFor(artCtx,artCtx.characters[3])===null&&cardArtState(artCtx,artCtx.characters[3])==='none');
  removeCardArt(artCtx,artCtx.characters[0]);
  check('the game\u2019s art can be hidden for one character, and brought back',cardArtFor(artCtx,artCtx.characters[0])===null&&cardArtState(artCtx,artCtx.characters[0])==='hidden'&&(restoreCardArt(artCtx,artCtx.characters[0]),cardArtState(artCtx,artCtx.characters[0])==='game'));
- check('uploaded pictures are laid out by their shape',cardShape(208,248)===true&&cardShape(420,720)==='tcg'&&cardShape(512,768)===false&&cardKind(1000,1800)==='tcg'&&cardKind(512,768)==='tcg'&&cardKind(600,600)==='art'&&cardKind(208,248)==='art');
+ check('uploaded pictures are laid out by their shape',cardKind(1000,1800)==='tcg'&&cardKind(512,768)==='tcg'&&cardKind(600,600)==='art'&&cardKind(208,248)==='art');
  const root=document.createElement('div');root.innerHTML='<div id="persona-management-block"><div id="user_avatar_block"><div class="avatar"><img src="/thumbnail?type=persona&amp;file=teyvat-persona-aether.png"></div><div class="avatar"><img src="/thumbnail?type=persona&amp;file=Somebody.png"></div></div></div><div id="right-nav-panel"><div class="character_select"><div class="avatar"><img src="/thumbnail?type=avatar&amp;file=Klee.png"></div></div></div><div id="chat"><div class="recentChat group" data-group="j1"><div class="avatar"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div></div>';document.body.append(root);
  setBundledCardArt({Klee:{file:'klee.webp',kind:'art'},Aether:{file:'aether.webp',kind:'art'}});
  const listCtx={characters:[tagged('Klee'),tagged('Aether')],extensionSettings:{genshin_dialogue_ui:{}},groups:[{id:'j1',silly_teyvat_journey:{source:{avatar:'Klee.png'}}}]};

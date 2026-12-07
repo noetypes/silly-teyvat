@@ -5,6 +5,7 @@ import {cardByAvatar,hasCard,cardPosition,cardsByName,cardByName,libraryMemo,inv
 import {findKatheryne,isGuildStaff} from '../../extension/genshin-dialogue-ui/guild.js';
 import {locationResidents} from '../../extension/genshin-dialogue-ui/location-encounters.js';
 import {recommendGraphics,graphicsLevel,effectsAllowed,applyGraphics,removeGraphics} from '../../extension/genshin-dialogue-ui/graphics.js';
+import {linkedCardAvatar,takeoverAvatar} from '../../extension/genshin-dialogue-ui/persona-link.js';
 
 const card=(name,avatar=`${name}.png`)=>({name,avatar,data:{}});
 const library=n=>Array.from({length:n},(_,i)=>card(`Bulk ${i}`));
@@ -54,6 +55,19 @@ characters.splice(1,1,card('Diluc'));
 assert.equal(cardByAvatar(ctx,'Klee.png'),undefined);
 assert.equal(cardByAvatar(ctx,'Diluc.png').name,'Diluc');
 assert.equal(cardByAvatar({characters:undefined},'Klee.png'),undefined);
+
+let nameReads=0;
+const personaLibrary={characters:library(20000).map(c=>({...c,get name(){nameReads++;return c.name;}})),
+    userAvatar:'unlinked.png',powerUserSettings:{personas:{'unlinked.png':'Unmatched player'}},extensionSettings:{genshin_dialogue_ui:{}}};
+for(let i=0;i<500;i++)assert.equal(linkedCardAvatar(personaLibrary),'');
+assert.equal(nameReads,20000,'refreshes build the persona lookup only once for this library');
+const recovering=takeoverAvatar('Bulk 19.png');
+assert.equal(linkedCardAvatar(personaLibrary,recovering),'Bulk 19.png');
+personaLibrary.characters[19]=card('Renamed','New file.png');
+invalidateCardLibrary(personaLibrary);
+assert.equal(linkedCardAvatar(personaLibrary,recovering),'');
+personaLibrary.powerUserSettings.personas['unlinked.png']='  rEnAmEd ';
+assert.equal(linkedCardAvatar(personaLibrary),'New file.png');
 
 // Graphics quality.
 assert.equal(recommendGraphics({cores:16,memory:8,renderer:'ANGLE (NVIDIA GeForce RTX 3080)'}).level,'high');

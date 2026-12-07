@@ -1,16 +1,15 @@
 // Card art: the Genshin card picture a character is shown with in SillyTavern's lists while Card art in
 // SillyTavern is on. It is kept apart from the character's own image, which is their icon everywhere and is
 // all SillyTavern shows with the feature (or the extension) off. The game's own cards have theirs in
-// assets/card-art (tools/build-card-art.py); a player sets or removes one in a character's Profile, and that
+// assets/card-art (tools/build-card-art.mjs); a player sets or removes one in a character's Profile, and that
 // choice is saved in the settings with the image among SillyTavern's uploaded files. Nothing is ever worked
 // out from the size of a character's image.
 import {mediaSettings} from './media-store.js';
 import {baseName} from './card-name.js';
 import {hasGenshinTag} from './character-properties.js';
+import {mayAssignGameContent} from './game-character-ownership.js';
 
 const CARD_RATIO=208/248,TCG_RATIO=420/720;
-// A Genshin character card is nearly square; a Genius Invokation card (the enemies') is tall.
-export const cardShape=(width,height)=>height>0?(Math.abs(width/height-CARD_RATIO)<.03?true:Math.abs(width/height-TCG_RATIO)<.03?'tcg':false):false;
 // How an uploaded picture is laid out: tall pictures as TCG cards, the rest as character cards.
 export const cardKind=(width,height)=>height>0&&width/height<(CARD_RATIO+TCG_RATIO)/2?'tcg':'art';
 
@@ -28,7 +27,7 @@ export function cardArtFor(ctx,card){
     const own=stored(ctx)[card.avatar];
     if(own){return own.path?{url:own.path,kind:own.kind==='tcg'?'tcg':'art',own:true}:null;}
     // The game's art belongs to the game's cards: a player's own "Amber" keeps her own picture.
-    if(!hasGenshinTag(ctx,card))return null;
+    if(!mayAssignGameContent(ctx,card)||!hasGenshinTag(ctx,card))return null;
     const entry=bundled[baseName(card)] || bundled[card.name] || bundled[String(card.avatar).replace(/\.[^.]+$/,'')];
     return entry?{url:new URL(entry.file,root).href,kind:entry.kind==='tcg'?'tcg':'art',own:false}:null;
 }

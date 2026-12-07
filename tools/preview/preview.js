@@ -1,7 +1,7 @@
 import {newLocalId} from './local-id.js';
 // Disposable integration fixture. No requests to a model or real chat APIs.
 const handlers = new Map();
-const eventTypes = Object.fromEntries(['PERSONA_CHANGED','APP_READY', 'CHAT_CHANGED', 'CHAT_LOADED', 'USER_MESSAGE_RENDERED', 'CHARACTER_MESSAGE_RENDERED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'MESSAGE_SWIPE_DELETED', 'MORE_MESSAGES_LOADED', 'SETTINGS_UPDATED', 'GROUP_UPDATED', 'GROUP_WRAPPER_STARTED', 'GROUP_WRAPPER_FINISHED', 'GENERATION_STARTED', 'GENERATION_AFTER_COMMANDS', 'GENERATION_STOPPED', 'GENERATION_ENDED'].map(key => [key, key]));
+const eventTypes = Object.fromEntries(['PERSONA_CHANGED','APP_READY', 'CHAT_CHANGED', 'CHAT_LOADED', 'USER_MESSAGE_RENDERED', 'CHARACTER_MESSAGE_RENDERED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'MESSAGE_SWIPE_DELETED', 'MORE_MESSAGES_LOADED', 'SETTINGS_UPDATED', 'GROUP_UPDATED', 'GROUP_WRAPPER_STARTED', 'GROUP_WRAPPER_FINISHED', 'CHAT_COMPLETION_PROMPT_READY', 'GENERATION_STARTED', 'GENERATION_AFTER_COMMANDS', 'GENERATION_STOPPED', 'GENERATION_ENDED'].map(key => [key, key]));
 const emit = (type,...args) => Promise.all((handlers.get(type) || []).map(fn => fn(...args)));
 const ctx = {
     userAvatar:'preview-traveler.png',
@@ -14,6 +14,7 @@ const ctx = {
     extensionPrompts:{},
     setExtensionPrompt(key,value,position,depth,scan,role){this.extensionPrompts[key]={value,position,depth,scan,role};},
     eventSource: {
+        emit,
         on(type, fn) { if (!handlers.has(type)) handlers.set(type, []); handlers.get(type).push(fn); },
         removeListener(type, fn) { handlers.set(type, (handlers.get(type) || []).filter(item => item !== fn)); },
     },
@@ -203,7 +204,7 @@ document.addEventListener('click', async event => {
             case 'narration': {
                 ctx.extensionSettings.genshin_dialogue_ui.narration = true;
                 ctx.extensionSettings.genshin_dialogue_ui.narrationMode = 'keyword';
-                const el = message('Klee', '"Klee is so excited to see you!"\nNarrator: Klee tucks Dodoco safely into her bag.\n"Let’s go find our friends!"');
+                message('Klee', '"Klee is so excited to see you!"\nNarrator: Klee tucks Dodoco safely into her bag.\n"Let’s go find our friends!"');
                 emit(eventTypes.CHARACTER_MESSAGE_RENDERED); result('Keyword narration: dialogue, narrator without a name, then dialogue again.'); break;
             }
             case 'long': {
@@ -285,7 +286,17 @@ document.addEventListener('click', async event => {
             case 'identity-tests': {ctx.extensionSettings.genshin_dialogue_ui.choices=false;emit(eventTypes.SETTINGS_UPDATED);const {runIdentityTests}=await import('./preview-identity-tests.js');result(await runIdentityTests());break;}
             case 'persona-link-tests': {const {runPersonaLinkTests}=await import('./preview-persona-link-tests.js');result(await runPersonaLinkTests());break;}
             case 'persona-tests': {ctx.extensionSettings.genshin_dialogue_ui.choices=false;emit(eventTypes.SETTINGS_UPDATED);const {runPersonaWardrobeTests}=await import('./preview-persona-tests.js');result(await runPersonaWardrobeTests());break;}
-            case 'media-tests': {const {runMediaTests}=await import('./preview-media-tests.js');result(await runMediaTests());emit(eventTypes.SETTINGS_UPDATED);break;}
+            case 'media-tests': {
+                const {runMediaTests}=await import('./preview-media-tests.js');
+                extension.dispose();
+                document.body.classList.add('gi-enabled','gi-scene');
+                try{result(await runMediaTests());}
+                finally{
+                    document.body.classList.remove('gi-enabled','gi-scene');
+                    await extension.initialize(previewAdapters);
+                }
+                break;
+            }
             case 'quote-pages': {Object.assign(ctx.extensionSettings.genshin_dialogue_ui,{narration:true,narrationMode:'quotes'});message('Klee','“Wow, traveller! That fish blasting was a lot of fun!”\n\nKlee laughs and looks up at you with admiration.\n\n“Can we do it again? Pretty please?”');emit(eventTypes.CHARACTER_MESSAGE_RENDERED);result('Dialogue, narration keeping the last sprite, then dialogue again.');break;}
             case 'cg-scene': {ctx.extensionSettings.genshin_dialogue_ui.characterCGs={'Klee.png':[{id:'picnic',label:'Picnic',description:'A picnic by the lake.',path:new URL('preview-landscape.svg',location.href).pathname}]};message('Klee','“Our picnic is ready!”\n\nKlee spreads out the blanket beside the lake.\n\n“Sit with Klee and Dodoco!”');emit(eventTypes.CHARACTER_MESSAGE_RENDERED);result('A mock classifier chooses the Picnic CG for every page. Use the picture-frame menu icon to switch presentation.');break;}
             case 'page-tests': {

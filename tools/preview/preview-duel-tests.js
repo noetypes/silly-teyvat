@@ -216,7 +216,25 @@ export async function runDuelTests(){
         log.onPlan=state=>{const me=state.units.find(u=>u.isUser);me.kit={...me.kit,moves:me.kit.moves.map(move=>({...move,effects:[{type:'damage',target:'all',power:999}]}))};};
         ui.sync({on:true,id:0,idle:true});ui.setArmed(true);ctx.chat.push({name:'Monster',is_user:true,mes:'Attack!'});Math.random=()=>0;
         await ui.onUserMessage(ctx.chat.length-1);
-        check('defeated hostile characters leave without a revive confirmation',!dialog().open&&log.removed.length===2&&log.messages.filter(m=>m.event.kind==='death').length===2);Math.random=originalRandom;ui.dispose();}}
+        check('defeated hostile characters leave without a revive confirmation',!dialog().open&&log.removed.length===2&&log.messages.filter(m=>m.event.kind==='death').length===2);Math.random=originalRandom;ui.dispose();}
+        {const {ctx,ui,log}=reversed(true,true);
+        ctx.chatMetadata.silly_teyvat_cast.encounter.enemies.push('Azhdaha.png');ctx.groups[0].members.push('Azhdaha.png');
+        ctx.groups[0].members=ctx.groups[0].members.filter(a=>a!=='Nahida.png');
+        let roundNo=0;
+        const mixedUi=mountCombat({instant:true,host:root,getContext:()=>ctx,adapter:{async append(c,record){log.messages.push(record);c.chat.push({name:record.name || 'Narrator',mes:record.text,extra:{type:record.avatar?undefined:'narrator',silly_teyvat_combat:record.event}});},async react(){},async removeAlly(c,avatar){log.removed.push(avatar);c.groups[0].members=c.groups[0].members.filter(a=>a!==avatar);return true;}},
+            diceAdapter:{async roll(){return true;},dispose(){}},
+            battleAdapter:{async run(snap){roundNo++;const after=structuredClone(snap);if(roundNo===1){after.units.find(u=>u.id==='Azhdaha.png').hp=0;return {state:after,victory:false,fled:false,wiped:false,played:[],timeline:[],stats:{dealt:{},reactions:[],healed:{}}};}after.units.find(u=>u.id==='Klee.png').hp=0;return {state:after,victory:true,fled:false,wiped:false,played:[],timeline:[],stats:{dealt:{},reactions:[],healed:{}}};},async result(){},cancel(){},dispose(){}}});
+        ui.dispose();
+        mixedUi.sync({on:true,id:0,idle:true});mixedUi.setArmed(true);
+        Math.random=()=>0;
+        ctx.chat.push({name:'Monster',is_user:true,mes:'Round 1!'});
+        await mixedUi.onUserMessage(ctx.chat.length-1);
+        const r1Loot=combatState(ctx).events.at(-1).loot;
+        ctx.chat.push({name:'Monster',is_user:true,mes:'Round 2!'});
+        await mixedUi.onUserMessage(ctx.chat.length-1);
+        const r2Loot=combatState(ctx).events.at(-1).loot;
+        check('mixed enemy-persona fight pays boss guaranteed drop when boss falls and full victory spoils next round',r1Loot.length>=1&&r2Loot.length>=3);
+        Math.random=originalRandom;mixedUi.dispose();}}
         return results.join('\n')+`\n${results.length} duel and trigger checks passed`;
     }finally{Math.random=originalRandom;root.remove();}
 }

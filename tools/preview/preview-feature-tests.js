@@ -30,7 +30,7 @@ export async function runFeatureSwitchTests(){
         delete prefs.paimonLinks;paintFeatureSwitches(panel,prefs);
         check('the Paimon menu switch starts linked to every set, so off leaves only the menu',paimonKeys(prefs).join()===keys.join()&&[...panel.querySelectorAll('[data-gi-action="paimon-link"]')].every(link=>link.getAttribute('aria-pressed')==='true')&&anyFeatureOn(Object.fromEntries(keys.map(key=>[key,false])))===false);
         const state=featureState({enabled:false,worldEnabled:false,nativeStaging:false,pageExpressions:false,battles:false,cgEnabled:false,choices:false,hud:true,trustSystem:true,cardArt:true});
-        check('with nothing drawn around the chat, the chat is left as SillyTavern\u2019s own',state.scene===false&&featureState({battles:true}).scene===true&&featureState({choices:true}).scene===true&&featureState({worldEnabled:true},false).scene===false);
+        check('with nothing drawn around the chat, the chat is left as SillyTavern\u2019s own',state.scene===false&&!('replies' in state)&&featureState({battles:true}).scene===true&&featureState({choices:true}).scene===true&&featureState({worldEnabled:true},false).scene===false);
         prefs.paimonLinks=['story'];paintFeatureSwitches(panel,prefs);
         check('every set has its own Paimon link beside its switch',panel.querySelectorAll('.gi-feature-row [data-gi-action="paimon-link"]').length===FEATURE_GROUPS.length);
         linkPaimon(prefs,'sound',true);paintFeatureSwitches(panel,prefs);

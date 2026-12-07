@@ -1,5 +1,5 @@
 import {resolveRound,rollFuel,diceCount,resonanceOf,partyScale,planIntent,intentPreview,fleeChance,auraList,REACTION_UNIT,startRound,useSkill,switchTo,playCard,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,cardCheck,costOf,chooseDice,forecast,autoAction,bestAction,autoRound,applyInfusion,moveElement,drawCards,deckFrom,sortDice} from './battle-engine.js';
-import {ITEMS,rollLoot,applyDiceItem,STARTER_BAG} from './battle-items.js';
+import {ITEMS,rollLoot,STARTER_BAG} from './battle-items.js';
 import {defaultKit,describeMove,escapeHtml,hasBundledKit,mergeKit,playableKit,foeKit} from './combat-kits.js';
 import {mountBattle} from './battle-ui.js';
 import {mountMovesetEditor} from './moveset-editor.js';
@@ -150,7 +150,9 @@ export async function runBattleTests(){
         check('Butter Crab protects the whole party',r.state.units.filter(u=>u.side==='party').every(u=>u.statuses.some(s=>s.stat==='guard')));
         {const live=startRound(kx,{dice:[{face:'Geo'}],hand:['adeptus-temptation','sweet-madame'],items:ITEMS});
         check('card costs are paid with any dice',!cardCheck(live,0,'k').ok&&cardCheck(live,1,'k').ok&&(live.dice.push({face:'Cryo'}),cardCheck(live,0,'k').ok));}
-        check('Woven cards add a die and Thunder and Eternity makes Omni',applyDiceItem(ITEMS['woven-ice'],[{face:'Geo'}],new Set()).length===2&&applyDiceItem(ITEMS['thunder-eternity'],[{face:'Geo'},{face:'Cryo'}],new Set()).every(d=>d.face==='Omni'));
+        {const diceRound=startRound(kx,{dice:[{face:'Geo'}],hand:['woven-ice','thunder-eternity'],items:ITEMS,first:'party'});
+        check('Woven Ice adds one Cryo die',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Geo,Cryo');
+        check('Thunder and Eternity turns the unspent dice Omni',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Omni,Omni');}
         {const nimble=party(unit('k','party','Klee','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical',{evasion:100}));
         check('evasive enemies dodge, and Minty Meat Rolls make attacks land',resolveRound(nimble,[{actor:'k',move:0}],{random:()=>0,strikeBack:false}).timeline.some(e=>e.type==='miss')&&resolveRound(nimble,{steps:[{actor:'k',move:0}],items:[{id:'minty-rolls',target:'k',item:ITEMS['minty-rolls']}]},{random:()=>0,strikeBack:false}).timeline.some(e=>e.type==='hit'&&e.actor==='k'));}
         check('victories drop item cards',rollLoot([{element:'Pyro',maxHp:50}],{random:()=>.1}).length===3&&rollLoot([{element:'Physical',maxHp:20}]).every(id=>ITEMS[id]));
@@ -160,7 +162,7 @@ export async function runBattleTests(){
             const deckCtx={characters:[{name:'Klee',avatar:'klee.png'},{name:'Hilichurl Fighter',avatar:'hili.png'}],characterId:0,chatMetadata:{},extensionSettings:{},saveSettingsDebounced(){}};
             check('the default starter deck has twenty cards',STARTER_SIZE===20&&bagCount(STARTER_BAG)===STARTER_SIZE&&bagCount(newJourneyBag(deckCtx))===STARTER_SIZE);
             check('the default deck mixes every kind of card',new Set(Object.keys(STARTER_BAG).map(id=>ITEMS[id].kind)).size>=6);
-            {const fischl={characters:[{name:'Fischl',avatar:'fischl.png',data:{extensions:{silly_teyvat:{element:'Electro'}}}}],extensionSettings:{}},deck=newJourneyBag({...fischl,characterId:0,chatMetadata:{}});
+            {const fischl={characters:[{name:'Fischl',avatar:'fischl.png',data:{extensions:{silly_teyvat:{role:'character',element:'Electro'}}}}],extensionSettings:{}},deck=newJourneyBag({...fischl,characterId:0,chatMetadata:{}});
             check('a character\'s default deck brings their element, weapon and own summon',bagCount(deck)===STARTER_SIZE&&deck['woven-thunder']&&deck['thundering-fury']&&deck['high-voltage']&&deck['raven-bow']&&deck.oz);
             const legacy={...fischl,characterId:0,chatMetadata:{},extensionSettings:{genshin_dialogue_ui:{starterDecks:{'fischl.png':{cards:{'sweet-madame':4,'hash-brown':4,'starsigns':2}}}}}},old=newJourneyBag(legacy);
             check('a ten-card deck saved before is filled up to twenty',bagCount(old)===STARTER_SIZE&&old['sweet-madame']===4&&old.oz);}
@@ -171,7 +173,7 @@ export async function runBattleTests(){
             check('a new journey is dealt its character\'s own starter deck',bag['sweet-madame']===4&&bag.starsigns===2&&bagCount(bag)===20&&store.starter.starsigns===2);
             bag['sweet-madame']=0;journeyBag(deckCtx,store);check('the bag is dealt only once per journey',store.bag['sweet-madame']===0);
             saveStarterDeck(deckCtx,'klee.png',{cards:starterDeckOf(deckCtx,'klee.png').cards,random:true});
-            {const ctx={characters:[{name:'Fischl',avatar:'fischl.png',data:{extensions:{silly_teyvat:{element:'Electro'}}}}],characterId:0,chatMetadata:{},extensionSettings:{}};
+            {const ctx={characters:[{name:'Fischl',avatar:'fischl.png',data:{extensions:{silly_teyvat:{role:'character',element:'Electro'}}}}],characterId:0,chatMetadata:{},extensionSettings:{}};
             const deck=partyDeck(ctx),bag=partyBag(ctx);
             check('the combat deck starts as the bag, within thirty cards',bagCount(deck)===bagCount(bag)&&bagCount(deck)<=DECK_MAX);
             addToBag(bag,Array(25).fill('toss-up'));check('new cards fill the deck up to thirty and no further',bagCount(partyDeck(ctx))===DECK_MAX&&bagCount(bag)>DECK_MAX);
@@ -315,7 +317,7 @@ export async function runBattleTests(){
         ui.cancel();
 
         // Moveset editor
-        const ctx={characters:[{name:'Klee',avatar:'Klee.png',data:{extensions:{silly_teyvat:{playable:true,element:'Pyro'}}}}],extensionSettings:{genshin_dialogue_ui:{}},saveSettingsDebounced(){}};
+        const ctx={characters:[{name:'Klee',avatar:'Klee.png',data:{extensions:{silly_teyvat:{role:'character',playable:true,element:'Pyro'}}}}],extensionSettings:{genshin_dialogue_ui:{}},saveSettingsDebounced(){}};
         const panel=document.createElement('div');host.append(panel);let note='';
         const editor=mountMovesetEditor({panel,getContext:()=>ctx,getCharacter:()=>ctx.characters[0],status:t=>{note=t;}});editor.refresh();
         check('the Moveset tab lists three moves with their effects',panel.querySelectorAll('.gi-move-edit').length===3&&panel.querySelector('.gi-move-edit[data-move="1"] [data-m="name"]').value==='Jumpy Dumpty');
@@ -333,7 +335,7 @@ export async function runBattleTests(){
         check('saving stores the edited moveset for the card',saved.custom&&saved.moves[1].name==='Super Jumpy'&&saved.moves[1].cost===1&&saved.moves[1].effects.some(e=>e.type==='heal')&&/saved/.test(note));
         panel.querySelector('[data-reset-kit]').click();
         check('reset restores the default moveset and Maximum HP',kitForCard(ctx,ctx.characters[0]).moves[1].name==='Jumpy Dumpty'&&!kitForCard(ctx,ctx.characters[0]).custom&&characterProperties(ctx,ctx.characters[0]).maxHp===defaultHp);
-        ctx.characters[0]={name:'Fischl',avatar:'Fischl.png',data:{extensions:{silly_teyvat:{playable:true,element:'Electro'}}}};editor.refresh();panel.querySelector('[data-save-kit]').click();
+        ctx.characters[0]={name:'Fischl',avatar:'Fischl.png',data:{extensions:{silly_teyvat:{role:'character',playable:true,element:'Electro'}}}};editor.refresh();panel.querySelector('[data-save-kit]').click();
         check('saving keeps an effect option the form has no field for',kitForCard(ctx,ctx.characters[0]).moves[2].effects[1].target==='standby');
         ctx.characters[0]={name:'Hilichurl Fighter',avatar:'Hilichurl Fighter.png',data:{extensions:{silly_teyvat:{role:'enemy'}}}};editor.refresh();
         panel.querySelector('[data-k="element"]').value='Cryo';panel.querySelector('[data-save-kit]').click();
