@@ -7,7 +7,7 @@ import {circularCharacterAvatar} from './character-avatars.js';
 import {personaCard,activePersonaAvatar,personaKey} from './persona-wardrobe.js';
 import {linkedCard} from './persona-link.js';
 import {activeGroup} from './party.js';
-import {resonanceOf,planIntent,innateAura,auraList,applyForm} from './battle-engine.js';
+import {resonanceOf,planIntent,innateAura,auraList,applyForm,shuffleDeck} from './battle-engine.js';
 import {addToBag,CARD_DEFS,ITEMS} from './battle-items.js';
 import {formArt} from './battle-icons.js';
 import {combatArt} from './combat-art.js';
@@ -144,7 +144,21 @@ export function battleSnapshot(ctx,{portrait=()=>'',duel=null,includeEnemies=fal
     state.active={party:pick('party',saved.active?.party),enemy:pick('enemy',saved.active?.enemy)};
     state.fresh=!saved.active?.party;
     // Cards a skill created stay in hand between rounds of the fight; the rest must still be in the bag.
-    const bag={...state.bag};state.hand=(saved.hand || []).filter(id=>!ITEMS[id]&&CARD_DEFS[id]?.generated || bag[id]>0&&bag[id]--);
+    const bag={...state.bag};
+    const available=id=>CARD_DEFS[id]?.generated || bag[id]>0&&bag[id]--;
+    state.hand=(saved.hand || []).filter(available);
+    if(Array.isArray(saved.deck)){
+        state.deck=saved.deck.filter(available);
+        // Newly earned or selected copies join the pile without disturbing existing positions
+        // or returning cards discarded earlier in this fight.
+        if(saved.deckStock){
+            const added=Object.keys(bag).flatMap(id=>{
+                const count=Math.min(bag[id],Math.max(0,state.bag[id]-(saved.deckStock[id] || 0)));
+                return Array(count).fill(id);
+            });
+            state.deck.push(...shuffleDeck(added));
+        }
+    }
     state.team=structuredClone(saved.team || {});
     state.first=saved.first==='enemy'?'enemy':'party';
     state.resonance=resonanceOf(units);
@@ -190,6 +204,11 @@ export function commitRound(ctx,before,result,id,{items=[],loot=[],duelDrops=[]}
         saved.round=after.round;saved.summons=after.summons;saved.fields=after.fields || [];saved.team=after.team || {};saved.supports=after.supports || [];saved.supportSeq=after.supportSeq || 0;
         saved.spent=[...(saved.spent || []),...items.filter(id=>ITEMS[id])];
         saved.active={...(result.active || after.active || {})};saved.hand=[...(result.hand || [])];saved.first=result.first || 'party';
+        if(Array.isArray(result.deck)){
+            saved.deck=[...result.deck];
+            saved.deckStock=withoutSpent(before.bag,items);
+            if(saved.team.party)delete saved.team.party.deckAdds;
+        }
         if(before.duel&&defeated.length){
             // The next round is selected from the surviving opponents. Carry the same round,
             // effects and spent cards across the new roster, including a boss left on its own.

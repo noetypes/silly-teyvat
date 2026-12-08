@@ -59,7 +59,9 @@ function setup(originalCard=card,input=originals,extensionSettings={}){
         if(path==='/api/characters/merge-attributes'){restoredState.push(JSON.parse(options.body));return response();}
         throw new Error(`Unexpected API request ${path}`);
     };
-    const backUp=()=>setAsideCards(local,[{...groups[0],cards:[originalCard]}],{sink:{write:async blob=>parts.push(blob),close:async()=>{server.closed=true;}},folders:['Klee'],replacePaths,backupName});
+    const backUp=(fallback=false)=>setAsideCards(local,[{...groups[0],cards:[originalCard]}],{sink:{
+        write:async blob=>parts.push(blob),close:async()=>{server.closed=true;if(fallback)return new Blob(parts);},
+    },folders:['Klee'],replacePaths,backupName});
     return {files,writes,restoredState,server,backUp,backupFile:()=>new Blob(parts)};
 }
 
@@ -74,6 +76,18 @@ try{
     fixture.server.failDelete='sprites/Klee/neutral';
     await assert.rejects(backup.replace(async()=>assert.fail('install started after a failed deletion')),/Removing .*503/);
     assert.deepEqual(fixture.files,originals,'a partial sprite deletion restores the originals');
+
+    fixture=setup();backup=await fixture.backUp(true);
+    assert.ok(backup.needsVerification);
+    await assert.rejects(backup.replace(async()=>assert.fail('an unverified download cannot start the installation')),/Verify the saved/);
+    const downloaded=fixture.backupFile(),wrong=new Blob([Uint8Array.of(0),downloaded.slice(1)]);
+    await assert.rejects(backup.verifyDownload(wrong),/Choose the saved/);
+    await assert.rejects(backup.verifyDownload(undefined),/Choose the saved/);
+    assert.deepEqual(fixture.writes,[],'a missing or mismatched ZIP prevents all server writes');
+    await backup.verifyDownload(downloaded);
+    assert.ok(!backup.needsVerification);
+    await backup.replace(async()=>{});
+    assert.ok(fixture.writes.includes('/api/sprites/delete'));
 
     fixture=setup();backup=await fixture.backUp();
     const stop=new AbortController();fixture.server.afterDelete=()=>stop.abort();

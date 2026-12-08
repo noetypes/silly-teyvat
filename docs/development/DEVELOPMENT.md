@@ -10,7 +10,7 @@ verification and adding assets. Never commit media binaries or research caches.
 
 1. Edit files in `extension/genshin-dialogue-ui/`. Put CSS changes in the design layer for that feature (the files listed, in cascade order, in `LAYERS` in `tools/build-css.py`; a new layer is added there), then run `tools/build-css.py`. After adding a `backdrop-filter` or a looping animation to any layer, run `tools/build-performance-css.py` first: it regenerates `performance.css`, the last layer, which switches those off for Graphics quality. Never hand-edit the appended part of `style.css`. The layers are build inputs only: the distribution leaves them out, because `style.css` contains them. In `settings.html`, each `<h4>` starts a section that gets its own Reset; mark a fine-tuning row with `data-advanced` to fold it into the tab's Advanced drawer (`settings-ui.js`). Keep explanations in `title` tooltips rather than notes.
 2. Run `node tools/tests/run-checks.mjs`. In a few seconds it runs `node --check` on every extension module and every check in `tools/tests/` that needs no browser or server; add words to run only the checks whose file names contain them (`run-checks.mjs tcg trust`). Browser checks and the preview suites are separate (below).
-3. Run `bash tools/sync-live.sh --check`. If the live copy has changes this repository doesn't, another agent has updated it: bring those changes into the repository first, and commit them separately. The check compares content through external media links.
+3. Run `bash tools/sync-live.sh --check`. Inspect live edits before syncing and bring any independent work into the repository first. The check compares content through external media links and identifies obsolete files recorded by a previous sync.
 4. Install with `tools/sync-live.sh`. Set `SILLY_TEYVAT_LIVE` to use a different SillyTavern folder.
 5. Open `http://localhost:8000/scripts/extensions/third-party/genshin-dialogue-ui/preview.html` and run the `preview-*-tests.js` suites. In a background tab, shim `requestAnimationFrame` with `setTimeout` first, or the tests stall.
 6. Commit without changing the version: describe the change in the commit message, not the README. The version in `manifest.json` moves only when pushing to GitHub, in one release commit per push that follows the `0.NNa` scheme in [AGENTS.md](../../AGENTS.md#versions-and-release-notes) (`0.50a`, `0.51a`, `0.52a`, …) and carries the release notes for everything since the last push. Update the feature overview in both `README.md` files (repository root and extension) only when a feature is added, removed or changes what players see.
@@ -18,6 +18,10 @@ verification and adding assets. Never commit media binaries or research caches.
 
 The browser fixtures live in `tools/preview/`. The development sync copies them alongside the
 extension so they still run under the same URLs. Distribution builds and Share exports omit them.
+Each sync records the files it installed in `.silly-teyvat-sync.json`. A subsequent sync removes
+unchanged obsolete files from that inventory. It stops for local edits and reports untracked files
+separately. Older installs acquire the inventory on their first sync. Check any pre-existing,
+untracked files before removing them.
 To run the browser checks without the live SillyTavern profile, stage a fresh preview on port 8765:
 
 ```sh

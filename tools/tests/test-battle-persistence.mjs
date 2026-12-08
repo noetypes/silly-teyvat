@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {battleSnapshot,commitRound,partyBag,unpaidEnemies} from '../../extension/genshin-dialogue-ui/battle-state.js';
-import {startRound,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,flee} from '../../extension/genshin-dialogue-ui/battle-engine.js';
+import {battleDeck,startRound,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,flee} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
-import {combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
+import {activeEnemies,combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
 
 const ctx={characterId:0,name1:'Traveler',chat:[],chatMetadata:{},groups:[],characters:[{name:'Klee',avatar:'Klee.png'}],extensionSettings:{genshin_dialogue_ui:{}}};
 const snapshot=()=>battleSnapshot(ctx,{duel:['Klee.png']});
@@ -17,18 +17,21 @@ assert.ok(declareEnd(round).ok);
 if(round.phase==='action')enemyTurn(round);
 endPhase(round);
 const finished=finishRound(round);
-assert.deepEqual(finished.state.team.party.deckAdds,[generated]);
+assert.deepEqual(finished.hand,regular.slice(0,2),'draws take cards in pile order');
+assert.deepEqual(finished.deck,[regular[2],generated]);
 commitRound(ctx,before,finished,'tune');
 const next=snapshot();
-assert.deepEqual(next.team.party.deckAdds,[generated],'the next round can draw the generated card');
+assert.deepEqual(battleDeck(next,()=>0),[regular[2],generated],'the next round keeps the pile order');
 assert.equal(partyBag(ctx)[generated],undefined,'a generated card has not entered the permanent bag');
+partyBag(ctx)['fried-egg']++;
+assert.deepEqual(battleDeck(snapshot()),[regular[2],generated,'fried-egg'],'new loot joins the end of the existing pile');
 
 const tooFull=startRound(before,{...options,dice:[],hand:Array(10).fill(regular[0]),deck:[generated],});
-tooFull.state.team.party.deckAdds=[generated];
 assert.ok(declareEnd(tooFull).ok);
 if(tooFull.phase==='action')enemyTurn(tooFull);
 endPhase(tooFull);
-assert.deepEqual(tooFull.state.team.party.deckAdds,[generated],'a bounced draw stays in the deck');
+assert.deepEqual(tooFull.deck,[generated],'a bounced draw stays in the deck');
+assert.deepEqual(battleDeck({bag:{},team:{party:{deckAdds:[generated]}}}),[generated],'legacy saves keep generated cards');
 
 const escaped=startRound(next,{random:()=>0,strikeBack:false});
 escaped.state.units.find(unit=>unit.id===USER_KEY).energy=2;
@@ -49,6 +52,25 @@ assert.equal(rematch.units.find(unit=>unit.id===USER_KEY).shield,0);
 // A victory or escape committed by an older version may already be stored on disk.
 combatState(ctx).battles[next.key]={round:1,units:{[USER_KEY]:{energy:2,shield:3}},summons:[{name:'Oz'}],supports:[]};
 assert.deepEqual(snapshot().summons,[],'a legacy completed duel is cleared before a rematch');
+
+{
+    const enemy={name:'Hilichurl Fighter',avatar:'Hilichurl Fighter.png',data:{extensions:{silly_teyvat:{role:'enemy'}}}};
+    const local={...ctx,characters:[enemy],chatMetadata:{}};
+    const [foe]=activeEnemies(local),visit=combatState(local).visits[foe.key];
+    visit.enemies[foe.avatar].hp=1;
+    const before=battleSnapshot(local);
+    const live=startRound(before,{dice:[],deck:['large-bubblebalm'],items:CARD_DEFS,strikeBack:false,random:()=>0});
+    assert.ok(declareEnd(live).ok);
+    assert.ok(enemyTurn(live).ok);
+    assert.ok(endPhase(live).ok);
+    const result=finishRound(live),loot=['sweet-madame'];
+    assert.equal(result.state.units.find(unit=>unit.id===foe.avatar).hp,0);
+    assert.ok(result.victory,'a lethal draw ends the fight');
+    assert.deepEqual(result.deck,['small-bubblebalm']);
+    assert.deepEqual(commitRound(local,before,result,'bubblebalm',{loot}).loot,loot);
+    assert.deepEqual(unpaidEnemies(visit),[]);
+    assert.equal(combatState(local).battles[before.key],undefined);
+}
 const groupCtx={...ctx,characterId:undefined,groupId:'journey',chatMetadata:{},
     characters:[{name:'Klee',avatar:'Klee.png'},{name:'Nahida',avatar:'Nahida.png'}],
     groups:[{id:'journey',members:['Klee.png','Nahida.png']}]};

@@ -260,7 +260,6 @@ export const TRAVELER_KITS={
 };
 
 // Cards these kits create. They never drop, sit in no Starter deck and leave the bag after the fight.
-const art=id=>id;
 export const GENERATED_CARDS={
     'flamestrider-soaring-ascent':{name:'Flamestrider: Soaring Ascent',kind:'technique',cost:3,target:'active',only:'Mavuika',rarity:0,generated:true,
         text:'Technique (Mavuika): spend 1 Nightsoul point to deal 4 Pyro damage (8 here). Costs 1 die. 2 uses. Discarded: 1 Pyro damage.',
@@ -296,4 +295,3 @@ export const GENERATED_CARDS={
         text:'Summons Moondrift (End Phase: 1 Geo damage, 2 here; 2 uses). If Moondrift is already out, it deals 1 more.',
         effects:[{type:'summon',name:'Moondrift',element:'Geo',power:2,rounds:2,target:'one',grow:2}]},
 };
-void art;

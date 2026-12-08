@@ -8,7 +8,7 @@
 //
 // Prints, per encounter kind: win rate, rounds to win (median and 90th percentile), party health lost and
 // how often a character falls. The targets this build is tuned to are in COMBAT.md (Balance notes).
-import {startRound,enemyTurn,endPhase,finishRound,bestAction,autoAction,takeAction,switchTo,preparedDue,usePrepared,chooseCard,rollFuel,rerollFuel,encounterHp,drawCards,HAND_START,resonanceOf,planIntent} from '../extension/genshin-dialogue-ui/battle-engine.js';
+import {startRound,enemyTurn,endPhase,finishRound,bestAction,autoAction,takeAction,switchTo,preparedDue,usePrepared,chooseCard,rollFuel,rerollFuel,encounterHp,drawCards,battleDeck,HAND_START,resonanceOf,planIntent} from '../extension/genshin-dialogue-ui/battle-engine.js';
 import {defaultKit,defaultKitHp} from '../extension/genshin-dialogue-ui/combat-kits.js';
 import {CARD_DEFS,STARTER_BAG} from '../extension/genshin-dialogue-ui/battle-items.js';
 import {isTcgBoss} from '../extension/genshin-dialogue-ui/boss-kits.js';
@@ -37,8 +37,7 @@ function fight(partyNames,enemies){
     const units=[...partyNames.map(n=>unit(n,'party',partyNames.length)),...enemies.map(n=>unit(n,'enemy',partyNames.length))];
     let state={key:'sim',round:1,units,summons:[],fields:[],supports:[],resonance:resonanceOf(units),active:{party:units[0].id,enemy:units.find(u=>u.side==='enemy').id},team:{}};
     for(const e of units.filter(u=>u.side==='enemy'))planIntent(state,e,random);
-    const bag={...STARTER_BAG};let deck=Object.entries(bag).flatMap(([id,n])=>Array(n).fill(id)),hand=[];
-    ({drawn:hand,deck}=drawCards(deck,HAND_START,random));
+    let {drawn:hand,deck}=drawCards(battleDeck({bag:STARTER_BAG},random),HAND_START);
     const start=units.filter(u=>u.side==='party').reduce((n,u)=>n+u.maxHp,0),foeHp=units.filter(u=>u.side==='enemy').reduce((n,u)=>n+u.maxHp,0);let first='party',rounds=0,dealt=0,taken=0,actions=0,misses=0;
     for(;rounds<40;){
         rounds++;
@@ -58,7 +57,7 @@ function fight(partyNames,enemies){
         if(!round.over&&round.phase==='end')endPhase(round);
         for(const e of round.timeline){if(e.type==='hit'&&e.actor&&String(e.actor).startsWith('party:')||e.type==='hit'&&e.actor==='items')dealt+=e.amount+(e.shieldHit || 0);if(e.type==='hit'&&String(e.target).startsWith('party:'))taken+=e.amount;if(e.type==='act'&&e.side==='party')actions++;if(e.type==='miss'&&String(e.actor).startsWith('party:'))misses++;}
         const result=finishRound(round);
-        state=result.state;hand=result.hand;deck=round.deck;first=result.first;
+        state=result.state;hand=result.hand;deck=result.deck;first=result.first;
         if(result.victory||result.wiped)return {won:result.victory,rounds,foeHp,dealt,taken,actions,misses,hpLost:1-state.units.filter(u=>u.side==='party').reduce((n,u)=>n+u.hp,0)/start,downed:state.units.filter(u=>u.side==='party'&&u.hp<=0).length};
     }
     return {won:false,rounds,foeHp,dealt,taken,actions,misses,hpLost:1-state.units.filter(u=>u.side==='party').reduce((n,u)=>n+u.hp,0)/start,downed:0,timeout:true};

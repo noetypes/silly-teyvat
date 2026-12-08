@@ -145,8 +145,10 @@ back pending the choice, and the first-run settings omit assignments for either 
   expression folders and any settings keyed by the card's file name). The choice is saved as
   `gameData.kept` and applies to every later install, update and repair.
 - **Back up and use the game's:** the player's cards and every sprite in the game character's
-  folders are saved to `silly-teyvat-backup-<date>.zip`, the sprites are removed, and the game's
-  character is installed in full. Cards with a different file name are set aside from the
+  folders are saved to `silly-teyvat-backup-<date>.zip`. If the browser downloads the backup without
+  a Save As picker, select the downloaded ZIP so Silly Teyvat can verify it before replacing any
+  files. The old sprites are then removed, and the game's character is installed in full.
+  Cards with a different file name are set aside from the
   library. Their chats stay on the server. If the replacement stops after it starts changing files, Silly Teyvat tries to
   restore the player's originals. To recover them from the backup ZIP, choose **Import game data**
   in Share. Enable **Replace what I already have** to restore originals over files already on the server.

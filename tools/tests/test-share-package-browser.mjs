@@ -6,7 +6,8 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const browser=await chromium.launch({headless:true,channel:'chrome'});
 try{
-    const page=await browser.newPage(),uploads=[],themes=[],worlds=[];
+    const page=await browser.newPage(),uploads=[],cardStates=[],themes=[],worlds=[];
+    let rejectSaves=false;
     const books=new Map();
     let themeWrites=0;
     await page.route('**/api/**',route=>{
@@ -14,6 +15,7 @@ try{
         switch(url.pathname){
             case '/api/backgrounds/all':return route.fulfill({json:{}});
             case '/api/settings/get':return route.fulfill({json:{themes}});
+            case '/api/settings/save':return route.fulfill({status:rejectSaves?503:200});
             case '/api/avatars/get':return route.fulfill({json:[]});
             case '/api/worldinfo/list':return route.fulfill({json:worlds});
             case '/api/worldinfo/edit':{
@@ -24,16 +26,27 @@ try{
                 themes.push(route.request().postDataJSON());themeWrites++;
                 return route.fulfill({json:{}});
             }
+            case '/api/themes/delete':{
+                const {name}=route.request().postDataJSON();
+                themes.splice(themes.findIndex(theme=>theme.name===name),1);
+                return route.fulfill({json:{}});
+            }
             case '/api/sprites/get':return route.fulfill({json:url.searchParams.get('name')==='Venti'?[{path:'/characters/Venti/joy.webp'}]:[]});
             case '/api/sprites/upload':case '/api/characters/import':
                 uploads.push(route.request().postData());
                 return route.fulfill({json:{}});
+            case '/api/characters/merge-attributes':cardStates.push(route.request().postDataJSON());return route.fulfill({json:{}});
             default:throw new Error(`Unexpected request ${url.pathname}`);
         }
     });
     await page.route('**/script.js',route=>route.fulfill({contentType:'text/javascript',body:`
-        export async function saveSettings(){if(globalThis.failPackageSave)throw new Error('Could not save settings');}
+        export let settings={};
+        export async function saveSettings(){
+            const response=await fetch('/api/settings/save',{method:'POST'});
+            if(response.ok)settings={};
+        }
     `}));
+    await page.route('**/characters/Existing.png',route=>route.fulfill({body:'previous card'}));
     await page.route('**/scripts/world-info.js',route=>route.fulfill({contentType:'text/javascript',body:`
         export async function updateWorldInfoList(){if(globalThis.failPackageWorlds)throw new Error('Could not refresh lorebooks');}
         export const world_info={},selected_world_info=[];
@@ -75,6 +88,17 @@ try{
     assert.equal(uploads.length,1);
     assert.match(uploads[0],/filename="fear\.png"/);
     console.log('ZIP import preserves same-named cards, their outfits and existing sprites across formats.');
+    const updated=await page.evaluate(async()=>{
+        const {importArchive,GAME_MANIFEST}=await import('./share-package.js'),path='cards/Existing.png';
+        const entries=new Map([path,GAME_MANIFEST].map(name=>[name,{name}]));
+        const zip={entries,read:async({name})=>new Blob([name===path?'updated card':'{"format":1}'])};
+        const ctx={extensionSettings:{},characters:[{avatar:'Existing.png',fav:true,chat:'Saved journey',create_date:'2026-01-10'}],
+            getRequestHeaders:()=>({'Content-Type':'application/json'})};
+        return importArchive({ctx,zip,overwrite:new Set([path])});
+    });
+    assert.deepEqual(updated,{added:1,skipped:0,failed:[]});
+    assert.deepEqual(cardStates,[{avatar:'Existing.png',fav:true,chat:'Saved journey',create_date:'2026-01-10',data:{extensions:{fav:true}}}]);
+    console.log('Overwriting a card preserves its native favorite, chat pointer and creation date.');
     const entry={offset:0,size:1,since:'1.87.0',sha256:'0123456789abcdef'};
     await page.route('**/game-data-release.json',route=>route.fulfill({json:{
         format:1,version:'1.87.0',bytes:1,url:'https://example.invalid/game-data.zip',
@@ -200,6 +224,7 @@ try{
     assert.equal(conflict.afterDispose.declined,undefined,'disposal prevents post-dispose offer writes');
     console.log('Conflict dialog Esc dismissal, Share single-flight/disposal guards, and avatar ownership gating passed.');
 
+    await page.exposeFunction('rejectSettingsSaves',on=>{rejectSaves=on;});
     const recovery=await page.evaluate(async()=>{
         const {createZipWriter}=await import('./zip-store.js');
         const {GAME_MANIFEST,importGameData}=await import('./share-package.js');
@@ -219,20 +244,22 @@ try{
         const state=()=>structuredClone({extension:ctx.extensionSettings,power:ctx.powerUserSettings,tags:ctx.tags,tagMap:ctx.tagMap,
             lore:world_info.charLore,books:selected_world_info});
         const original=state(),failures=[];
-        for(const flag of ['failPackageWorlds','failPackageSave']){
-            globalThis[flag]=true;
-            try{await importGameData({ctx,file,replace:true,useSettings:true});}
+        for(const failWorlds of [true,false]){
+            globalThis.failPackageWorlds=failWorlds;
+            await globalThis.rejectSettingsSaves(!failWorlds);
+            try{await importGameData({ctx,file,replace:true,useSettings:true,finishSettings:prefs=>{prefs.gameData={version:'2.0.0'};}});}
             catch(error){failures.push({error:error.message,state:state()});}
-            finally{delete globalThis[flag];}
+            finally{delete globalThis.failPackageWorlds;await globalThis.rejectSettingsSaves(false);}
         }
         const added=await importGameData({ctx,file,useSettings:true});
-        return {original,failures,added,own,combatArt:ctx.extensionSettings.genshin_dialogue_ui.combatArt};
+        return {original,failures,added,own,combatArt:ctx.extensionSettings.genshin_dialogue_ui.combatArt,theme:ctx.powerUserSettings.theme};
     });
     assert.deepEqual(recovery.failures,[
         {error:'Could not refresh lorebooks',state:recovery.original},
-        {error:'Could not save settings',state:recovery.original},
+        {error:'SillyTavern did not save the settings. Try again when the server and chat are ready.',state:recovery.original},
     ]);
     assert.deepEqual(recovery.added,{added:0,skipped:0,failed:[]},'older archives skip private media as well as persona settings');
     assert.deepEqual(recovery.combatArt,recovery.own,'settings replacement preserves this player’s own persona art');
+    assert.equal(recovery.theme,'Test look','the successful retry activates the new preset');
     console.log('Failed imports restore active settings, and old archives leave personal persona content with its owner.');
 }finally{await browser.close();}

@@ -247,6 +247,23 @@ async function restoreCharacterCard(ctx,send,avatar,blob,state,signal){
         method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({avatar,...fields}),signal,
     }),`Restoring the state of ${avatar}`);
 }
+async function updateCharacterCard(ctx,card,blob,signal){
+    const avatar=card.avatar;
+    const before=await (await ok(await fetch(`/characters/${encodeURIComponent(avatar)}`,{cache:'no-store',signal}),`Reading ${avatar}`)).blob();
+    signal?.throwIfAborted();
+    // Finish both writes once the import starts. Stopping between them loses the local card fields.
+    const send=uploaders(ctx);
+    try{await restoreCharacterCard(ctx,send,avatar,blob,card);}
+    catch(error){
+        try{await restoreCharacterCard(ctx,send,avatar,before,card);}
+        catch(cause){
+            console.warn('[Silly Teyvat] Character update recovery',avatar,cause);
+            const recovery=new Error(`Could not fully restore ${avatar} after its update failed.`,{cause:error});
+            recovery.name='CharacterRecoveryError';throw recovery;
+        }
+        throw error;
+    }
+}
 // Names already on this server, so a repeated or interrupted import only adds what is missing.
 // File names are compared without regard to case or accent encoding. Windows and macOS treat "klee.png" and
 // "Klee.png" as one file, so a card of the player's own must count as present or the game's card would replace it.
@@ -344,10 +361,26 @@ export async function setAsideCards(ctx,groups,{sink,folders,replacePaths=[],bac
     for(const sprite of sprites)await save(sprite.name,sprite.url,sprite.name.slice(8));
     const characterState=Object.fromEntries(cards.map(card=>[card.avatar,characterBackupState(card)]));
     await zip.add(GAME_MANIFEST,JSON.stringify({format:FORMAT,characterBackup:true,characterState}));
-    await zip.close();signal?.throwIfAborted();await sink.close();
+    await zip.close();signal?.throwIfAborted();
+    let download=await sink.close();
     return {
         cards:cards.length,sprites:sprites.length,
+        get needsVerification(){return download instanceof Blob;},
+        async verifyDownload(file,signal){
+            if(!(download instanceof Blob))return;
+            const mismatch=()=>new Error(`Choose the saved ${backupName} to verify the backup before replacing characters.`);
+            if(file?.size!==download.size)throw mismatch();
+            const block=1<<20;
+            for(let offset=0;offset<file.size;offset+=block){
+                signal?.throwIfAborted();
+                const [actual,expected]=await Promise.all([file,download].map(async blob=>new Uint8Array(await blob.slice(offset,offset+block).arrayBuffer())));
+                if(actual.some((byte,index)=>byte!==expected[index]))throw mismatch();
+            }
+            signal?.throwIfAborted();
+            download=null;
+        },
         async replace(work,signal){
+            if(download instanceof Blob)throw new Error('Verify the saved character backup before replacing characters.');
             const removed=new Set(),uploads=new Set();
             const trackUpload=path=>{
                 if(!replacing.has(path))return false;
@@ -493,21 +526,13 @@ export async function restoreSillyTavern(ctx,{loadWorldInfo=()=>import('/scripts
     }
     return done;
 }
-// The theme and quick replies switch on only when they are new here, so a later import cannot undo a player's choice.
-async function importLook(ctx,saved,server,manifest,replace,overwrite,activateDefaults){
-    let theme=null;
-    if(manifest.theme){
-        const isNew=!named(server.themes,manifest.theme.name);
-        if(isNew||replace||overwrite.has('theme'))await saved('/api/themes/save',manifest.theme);
-        // SillyTavern starts from the look saved in the player's settings, not from the theme file.
-        if(activateDefaults&&isNew&&ctx.powerUserSettings)theme=manifest.theme;
-    }
-    // Teyvat Choices is built in, so the bundled set is empty and only clears an old set's scripts.
-    // Never install it fresh or turn Quick Replies on: that shows SillyTavern's Default set as well.
-    if(manifest.quickReplies&&named(server.quickReplyPresets,manifest.quickReplies.name)&&(replace||overwrite.has('quick-replies'))){
-        await saved('/api/quick-replies/save',manifest.quickReplies);
-    }
-    return theme;
+// Native saveSettings catches HTTP errors and can defer while settings or generation are busy.
+// Its exported settings binding is replaced only after the server acknowledges a save.
+export async function saveShareSettings(script){
+    script ??= await import('/script.js');
+    const before=script.settings;
+    await script.saveSettings();
+    if(script.settings===before)throw new Error('SillyTavern did not save the settings. Try again when the server and chat are ready.');
 }
 
 function preserveFields(target,keys){
@@ -562,7 +587,7 @@ export async function importGameData({file,...options}){return importArchive({..
 // theme and quick-replies) replace the player's copies even when replace is off: a published update
 // uses it for what changed since the release this player has. Characters in leave (card file names)
 // are the player's own and are not touched.
-export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),leave=[],useSettings=false,report=()=>{},signal,trackUpload,checkCharacterConflicts=false,activateDefaults=true}){
+export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),leave=[],useSettings=false,report=()=>{},signal,trackUpload,checkCharacterConflicts=false,activateDefaults=true,finishSettings}){
     const manifestEntry=[...zip.entries.values()].find(entry=>entry.name.split('/').at(-1)===GAME_MANIFEST);
     if(!manifestEntry)throw new Error('This file is not a Silly Teyvat game data export.');
     const root=manifestEntry.name.slice(0,-GAME_MANIFEST.length),manifest=JSON.parse(await (await zip.read(manifestEntry)).text());
@@ -603,6 +628,7 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     const kept=leaveCharacters(manifest,[...leave,...blocked]);
     const usable=entries.filter(({path})=>!kept(path));
     const present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post,matchSpriteStems:true});
+    const existingCards=new Map((ctx.characters || []).map(card=>[card.avatar,card]));
     for(const {entry} of usable)if(overwrite.has(entry.name))present.delete(entry.name.slice(root.length));
     const failed=[],failures=new Map();let added=0,skipped=0,done=0;
     for(const {entry,path} of usable){
@@ -612,13 +638,15 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
         else try{
             const blob=await zip.read(entry);
             signal?.throwIfAborted();
-            const uploader=trackUpload?.(path)?protectedSend:send;
+            const protectedUpload=trackUpload?.(path);
+            const uploader=protectedUpload?protectedSend:send;
             if(backup&&kind==='cards')await restoreCharacterCard(ctx,uploader,name,blob,manifest.characterState?.[name],signal);
+            else if(kind==='cards'&&!protectedUpload&&existingCards.has(name))await updateCharacterCard(ctx,existingCards.get(name),blob,signal);
             else await uploader[kind](name,blob);
             added++;
         }
         catch(error){
-            if(signal?.aborted)throw error;
+            if(signal?.aborted||error.name==='CharacterRecoveryError')throw error;
             failed.push(path);
             if(!failures.has(error))failures.set(error,[]);
             failures.get(error).push(path);
@@ -628,17 +656,30 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     for(const [error,paths] of failures)console.warn('[Silly Teyvat] Import',paths.join(', '),error);
     signal?.throwIfAborted();
     if(backup){await ctx.getCharacters?.();return {added,skipped,failed,restored:true};}
-    if(trackUpload&&failed.length)return {added,skipped,failed};
+    if((trackUpload||finishSettings)&&failed.length)return {added,skipped,failed};
     const worlds=new Set((await post('/api/worldinfo/list')).map(world=>world.file_id));
     for(const [name,data] of Object.entries(manifest.lorebooks || {}))if(replace||!worlds.has(name)||overwrite.has(`lorebooks/${name}`))await post('/api/worldinfo/edit',{name,data});
     await ctx.getCharacters?.();
-    const [info,{saveSettings}]=await Promise.all([import('/scripts/world-info.js'),import('/script.js')]);
+    const [info,script]=await Promise.all([import('/scripts/world-info.js'),import('/script.js')]);
     await info.updateWorldInfoList();
-    const saved=async(url,body)=>ok(await fetch(url,{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(body),signal}),url);
-    const theme=await importLook(ctx,saved,await post('/api/settings/get'),manifest,replace,overwrite,activateDefaults);
+    const server=await post('/api/settings/get');
+    const saved=async(url,body)=>ok(await fetch(url,{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(body)}),url);
+    const preset=manifest.theme,newPreset=preset&&!named(server.themes,preset.name);
+    // Only activate a preset when it first arrives, so later imports respect the player's choice.
+    const theme=activateDefaults&&newPreset&&ctx.powerUserSettings?preset:null;
     signal?.throwIfAborted();
     const undo=preserveImportSettings(ctx,manifest,info,theme);
+    let presetCreated=false;
     try{
+        // Built-in Choices replaces the scripts in an old Quick Replies preset.
+        if(manifest.quickReplies&&named(server.quickReplyPresets,manifest.quickReplies.name)&&(replace||overwrite.has('quick-replies'))){
+            await saved('/api/quick-replies/save',manifest.quickReplies);
+        }
+        if(preset&&(newPreset||replace||overwrite.has('theme'))){
+            await saved('/api/themes/save',preset);
+            presetCreated=newPreset;
+        }
+        signal?.throwIfAborted();
         if(theme){
             const {name,...look}=theme;rememberLook(ctx,look);Object.assign(ctx.powerUserSettings,look,{theme:name});
         }
@@ -655,9 +696,15 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
             mergeSettings(prefs,manifest.settings,replace||useSettings,useSettings?1:0);
         }
         mergeLorebookSettings({...manifest,ownSettings:ctx.extensionSettings[KEY]},info,activateDefaults);
-        await saveSettings();
+        finishSettings?.(ctx.extensionSettings[KEY]);
+        await saveShareSettings(script);
     }catch(error){
         undo();
+        // Let a retry activate the preset even if the first attempt already wrote its file.
+        if(presetCreated)try{
+            const current=named((await api(ctx)('/api/settings/get')).themes,preset.name);
+            if(JSON.stringify(current)===JSON.stringify(preset))await saved('/api/themes/delete',{name:preset.name});
+        }catch(cause){console.warn('[Silly Teyvat] Theme recovery',cause);}
         throw error;
     }
     return {added,skipped,failed,...(conflicts.length?{keptCharacters:[...new Set(conflicts.flatMap(group=>group.cards.map(card=>card.name || card.avatar)))]}:{})};

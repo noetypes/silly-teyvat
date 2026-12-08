@@ -122,9 +122,15 @@ class ExternalDataTests(unittest.TestCase):
         extension = self.repo / 'extension/genshin-dialogue-ui'
         (extension / 'index.js').write_text('export const test = true;\n')
         (extension / 'paimon-menu.css').write_text('.gi-test {}\n')
+        obsolete = extension / 'old-runtime.js'
+        obsolete.write_text('// installed by the old sync\n')
         live = self.base / 'live'
         live.mkdir()
         command = ['python3', str(tools / 'sync-live.py'), '--data-root', str(self.pack), '--live', str(live)]
+        for protected in ('', str(self.repo), str(self.pack), str(self.base)):
+            rejected = subprocess.run(command[:-1] + [protected], capture_output=True)
+            self.assertNotEqual(rejected.returncode, 0)
+        self.assertFalse((self.repo / 'index.js').exists())
         subprocess.run(command, check=True, capture_output=True)
         self.assertTrue((live / 'assets/test.png').is_symlink())
         self.assertEqual((live / 'index.js').read_text(), 'export const test = true;\n')
@@ -133,6 +139,19 @@ class ExternalDataTests(unittest.TestCase):
         self.assertIn('index.js', inventory)
         self.assertNotIn('paimon-menu.css', inventory)
         subprocess.run(command + ['--check'], check=True, capture_output=True)
+        obsolete.unlink()
+        (live / 'local.js').write_text('// independent work\n')
+        check = subprocess.run(command + ['--check'], capture_output=True, text=True)
+        self.assertIn('Obsolete managed file: old-runtime.js', check.stderr)
+        self.assertIn('Untracked live file: local.js', check.stderr)
+        (live / 'old-runtime.js').write_text('// live changes\n')
+        check = subprocess.run(command, capture_output=True, text=True)
+        self.assertIn('Refusing to overwrite or remove locally edited file: old-runtime.js', check.stderr)
+        self.assertEqual((live / 'old-runtime.js').read_text(), '// live changes\n')
+        (live / 'old-runtime.js').write_text('// installed by the old sync\n')
+        subprocess.run(command, check=True, capture_output=True)
+        self.assertFalse((live / 'old-runtime.js').exists())
+        self.assertEqual((live / 'local.js').read_text(), '// independent work\n')
 
 
 if __name__ == '__main__':

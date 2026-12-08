@@ -20,6 +20,7 @@ from PIL import Image
 API = 'https://genshin-impact.fandom.com/api.php'
 ROOT = Path(__file__).resolve().parent.parent / 'extension/genshin-dialogue-ui'
 OUT = ROOT / 'assets/tcg'
+ENEMY_ART = ROOT.parent.parent / 'art/tcg/enemy-cards'
 # Item id -> TCG event card page title (see battle-items.js).
 ITEMS = {
     'sweet-madame': 'Sweet Madame (Event Card)', 'hash-brown': 'Mondstadt Hash Brown (Event Card)',
@@ -95,7 +96,7 @@ def missing_characters():
 
 def main():
     props = json.loads((ROOT / 'assets/character-properties.json').read_text())
-    generated_file = OUT / 'generated-enemies.json'
+    generated_file = ENEMY_ART / 'generated-enemies.json'
     generated = set(json.loads(generated_file.read_text())) if generated_file.exists() else set()
     generated.update(n for n, v in props.items() if v.get('role') != 'enemy' and v.get('playable') is False)
     names = [n for n, v in props.items() if (v.get('playable') or v.get('role') == 'enemy') and n not in generated]
@@ -151,9 +152,9 @@ def missing_enemies():
     props = json.loads((ROOT / 'assets/character-properties.json').read_text())
     listed = json.loads((OUT / 'characters.json').read_text())
     # drawn-enemies.json remembers which cards were drawn here, so they are redrawn rather than taken for TCG cards.
-    drawn_file = OUT / 'drawn-enemies.json'
+    drawn_file = ENEMY_ART / 'drawn-enemies.json'
     drawn = json.loads(drawn_file.read_text()) if drawn_file.exists() else []
-    generated_file = OUT / 'generated-enemies.json'
+    generated_file = ENEMY_ART / 'generated-enemies.json'
     generated = set(json.loads(generated_file.read_text())) if generated_file.exists() else set()
     made = [n for n, v in props.items() if v.get('role') == 'enemy' and n not in generated and (n not in listed or n in drawn) and enemy_card(n, v.get('element', 'None'))]
     drawn_file.write_text(json.dumps(sorted(made), indent=1))

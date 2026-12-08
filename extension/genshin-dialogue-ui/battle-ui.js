@@ -8,7 +8,7 @@ import {requestFrame,cancelFrame} from './frame-rate.js';
 // use a skill, switch characters, flee or end your round (Combat Actions). Every action plays out
 // at once: skill name, the card lunging, impacts, damage numbers, reactions and sounds.
 import {startRound,switchTo,tuneDie,enemyTurn,endPhase,finishRound,moveCheck,cardCheck,cardCost,tuneCheck,switchCost,costOf,anyCost,chooseDice,diceFit,forecast,bestAction,takeAction,movesOf,preparedDue,usePrepared,chooseCard,
-    drawCards,deckFrom,sortDice,activeOf,isActive,alive,unitById,moveElement,moveNeedsTarget,intentPreview,fleeChance,partyElements,activeElement,auraList,innateAura,burstReady,REACTIONS,RESONANCE,ELEMENTS,FIELDS,HAND_START} from './battle-engine.js';
+    drawCards,battleDeck,sortDice,activeOf,isActive,alive,unitById,moveElement,moveNeedsTarget,intentPreview,fleeChance,partyElements,activeElement,auraList,innateAura,burstReady,REACTIONS,RESONANCE,ELEMENTS,FIELDS,HAND_START} from './battle-engine.js';
 import {describeMove,escapeHtml,KIND_LABEL} from './combat-kits.js';
 // Cards in a battle include the ones skills create (CARD_DEFS); the board reads them all as ITEMS.
 import {CARD_DEFS as ITEMS,itemArt,kindLabel} from './battle-items.js';
@@ -704,13 +704,14 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         paint(hand.map((_,i)=>i));sound.deal?.(hand.length);
         await new Promise(resolve=>{on(box,'click',event=>{if(event.target.closest('.tb-intro-go'))resolve();});introDone=resolve;});
         if(swap.size&&!disposed){
-            const back=[...swap].map(i=>hand[i]),fresh=drawCards(pile,back.length);
+            const fresh=drawCards(pile,swap.size),redeal=[...swap].sort((a,b)=>a-b).slice(0,fresh.drawn.length);
             // The switched cards go back; new ones are drawn from what is left, so a card can't come straight back.
-            hand=hand.map((id,i)=>swap.has(i)?fresh.drawn.shift() ?? id:id);pile=[...fresh.deck,...back.slice(0,back.length-fresh.drawn.length),...back.slice(back.length-fresh.drawn.length)];
-            box.querySelectorAll('.tb-start-card').forEach((b,i)=>{if(swap.has(i))b.classList.add('tb-returned');});
+            pile=[...fresh.deck,...redeal.map(i=>hand[i])];
+            redeal.forEach((index,i)=>{hand[index]=fresh.drawn[i];});
+            box.querySelectorAll('.tb-start-card').forEach((b,i)=>{if(redeal.includes(i))b.classList.add('tb-returned');});
             sound.swap?.();await wait(reduced()?150:650);
             // Only the replacements are dealt in, one flip each.
-            const redeal=[...swap].sort((a,b)=>a-b);swap.clear();paint(redeal);sound.deal?.(redeal.length);await wait(reduced()?150:520+redeal.length*110);
+            swap.clear();paint(redeal);sound.deal?.(redeal.length);await wait(reduced()?150:520+redeal.length*110);
         }
         box.hidden=true;box.replaceChildren();
         return {hand,deck:pile};
@@ -1003,7 +1004,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         const at=++token;
         opts={...options};sound.setVolume(opts.volume ?? .8);dialog.classList.toggle('gb-reduced',Boolean(opts.instant));speed=1;skipAll=false;
         setup(snapshot,opts.player);go('intro');open();
-        let hand=state.hand || [],deck=[...deckFrom(state.bag,hand),...(state.team?.party?.deckAdds || [])],first=opts.enemyFirst?'enemy':state.first || 'party';
+        let hand=state.hand || [],deck=battleDeck(state),first=opts.enemyFirst?'enemy':state.first || 'party';
         // A new fight: VS, the coin toss (an enemy that started the fight goes first), the starting hand, then your character.
         if(state.fresh||!activeOf(state,'party')){
             if(!opts.enemyFirst)first=Math.random()<.5?'party':'enemy';

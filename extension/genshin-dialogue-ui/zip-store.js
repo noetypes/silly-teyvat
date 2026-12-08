@@ -97,8 +97,11 @@ export async function openDownload(name,picker=globalThis.showSaveFilePicker){
     return {
         write:async part=>{parts.push(part);},
         async close(){
-            const url=URL.createObjectURL(new Blob(parts,{type:'application/zip'})),link=document.createElement('a');
+            const file=new Blob(parts,{type:'application/zip'}),url=URL.createObjectURL(file),link=document.createElement('a');
+            parts.length=0;
             link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+            // A download link cannot tell us whether the browser saved the file.
+            return file;
         },
         abort:async()=>{parts.length=0;},
     };

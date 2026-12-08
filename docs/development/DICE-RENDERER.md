@@ -6,13 +6,15 @@ The export's viewer placement/rotation is omitted. Its mesh is centered and unif
 
 The model is user-provided third-party artwork. The folder contains no creator credit, source URL or license document, and its glTF metadata lists only OpenSceneGraph 3.5.6 as the exporter. This project does not claim authorship or place this model under its MIT code license. Retain the original source's attribution/license if sharing it beyond this local fan project.
 
-Rendering uses **Three.js 0.186.1**, bundled locally under its MIT license (see `THREE-LICENSE.txt`). It loads only for a dice roll. There is no CDN or runtime network service. Geometry, textures, reflection resources and the WebGL context are released when the renderer is disposed. If WebGL or model loading is unavailable, the same rolled faces and damage remain available as text with Continue; the result is not rerolled.
+Rendering uses **Three.js 0.186.1**, bundled locally under its [MIT license](../../extension/genshin-dialogue-ui/assets/dice/THREE-LICENSE.txt). It loads only for a dice roll. There is no CDN or runtime network service. Geometry, textures, reflection resources and the WebGL context are released when the renderer is disposed. If WebGL or model loading is unavailable, the same rolled faces and damage remain available as text with Continue; the result is not rerolled.
 
-`dice-stage-source.js` is the readable renderer source. Rebuild the local runtime with Node and esbuild:
+The readable [renderer source](../../tools/dice/dice-stage-source.js) lives in `tools/dice/`. From the repository root, rebuild the local runtime with Node and esbuild.
 
 ```sh
-npm install --ignore-scripts three@0.186.1 esbuild@0.28.2
-npx esbuild dice-stage-source.js --bundle --minify --format=esm --platform=browser --target=es2022 --legal-comments=eof --outfile=dice-stage.js
+npm_work=$(mktemp -d)
+cp tools/dice/dice-stage-source.js "$npm_work"
+npm install --prefix "$npm_work" --ignore-scripts three@0.186.1 esbuild@0.28.2
+"$npm_work/node_modules/.bin/esbuild" "$npm_work/dice-stage-source.js" --bundle --minify --format=esm --platform=browser --target=es2022 --legal-comments=eof --outfile=extension/genshin-dialogue-ui/assets/dice/dice-stage.js
 ```
 
 The extension's main `elemental-dice.js` controls the dialog, roll commitment, reduced motion, skipping and cancellation. The bundled renderer handles only the supplied model and visual placement. It does not decide combat results.

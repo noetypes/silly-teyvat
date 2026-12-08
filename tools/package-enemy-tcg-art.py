@@ -14,7 +14,6 @@ ROOT=Path(__file__).resolve().parent.parent
 DATA=Path(os.environ.get('SILLY_TEYVAT_DATA',ROOT.parent/'silly-teyvat-data')).expanduser().resolve()
 CHARS=Path(os.environ.get('SILLY_TEYVAT_CHARACTERS','/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'))
 ART=ROOT/'art/tcg/enemy-cards';IMPORTS=ROOT/'content/character-cards/enemy-tcg'
-TCG=ROOT/'extension/genshin-dialogue-ui/assets/tcg'
 MANIFEST=ROOT/'game-data.json'
 spec=importlib.util.spec_from_file_location('npc_art',ROOT/'tools/package-npc-tcg-art.py')
 npc=importlib.util.module_from_spec(spec);spec.loader.exec_module(npc)
@@ -28,7 +27,8 @@ def replace(path,data):
 
 def main():
     rows=json.loads((ART/'run.json').read_text())['cards'];names=[x['name'] for x in rows]
-    drawn=json.loads((TCG/'drawn-enemies.json').read_text())
+    drawn_file=ART/'drawn-enemies.json'
+    drawn=json.loads(drawn_file.read_text())
     if set(names)!=set(drawn) or len(names)!=len(drawn):raise SystemExit('Generated set differs from the current makeshift catalog; no files changed.')
     manifest=json.loads(MANIFEST.read_text());plan=[]
     for item in rows:
@@ -46,10 +46,10 @@ def main():
         plan.append(dict(name=name,relative=relative,native=native,battle=battle,old=old,prior=prior,merged=merged,new=new,imported=imported))
     backup=DATA/'backups'/('enemy-tcg-native-'+datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir(parents=True,exist_ok=False)
     (backup/'native').mkdir();(backup/'battle').mkdir()
-    shutil.copy2(MANIFEST,backup/'game-data.json');shutil.copy2(TCG/'drawn-enemies.json',backup/'drawn-enemies.json')
+    shutil.copy2(MANIFEST,backup/'game-data.json');shutil.copy2(drawn_file,backup/'drawn-enemies.json')
     for x in plan:
         (backup/'native'/x['native'].name).write_bytes(x['old']);(backup/'battle'/x['battle'].name).write_bytes(x['prior'])
-    changed=[];manifest_before=MANIFEST.read_bytes();drawn_before=(TCG/'drawn-enemies.json').read_bytes();generated=TCG/'generated-enemies.json'
+    changed=[];manifest_before=MANIFEST.read_bytes();drawn_before=drawn_file.read_bytes();generated=ART/'generated-enemies.json'
     if generated.exists():raise SystemExit(f'Generated catalog already exists; backup at {backup}; no portraits changed.')
     try:
         for x in plan:
@@ -62,10 +62,10 @@ def main():
             if npc.texts(x['native'].read_bytes())!=npc.texts(x['old']):raise RuntimeError(f"Character metadata changed: {x['name']}")
         replace(MANIFEST,(json.dumps({'version':manifest['version'],'files':dict(sorted(manifest['files'].items()))},indent=2)+'\n').encode())
         replace(generated,(json.dumps(sorted(names),indent=1,ensure_ascii=False)+'\n').encode())
-        replace(TCG/'drawn-enemies.json',b'[]\n')
+        replace(drawn_file,b'[]\n')
     except BaseException:
         for kind,x in reversed(changed):replace(x[kind],x['prior'] if kind=='battle' else x['old'])
-        replace(MANIFEST,manifest_before);replace(TCG/'drawn-enemies.json',drawn_before)
+        replace(MANIFEST,manifest_before);replace(drawn_file,drawn_before)
         if generated.exists():generated.unlink()
         raise
     print(f"Installed {len(plan)} enemy cards; embedded native metadata verified. Originals: {backup}")

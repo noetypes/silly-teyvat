@@ -115,7 +115,7 @@ Forty image candidates, their original download URLs, lore references, coordinat
 
 ## Wilderness combat research (26 October 2026)
 
-See [COMBAT.md](../guides/COMBAT.md) for official TCG references. Version 1.16.1 replaces the original reconstruction with the user-supplied textured glTF model. The folder has no creator/license document; the third-party mesh is not relicensed as MIT. [Bundled asset provenance](../../extension/genshin-dialogue-ui/assets/dice/README.md) and [Three.js glTF loader documentation](https://threejs.org/docs/pages/GLTFLoader.html) describe the model and local MIT-licensed runtime. [Character research](CHARACTER-RESEARCH.md) records Luna Max metadata sources and explicit unverified fields.
+See [COMBAT.md](../guides/COMBAT.md) for official TCG references. Version 1.16.1 replaces the original reconstruction with the user-supplied textured glTF model. The folder has no creator/license document; the third-party mesh is not relicensed as MIT. [Bundled asset provenance](../development/DICE-RENDERER.md) and [Three.js glTF loader documentation](https://threejs.org/docs/pages/GLTFLoader.html) describe the model and local MIT-licensed runtime. [Character research](CHARACTER-RESEARCH.md) records Luna Max metadata sources and explicit unverified fields.
 
 
 ## Opening and enemy sprite update (26 October 2026)

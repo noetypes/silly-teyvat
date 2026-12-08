@@ -1,5 +1,5 @@
 // Settings > Share: one long job at a time, with progress and a way to stop it.
-import {exportExtension,exportGameData,foreignCards,importArchive,importGameData,restoreSillyTavern,setAsideCards} from './share-package.js';
+import {exportExtension,exportGameData,foreignCards,importArchive,importGameData,restoreSillyTavern,saveShareSettings,setAsideCards} from './share-package.js';
 import {openDownload} from './zip-store.js';
 import {gameNameKey} from './game-character-ownership.js';
 import {adjustPlan,characterFolders,checkLocal,compareVersions,formatBytes,loadRelease,missingCards,releaseArchive,repairPublishedSettings,updatePlan} from './game-data-update.js';
@@ -85,17 +85,22 @@ export function mountShare({getContext,announce,signal:mountSignal}){
     }
     // The installed release, and the characters this player keeps as their own instead of the game's.
     const kept=()=>getContext().extensionSettings[KEY]?.gameData?.kept || [];
-    function record(version,keep=kept()){
-        const ctx=getContext(),prefs=ctx.extensionSettings[KEY];
+    function record(prefs,version,keep=kept()){
         if(compareVersions(prefs.gameData?.version,version)>0)return;
         repairPublishedSettings(prefs,version);
         const repaired=prefs.gameData?.fischlGiftRepaired||compareVersions(version,'1.87.1')>=0;
         prefs.gameData={version,...(keep.length?{kept:keep}:{}),...(repaired?{fischlGiftRepaired:true}:{})};
-        ctx.saveSettingsDebounced();
+    }
+    async function saveRelease(ctx,version){
+        const prefs=ctx.extensionSettings[KEY],before=structuredClone(prefs);
+        record(prefs,version);
+        if(JSON.stringify(prefs)===JSON.stringify(before))return;
+        try{await saveShareSettings();}
+        catch(error){ctx.extensionSettings[KEY]=before;throw error;}
     }
     // Nothing to download: the release is recorded, and the player sees that they already have it.
     async function alreadyHave(release,plan,{startup,signal}){
-        const ctx=getContext();record(release.version);
+        const ctx=getContext();await saveRelease(ctx,release.version);
         const text=`Game data ${release.version}: already have it. Every file is on this server (${files(plan.files)}).`;
         paint(text);
         if(startup){globalThis.toastr?.success?.(text,'Game data');return;}
@@ -119,7 +124,8 @@ export function mountShare({getContext,announce,signal:mountSignal}){
                 step(`${kept+added+(tally.failed || 0)} of ${files(total)}`);counts({added,have:kept,failed:tally.failed});
             };
             const install=async trackUpload=>{
-                const settings={ctx,overwrite,leave,report:installing,signal,trackUpload,activateDefaults:plan.kind!=='repair'};
+                const settings={ctx,overwrite,leave,report:installing,signal,trackUpload,activateDefaults:plan.kind!=='repair',
+                    finishSettings:prefs=>record(prefs,release.version,leave)};
                 const report=(done,size)=>{paint('Downloading game data',done,size);step(`${formatBytes(done)} of ${formatBytes(size)}`);};
                 const zip=await releaseArchive(release,plan,{signal,report},error=>console.info('[Silly Teyvat]',error.message,'Downloading whole parts instead.'));
                 const imported=await importArchive({...settings,zip});
@@ -131,7 +137,6 @@ export function mountShare({getContext,announce,signal:mountSignal}){
             };
             const result=plan.backup?await plan.backup.replace(install,signal):await install();
             signal.throwIfAborted();
-            record(release.version,leave);
             const restored=plan.missingParts.length?` Restored ${partNames(plan.missingParts)}.`:'';
             paint(`Game data ${release.version} is installed: ${files(result.added)} added, ${have+result.skipped} already here.${restored} Reload the page to finish.`);
         }finally{await close();}
@@ -166,6 +171,14 @@ export function mountShare({getContext,announce,signal:mountSignal}){
         catch(error){await sink.abort().catch(()=>{});throw error;}
         finally{await close();}
         signal.throwIfAborted();
+        if(saved.needsVerification){
+            const label=document.createElement('label'),input=document.createElement('input');
+            input.type='file';input.accept='.zip,application/zip';
+            label.append(`Select the downloaded ${backupName} to verify your backup before replacing characters. `,input);
+            const verified=await showPopup(ctx,label,ctx.POPUP_TYPE.CONFIRM,{okButton:'Verify backup',cancelButton:'Cancel'},signal);
+            if(!affirmative(ctx,verified)){paint('Nothing was changed.');return null;}
+            await saved.verifyDownload(input.files?.[0],signal);
+        }
         paint(`Saved ${saved.cards} ${saved.cards===1?'card':'cards'} and ${saved.sprites} ${saved.sprites===1?'sprite':'sprites'} to your backup ZIP.`);
         return {...replacement,backup:saved};
     }
@@ -210,7 +223,7 @@ export function mountShare({getContext,announce,signal:mountSignal}){
                 if(groups.length){
                     plan=await settleSameNames(release,plan,groups,signal);
                     if(!plan)return;
-                    if(!plan.paths.length){record(release.version);paint(`Game data ${release.version} is installed. Your own characters are kept.`);return;}
+                    if(!plan.paths.length){await saveRelease(getContext(),release.version);paint(`Game data ${release.version} is installed. Your own characters are kept.`);return;}
                 }
                 await installGameData(release,plan,signal);return;
             }

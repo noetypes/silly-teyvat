@@ -213,17 +213,21 @@ export function applyForm(u){
 }
 export const canTransform=u=>Boolean(u?.kit?.transform)&&!u.form&&u.side==='enemy'&&!u.duel;
 export function burstReady(u){const res=resourceOf(u);return (u.energy || 0)>=(res?res.min || 1:(u.maxEnergy || 2));}
-export function drawCards(deck,n,random=Math.random){
-    const pile=[...deck],drawn=[];
-    for(let i=0;i<n&&pile.length;i++)drawn.push(pile.splice(Math.floor(clampRandom(random)*pile.length),1)[0]);
-    return {drawn,deck:pile};
+export function drawCards(deck,n){return {drawn:deck.slice(0,n),deck:deck.slice(n)};}
+export function shuffleDeck(deck,random=Math.random){
+    const pile=[...deck];
+    for(let i=pile.length-1;i>0;i--){
+        const j=Math.floor(clampRandom(random)*(i+1));[pile[i],pile[j]]=[pile[j],pile[i]];
+    }
+    return pile;
 }
-// The deck is the party's bag minus the cards already in hand.
-// A created card drawn from the deck leaves the list of cards added to it.
-function noteDrawn(drawn,round){const adds=round.state.team?.party?.deckAdds;if(!adds)return;for(const id of drawn){const i=adds.indexOf(id);if(i>=0)adds.splice(i,1);}}
+// A fresh fight, or a legacy save with no ordered pile, shuffles before dealing.
 export function deckFrom(bag,hand=[]){
     const left={...(bag || {})};for(const id of hand)if(left[id]>0)left[id]--;
     return Object.entries(left).flatMap(([id,n])=>Array(Math.max(0,n)).fill(id));
+}
+export function battleDeck(state,random=Math.random){
+    return state.deck ?? shuffleDeck([...deckFrom(state.bag,state.hand),...(state.team?.party?.deckAdds || [])],random);
 }
 
 // ---- Rounds -----------------------------------------------------------------------------
@@ -482,8 +486,11 @@ function core(round){
             if(forecast||!round.chooser)list.splice(1);
             else{round.pendingChoice={cards:list,step};return;}
         }
-        // Cards put in the deck are remembered (team.deckAdds), since each round deals the deck from the bag again.
-        if(to==='deck'){const adds=state.team.party.deckAdds ??= [];for(const id of list){const i=at===null?Math.floor(rand()*(round.deck.length+1)):Math.min(round.deck.length,at);round.deck.splice(i,0,id);adds.push(id);}push({type:'deck-add',cards:list,step});return;}
+        if(to==='deck'){
+            if(at===null)for(const id of list)round.deck.splice(Math.floor(rand()*(round.deck.length+1)),0,id);
+            else round.deck.splice(Math.min(round.deck.length,at),0,...list);
+            push({type:'deck-add',cards:list,step});return;
+        }
         const room=Math.max(0,HAND_MAX-round.hand.length),kept=list.slice(0,room);round.hand.push(...kept);
         if(kept.length)push({type:'draw',cards:kept,burned:[],source:'created',created:true,step,hand:[...round.hand],deckLeft:round.deck.length});
     }
@@ -764,10 +771,10 @@ function core(round){
     }
     function draw(n,source){
         if(n<=0)return;
-        const {drawn,deck}=drawCards(round.deck,n,forecast?()=>.5:rngOf(round));
+        const {drawn,deck}=drawCards(round.deck,n);
         const kept=drawn.slice(0,Math.max(0,HAND_MAX-round.hand.length));round.hand.push(...kept);round.deck=[...deck,...drawn.slice(kept.length)];
         if(drawn.length)push({type:'draw',cards:kept,burned:drawn.slice(kept.length),source:source || '',hand:[...round.hand],deckLeft:round.deck.length});
-        noteDrawn(kept,round);drawnTriggers(kept);
+        drawnTriggers(kept);
     }
     // Cards that act the moment they are drawn (Sigewinne's Bolstering Bubblebalms), then leave the hand.
     function drawnTriggers(cards){
@@ -891,7 +898,7 @@ function core(round){
         }
         if(item.kind==='food')supportFire('food',targets[0] || null);
     }
-    return {push,act,damage,heal,applyItem,pickTarget,rand,supportFire,supportReady,spendSupport,draw,addDice,perk,transform,emit,addCards,cheapen,discard,spendNightsoul,gainNightsoul,addBond,prepare,drawnTriggers};
+    return {push,act,damage,heal,applyItem,pickTarget,rand,supportFire,supportReady,spendSupport,draw,addDice,perk,transform,emit,addCards,cheapen,discard,spendNightsoul,gainNightsoul,addBond,prepare};
 }
 // After anything that can defeat a character: decide the battle, and bring a new active character forward.
 function settle(round){
@@ -1071,7 +1078,6 @@ export function tuneDie(round,dieIndex,handIndex){
     const card=round.hand[handIndex];if(!card)return fail('Choose a card to tune with.');
     const start=round.timeline.length,from=round.dice[dieIndex].face;
     round.hand.splice(handIndex,1);round.deck.push(card);round.dice[dieIndex]={face:check.element};
-    if(round.items[card]?.generated)(round.state.team.party.deckAdds ??= []).push(card);
     round.timeline.push({type:'tune',card,from,to:check.element});
     return {ok:true,events:slice(round,start)};
 }
@@ -1178,18 +1184,15 @@ export function endPhase(round){
         if(alive(u)&&innateAura(u)&&!auraList(u.aura).length)setAura(u,[innateAura(u)]);
         if(u.cooldowns)for(const k of Object.keys(u.cooldowns))u.cooldowns[k]=Math.max(0,u.cooldowns[k]-1);
     }
+    // Draw effects can defeat an enemy before the next round starts.
+    c.draw(HAND_DRAW);
+    settle(round);
+    if(round.over){round.phase='over';return {ok:true,events:slice(round,start)};}
     // Next round's enemy moves are decided now, so the player can see them coming.
     for(const enemy of side(state,'enemy').filter(alive)){
         if(!enemy.enraged&&enemy.hp<enemy.maxHp/2&&enemy.kit.moves.some(m=>m.kind==='special')){enemy.enraged=true;push({type:'enrage',actor:enemy.id});}
         planIntent(state,enemy,rngOf(round));
     }
-    // Both sides draw two cards (Silly Teyvat's enemies have none). A full hand sends the rest back to the deck.
-    // Each draw records the hand as it is right after it: the board plays the End Phase back after all of
-    // it has been worked out, so an earlier draw (Liyue Harbor Wharf) must not already show these cards.
-    const {drawn,deck}=drawCards(round.deck,HAND_DRAW,rngOf(round));
-    const kept=drawn.slice(0,Math.max(0,HAND_MAX-round.hand.length));round.hand.push(...kept);round.deck=[...deck,...drawn.slice(kept.length)];
-    if(drawn.length)push({type:'draw',cards:kept,burned:drawn.slice(kept.length),hand:[...round.hand],deckLeft:round.deck.length});
-    noteDrawn(kept,round);c.drawnTriggers(kept);
     push({type:'statuses',fields:structuredClone(state.fields),supports:structuredClone(state.supports || []),units:state.units.map(u=>({id:u.id,aura:auraList(u.aura),statuses:structuredClone(u.statuses || []),shield:u.shield || 0,energy:u.energy || 0,hp:u.hp,intent:u.intent || null,cooldowns:structuredClone(u.cooldowns || {}),enraged:Boolean(u.enraged),usedRage:Boolean(u.usedRage)}))});
     state.round++;round.phase='over';
     return {ok:true,events:slice(round,start)};
@@ -1202,7 +1205,7 @@ export function finishRound(round){
     if(round.over&&round.phase!=='over')state.round++;
     state.summons=state.summons.map(s=>({...s,drew:undefined}));
     return {state,timeline:round.timeline,stats:round.stats,victory:round.over==='victory',wiped:round.over==='wipe',fled:round.over==='fled',
-        hand:[...round.hand],played:round.played.map(p=>p.id),uses:round.played.map(p=>({...p})),first:round.firstEnded || round.first,active:{...state.active}};
+        hand:[...round.hand],deck:[...round.deck],played:round.played.map(p=>p.id),uses:round.played.map(p=>({...p})),first:round.firstEnded || round.first,active:{...state.active}};
 }
 // ---- Enemy intents ---------------------------------------------------------------------
 // The move an enemy will use next: its Special when ready (at once when enraged), otherwise one of its Attacks.

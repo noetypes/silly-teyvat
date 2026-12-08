@@ -25,6 +25,14 @@
       "bytes": 345406,
       "sha256": "40ccda987568835cd9b6c020c86a1b011115466256bc5585bf744af172d85e42"
     },
+    "art/location-backgrounds/gallery-previews/background-gallery-1.jpg": {
+      "bytes": 545707,
+      "sha256": "2974027fc081a98e6ce6ddd69848e54412fd61f5bec3817b6116b26673158eb9"
+    },
+    "art/location-backgrounds/gallery-previews/background-gallery-2.jpg": {
+      "bytes": 511756,
+      "sha256": "aa81b82b5056e788d0878bad40e78fddb479385c9727951e2a5c5061de4e3eff"
+    },
     "art/sprites/2026-10-27-official-reference-restart/candidates/Furina/neutral-v001.png": {
       "bytes": 1296354,
       "sha256": "891712eb5b8756cf14d2fdee26dcdb6990794b72af125dca2e842fc9219e23d0"
@@ -33036,14 +33044,6 @@
     "extension/genshin-dialogue-ui/assets/world-locations/zubayr-theater.png": {
       "bytes": 3761473,
       "sha256": "53c1a36d980ef1aa16c9f3d4c9aa9e9f5f3e2263203bbc5d8add2e58920fd462"
-    },
-    "extension/genshin-dialogue-ui/background-gallery-1.jpg": {
-      "bytes": 545707,
-      "sha256": "2974027fc081a98e6ce6ddd69848e54412fd61f5bec3817b6116b26673158eb9"
-    },
-    "extension/genshin-dialogue-ui/background-gallery-2.jpg": {
-      "bytes": 511756,
-      "sha256": "aa81b82b5056e788d0878bad40e78fddb479385c9727951e2a5c5061de4e3eff"
     },
     "tools/preview/assets/preview/Hilichurl Fighter/attacking.png": {
       "bytes": 1148203,
