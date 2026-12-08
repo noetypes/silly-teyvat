@@ -146,4 +146,29 @@ try{
     assert.equal(await retry.locator('body.gi-enabled #gi-root').count(),1);
     assert.equal(await retry.locator('#gi-settings').count(),1);
     console.log('Feature switches preserve Trust and native chat, and initialization recovers from a failed catalog request.');
+
+    const choices=await browser.newPage();
+    await choices.route('**/openai.js',route=>route.fulfill({contentType:'text/javascript',body:`
+        export const oai_settings={};
+        export const getChatCompletionModel=()=> 'review-test';
+        export const createGenerationParameters=async()=>({generate_data:{}});
+    `}));
+    await choices.route('**/lib.js',route=>route.fulfill({contentType:'text/javascript',body:'export const yaml={parse:JSON.parse};'}));
+    let rejectedStatus=500,requests=[];
+    await choices.route('**/api/backends/chat-completions/generate',route=>{
+        requests.push(route.request().postDataJSON().max_tokens);
+        if(requests.length===1)return route.fulfill({status:rejectedStatus,json:{error:true}});
+        return route.fulfill({json:{content:'["First","Second","Third"]'}});
+    });
+    await choices.goto(base+'/preview.html');
+    const suggestions=()=>choices.evaluate(async()=>{
+        const {mainApiAdapter,reasoningRequired}=await import('./choices-api.js');reasoningRequired.clear();
+        const ctx={mainApi:'openai',chat:[],extensionSettings:{},getRequestHeaders:()=>({'Content-Type':'application/json'}),extractMessageFromData:data=>data.content};
+        return mainApiAdapter.generate(ctx,new AbortController().signal).catch(error=>error.message);
+    });
+    assert.deepEqual(await suggestions(),['First','Second','Third']);
+    assert.deepEqual(requests,[240,600],'Choices retries a JSON provider rejection with reasoning enabled');
+    rejectedStatus=401;requests=[];
+    assert.match(await suggestions(),/HTTP 401/);
+    assert.deepEqual(requests,[240],'authentication failures do not retry');
 }finally{await browser.close();}

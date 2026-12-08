@@ -1,5 +1,6 @@
 import {mountWorldMap} from './world-map.js';
-import {mountBackgrounds,travelState,selectRegion,visitLocation} from './backgrounds.js';
+import {mountBackgrounds,travelState} from './backgrounds.js';
+import {selectRegion,visitLocation} from './preview-travel-fixtures.js';
 import {saveWaypoint,setWaypointArtwork,worldWaypoints,WORLD_PROMPT_KEY,mapDistance,TEYVAT_MAP} from './world-data.js';
 import {mapCRS,toMapPoint,toLatLng} from './map-engine.js';
 import {waypointEnemy} from './waypoint-badges.js';

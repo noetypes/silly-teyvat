@@ -64,20 +64,6 @@ export function setCharacterHome(ctx,avatar,locationId){
 export function residentsAt(ctx,id){
     return id?encounterResidents(ctx,id):[];
 }
-export function assignResidents(ctx,locationId,avatars){
-    const target=locations(ctx).find(l=>l.id===locationId);if(!target)throw new Error('Choose a location first.');
-    const defaults=rememberDefaultLocations(ctx),state=locationCastState(ctx);
-    const selected=[...new Set(avatars)].filter(a=>hasCard(ctx,a));
-    if(selected.some(a=>isEnemy(ctx,a)))throw new Error('Enemy cards cannot be tied characters.');
-    requireLocationCapacity(ctx,target,selected);
-    for(const avatar of selected)if(!Object.hasOwn(defaults,avatar))defaults[avatar]=locationId;
-    for(const location of locations(ctx)){
-        if(location.id===locationId)location.residents=selected;
-        else if(location.residents)location.residents=location.residents.filter(a=>!selected.includes(a));
-    }
-    for(const avatar of selected)delete state.placements[avatar];
-    ctx.saveSettingsDebounced();saveTravel(ctx);
-}
 export function castMembership(ctx){
     const state=locationCastState(ctx),group=activeGroup(ctx);
     const original=(group?group.members:[ctx.characters?.[ctx.characterId]?.avatar]).filter(a=>a&&a!==NARRATOR_AVATAR),played=playedAvatars(ctx);

@@ -1,22 +1,9 @@
-import {newLocalId} from './local-id.js';
 import {mediaSettings,localMediaPath} from './media-store.js';
 import {pageSignature} from './page-sprites.js';
-import {recordTravel,travellingAvatars} from './travel-history.js';
 
 export function backgroundRegions(ctx){return mediaSettings(ctx).backgroundRegions ??= [];}
 export function travelState(ctx){ctx.chatMetadata ??= {};return ctx.chatMetadata.silly_teyvat_world ??= {regionId:'',epoch:'',location:null};}
 export function saveTravel(ctx){if(ctx.saveMetadataDebounced)ctx.saveMetadataDebounced();else void ctx.saveChat?.();}
-export function selectRegion(ctx,id){
-    const region=backgroundRegions(ctx).find(r=>r.id===id);
-    const state=travelState(ctx);state.regionId=region?.id || '';state.epoch=newLocalId();
-    const from=structuredClone(state.location);state.location=structuredClone(region?.locations.find(l=>l.path&&!l.blank) || null);state.entry=structuredClone(state.location);recordTravel(ctx,from,state.location,{reason:'region',avatars:travellingAvatars(ctx,state.location || {},{automatic:true})});saveTravel(ctx);return state;
-}
-export function visitLocation(ctx,id){
-    const state=travelState(ctx),region=backgroundRegions(ctx).find(r=>r.id===state.regionId);
-    const location=region?.locations.find(l=>l.id===id&&l.path&&!l.blank);
-    if(!location)throw new Error('Choose artwork in the selected region first.');
-    const from=structuredClone(state.location);state.epoch=newLocalId();state.location=structuredClone(location);state.entry=structuredClone(location);recordTravel(ctx,from,location,{reason:'visit',avatars:travellingAvatars(ctx,location,{automatic:true})});saveTravel(ctx);
-}
 export function mountBackgrounds({host,getContext,onChange=()=>{}}){
     const layer=document.createElement('div');layer.id='gi-background-stage';layer.hidden=true;layer.setAttribute('aria-hidden','true');host.append(layer);
     let chatKey='',active=false,current=null,paintKey='';

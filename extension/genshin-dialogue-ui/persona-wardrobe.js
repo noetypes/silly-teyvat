@@ -115,6 +115,8 @@ function applyPersonaProfile(ctx,card,profile,canonical,update){
     ctx.saveSettingsDebounced?.();
     return descriptor;
 }
+// For the previews and checks: saves a profile without writing the card through SillyTavern, as the
+// persona adapter's saveProfile (createPersonaAdapter below) does in the game.
 export function savePersonaProfile(ctx,card,values){
     const profile=personaProfile(ctx,card,values),canonical=linkedCard(ctx,card.personaAvatar);
     const update=canonical?cardUpdate(canonical,profile):null;

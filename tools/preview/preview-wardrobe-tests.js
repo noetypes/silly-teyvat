@@ -151,6 +151,30 @@ export async function runWardrobeAndCanvasTests(){
         let deleted=0;ctx.deleteLastMessage=async()=>{deleted++;ctx.chat.pop();};const priorGen=ctx.generate;ctx.generate=async()=>{};let kept='';
         try{await regenerateReply(ctx,regenerationState(ctx,{id:4}));}catch(error){kept=error.message;}
         check('an empty regeneration puts the reply\'s other parts back',deleted===2&&ctx.chat.length===5&&ctx.chat[4].name==='Narrator'&&/kept/.test(kept));
+        const head=ctx.chat[2];head.name='Klee';head.original_avatar='Klee.png';
+        head.extra.silly_teyvat_speaker={name:'Klee',avatar:'Klee.png',kind:'character'};
+        ctx.generate=priorGen;
+        await regenerateReply(ctx,regenerationState(ctx,{id:4}));
+        check('an untagged regenerated reply belongs to its drafted character',ctx.chat[2].name==='Nahida'&&ctx.chat[2].original_avatar==='Nahida.png'&&ctx.chat[2].mes==='Fresh reply'&&ctx.chat[2].swipe_info[1].extra.silly_teyvat_speaker.name==='Klee');
+        calls.pop();
+        // A solo chat: SillyTavern's regenerate deletes the reply's first part before asking the model.
+        {
+            const reply=()=>[{name:'Traveler',is_user:true,mes:'Hi'},{name:'Klee',original_avatar:'Klee.png',mes:'Boom!',extra:{silly_teyvat_split:{id:'solo'}}},{name:'Narrator',mes:'Wind.',extra:{type:'narrator',silly_teyvat_split:{id:'solo'}}}];
+            const solo={chat:reply(),characters:ctx.characters,addOneMessage:()=>{},saveChat:async()=>{},deleteLastMessage:async()=>{solo.chat.pop();}};
+            const native=after=>async()=>{solo.chat.pop();await after?.();},text=()=>solo.chat.map(m=>m.mes).join('|');
+            const run=async()=>{try{await regenerateReply(solo,regenerationState(solo,{id:solo.chat.length-1}));return '';}catch(error){return error.message;}};
+            solo.generate=native(()=>{throw new Error('Disconnected');});let error=await run();
+            check('a failed solo regeneration puts back every part of the reply',text()==='Hi|Boom!|Wind.'&&error==='Disconnected');
+            solo.chat=reply();solo.generate=native();error=await run();
+            check('a stopped solo regeneration keeps the previous reply and says so',text()==='Hi|Boom!|Wind.'&&/previous one was kept/.test(error));
+            solo.chat=reply();const image={name:'Narrator',mes:'',extra:{media:[{url:'/user/files/scene.webp'}]}};
+            solo.chat.splice(1,0,image);error=await run();
+            check('failed solo regeneration keeps an earlier image-only message',solo.chat[1]===image&&text()==='Hi||Boom!|Wind.'&&/kept/.test(error));
+            solo.chat=reply();solo.generate=native(()=>{solo.chat.push({name:'Klee',mes:''});});error=await run();
+            check('an empty solo reply is removed and the previous reply restored',text()==='Hi|Boom!|Wind.'&&/previous one was kept/.test(error));
+            solo.chat=reply();solo.generate=native(()=>{solo.chat.push({name:'Klee',mes:'New boom!'});});error=await run();
+            check('a new solo reply replaces every part of the old one',text()==='Hi|New boom!'&&!error);
+        }
         ctx.generate=priorGen;ctx.chat.length=2;delete ctx.deleteLastMessage;delete ctx.addOneMessage;delete ctx.eventSource;delete ctx.eventTypes;delete ctx.name1;
         // Pending split fragments cannot leak into a fresh chat at the same index, and duplicate names keep their own original_avatar.
         {

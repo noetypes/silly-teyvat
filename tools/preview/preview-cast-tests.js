@@ -1,5 +1,5 @@
 import {noteLocationArrival} from './arrival-policy.js';
-import {mountLocationCast,assignResidents,locationCastState,residentsAt,defaultCharacterLocation,placeResident} from './location-cast.js';
+import {mountLocationCast,locationCastState,residentsAt,defaultCharacterLocation,placeResident} from './location-cast.js';
 import {backgroundRegions,travelState} from './backgrounds.js';
 import {mediaSettings} from './media-store.js';
 import {mountWorldMap} from './world-map.js';
@@ -16,7 +16,7 @@ export async function runLocationCastTests(){
     const click=value=>host.querySelector(`[data-party="${value}"]`).click();
     try{
         cast=mountLocationCast({host,getContext:()=>ctx,adapter});sync();await pause();
-        assignResidents(ctx,'bubu',['Qiqi.png','Baizhu.png']);sync(true);await pause();
+        for(const avatar of ['Qiqi.png','Baizhu.png'])placeResident(ctx,avatar,'bubu');sync(true);await pause();
         check('arrivals defer roster changes while text or a group batch is generating',calls===0&&ctx.groups[0].members.length===1);
         sync();await pause();check('automatic arrival loads residents with no companion prompt',calls===1&&ctx.groups[0].members.join(',')==='Klee.png,Qiqi.png,Baizhu.png'&&!host.querySelector('#gi-travel-party').open);
         let pending=cast.prepareTeleport(inn);await pause();

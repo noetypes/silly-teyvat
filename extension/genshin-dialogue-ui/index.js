@@ -241,8 +241,6 @@ const topIconsHidden = prefs => prefs.hudTopIcons === 'off' || prefs.hudTopIcons
 function preferences() {
     const store = context().extensionSettings;
     if (!store[KEY] || typeof store[KEY] !== 'object') store[KEY] = { ...defaults };
-    // 1.43: "Recent speakers only" became one of the Crowded scenes choices.
-    if (store[KEY].spriteCrowd === undefined && store[KEY].autoHideSprites) store[KEY].spriteCrowd = 'recent';
     if (!['auto', 'recent', 'all'].includes(store[KEY].spriteCrowd ?? 'auto')) store[KEY].spriteCrowd = 'auto';
     migrateVolumes(store[KEY]);
     // Teyvat Choices and the HUD icons were once one switch (choices). Each player keeps the HUD as the shared switch left it,
@@ -850,7 +848,6 @@ function handleAction(event) {
             }
             document.querySelector('#gi-settings')?.scrollIntoView({ block: 'center' });
             break;
-        case 'preview': window.open(new URL('preview.html', import.meta.url).href, '_blank', 'noopener'); break;
     }
 }
 function giftCard(id,avatar){
@@ -864,14 +861,16 @@ async function regenerateCurrent(){
     regenerating=true;stopAuto();followLatest=true;view.send('SHOW');visit++;reveal.reset();
     const selected=messages().find(el=>el.getAttribute('mesid')===current);const page=pageState(selected);page.index=0;
     refresh();announce('Regenerating this character’s reply.');
-    try{await regenerateReply(ctx,state);}catch(error){console.warn('[Silly Teyvat] Regeneration unavailable',error);fail(error?.message?error:new Error('Could not regenerate this reply.'));}
+    try{await regenerateReply(ctx,state,context);}catch(error){console.warn('[Silly Teyvat] Regeneration unavailable',error);fail(error?.message?error:new Error('Could not regenerate this reply.'));}
     finally{regenerating=false;schedule();}
 }
 function handleKey(event) {
     if (event.key === 'Escape' && pickingNamecard()) { event.preventDefault(); menu.send('BACK'); paintNamecards(); document.querySelector('#gi-toolbar .gi-pm-edit')?.focus(); return; }
     if (event.key === 'Escape' && menuIsOpen()) { event.preventDefault(); menu.send('CLOSE'); refresh(); document.querySelector('#gi-launcher').focus(); return; }
     if (event.altKey && !event.ctrlKey && !event.metaKey && event.code === 'KeyG') {
-        event.preventDefault(); togglePaimon(); return;
+        // On a Mac, Option+G types a character (© on a US layout); let a text box have it.
+        const typed = event.key.length === 1 && event.key.toLowerCase() !== 'g';
+        if (!(typed && event.target.closest?.('input, textarea, select, [contenteditable="true"], [role="textbox"]'))) { event.preventDefault(); togglePaimon(); return; }
     }
     if (!preferences().enabled || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     // Let native popups, editors and text boxes handle their own keys.
@@ -954,6 +953,7 @@ async function mount(options, version) {
     if(!mounted||version!==mountVersion)return;
     if(migrateCGDisplay(mediaSettings(context())))context().saveSettingsDebounced();
     // 1.73: per-sprite settings are keyed by name, not file extension, so sprites can be converted to WebP.
+    // Kept because tester packages made before 1.73 can still be imported.
     if(normalizeSpriteKeys(mediaSettings(context())))context().saveSettingsDebounced();
     if(anyFeatureOn(preferences())){
         await loadPersona();

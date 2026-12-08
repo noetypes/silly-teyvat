@@ -1,4 +1,5 @@
-import {resolveRound,rollFuel,diceCount,resonanceOf,partyScale,planIntent,intentPreview,fleeChance,auraList,REACTION_UNIT,startRound,useSkill,switchTo,playCard,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,cardCheck,costOf,chooseDice,forecast,autoAction,bestAction,autoRound,applyInfusion,moveElement,drawCards,deckFrom,sortDice} from './battle-engine.js';
+import {rollFuel,diceCount,resonanceOf,partyScale,planIntent,intentPreview,fleeChance,auraList,REACTION_UNIT,startRound,useSkill,switchTo,playCard,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,cardCheck,costOf,chooseDice,forecast,autoAction,bestAction,applyInfusion,moveElement,drawCards,deckFrom,sortDice} from './battle-engine.js';
+import {autoRound,playScriptedRound} from './preview-battle-fixtures.js';
 import {ITEMS,rollLoot,STARTER_BAG} from './battle-items.js';
 import {defaultKit,describeMove,escapeHtml,hasBundledKit,mergeKit,playableKit,foeKit} from './combat-kits.js';
 import {mountBattle} from './battle-ui.js';
@@ -51,34 +52,34 @@ export async function runBattleTests(){
         check('a move that cannot be paid for is refused',chooseDice([{face:'Hydro'}],costOf(klee,klee.kit.moves[1]))===null);
         check('the dice column sorts Omni, then the active element, then the party\'s',sortDice([{face:'Geo'},{face:'Hydro'},{face:'Pyro'},{face:'Omni'}],{...kx,active:{party:'k'}}).map(d=>d.face).join()==='Omni,Pyro,Hydro,Geo');
         // Reactions and combos
-        let r=resolveRound(kx,[{actor:'x',move:1,target:'h'},{actor:'k',move:1,target:'h'}],{...opts,strikeBack:false});
+        let r=playScriptedRound(kx,[{actor:'x',move:1,target:'h'},{actor:'k',move:1,target:'h'}],{...opts,strikeBack:false});
         check('Hydro then Pyro triggers Vaporize',hits(r).some(e=>e.actor==='k'&&e.reaction==='Vaporize'));
         {const f=startRound(kx,{dice:null,strikeBack:false});f.state.active.party='x';useSkill(f,1);declareEnd(f,'enemy');f.state.active.party='k';f.turn='party';
         check('the forecast predicts the same reaction',forecast(f,{type:'skill',move:1}).reactions.includes('Vaporize'));}
-        check('Pyro then Hydro also Vaporizes, as in Genius Invokation',hits(resolveRound(kx,[{actor:'k',move:1,target:'h'},{actor:'x',move:1,target:'h'}],{...opts,strikeBack:false})).some(e=>e.actor==='x'&&e.reaction==='Vaporize'));
+        check('Pyro then Hydro also Vaporizes, as in Genius Invokation',hits(playScriptedRound(kx,[{actor:'k',move:1,target:'h'},{actor:'x',move:1,target:'h'}],{...opts,strikeBack:false})).some(e=>e.actor==='x'&&e.reaction==='Vaporize'));
         const slime=party(unit('k','party','Klee','Pyro'),unit('s','enemy','Large Pyro Slime','Pyro'));
         {const duo=()=>party(unit('k','party','Klee','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical'));
         const order=input=>input.timeline.filter(e=>e.type==='act').map(e=>e.actor).join('>');
-        check('turns alternate: the party, then the enemy, then the party',order(resolveRound(duo(),[{actor:'k',move:1},{actor:'k',move:0}],opts)).startsWith('k>h>k'));
-        check('an enemy that started the fight acts first',order(resolveRound(duo(),[{actor:'k',move:1}],{...opts,enemyFirst:true})).startsWith('h>k'));
-        check('enemies take two actions a round',resolveRound(duo(),[{actor:'k',move:-1},{actor:'k',move:-1},{actor:'k',move:-1}],opts).timeline.filter(e=>e.type==='act'&&e.actor==='h').length===2);}
-        r=resolveRound(slime,[{actor:'k',move:1,target:'s'}],{...opts,strikeBack:false});
+        check('turns alternate: the party, then the enemy, then the party',order(playScriptedRound(duo(),[{actor:'k',move:1},{actor:'k',move:0}],opts)).startsWith('k>h>k'));
+        check('an enemy that started the fight acts first',order(playScriptedRound(duo(),[{actor:'k',move:1}],{...opts,enemyFirst:true})).startsWith('h>k'));
+        check('enemies take two actions a round',playScriptedRound(duo(),[],opts).timeline.filter(e=>e.type==='act'&&e.actor==='h').length===2);}
+        r=playScriptedRound(slime,[{actor:'k',move:1,target:'s'}],{...opts,strikeBack:false});
         check('attacking with the target\'s own element is resisted (a quarter less)',hits(r)[0].resisted&&hits(r)[0].amount<6);
         const swirl=party(unit('v','party','Venti','Anemo'),unit('a','enemy','Hydro Slime','Hydro',{aura:{element:'Pyro',rounds:2}}),unit('b','enemy','Hilichurl Fighter','Physical'));
-        r=resolveRound(swirl,[{actor:'v',move:1,target:'a'}],{...opts,strikeBack:false});
+        r=playScriptedRound(swirl,[{actor:'v',move:1,target:'a'}],{...opts,strikeBack:false});
         check('Anemo swirls an aura onto other enemies',hits(r).some(e=>e.reaction==='Swirl')&&hits(r).some(e=>e.target==='b'&&e.element==='Pyro'&&e.source==='Swirl')&&r.state.units.find(u=>u.id==='b').aura?.element==='Pyro');
         const freeze=party(unit('x','party','Xingqiu','Hydro'),unit('c','party','Chongyun','Cryo'),unit('h','enemy','Hilichurl Fighter','Physical'));
-        r=resolveRound(freeze,[{actor:'x',move:1,target:'h'},{actor:'c',move:1,target:'h'}],opts);
+        r=playScriptedRound(freeze,[{actor:'x',move:1,target:'h'},{actor:'c',move:1,target:'h'}],{...opts,enemyActions:3});
         check('Hydro and Cryo freeze the enemy so it cannot use skills',hits(r).some(e=>e.reaction==='Frozen')&&r.timeline.some(e=>e.type==='skip'&&e.actor==='h'&&e.reason==='Frozen'));
-        check('consecutive reactions build a combo',(()=>{const two=party(unit('x','party','Xingqiu','Hydro'),unit('k','party','Klee','Pyro'),unit('c','party','Chongyun','Cryo'),unit('h','enemy','Ruin Guard','Physical'));const rr=resolveRound(two,[{actor:'x',move:1,target:'h'},{actor:'k',move:1,target:'h'},{actor:'x',move:0,target:'h'}],{...opts,strikeBack:false});return rr.state.combo>=1;})());
+        check('consecutive reactions build a combo',(()=>{const two=party(unit('x','party','Xingqiu','Hydro'),unit('k','party','Klee','Pyro'),unit('c','party','Chongyun','Cryo'),unit('h','enemy','Ruin Guard','Physical'));const rr=playScriptedRound(two,[{actor:'x',move:1,target:'h'},{actor:'k',move:1,target:'h'},{actor:'x',move:0,target:'h'}],{...opts,strikeBack:false,diceCount:11});return rr.state.combo>=1;})());
         const geo=party(unit('n','party','Noelle','Geo'),unit('h','enemy','Hydro Slime','Hydro',{aura:{element:'Hydro',rounds:2}}));
-        r=resolveRound(geo,[{actor:'n',move:1,target:'h'}],{...opts,strikeBack:false});
+        r=playScriptedRound(geo,[{actor:'n',move:1,target:'h'}],{...opts,strikeBack:false});
         check('Geo crystallizes into a shield',hits(r).some(e=>e.reaction==='Crystallize')&&r.timeline.some(e=>e.type==='shield'&&e.source==='Crystallize'));
         const mage=party(unit('x','party','Xingqiu','Hydro'),unit('m','enemy','Pyro Abyss Mage','Pyro',{shield:14}));
-        r=resolveRound(mage,[{actor:'x',move:1,target:'m'}],{...opts,strikeBack:false});
+        r=playScriptedRound(mage,[{actor:'x',move:1,target:'m'}],{...opts,strikeBack:false});
         check('Hydro breaks a Pyro shield faster',hits(r).some(e=>e.shieldHit>=10));
         // Genius Invokation reaction rules
-        const R=REACTION_UNIT,dmg=(state,steps,o={})=>resolveRound(state,steps,{...opts,strikeBack:false,...o});
+        const R=REACTION_UNIT,dmg=(state,steps,o={})=>playScriptedRound(state,steps,{...opts,strikeBack:false,...o});
         const plainHit=(state,actor,target)=>hits(dmg({...state,units:state.units.map(u=>({...u,aura:null,element:u.side==='enemy'?'Physical':u.element}))},[{actor,move:1,target}])).find(e=>e.actor===actor&&e.target===target).amount;
         const wet=party(unit('k','party','Klee','Pyro'),unit('s','enemy','Hydro Slime','Hydro'));
         r=dmg(wet,[{actor:'k',move:1,target:'s'}]);
@@ -105,46 +106,46 @@ export async function runBattleTests(){
         r=dmg(burn,[{actor:'k',move:1,target:'h'}]);
         check('Burning summons a Burning Flame that strikes at the End Phase',r.timeline.some(e=>e.type==='summon'&&e.summon.name==='Burning Flame')&&r.timeline.some(e=>e.type==='summon-act'&&e.name==='Burning Flame'));
         const ice=party(unit('x','party','Xingqiu','Hydro'),unit('c','party','Kaeya','Cryo'),unit('d','party','Diluc','Pyro'),unit('h','enemy','Ruin Guard','Physical',{hp:200,maxHp:200}));
-        r=dmg(ice,[{actor:'x',move:1,target:'h'},{actor:'c',move:1,target:'h'},{actor:'d',move:0,target:'h'}],{random:()=>.99});
+        r=dmg(ice,[{actor:'x',move:1,target:'h'},{actor:'c',move:1,target:'h'},{actor:'d',move:0,target:'h'}],{random:()=>.99,diceCount:11});
         check('Physical damage breaks Frozen for +2 (TCG)',hits(r).some(e=>e.reaction==='Frozen')&&hits(r).some(e=>e.actor==='d'&&e.reaction==='Shatter'));
         // Support moves, energy and bursts
         const team=party(unit('b','party','Bennett','Pyro',{hp:10,energy:2}),unit('k','party','Klee','Pyro',{hp:12}),unit('h','enemy','Hilichurl Fighter','Physical',{hp:60,maxHp:60}));
-        r=resolveRound(team,[{actor:'b',move:2,target:'h'}],{...opts,strikeBack:false});
+        r=playScriptedRound(team,[{actor:'b',move:2,target:'h'}],{...opts,strikeBack:false});
         check('a Burst heals and buffs the party and spends all Energy',r.state.units.find(u=>u.id==='k').hp>12&&r.state.units.find(u=>u.id==='k').statuses.some(s=>s.stat==='atk')&&r.state.units.find(u=>u.id==='b').energy===0);
         check('Pyro Resonance is active with two Pyro members',team.resonance.includes('Pyro'));
-        r=resolveRound(kx,[{actor:'k',move:1,target:'h'}],{...opts,strikeBack:false});
+        r=playScriptedRound(kx,[{actor:'k',move:1,target:'h'}],{...opts,strikeBack:false});
         check('an Elemental Skill grants Energy',r.state.units.find(u=>u.id==='k').energy===2);
-        r=resolveRound(kx,[{actor:'k',move:0,target:'h'}],{random:()=>0,strikeBack:false});
+        r=playScriptedRound(kx,[{actor:'k',move:0,target:'h'}],{random:()=>0,strikeBack:false});
         check('Normal Attacks never miss, as in Genius Invokation',!r.timeline.some(e=>e.type==='miss')&&hits(r).some(e=>e.actor==='k'));
-        check('damage is exact: the same hit twice deals the same',hits(resolveRound(kx,[{actor:'k',move:1}],{random:()=>.01,strikeBack:false}))[0].amount===hits(resolveRound(kx,[{actor:'k',move:1}],{random:()=>.99,strikeBack:false}))[0].amount);
+        check('damage is exact: the same hit twice deals the same',hits(playScriptedRound(kx,[{actor:'k',move:1}],{random:()=>.01,strikeBack:false}))[0].amount===hits(playScriptedRound(kx,[{actor:'k',move:1}],{random:()=>.99,strikeBack:false}))[0].amount);
         const fis=party(unit('f','party','Fischl','Electro'),unit('h','enemy','Hilichurl Fighter','Physical',{hp:60,maxHp:60}));
-        r=resolveRound(fis,[{actor:'f',move:1,target:'h'}],opts);
+        r=playScriptedRound(fis,[{actor:'f',move:1,target:'h'}],opts);
         check('summons act at the end of the round and count down',r.timeline.some(e=>e.type==='summon-act'&&e.name==='Oz')&&r.state.summons.find(s=>s.name==='Oz').rounds===1);
         const amber=party(unit('a','party','Amber','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical'));
-        r=resolveRound(amber,[{actor:'a',move:1,target:'h'}],opts);
+        r=playScriptedRound(amber,[{actor:'a',move:1,target:'h'}],opts);
         check('a decoy summon draws an enemy attack',r.timeline.some(e=>e.type==='decoy'&&e.name==='Baron Bunny'));
         const rage=party(unit('k','party','Klee','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical',{hp:10,maxHp:26}));
-        r=resolveRound(rage,[{actor:'k',move:-1}],opts);
+        r=playScriptedRound(rage,[],opts);
         check('a badly hurt enemy becomes enraged and telegraphs its special',r.timeline.some(e=>e.type==='enrage')&&r.state.units.find(u=>u.id==='h').kit.moves[r.state.units.find(u=>u.id==='h').intent.move].name==='Frenzied Flurry');
-        check('the telegraphed move is the one it uses next round',resolveRound(r.state,[{actor:'k',move:-1}],opts).timeline.some(e=>e.type==='act'&&e.name==='Frenzied Flurry'));
+        check('the telegraphed move is the one it uses next round',playScriptedRound(r.state,[],opts).timeline.some(e=>e.type==='act'&&e.name==='Frenzied Flurry'));
         // Enemy intents
         const scout=party(unit('k','party','Klee','Pyro'),unit('x','party','Xingqiu','Hydro'),unit('h','enemy','Hilichurl Fighter','Physical'));
         scout.active={party:'x',enemy:'h'};const h=scout.units.find(u=>u.id==='h');planIntent(scout,h,()=>.9);
         check('an enemy aims at your active character',h.intent.target==='x'&&intentPreview(scout,h).damage[0].target==='x'&&intentPreview(scout,h).damage[0].amount>0);
-        r=resolveRound(scout,[{actor:'x',move:-1},{actor:'x',move:-1}],{random:()=>.1});
+        r=playScriptedRound(scout,[],{random:()=>.1});
         check('enemy hits land on the active character',r.timeline.filter(e=>e.type==='hit'&&e.actor==='h').every(e=>e.target==='x'));
         check('a new intent is shown for the next round',Boolean(r.state.units.find(u=>u.id==='h').intent)&&r.timeline.find(e=>e.type==='statuses').units.find(u=>u.id==='h').intent);
         const frozen=party(unit('k','party','Klee','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical',{statuses:[{stat:'stun',rounds:2},{stat:'frozen',rounds:2}]}));planIntent(frozen,frozen.units[1]);
         check('a frozen enemy shows that it will not act',intentPreview(frozen,frozen.units[1]).skip===true);
         // Flee
         check('flee chance falls with more enemies and rises with Anemo',fleeChance(party(unit('v','party','Venti','Anemo'),unit('h','enemy','Hilichurl Fighter','Physical')))===70&&fleeChance(party(unit('k','party','Klee','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical'),unit('s','enemy','Hydro Slime','Hydro')))===50);
-        r=resolveRound(kx,{steps:[{actor:'k',move:1,target:'h'}],flee:true},{random:()=>0});
+        r=playScriptedRound(kx,[],{runAway:true,random:()=>0});
         check('a successful flee ends the battle at once',r.fled&&!r.timeline.some(e=>e.type==='act')&&r.timeline.some(e=>e.type==='flee'&&e.success));
-        r=resolveRound(kx,{steps:[{actor:'k',move:1,target:'h'}],flee:true},{random:()=>.99});
+        r=playScriptedRound(kx,[],{runAway:true,random:()=>.99});
         check('a failed flee costs the party its turn and the enemy acts',!r.fled&&!r.timeline.some(e=>e.type==='act'&&e.actor==='k')&&r.timeline.some(e=>e.type==='act'&&e.actor==='h'));
         // Items
         const hurtParty=party(unit('k','party','Klee','Pyro',{hp:5}),unit('x','party','Xingqiu','Hydro',{hp:0}),unit('h','enemy','Hilichurl Fighter','Physical'));
-        r=resolveRound(hurtParty,{steps:[{actor:'k',move:-1}],items:[{id:'hash-brown',target:'k',item:ITEMS['hash-brown']},{id:'fried-egg',target:'x',item:ITEMS['fried-egg']},{id:'butter-crab',item:ITEMS['butter-crab']}]},{...opts,strikeBack:false});
+        r=playScriptedRound(hurtParty,[],{...opts,strikeBack:false,cards:[{id:'hash-brown',target:'k'},{id:'fried-egg',target:'x'},{id:'butter-crab'}]});
         check('food heals at once',r.timeline[0].type==='item'&&r.state.units.find(u=>u.id==='k').hp>=13);
         check('Teyvat Fried Egg revives a downed member',r.state.units.find(u=>u.id==='x').hp===8);
         check('Butter Crab protects the whole party',r.state.units.filter(u=>u.side==='party').every(u=>u.statuses.some(s=>s.stat==='guard')));
@@ -154,7 +155,7 @@ export async function runBattleTests(){
         check('Woven Ice adds one Cryo die',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Geo,Cryo');
         check('Thunder and Eternity turns the unspent dice Omni',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Omni,Omni');}
         {const nimble=party(unit('k','party','Klee','Pyro'),unit('h','enemy','Hilichurl Fighter','Physical',{evasion:100}));
-        check('evasive enemies dodge, and Minty Meat Rolls make attacks land',resolveRound(nimble,[{actor:'k',move:0}],{random:()=>0,strikeBack:false}).timeline.some(e=>e.type==='miss')&&resolveRound(nimble,{steps:[{actor:'k',move:0}],items:[{id:'minty-rolls',target:'k',item:ITEMS['minty-rolls']}]},{random:()=>0,strikeBack:false}).timeline.some(e=>e.type==='hit'&&e.actor==='k'));}
+        check('evasive enemies dodge, and Minty Meat Rolls make attacks land',playScriptedRound(nimble,[{actor:'k',move:0}],{random:()=>0,strikeBack:false}).timeline.some(e=>e.type==='miss')&&playScriptedRound(nimble,[{actor:'k',move:0}],{cards:[{id:'minty-rolls',target:'k'}],random:()=>0,strikeBack:false}).timeline.some(e=>e.type==='hit'&&e.actor==='k'));}
         check('victories drop item cards',rollLoot([{element:'Pyro',maxHp:50}],{random:()=>.1}).length===3&&rollLoot([{element:'Physical',maxHp:20}]).every(id=>ITEMS[id]));
         check('every item has card art and a starter bag exists',Object.keys(ITEMS).length>=20&&Object.keys(STARTER_BAG).every(id=>ITEMS[id]));
         // Starter decks: twenty cards, set per character (or random), dealt once into a new journey's bag.
@@ -212,17 +213,17 @@ export async function runBattleTests(){
         plan.dice=[{face:'Hydro'}];check('the Auto planner ends the round when nothing is worth doing',bestAction(plan).type==='end');
         plan.dice=[{face:'Pyro'},{face:'Pyro'},{face:'Pyro'}];plan.hand=['sweet-madame'];plan.state.units[0].hp=4;
         const eat=bestAction(plan);check('the Auto planner eats a free healing Food first when hurt',eat.type==='card'&&eat.target==='p');}
-        const text=roundNarration(kx,resolveRound(kx,[{actor:'x',move:1,target:'h'},{actor:'k',move:1,target:'h'}],{...opts,strikeBack:false}));
+        const text=roundNarration(kx,playScriptedRound(kx,[{actor:'x',move:1,target:'h'},{actor:'k',move:1,target:'h'}],{...opts,strikeBack:false}));
         check('the chat narration names moves, damage and reactions',/Xingqiu used Fatal Rainscreen \(Elemental Skill\)/.test(text)&&/Vaporize/.test(text)&&/HP: Klee/.test(text));
 
         // Paimon: a tiny, nimble cheerleader
         const paimonKit=defaultKit('Paimon',{element:'None'});
         check('Paimon has her own kit: a weak punch, cheering and a pep talk',paimonKit.moves.map(m=>m.name).join('|')==='Paimon Punch!|Go, Go, Traveler!|Paimon\'s Pep Talk'&&paimonKit.moves[0].effects[0].power===1&&paimonKit.evasion===50&&paimonKit.hp<30);
         const pai=party(unit('p','party','Paimon','None',{evasion:50}),unit('k','party','Klee','Pyro',{energy:0}),unit('h','enemy','Hilichurl Fighter','Physical',{intent:{move:0,target:'p'}}));
-        pai.active={party:'p',enemy:'h'};r=resolveRound(pai,[{actor:'p',move:1},{actor:'k',move:0,target:'h'}],{random:()=>.3});
+        pai.active={party:'p',enemy:'h'};r=playScriptedRound(pai,[{actor:'p',move:1},{actor:'k',move:0,target:'h'}],{random:()=>.3});
         check('Paimon dodges enemy hits often',r.timeline.some(e=>e.type==='miss'&&e.target==='p'&&e.dodge)&&r.state.units.find(u=>u.id==='p').hp===pai.units[0].hp);
         check('cheering buffs everyone but Paimon',r.state.units.find(u=>u.id==='k').statuses.some(s=>s.stat==='atk')&&!r.state.units.find(u=>u.id==='p').statuses.some(s=>s.stat==='atk'));
-        r=resolveRound({...pai,units:pai.units.map(u=>u.id==='p'?{...u,energy:2}:u)},[{actor:'p',move:2}],{...opts,strikeBack:false});
+        r=playScriptedRound({...pai,units:pai.units.map(u=>u.id==='p'?{...u,energy:2}:u)},[{actor:'p',move:2}],{...opts,strikeBack:false});
         check('her pep talk gives the others Energy',r.state.units.find(u=>u.id==='k').energy===1);
         const pctx={characters:[{name:'Paimon',avatar:'Paimon.png',data:{extensions:{silly_teyvat:{role:'character',playable:false,element:'None'}}}},{name:'Klee',avatar:'Klee.png',data:{extensions:{silly_teyvat:{role:'character',playable:true,element:'Pyro'}}}}],characterId:0,groupId:'g',groups:[{id:'g',members:['Paimon.png','Klee.png'],disabled_members:[]}],chatMetadata:{},extensionSettings:{genshin_dialogue_ui:{}},name1:'Traveler'};
         check('Paimon fights alongside the party even though her card is not playable',combatAllies(pctx).some(a=>a.avatar==='Paimon.png'));

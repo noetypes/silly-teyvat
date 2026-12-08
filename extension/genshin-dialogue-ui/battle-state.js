@@ -209,6 +209,7 @@ export function commitRound(ctx,before,result,id,{items=[],loot=[],duelDrops=[]}
     const fled=result.fled?after.units.filter(u=>u.side==='enemy'&&!u.duel&&u.hp>0).map(u=>u.id):[];
     const event={id,kind:result.fled?'flee':'round',key:before.key,round:before.round,defeated,downed,fled,victory:result.victory,stats:result.stats,items,loot,...(before.duel?{duel:true}:{})};
     store.events.push(event);
+    if(result.wiped)store.pendingDefeat=id;
     if(store.events.length>200)store.events.splice(0,store.events.length-200);
     return event;
 }

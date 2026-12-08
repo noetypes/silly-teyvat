@@ -161,11 +161,29 @@ for(const record of mixedArchive.entries.values())content.push(await (await mixe
 assert.deepEqual(content,['manifest','first file','second file','third file']);
 assert.deepEqual(mixedCalls,[[mixed.url,'bytes=0-7'],[mixed.url,'bytes=13-22'],[mixed.chunks[1].url,'bytes=0-10'],[mixed.chunks[1].url,undefined]]);
 assert.equal(fallbackCount,1,'a media range failure falls back in place and reuses the verified part');
+
+const damaged=mixed.chunks[1],partAttempts=[];
+const corruptPart=chunkedArchive(mixed,Object.keys(mixed.files),{fetcher:async url=>{
+    partAttempts.push(url);
+    return new Response(url===damaged.url?Buffer.alloc(damaged.size):firstPart);
+}});
+let partError;
+await assert.rejects(corruptPart.read(corruptPart.entries.get('cards/second.png')),error=>{partError=error;return /checksum/.test(error.message);});
+await assert.rejects(corruptPart.read(corruptPart.entries.get('cards/third.png')),error=>error===partError);
+assert.deepEqual(partAttempts,[damaged.url,damaged.url],'files in a corrupt part share one bounded retry and one failure');
+assert.equal(await (await corruptPart.read(corruptPart.entries.get('cards/first.png'))).text(),'first file','other parts remain usable');
 const progress=[],full=await downloadRelease(two,{fetcher:local,report:done=>progress.push(done)});
 assert.equal(progress.at(-1),bytes.length);
 assert.deepEqual(new Uint8Array(await (await full.read(full.entries.get('cards/Klee.png'))).arrayBuffer()),changedKlee);
 await assert.rejects(downloadRelease({...two,bytes:two.bytes+1},{fetcher:local}),/instead of/);
 assert.ok(requests>0);
+// The host refuses ranges (above) and the whole download then fails once: the next file asks for it again.
+let wholeFailures=1,retryFallbacks=0;
+const flaky=async(url,options)=>{if(!options?.headers?.Range&&wholeFailures-->0)throw new TypeError('network');return local(url,options);};
+const retrying=await releaseArchive(two,{kind:'update',paths:plan.paths,bytes:1},{fetcher:flaky},()=>retryFallbacks++);
+await assert.rejects(retrying.read(retrying.entries.get('cards/Klee.png')),/Could not reach/);
+assert.deepEqual(new Uint8Array(await (await retrying.read(retrying.entries.get('cards/Klee.png'))).arrayBuffer()),changedKlee,'a failed whole download is retried, not reused');
+assert.equal(retryFallbacks,1,'the range refusal is reported once');
 server.close();
 
 // Static hosts can serve the same ZIP in small parts. Files may straddle part boundaries.

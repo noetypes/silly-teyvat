@@ -2,7 +2,7 @@ import {autoBattle} from './preview-battle-auto.js';
 import {mountCombat} from './combat.js';
 import {combatState,partyStatus,healParty,USER_KEY} from './combat-state.js';
 import {battleSnapshot,commitRound,partyBag,partyDeck} from './battle-state.js';
-import {resolveRound} from './battle-engine.js';
+import {playScriptedRound} from './preview-battle-fixtures.js';
 import {nearestGuild,resolveDefeat,findKatheryne,isGuildLocation} from './defeat.js';
 import {travelState} from './backgrounds.js';
 import {combatTrigger} from './enemy-actions.js';
@@ -28,10 +28,12 @@ export async function runEnemyAttackTests(){
             extensionPrompts:{},saveChat:async()=>{},saveSettingsDebounced(){},setExtensionPrompt(key,value){this.extensionPrompts[key]={value};},getThumbnailUrl:()=>path};
         return ctx;
     }
-    function mount(ctx,{defeats=[],run}={}){
+    function mount(ctx,{defeats=[],run,result}={}){
         const rolls=[],messages=[];
         const adapter={async append(c,record){messages.push(record);c.chat.push({name:record.name||'Narrator',mes:record.text,is_user:false,extra:{type:'narrator',silly_teyvat_combat:record.event}});},async react(){},async finishSend(){},async defeat(c){const r=resolveDefeat(c);defeats.push(r);return r;}};
-        const plans=[];const instance=mountCombat({instant:true,host,getContext:()=>ctx,adapter,diceAdapter:{async roll(roll,options){rolls.push({roll,options});return true;},cancel(){},dispose(){}},battleAdapter:run?{...autoBattle({log:plans}),run}:autoBattle({log:plans})});
+        const plans=[],battle=autoBattle({log:plans});
+        if(run)battle.run=run;if(result)battle.result=result;
+        const instance=mountCombat({instant:true,host,getContext:()=>ctx,adapter,diceAdapter:{async roll(roll,options){rolls.push({roll,options});return true;},cancel(){},dispose(){}},battleAdapter:battle});
         instance.sync({on:true,id:ctx.chat.length-1});ui=instance;return {ui:instance,rolls,messages,defeats,plans};
     }
     try{
@@ -42,7 +44,7 @@ export async function runEnemyAttackTests(){
         check('the battle snapshot holds you, your ally and the enemy',snap.units.map(u=>`${u.side}:${u.id}`).join()===`party:${USER_KEY},party:Klee.png,enemy:Slime.png`);
         check('an elemental enemy fights with its own element',snap.units.find(u=>u.id==='Slime.png').element==='Pyro');
         check('an enemy without an element is physical',battleSnapshot(fixture({element:'None'})).units.find(u=>u.id==='Slime.png').element==='Physical');
-        const round=resolveRound(snap,[{actor:USER_KEY,move:-1},{actor:'Klee.png',move:-1}],{random:()=>.5});
+        const round=playScriptedRound(snap,[],{random:()=>.5});
         const strike=round.timeline.find(e=>e.type==='hit'&&e.actor==='Slime.png');
         check('the enemy strikes a party member with its own move',Boolean(strike)&&round.timeline.some(e=>e.type==='act'&&e.actor==='Slime.png'&&e.name==='Strike'));
         check('an enemy attack of a member\'s own element is resisted',strike.target!=='Klee.png'||strike.resisted);
@@ -53,10 +55,10 @@ export async function runEnemyAttackTests(){
         healParty(ctx);check('healing restores everyone',partyStatus(ctx).every(m=>m.hp===m.maxHp));
         // Played cards are not used up: they sit out the rest of the battle, then return to the deck.
         {const c=fixture(),bag=partyBag(c),id=Object.keys(partyDeck(c))[0],had=bag[id],inDeck=partyDeck(c)[id];
-        const s1=battleSnapshot(c);commitRound(c,s1,resolveRound(s1,[],{random:()=>.5}),'card-1',{items:[id]});
+        const s1=battleSnapshot(c);commitRound(c,s1,playScriptedRound(s1,[],{random:()=>.5}),'card-1',{items:[id]});
         const s2=battleSnapshot(c);
         check('a card played stays in the bag but leaves this battle\'s deck',partyBag(c)[id]===had&&partyDeck(c)[id]===inDeck&&(s2.bag[id] || 0)===inDeck-1);
-        commitRound(c,s2,{...resolveRound(s2,[],{random:()=>.5}),victory:true},'card-2');
+        commitRound(c,s2,{...playScriptedRound(s2,[],{random:()=>.5}),victory:true},'card-2');
         check('the next battle deals every played card again',(battleSnapshot(c).bag[id] || 0)===inDeck&&partyBag(c)[id]===had);}
         {const statueCtx=fixture(),regions=statueCtx.extensionSettings.genshin_dialogue_ui.backgroundRegions;
         regions[0].locations.push(place('statue','Statue of The Seven',50,50,{wilderness:true,statue:'Anemo'}),place('wilds-2','Deeper Wilds',80,80,{wilderness:true}));
@@ -86,7 +88,7 @@ export async function runEnemyAttackTests(){
         check('enemies only strike back when enabled',c.rolls.length===1&&partyStatus(ctx).every(m=>m.hp===m.maxHp)&&!/Enemies strike back/.test(c.messages.at(-1).text));c.ui.dispose();ui=null;
 
         ctx=fixture();combatState(ctx).party={[USER_KEY]:{hp:1,maxHp:34}};
-        c=mount(ctx,{run(snapshot){snapshot.active.party=USER_KEY;return resolveRound(snapshot,[],{random:()=>.5,enemyFirst:true});}});
+        c=mount(ctx,{run(snapshot){snapshot.active.party=USER_KEY;return playScriptedRound(snapshot,[],{random:()=>.5,enemyFirst:true});}});
         await c.ui.attack('Slime.png',{react:false});
         check('the player can fall without ending a fight with a standing ally',partyStatus(ctx).some(m=>m.avatar===USER_KEY&&m.hp===0)&&partyStatus(ctx).some(m=>m.avatar==='Klee.png'&&m.hp>0)&&!c.defeats.length);
         c.ui.dispose();ui=null;
@@ -124,6 +126,22 @@ export async function runEnemyAttackTests(){
         check('everyone is healed',partyStatus(ctx).every(m=>m.hp===m.maxHp));
         check('the rescue is saved as a narrator message',/ran out of HP/.test(c.messages.at(-1).text)&&c.messages.at(-1).event.kind==='defeat');
         c.ui.dispose();ui=null;
+
+        ctx=fixture({solo:true});combatState(ctx).party={[USER_KEY]:{hp:2,maxHp:34}};
+        let closeResult,showResult;
+        const showing=new Promise(resolve=>{showResult=resolve;});
+        c=mount(ctx,{result(){showResult();return new Promise(resolve=>{closeResult=resolve;});}});
+        const roundInProgress=c.ui.attack('Slime.png',{react:false});
+        await Promise.race([showing,roundInProgress]);
+        check('the saved wipe is marked for recovery before the player exits Defeat',closeResult&&combatState(ctx).pendingDefeat&&partyStatus(ctx)[0].hp===0);
+        const reopened={...ctx,chat:structuredClone(ctx.chat),chatMetadata:structuredClone(ctx.chatMetadata)};
+        c.ui.dispose();closeResult();await roundInProgress;
+        c=mount(reopened);
+        for(let attempt=0;attempt<20&&c.ui.busy;attempt++)await new Promise(resolve=>setTimeout(resolve,10));
+        c.ui.sync({on:true,id:reopened.chat.length-1});
+        check('reopening a wiped chat performs Guild recovery once',c.defeats.length===1&&!combatState(reopened).pendingDefeat&&partyStatus(reopened)[0].hp===34&&travelState(reopened).location.id==='guild-near'&&c.messages.filter(m=>m.event.kind==='defeat').length===1);
+        c.ui.dispose();ui=null;
+
         ctx=fixture();ctx.characters.pop();
         check('without a Katheryne card the rescue still works',resolveDefeat(ctx).katheryne===null&&findKatheryne(ctx)===undefined);
     }catch(error){out.push(`ERROR ${error.message}`);}

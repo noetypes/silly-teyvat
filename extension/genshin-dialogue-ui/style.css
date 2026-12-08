@@ -1647,7 +1647,6 @@ body .popup .popup-controls .menu_button { flex: 0 1 auto; min-width: min(150px,
 #gi-settings .menu_button { min-height: 38px; margin: 0; padding: 6px 22px; border: 0; border-radius: 20px; background: var(--ty-cream); color: var(--ty-ink); font: 13.5px var(--ty-font); text-shadow: none; box-shadow: 0 2px 8px #0005; }
 #gi-settings .menu_button:hover { background: #fff; color: var(--ty-ink); }
 #gi-settings .gi-set-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--ty-line); font-size: 11px; letter-spacing: .12em; color: #ece5d866; }
-#gi-settings .gi-set-footer .menu_button { min-height: 30px; padding: 3px 16px; font-size: 12px; background: #ece5d81a; color: var(--ty-cream); box-shadow: none; }
 #gi-wardrobe footer p.gi-toast { animation: ty-rise 260ms var(--ty-ease) both, ty-fade-out 700ms ease 3.6s forwards; }
 
 /* ==========================================================================

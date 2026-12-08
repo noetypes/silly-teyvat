@@ -25,7 +25,8 @@ function giftElement(id,item){
 // up to +1 for the character's favourite (see character-tastes.js). Likes worked out from element and
 // weapon give +0.3 for a 3★ card, +0.4 for 4★ and +0.6 for 5★. The Gifts menu in
 // Character Customization can set any card's change for one character, from -TRUST_MAX to +TRUST_MAX.
-export const GIFT_CHANGE={liked:.5,disliked:-.5,neutral:.1};
+// A card nobody feels strongly about. Anything set above it counts as liked, anything below zero as disliked.
+export const GIFT_CHANGE={neutral:.1};
 const INFERRED={liked:{1:.3,2:.4,3:.6},disliked:-.3};
 const tenth=n=>Math.round(n*10)/10;
 export const cleanGiftChange=value=>{const n=Number(value);return value===null||value===''||!Number.isFinite(n)?null:Math.max(-TRUST_MAX,Math.min(TRUST_MAX,tenth(n)));};

@@ -17,6 +17,7 @@ import {iconsReady} from './battle-icons.js';
 import {searchedCards,questCardsAt,questLabel,questMarkup,QUEST_MARKER} from './card-search.js';
 import {isStatue,statueElement,statueIcon,resonanceTravelers} from './statue-resonance.js';
 import {cardByAvatar} from './card-index.js';
+import {activePersonaAvatar} from './persona-wardrobe.js';
 import {noChatOpen} from './party.js';
 
 const svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
@@ -520,7 +521,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             // written that would be read on each streamed frame; the refresh that ends the reply compares it once.
             if(!dialog.open||generating)return;
             const prefs=mediaSettings(ctx);
-            const nextSignature=JSON.stringify([searchedCards(ctx),backgroundRegions(ctx),travelState(ctx),worldScale(ctx),walkingSpeed(ctx),prefs.worldPromptAllRegions,prefs.allowMainDeparture,prefs.characterProperties,prefs.personaCharacters,prefs.travelerTwin,ctx.userAvatar,ctx.name1,ctx.powerUserSettings?.personas,ctx.chatMetadata?.silly_teyvat_cast,ctx.characters?.map(c=>[c.avatar,c.name,c.data?.extensions?.silly_teyvat,c.isPersona])]);
+            const nextSignature=JSON.stringify([searchedCards(ctx),backgroundRegions(ctx),travelState(ctx),worldScale(ctx),walkingSpeed(ctx),prefs.worldPromptAllRegions,prefs.allowMainDeparture,prefs.characterProperties,prefs.personaCharacters,prefs.travelerTwin,activePersonaAvatar(ctx),ctx.name1,ctx.powerUserSettings?.personas,ctx.chatMetadata?.silly_teyvat_cast,ctx.characters?.map(c=>[c.avatar,c.name,c.data?.extensions?.silly_teyvat,c.isPersona])]);
             if(nextSignature!==signature){signature=nextSignature;refresh({sidebarRefresh:true});}
         },
         syncPrompt(on=enabled){return syncWorldPrompt(getContext(),on);},

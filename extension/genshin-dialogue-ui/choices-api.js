@@ -3,7 +3,7 @@
 import { promptText } from './prompt-templates.js';
 import { stripTrustTags } from './trust-tags.js';
 
-export function parseChoices(text) {
+function parseChoices(text) {
     const clean = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
     let choices;
     try { choices = JSON.parse(clean); }
@@ -90,7 +90,7 @@ export async function preferReasoningOff(model, prefer, ask, signal) {
 
 // A saved profile keeps Choices off the roleplay connection. Reasoning models spend part of the
 // budget thinking, so this allows more tokens than the main path; the reply is still three lines.
-export async function generateWithProfile(ctx, profileId, signal, { service } = {}) {
+async function generateWithProfile(ctx, profileId, signal, { service } = {}) {
     service ??= (await import('../../shared.js')).ConnectionManagerRequestService;
     const profile = ctx.extensionSettings.connectionManager?.profiles?.find(p => p.id === profileId);
     if (!profile) throw new Error('The Teyvat Choices connection profile no longer exists. Choose another in Silly Teyvat settings.');
@@ -124,7 +124,13 @@ export const mainApiAdapter = {
             const response = await fetch('/api/backends/chat-completions/generate', {
                 method: 'POST', headers: ctx.getRequestHeaders(), body: JSON.stringify(body), signal,
             });
-            if (!response.ok) throw new Error(`Choices could not be generated (HTTP ${response.status}). Check your main API connection and refresh.`);
+            if (!response.ok) {
+                const error = new Error(`Choices could not be generated (HTTP ${response.status}). Check your main API connection and refresh.`);
+                // SillyTavern can forward a provider rejection as a JSON 4xx or 500 response.
+                if (off && [400, 422, 500].includes(response.status) && (await response.json().catch(() => null))?.error) return { error };
+                signal.throwIfAborted();
+                throw error;
+            }
             return response.json();
         };
         const data = await preferReasoningOff(model, ctx.extensionSettings?.genshin_dialogue_ui?.choicesBypassReasoning !== false, ask, signal);

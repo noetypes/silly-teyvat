@@ -2,7 +2,7 @@
 
 A Genshin-inspired visual novel and card-battle game inside SillyTavern. Travel Teyvat with a party of characters, talk to them in a story view with sprites, scenes and music, earn their Trust, and fight Genius Invokation-style battles.
 
-**Version 0.50a** is the first public alpha. Expect rough edges.
+Silly Teyvat is in public alpha, which began with version 0.50a. Expect rough edges.
 
 Silly Teyvat is an unofficial fan project and is not affiliated with HoYoverse.
 
@@ -14,11 +14,11 @@ Requires **SillyTavern 1.19.0 or later**, Git, and about **7 GB of free disk spa
    ```text
    https://github.com/noetypes/silly-teyvat-dist
    ```
-2. Reload SillyTavern. Accept **Download** when Silly Teyvat offers its game data (**2.14 GB**). Keep the page open while it downloads and installs, then choose **Reload** when finished.
+2. Reload SillyTavern. Accept **Download** when Silly Teyvat offers its game data (**2.25 GB**). Keep the page open while it downloads and installs, then choose **Reload** when finished.
 3. Connect your own **Chat Completion API** in SillyTavern. No model subscription or API credentials are included.
 4. Choose a persona (Aether and Lumine are included), open a Genshin character card, and start chatting. The Paimon menu opens **Characters**, **Map**, **Inventory** and the other game screens. If the game is off, switch **Silly Teyvat** on in that menu or press **Alt+G**; the **Story view** tile there turns the visual novel pages on and off.
 
-The download includes **275 character cards, 2,484 sprites, 959 uploaded files, the Aether and Lumine personas, two lorebooks, the Teyvat Slate theme and Teyvat Choices**. Map backgrounds, portraits, TCG artwork, dice, fonts and interface assets are included with the extension. Your existing SillyTavern content is kept. If you already have characters of your own with the same names as the game's (your own Klee, say), Silly Teyvat asks first: **Keep mine** leaves yours exactly as they are and skips the game's versions, and **Back up and use the game's** saves your cards and their sprites to a ZIP before installing the game's, so the two are never mixed.
+The download includes **275 character cards, 2,462 sprites, 959 uploaded files, the Aether and Lumine personas, two lorebooks, the Teyvat Slate theme and Teyvat Choices**. Map backgrounds, portraits, TCG artwork, dice, fonts and interface assets are included with the extension. Your existing SillyTavern content is kept. If you already have characters of your own with the same names as the game's (your own Klee, say), Silly Teyvat asks first: **Keep mine** leaves yours exactly as they are and skips the game's versions, and **Back up and use the game's** saves your cards and their sprites to a ZIP before installing the game's, so the two are never mixed.
 
 If you chose **Not now**, open **Extensions → Silly Teyvat → Share → Check for game data**. Interrupted downloads can be retried; files already installed are skipped. Check for game data also finds game characters, sprites and files you have deleted and offers to download them again, and so does starting SillyTavern after most of the game's characters have gone. Update the extension through SillyTavern's extension manager; newer game data is offered automatically when available.
 

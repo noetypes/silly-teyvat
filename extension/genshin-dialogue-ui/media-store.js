@@ -36,7 +36,8 @@ export const CG_DISPLAY_MODES=['each','scene','frame'];
 export const cgDisplay=(cg,phone=phoneLayout(),mode='each')=>phone||mode==='frame'||mode!=='scene'&&cg?.display==='frame'?'frame':'scene';
 // Per-CG percentages scale the CG volume in Silly Teyvat's settings.
 export const cgVolume=(prefs,percent)=>Math.max(0,Math.min(1,volumeLevel(prefs,'cg')*(percent ?? 100)/100));
-// 1.50: framed or full-scene used to be one global setting; each CG now keeps its own.
+// 1.50: framed or full-scene used to be one global setting; each CG now keeps its own. Kept because
+// tester packages made with 1.48 and 1.49 can still be imported.
 export function migrateCGDisplay(prefs){
     if(prefs.cgMode===undefined)return false;
     const display=prefs.cgMode==='window'?'frame':'scene';

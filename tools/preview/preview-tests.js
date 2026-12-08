@@ -76,6 +76,13 @@ export async function runFeatureTests() {
         check('toggle off restores native sprites', !document.body.classList.contains('gi-sprite-replay') && host.querySelector('#gi-sprite-stage').hidden);
         show(0, 'New chat');
         check('toggle on restores the cached replay layer', document.body.classList.contains('gi-sprite-replay') && !host.querySelector('#gi-sprite-stage').hidden);
+        // Alt+G is the Paimon switch, except where it types a character into a text box (Option+G on a Mac).
+        // Each shortcut check presses it twice, so the switch ends where it started.
+        const altG = (target, key) => { const event = new KeyboardEvent('keydown', { key, code: 'KeyG', altKey: true, bubbles: true, cancelable: true }); target.dispatchEvent(event); return event.defaultPrevented; };
+        const box = document.createElement('textarea'); host.append(box);
+        check('Option+G types its character in a text box', !altG(box, '©'));
+        check('Alt+G is the shortcut in a text box when it types nothing', altG(box, 'g') && altG(box, 'g'));
+        check('Alt+G is the shortcut outside text boxes on any layout', altG(host, '©') && altG(host, '©'));
     } catch (error) { results.push(`ERROR ${error.message}`); }
     finally { reveal.reset(); sprites?.dispose(); host.remove(); }
     return results.join('; ');

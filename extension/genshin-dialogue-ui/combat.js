@@ -129,11 +129,12 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
     // board. Forcing and fighting were two booleans; the pair could say "fighting and not forcing" while a forced
     // round was still saving its chat. Now the one state says which, and sync() starts a forced round only when idle.
     const fight=createMachine({name:'combat-fight',initial:'idle',context:{forced:false},states:{
-        idle:{on:{FORCE:'forcing',BEGIN:'fighting'}},
+        idle:{on:{FORCE:'forcing',BEGIN:'fighting',RECOVER:'recovering'}},
         forcing:{on:{BEGIN:'fighting',DONE:'idle'}},
         fighting:{on:{END:'idle',END_FORCED:'forcing'}},
+        recovering:{on:{DONE:'idle'}},
     }});
-    const busy=()=>fight.is('fighting');
+    const busy=()=>fight.is('fighting','recovering');
     const dice=diceAdapter || mountElementalDice({host}),battle=battleAdapter || mountBattle({host,onBurst:unit=>burstVoice.play(unit),onStopVoice:()=>burstVoice.stop(),onTransform:unit=>onChange({transformed:unit})});const hits=new Map(),shown=new Map();let disposed=false,enabled=false,writing=false,revision=0,key='',paint='',lastId=-1,armed=false,target='',visit='',lastView={},duelMusic=false,calmedFor='',sceneFor='';
     const eligibleEnemies=ctx=>{const disabled=activeGroup(ctx)?.disabled_members || [];return activeEnemies(ctx).filter(e=>!disabled.includes(e.avatar));};
     // Party members you can square off against when no enemies are about: everyone present who is on their feet.
@@ -337,10 +338,24 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         if(combatIdentity(getContext())===identity&&getContext().chat.includes(message))await ctx.saveChat?.();
     }
     async function defeat(ctx,isCurrent){
-        const result=await adapter.defeat?.(ctx);
+        const store=combatState(ctx),id=store.pendingDefeat;
+        if(!id||!isCurrent()||!adapter.defeat)return;
+        // Clear the marker before the adapter saves the healing and arrival metadata.
+        delete store.pendingDefeat;
+        let result;
+        try{result=await adapter.defeat(ctx);}catch(error){store.pendingDefeat=id;throw error;}
         if(!result||!isCurrent())return;
-        await adapter.append(ctx,{text:defeatNarration(result,result.name),event:{id:newLocalId('defeat'),kind:'defeat',guild:result.guild.id}},isCurrent);
-        if(isCurrent()){syncCombatPrompt(ctx,enabled);announce(`${result.name} was carried to ${result.guild.label} and healed.`);onChange({defeated:USER_KEY,moved:true});}
+        const text=defeatNarration(result,result.name);
+        await adapter.append(ctx,{text,event:{id:`defeat:${id}`,kind:'defeat',guild:result.guild?.id}},isCurrent);
+        if(isCurrent()){syncCombatPrompt(ctx,enabled);announce(text);onChange({defeated:USER_KEY,moved:Boolean(result.guild)});}
+    }
+    async function resumeDefeat(ctx){
+        const identity=combatIdentity(ctx),token=revision;
+        fight.send('RECOVER');
+        try{await defeat(ctx,()=>current(identity,token));}
+        catch(error){console.warn('[Silly Teyvat] Defeat recovery',error);announce(error.message);return;}
+        finally{fight.send('DONE');if(!disposed)paintControls();}
+        if(!disposed)onChange({roundSettled:true});
     }
     return {
         get busy(){return busy();},get engaged(){return engaged();},attack,
@@ -392,6 +407,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             // The last enemy falling disarms Attack; with only friends about it stays armed for a duel.
             if(!currentEnemies.some(e=>e.avatar===target)){const had=Boolean(target);target=currentEnemies[0]?.avatar || '';if(!target&&(had||!duelCandidates(ctx).length))armed=false;}
             paintControls(currentEnemies);
+            if(enabled&&!generating&&adapter.defeat&&fight.is('idle')&&ctx.chatMetadata?.silly_teyvat_combat?.pendingDefeat)void resumeDefeat(ctx);
             if(enabled&&show&&idle&&!generating&&fight.is('idle')&&id===ctx.chat.length-1){const trigger=pendingTrigger(ctx);if(trigger)void forceStart(trigger).catch(error=>{console.warn('[Silly Teyvat] Enemy-started combat',error);announce(error.message);});}
             if(enabled&&!generating&&id===ctx.chat.length-1&&message&&!message.extra?.silly_teyvat_combat_scene){message.extra ??= {};message.extra.silly_teyvat_combat_scene=structuredClone(currentEnemies);Promise.resolve(ctx.saveChat?.()).catch(error=>console.warn('[Silly Teyvat] Combat scene save',error));}
             const historical=id<latestShown(ctx),display=historical?message?.extra?.silly_teyvat_combat_scene || []:currentEnemies;

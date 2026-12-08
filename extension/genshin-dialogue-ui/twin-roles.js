@@ -59,6 +59,7 @@ export function keepAbyssGreeting(ctx){
     return true;
 }
 // 1.54: the two Traveler personas were copies of later-story text, and the model reads a persona every turn.
+// Kept because tester packages made with 1.48 to 1.53 carry the old text.
 const AETHER_HEAD="Which twin became the playable Traveler is chosen by the player; the other woke first in Teyvat and became deeply involved in the world's history. Their names and roles are fixed, but the point of view and exact chapter are not. This card";
 const PERSONA_FIXES=[
     [AETHER_HEAD,'He has only just arrived in Teyvat. This card'],

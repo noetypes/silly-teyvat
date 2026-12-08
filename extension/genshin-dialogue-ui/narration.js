@@ -7,7 +7,7 @@ import { hideNameTagPages, markGuestPages, ownTagNames, guestNamesFor } from './
 export function hasSpeech(text = '') {
     return /["“”„«»「」『』＂]/u.test(text) || /(?:^|[\s(])['‘][^'‘’\n]+['’](?=$|[\s.,!?;:)])/u.test(text);
 }
-export function isNarration(message, text = message?.mes || '') {
+function isNarration(message, text = message?.mes || '') {
     return Boolean(message && !message.is_user && !message.is_system && text.trim() && !hasSpeech(text));
 }
 export function plainMessage(message) {

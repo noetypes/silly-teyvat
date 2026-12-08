@@ -9,11 +9,11 @@ import {cardFileStem as stem,diskFolder,gameCardMatches,gameCardOwned,gameNameKe
 export {diskFolder};
 const KEY='genshin_dialogue_ui';
 export const FILE_LIST='package-files.json',CONFIG_FILE='configured-settings.json',GAME_MANIFEST='silly-teyvat-game-data.json';
-const FOLDER='genshin-dialogue-ui',FORMAT=1,SET_FOLDERS=['Official Art','Chibi'],THEME='Teyvat Slate',DEFAULT_THEME='Dark Lite',QUICK_REPLIES='Teyvat Choices';
+const FOLDER='genshin-dialogue-ui',FORMAT=1,SET_FOLDERS=['Official Art','Chibi'],THEME='Teyvat Slate',QUICK_REPLIES='Teyvat Choices';
 // Connections belong to the player's own API setup, the signature is personal, and the installed
 // game data release describes this server only.
 const PRIVATE_SETTINGS=['choicesProfile','cgProfile','signature','gameData','nativeLook','activatedLorebooks','graphics','promptOrderPlacement',...LOCAL_PERSONA_SETTINGS];
-const RETIRED_SETTINGS=['combatDamageMin','combatDamageMax','enemyDamageMin','enemyDamageMax','enemyDice','userMaxHp','hudAllButtons','journeysPurged'];
+const RETIRED_SETTINGS=['combatDamageMin','combatDamageMax','enemyDamageMin','enemyDamageMax','enemyDice','userMaxHp','hudAllButtons','journeysPurged','autoHideSprites'];
 const extensionRoot=new URL('./',import.meta.url);
 const PORTABLE_ROOT='silly-teyvat:/';
 // Packaged assignments refer to this extension, regardless of the Git repository's folder name.
@@ -329,9 +329,10 @@ export async function setAsideCards(ctx,groups,{sink,folders,replacePaths=[],bac
     // leave the library too, including case variants on case-sensitive servers.
     const duplicates=cards.map(card=>`cards/${card.avatar}`).filter(path=>!incoming.has(path));
     const prefs={...ctx.extensionSettings?.[KEY]};delete prefs.personaSprites;
-    const sameFolders=[...new Map([...spriteFolders(ctx,prefs,cards),...folders].map(folder=>[gameNameKey(folder),folder])).values()];
+    // Each exact path can hold different sprites on a case-sensitive server.
+    const sameFolders=[...new Set([...spriteFolders(ctx,prefs,cards),...folders])];
     const zip=createZipWriter(sink),sprites=await listSprites(ctx,sameFolders,signal),total=cards.length+sprites.length,originals=new Map();let done=0;
-    const replacedFolders=new NameSet(folders);
+    const replacedFolders=new Set(folders);
     const save=async(name,url,what)=>{
         signal?.throwIfAborted();
         const response=await fetch(url,{cache:'no-store',signal});
@@ -464,30 +465,20 @@ function mergeLorebookSettings(manifest,info,activateDefaults){
 function rememberLook(ctx,look){
     const prefs=ctx.extensionSettings[KEY] ??= {},power=ctx.powerUserSettings;
     if(prefs.nativeLook||power.theme===THEME)return;
-    prefs.nativeLook={theme:power.theme ?? '',values:Object.fromEntries(Object.keys(look).map(key=>[key,power[key] ?? null]))};
+    prefs.nativeLook={theme:power.theme ?? '',values:Object.fromEntries(Object.keys(look).map(key=>[key,power[key] ?? null])),applied:structuredClone(look)};
 }
 // Gives SillyTavern back as it was before the game data: the player's own look in place of the game's
 // theme, and the game's lorebooks no longer sent with every chat. Run when the extension is deleted,
 // which cannot clean up after itself later, and from Settings > Share. Cards, sprites and other files
 // are the player's to keep or delete. A player who has since chosen another theme keeps it.
-export async function restoreSillyTavern(ctx,{fetcher=fetch,loadWorldInfo=()=>import('/scripts/world-info.js')}={}){
+export async function restoreSillyTavern(ctx,{loadWorldInfo=()=>import('/scripts/world-info.js')}={}){
     const power=ctx.powerUserSettings,prefs=ctx.extensionSettings?.[KEY] || {},done={look:false,lorebooks:[]};
-    if(power&&power.theme===THEME){
-        let saved=prefs.nativeLook;
-        if(!saved){
-            // Installed before looks were remembered: SillyTavern's own default theme stands in.
-            try{
-                const response=await fetcher('/api/settings/get',{method:'POST',headers:ctx.getRequestHeaders(),body:'{}'});
-                const theme=response.ok?named((await response.json()).themes,DEFAULT_THEME):null;
-                if(theme){const {name,...values}=theme;saved={theme:name,values};}
-            }catch(error){console.warn('[Silly Teyvat] Default theme',error);}
-        }
-        // With nothing to go back to, at least take the game's own styling off SillyTavern's panels.
-        saved ??= {theme:'',values:{custom_css:''}};
+    const saved=prefs.nativeLook;
+    // Only undo the theme we applied, and keep the preset available in SillyTavern.
+    if(saved&&power?.theme===THEME&&Object.entries(saved.applied || {}).every(([key,value])=>JSON.stringify(power[key])===JSON.stringify(value))){
         for(const [key,value] of Object.entries(saved.values || {})){if(value==null)delete power[key];else power[key]=value;}
         power.theme=saved.theme || '';
         done.look=true;
-        try{await fetcher('/api/themes/delete',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({name:THEME})});}catch(error){console.warn('[Silly Teyvat] Theme file',error);}
     }
     delete prefs.nativeLook;
     // Older installs may have no ownership record. The player could have enabled those books.
@@ -613,7 +604,7 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     const usable=entries.filter(({path})=>!kept(path));
     const present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post,matchSpriteStems:true});
     for(const {entry} of usable)if(overwrite.has(entry.name))present.delete(entry.name.slice(root.length));
-    const failed=[];let added=0,skipped=0,done=0;
+    const failed=[],failures=new Map();let added=0,skipped=0,done=0;
     for(const {entry,path} of usable){
         signal?.throwIfAborted();
         const slash=path.indexOf('/'),kind=path.slice(0,slash),name=path.slice(slash+1);
@@ -626,9 +617,15 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
             else await uploader[kind](name,blob);
             added++;
         }
-        catch(error){if(signal?.aborted)throw error;failed.push(path);console.warn('[Silly Teyvat] Import',path,error);}
+        catch(error){
+            if(signal?.aborted)throw error;
+            failed.push(path);
+            if(!failures.has(error))failures.set(error,[]);
+            failures.get(error).push(path);
+        }
         report(++done,usable.length,{added,skipped,failed:failed.length});
     }
+    for(const [error,paths] of failures)console.warn('[Silly Teyvat] Import',paths.join(', '),error);
     signal?.throwIfAborted();
     if(backup){await ctx.getCharacters?.();return {added,skipped,failed,restored:true};}
     if(trackUpload&&failed.length)return {added,skipped,failed};

@@ -1,4 +1,5 @@
-import {mountBackgrounds,selectRegion,travelState,visitLocation} from './backgrounds.js';
+import {mountBackgrounds,travelState} from './backgrounds.js';
+import {selectRegion,visitLocation} from './preview-travel-fixtures.js';
 import {mountWardrobe} from './wardrobe.js';
 export async function runBackgroundTests(){
     const results=[],pause=()=>new Promise(r=>setTimeout(r,20)),check=(name,ok)=>{results.push(`${ok?'PASS':'FAIL'} ${name}`);if(!ok)throw new Error(name);};
@@ -34,7 +35,6 @@ export async function runBackgroundTests(){
         check('the character menu has no Backgrounds section',!$('[data-w="tab-backgrounds"]')&&!$('[data-panel="backgrounds"]')&&![...host.querySelectorAll('.gi-wardrobe-tabs span')].some(x=>/background/i.test(x.textContent))&&!$('.gi-roster').hidden);
         const state=travelState(ctx);wardrobe.dispose();wardrobe=undefined;
         const second={...ctx,chatMetadata:{}};check('different chats have independent region locks',travelState(second).regionId===''&&travelState(ctx)===state);
-        let rejected=false;try{visitLocation(ctx,'tree');}catch{rejected=true;}check('cross-region manual location requests are rejected',rejected);
     }catch(error){results.push(`ERROR ${error.message}`);}
     finally{wardrobe?.dispose();runtime?.dispose();host.remove();}
     return results.join('; ');

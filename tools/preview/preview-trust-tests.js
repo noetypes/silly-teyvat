@@ -12,12 +12,12 @@ import {locationResidents} from './location-encounters.js';
 import {defaultCharacterLocation,homeDefaults} from './location-cast.js';
 import {CHARACTER_TASTES,tastesOf} from './character-tastes.js';
 import {ITEMS,addToBag,itemArt,kindLabel,rollLoot} from './battle-items.js';
-import {playCard,startRound,resolveRound,resonanceOf} from './battle-engine.js';
+import {playCard,startRound,resonanceOf} from './battle-engine.js';
 import {defaultKit} from './combat-kits.js';
 import {dialoguePages} from './narration.js';
 import {mountInventory} from './inventory.js';
 import {mountTrust,mountStartingTrust,mountGiftTrust} from './trust-ui.js';
-import {giftChange,giftTastes as giftTastesOf,giftTrustOverrides,resetGiftTrust,setGiftTrust} from './gift-tastes.js';
+import {defaultGiftChange,giftChange,giftTastes as giftTastesOf,giftTrustOverrides,resetGiftTrust,setGiftTrust} from './gift-tastes.js';
 import {seedWorldLocations} from './starter-locations.js';
 import {alignEnemyPools,LOCATION_POOLS} from './enemy-regions.js';
 import {seedCharacterHomes} from './character-homes.js';
@@ -112,7 +112,7 @@ export async function runTrustTests(){
         ctx=giftContext();klee=ctx.characters.find(c=>c.avatar==='Klee.png');setGiftTrust(ctx,klee,'fish-and-chips',-.3);await gift(ctx,'fish-and-chips');
         check('a liked gift can be set to lower trust',trustOf(ctx,'Klee.png')===0&&ctx.chat[0].extra.silly_teyvat_gift.change===-.3&&ctx.lastQuiet.quietPrompt.includes('does not like this')&&!giftTastesOf(ctx,klee).likes.includes('fish-and-chips'));
         setGiftTrust(ctx,klee,'butter-crab',0);check('a gift can be set to change nothing',giftChange(ctx,klee,'butter-crab')===0&&!giftTastesOf(ctx,klee).dislikes.includes('butter-crab'));
-        setGiftTrust(ctx,klee,'butter-crab',GIFT_CHANGE.disliked);check('choosing the default again removes the entry',!('butter-crab' in giftTrustOverrides(ctx,klee)));
+        setGiftTrust(ctx,klee,'butter-crab',defaultGiftChange(ctx,klee,'butter-crab'));check('choosing the default again removes the entry',!('butter-crab' in giftTrustOverrides(ctx,klee)));
         setGiftTrust(ctx,klee,'starsigns',99);check('a change stays on the scale',giftChange(ctx,klee,'starsigns')===TRUST_MAX);
         ctx.extensionSettings.genshin_dialogue_ui.giftTrust['Klee.png'].nothing=3;ctx.extensionSettings.genshin_dialogue_ui.giftTrust['Klee.png']['sweet-madame']='<b>';
         check('saved changes keep only real cards and numbers',Object.keys(giftTrustOverrides(ctx,klee)).sort().join()==='fish-and-chips,starsigns');
@@ -155,11 +155,15 @@ export async function runTrustTests(){
         const board=()=>{const units=[unit('k','party','Klee','Pyro'),unit('b','party','Bennett','Pyro'),unit('h','enemy','Hydro Slime','Hydro')];return {key:'t',round:1,summons:[],units,resonance:resonanceOf(units)};};
         const added=Object.entries(ITEMS).filter(([id])=>!id.startsWith('woven-'));
         for(const [id,item] of added){
-            if(item.dice)continue;
-            const state=board(),before=structuredClone(state.units.find(u=>u.id==='k')),result=resolveRound(state,{steps:[],items:[{id,target:item.target==='ally'||item.target==='downed'?'k':null,item}]},{random:()=>.5,strikeBack:false});
-            if(item.target==='downed')continue;
-            const after=result.state.units.find(u=>u.id==='k');
-            check(`${item.name} does something in battle`,result.timeline.some(e=>e.type==='item')&&(item.target==='none'||after.hp!==before.hp||after.shield!==before.shield||after.energy!==before.energy||after.statuses.length>0||result.timeline.some(e=>e.type==='buff')));
+            if(item.dice||item.target==='downed')continue;
+            const state=board(),before=state.units.find(u=>u.id==='k');
+            if(item.weapon)before.kit={...before.kit,weapon:item.weapon};
+            if(item.needs==='summon')state.summons.push({id:'party-summon',side:'party',rounds:1});
+            const dice=Array.from({length:item.needs==='noDice'?0:8},()=>({face:'Omni'}));
+            const hand=item.needs==='cost3'?[id,'roulette-special']:[id];
+            const round=startRound(state,{dice,hand,items:ITEMS});
+            const result=playCard(round,0,{target:item.target==='ally'?'k':null}),after=round.state.units.find(u=>u.id==='k');
+            check(`${item.name} does something in battle`,result.ok&&result.events.some(e=>e.type==='item')&&(item.target==='none'||after.hp!==before.hp||after.shield!==before.shield||after.energy!==before.energy||after.statuses.length>0||result.events.some(e=>e.type==='buff')));
         }
         {const diceRound=startRound(board(),{dice:[],hand:['treasure-seelie','parametric-transformer'],items:ITEMS,first:'party'});
         check('Treasure-Seeking Seelie adds one Omni die',playCard(diceRound,0).ok&&diceRound.dice.map(d=>d.face).join()==='Omni');

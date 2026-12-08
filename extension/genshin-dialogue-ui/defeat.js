@@ -36,7 +36,7 @@ export function regionGuild(ctx,regionName){
 // An enemy has no Guild to wake in: it slips away to a Wilderness waypoint where its kind lives and rests there.
 function resolveEnemyDefeat(ctx,enemy,random){
     const refuge=enemyStartPoint(worldWaypoints(ctx).filter(w=>w.location.id!==activeWorldLocation(ctx)?.location.id),enemy.avatar,random) || enemyStartPoint(worldWaypoints(ctx),enemy.avatar,random);
-    if(!refuge)return null;
+    if(!refuge)return recoverHere(ctx);
     const from=structuredClone(travelState(ctx).location),state=locationCastState(ctx);
     if(state.encounter)state.encounter.enemies=[];
     teleportTo(ctx,refuge.location.id,{record:false});
@@ -50,7 +50,7 @@ function resolveEnemyDefeat(ctx,enemy,random){
 export function resolveDefeat(ctx,random=Math.random){
     const enemy=playedEnemy(ctx);if(enemy)return resolveEnemyDefeat(ctx,enemy,random);
     const guild=nearestGuild(ctx);
-    if(!guild)return null;
+    if(!guild)return recoverHere(ctx);
     const from=structuredClone(travelState(ctx).location),state=locationCastState(ctx);
     const party=partyAvatars(ctx).filter(a=>!isEnemy(ctx,a));
     // The fight is over: leave the wilds, mend everyone and meet Katheryne at the counter.
@@ -67,5 +67,13 @@ export function resolveDefeat(ctx,random=Math.random){
     saveTravel(ctx);
     return {guild:guild.location,from,katheryne:katheryne?.avatar || null,name:ctx.name1 || 'You'};
 }
-export const defeatNarration=(result,userName)=>result.enemy?`${userName} ran out of HP. Hurt and chased off from ${result.from?.label || 'the wilds'}, they slipped away to ${result.guild.label} and rested there until fully healed.`:`${userName} ran out of HP. Adventurers from the Guild found the party near ${result.from?.label || 'the wilds'}, carried everyone to ${result.guild.label} and healed them. The party is back at full health.`;
+function recoverHere(ctx){
+    healParty(ctx);saveTravel(ctx);
+    return {guild:null,name:ctx.name1 || 'You'};
+}
+export function defeatNarration(result,userName){
+    if(!result.guild)return `${userName} ran out of HP. The party rested and returned to full health.`;
+    if(result.enemy)return `${userName} ran out of HP. Hurt and chased off from ${result.from?.label || 'the wilds'}, they slipped away to ${result.guild.label} and rested there until fully healed.`;
+    return `${userName} ran out of HP. Adventurers from the Guild found the party near ${result.from?.label || 'the wilds'}, carried everyone to ${result.guild.label} and healed them. The party is back at full health.`;
+}
 export {USER_KEY};

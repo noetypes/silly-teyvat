@@ -145,20 +145,38 @@ export function rangedArchive(release,paths,{fetcher=fetch,signal}={}){
 export function chunkedArchive(release,paths,{fetcher=fetch,signal,report=()=>{}}={}){
     // The release JSON is sorted by filename, while the ZIP groups cards, sprite folders and
     // uploads in export order. Physical order prevents repeatedly downloading evicted parts.
-    const entries=orderedEntries(release,paths),cache=new Map();
+    const entries=orderedEntries(release,paths),cache=new Map(),failed=new Map(),pending=new Map();
     let received=0;
-    async function chunkBlob(chunk){
-        if(cache.has(chunk.url)){
-            const blob=cache.get(chunk.url);cache.delete(chunk.url);cache.set(chunk.url,blob);return blob;
-        }
+    async function fetchChunk(chunk){
         const response=await reach(fetcher,release,{signal},chunk.url);
         if(!response.ok)throw new Error(`The game data host answered ${response.status}.`);
         const blob=await response.blob();
         if(blob.size!==chunk.size||await sha256(blob)!==chunk.sha256)throw new Error('A game data download part did not match the published checksum. Try again later.');
+        return blob;
+    }
+    async function loadChunk(chunk){
+        let blob;
+        try{blob=await fetchChunk(chunk);}catch(error){
+            if(error?.name==='AbortError')throw error;
+            signal?.throwIfAborted();
+            try{blob=await fetchChunk(chunk);}catch(retryError){
+                if(retryError?.name!=='AbortError'&&!signal?.aborted)failed.set(chunk.url,retryError);
+                throw retryError;
+            }
+        }
         received+=blob.size;report(Math.min(received,release.bytes),release.bytes);
         cache.set(chunk.url,blob);
         while(cache.size>2)cache.delete(cache.keys().next().value);
         return blob;
+    }
+    function chunkBlob(chunk){
+        const {url}=chunk;
+        if(cache.has(url)){
+            const blob=cache.get(url);cache.delete(url);cache.set(url,blob);return blob;
+        }
+        if(failed.has(url))throw failed.get(url);
+        if(!pending.has(url))pending.set(url,loadChunk(chunk).finally(()=>pending.delete(url)));
+        return pending.get(url);
     }
     return {entries,async read(entry){
         const blobs=[],end=entry.offset+entry.size;
@@ -208,11 +226,16 @@ export async function releaseArchive(release,plan,options={},onFallback=()=>{}){
         return {...archive,entries:orderedEntries(release,plan.paths)};
     };
     if(wholeDownload(release,plan))return full();
-    const ranged=rangedArchive(release,plan.paths,options);let fallback;
+    // Allow one retry after a whole-archive failure. Cache a second failure for the remaining files.
+    const ranged=rangedArchive(release,plan.paths,options);let refused=false,fallback,attempts=0;
     return {entries:ranged.entries,async read(entry){
-        if(!fallback)try{return await ranged.read(entry);}
-        catch(error){if(!(error instanceof RangeUnsupported))throw error;onFallback(error);fallback=full();}
-        return (await fallback).read(entry);
+        if(!refused)try{return await ranged.read(entry);}
+        catch(error){if(!(error instanceof RangeUnsupported))throw error;onFallback(error);refused=true;}
+        if(!fallback){attempts++;fallback=full();}
+        const pending=fallback;
+        let archive;
+        try{archive=await pending;}catch(error){if(fallback===pending&&attempts<2&&!options.signal?.aborted)fallback=undefined;throw error;}
+        return archive.read(entry);
     }};
 }
 

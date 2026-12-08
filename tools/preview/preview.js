@@ -42,7 +42,7 @@ window.SillyTavern = { getContext: () => {
     ctx.chat = [...document.querySelectorAll('#chat > .mes')].map(el => {
         let record = messageData.get(el);
         if (!record) { record = {}; messageData.set(el, record); }
-        Object.assign(record, { name: el.querySelector('.name_text').textContent, mes: el.querySelector('.mes_text').textContent, is_user: el.getAttribute('is_user') === 'true', is_system: el.getAttribute('is_system') === 'true' });
+        Object.assign(record, { name: el.querySelector('.name_text')?.textContent ?? '', mes: el.querySelector('.mes_text')?.textContent ?? '', is_user: el.getAttribute('is_user') === 'true', is_system: el.getAttribute('is_system') === 'true' });
         if (!record.is_user) record.original_avatar = `${record.name}.png`;
         return record;
     });

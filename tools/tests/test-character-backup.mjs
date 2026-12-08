@@ -128,6 +128,17 @@ try{
     });
     assert.deepEqual([...fixture.files],[[custom,'my own outfit'],[cardPath,'game card']],
         'a successful replacement leaves only the game card and keeps folders the release does not use');
+
+    const lowerCard={...card,name:'klee',avatar:'klee.png'};
+    const lowerSprite='sprites/klee/joy.png',mixed=new Map([['cards/klee.png','my card'],[lowerSprite,'my sprite'],[joy,'another sprite']]);
+    fixture=setup(lowerCard,mixed);backup=await fixture.backUp();
+    const mixedArchive=await readZip(fixture.backupFile());
+    assert.equal(await (await mixedArchive.read(mixedArchive.entries.get(lowerSprite))).text(),'my sprite');
+    assert.equal(await (await mixedArchive.read(mixedArchive.entries.get(joy))).text(),'another sprite');
+    await backup.replace(async()=>{
+        assert.ok(fixture.files.has(lowerSprite),'a case-distinct sprite folder is never part of the replacement');
+        assert.ok(!fixture.files.has(joy),'the exact replacement folder was cleared');
+    });
 }finally{globalThis.fetch=nativeFetch;globalThis.location=nativeLocation;}
 
 console.log('Character backup, failed ownership checks, rollback and manual recovery: all checks passed.');
