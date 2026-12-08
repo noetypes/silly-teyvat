@@ -16,6 +16,7 @@ import { spriteTrustAllowed } from './sprite-trust.js';
 import { trustEnabled } from './trust.js';
 import { sceneTrustLevels } from './scene-trust.js';
 import { sceneMembers, activeEnemies } from './combat-state.js';
+import { cardByAvatar } from './card-index.js';
 const STORE = 'silly_teyvat';
 // A narration inherits the scene before it, which may still show someone who has since left (for
 // example a companion left behind after teleporting). Only the current cast may remain on stage.
@@ -54,8 +55,18 @@ export function captureScene() {
     }
     return scene;
 }
+function avatarFromUrl(ctx, url) {
+    if (!url || typeof url !== 'string') return '';
+    try {
+        const parsed = new URL(url, 'http://local');
+        const file = parsed.searchParams.get('file') || parsed.pathname.split('/').filter(Boolean).at(-1) || '';
+        const decoded = decodeURIComponent(file);
+        if (decoded && cardByAvatar(ctx, decoded)) return decoded;
+    } catch {}
+    return '';
+}
 function folderFor(ctx, message) {
-    const avatar = message.original_avatar || ctx.characters?.find(c => message.force_avatar?.includes(encodeURIComponent(c.avatar)))?.avatar || (!ctx.groupId ? ctx.characters?.[ctx.characterId]?.avatar : '');
+    const avatar = message.original_avatar || avatarFromUrl(ctx, message.force_avatar) || (!ctx.groupId ? ctx.characters?.[ctx.characterId]?.avatar : '');
     const name = avatar?.replace(/\.[^.]+$/, '') || message.name || ctx.name2;
     return { avatar, folder: ctx.extensionSettings.expressionOverrides?.find(x => x.name === name)?.path || message.name || ctx.name2 };
 }
@@ -83,7 +94,7 @@ export function createNativeSpriteAdapter({ capture = captureScene } = {}) {
             const group = activeGroup(ctx);
             if (!group) return base;
             const expected = (await Promise.all(group.members.filter(avatar => !group.disabled_members?.includes(avatar)).map(async avatar => {
-                const character = ctx.characters.find(x => x.avatar === avatar);
+                const character = cardByAvatar(ctx, avatar);
                 if (!character) return null;
                 const { folder } = folderFor(ctx, { name: character.name, original_avatar: avatar });
                 return (await inventory(folder)).length ? avatar : null;

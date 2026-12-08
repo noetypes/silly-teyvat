@@ -117,6 +117,7 @@ export function mountCardPoolMenu({host,getContext,getLocation,onChange=()=>{},s
     on($('[data-pool-save]'),'click',event=>{event.stopPropagation();const location=getLocation();saveCardPool(getContext(),location.id,[...selected]);dialog.close();status(`Card drops saved for ${location.label}.`);onChange();});
     return {
         open(){const location=getLocation();if(!location)return;selected=new Set(locationCardPool(getContext(),location.id));$('h2').textContent=location.label;$('footer').textContent='';paint();if(!dialog.open)dialog.showModal();},
+        close(){if(dialog.open)dialog.close();},
         dispose(){abort.abort();if(dialog.open)dialog.close();dialog.remove();},
     };
 }

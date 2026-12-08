@@ -46,7 +46,7 @@ export function recordTravel(ctx,from,to,{avatars,reason='teleport',encounter}={
         const cast=ctx.chatMetadata.silly_teyvat_cast,left=cast.leftBehind ??= {};cast.encounter=scene;
         // Companions who stayed are remembered there until the party finds them again.
         if(from?.id)for(const avatar of partyAvatars(ctx))if(companionSide(ctx,avatar)&&!isGuildStaff(ctx,avatar)&&!travellers.includes(avatar))left[avatar]=from.id;
-        for(const avatar of [...travellers,...scene.present])delete left[avatar];
+        for(const avatar of [...travellers,...scene.present,...(scene.enemies || [])])delete left[avatar];
         const played=playedAvatars(ctx);found=scene.present.filter(a=>!travellers.includes(a)&&!played.has(a)&&a!==NARRATOR_AVATAR);
     }
     if(!from?.id||!to?.id||from.id===to.id||!Array.isArray(ctx.chat)||!ctx.characters?.length)return null;

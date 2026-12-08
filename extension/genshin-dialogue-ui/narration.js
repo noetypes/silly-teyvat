@@ -29,6 +29,7 @@ export function dialoguePages(root, prefs, message = {}) {
     if (!message.is_user && !message.is_system && guestNames) pages = markGuestPages(pages, guestNames).filter(page => page.textContent.trim() || page.querySelector?.('img,video,audio'));
     // Name tags ("Navia:") a model put before a line are hidden while the reply streams in (name-tags.js).
     if (!message.is_user && message.nameTags?.length) pages = hideNameTagPages(pages, message.nameTags).filter(page => page.textContent.trim() || page.querySelector?.('img,video,audio'));
+    if (!pages.length) pages = [root.ownerDocument.createDocumentFragment()];
     if(message.is_narrator || message.extra?.type==='narrator'){for(const page of pages){page.giNarration=true;delete page.giGuest;}return pages;}
     if (!prefs.narration || message.is_user || message.is_system) return pages;
     // Both rules apply: a page without quotes is narration, and so is everything after the keyword

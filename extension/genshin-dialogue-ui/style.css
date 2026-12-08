@@ -1571,8 +1571,8 @@ body.gi-shell .drawer-content.openDrawer { animation: ty-drawer 300ms var(--ty-e
 body.gi-shell dialog.popup[open] { animation: ty-popup 260ms var(--ty-ease) both; }
 @keyframes ty-popup { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }
 /* Popup buttons wrap onto a second row instead of running past the dialog edge (e.g. Install extension). */
-body .popup .popup-controls { max-width: 100%; flex-wrap: wrap; justify-content: center; }
-body .popup .popup-controls .menu_button { flex: 0 1 auto; min-width: min(150px, 100%); max-width: 100%; white-space: nowrap; }
+body.gi-shell .popup .popup-controls { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+body.gi-shell .popup .popup-controls .menu_button { flex: 0 1 auto; min-width: min(150px, 100%); max-width: 100%; white-space: nowrap; }
 :is(#gi-world-map, dialog[id^="gi-"]:not(#gi-elemental-roll):not(#gi-wardrobe))[open] { animation: ty-popup 300ms var(--ty-ease) both; }
 
 #gi-toolbar .gi-pm-switch span { display: inline; }
@@ -3987,12 +3987,10 @@ body.gi-keyboard :is(#gi-background-stage,#gi-sprite-stage,#gi-cg-stage,#gi-lett
 #gi-wardrobe .gi-cs-identity h3 { margin: 0; padding: 0; overflow: hidden; border: 0; font-size: clamp(25px, 2.3vw, 38px); font-weight: normal; line-height: 1.2; color: #fff; text-overflow: ellipsis; white-space: nowrap; }
 #gi-wardrobe .gi-outfit-caption { margin: 3px 0 0; font-size: clamp(14px, 1.15vw, 18px); text-align: left; color: #fffc; opacity: 1; }
 #gi-wardrobe .gi-wardrobe-controls { flex: 1; min-height: 0; margin: 0; padding: 12px 8px 12px 0; border-radius: 0; background: none; box-shadow: none; scrollbar-width: thin; scrollbar-color: #fff5 transparent; -webkit-mask: linear-gradient(#000 calc(100% - 22px), #0000); mask: linear-gradient(#000 calc(100% - 22px), #0000); }
-#gi-wardrobe .gi-cs-actions { flex: none; display: flex; justify-content: flex-end; }
 /* A new section clears the right side at once, then fades in after the camera has started to move. */
 #gi-wardrobe .gi-wardrobe-controls.gi-panel-in > [data-panel]:not([hidden]) { animation: cs-panel 210ms var(--ty-ease) 130ms both; }
-#gi-wardrobe.gi-cs-sweep :is(.gi-cs-identity, .gi-cs-actions) { animation: cs-panel 210ms var(--ty-ease) 130ms both; }
+#gi-wardrobe.gi-cs-sweep .gi-cs-identity { animation: cs-panel 210ms var(--ty-ease) 130ms both; }
 @keyframes cs-panel { from { opacity: 0; translate: 18px 0; } to { opacity: 1; translate: 0 0; } }
-#gi-wardrobe:not([data-tab="attributes"]) .gi-cs-actions { display: none; }
 #gi-wardrobe .gi-takeover { margin: 8px 0 0; padding: 0; border: 0; background: none; }
 #gi-wardrobe .gi-takeover button { min-width: 190px; min-height: 44px; padding-inline: 26px; }
 #gi-wardrobe label { color: #ffffffe0; }
@@ -4368,11 +4366,7 @@ body.gi-keyboard :is(#gi-background-stage,#gi-sprite-stage,#gi-cg-stage,#gi-lett
 /* A field switched off by the checkbox above it looks switched off (not while the editor is loading). */
 #gi-wardrobe:not([aria-busy]) label:has(> :is(input, select, textarea):disabled) { opacity: .5; }
 /* Moveset rules fold away so the moves themselves come first. */
-/* "Play as" is pinned under the Profile editor: a divider keeps it from reading as part of the form. */
-#gi-wardrobe[data-tab="attributes"] .gi-cs-actions { padding-top: 12px; border-top: 1px solid #d3bc8e30; }
-#gi-wardrobe .gi-cs-actions .gi-takeover { margin: 0; }
 @media (max-width: 900px), (max-height: 550px) {
-    #gi-wardrobe[data-tab="attributes"] .gi-cs-actions { padding-top: 8px; }
     #gi-wardrobe .gi-takeover button { min-width: 0; min-height: 38px; height: 38px; padding-inline: 20px; font-size: 14px; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
@@ -4482,7 +4476,6 @@ body.gi-keyboard :is(#gi-background-stage,#gi-sprite-stage,#gi-cg-stage,#gi-lett
 @media (max-width: 600px) and (orientation: portrait) { #gi-wardrobe .gi-expression-grid button > span:not(.gi-slot-placeholder) { font-size: 11.5px; padding-inline: 2px; } }
 /* Play as sits in the bottom bar, level with All Characters, at the same height, right aligned. */
 #gi-wardrobe { --cs-foot-h: 40px; }
-#gi-wardrobe .gi-cs-actions:empty { display: none; }
 #gi-wardrobe footer { display: flex; align-items: center; }
 #gi-wardrobe footer p { flex: 1 1 auto; }
 #gi-wardrobe .gi-cs-archive-open { height: var(--cs-foot-h); min-height: var(--cs-foot-h); padding-block: 0; }
@@ -5808,6 +5801,10 @@ body.gi-classic #gi-party-health { bottom: calc(var(--gi-classic-height) + var(-
 
 /* Balanced and Low: no frosted glass. A blur of what is behind a panel is repainted whenever anything
    under it changes, and without a graphics card it is drawn on the processor. Panels keep their tint. */
+body.gi-gfx-balanced #gi-wardrobe::backdrop,
+body.gi-gfx-balanced #gi-world-map::backdrop,
+body.gi-gfx-balanced #gi-travel-party::backdrop,
+body.gi-gfx-balanced #gi-location-characters::backdrop,
 body.gi-gfx-balanced #gi-toolbar,
 body.gi-gfx-balanced.gi-scene #sheld,
 body.gi-gfx-balanced.gi-scene:not(.gi-history) #chat,
@@ -5821,7 +5818,6 @@ body.gi-gfx-balanced #gi-elemental-roll::backdrop,
 body.gi-gfx-balanced #gi-menu-scrim,
 body.gi-gfx-balanced #gi-toolbar.gi-paimon,
 body.gi-gfx-balanced.gi-scene.gi-hidden #gi-toolbar.gi-paimon,
-body.gi-gfx-balanced #gi-world-map::backdrop,
 body.gi-gfx-balanced #gi-world-map.gi-map-moving :is(.gi-map-round, .gi-map-region-current),
 body.gi-gfx-balanced #gi-world-map .gi-map-round,
 body.gi-gfx-balanced #gi-world-map .gi-map-zoom,
@@ -5853,6 +5849,9 @@ body.gi-gfx-balanced.gi-classic #send_form {
 
 /* Low: looping glows, pulses and bobbing stop. Only animations that are nothing but a loop are listed,
    so nothing that waits for an animation to finish is affected. */
+body.gi-gfx-low.gi-sprite-idle #gi-sprite-stage img[data-layout="stage"]:not([data-leaving="true"]),
+body.gi-gfx-low #gi-sprite-stage img[data-shake="true"]:not([data-leaving="true"]),
+body.gi-gfx-low.gi-sprite-idle #gi-sprite-stage img[data-layout="stage"][data-shake="true"]:not([data-leaving="true"]),
 body.gi-gfx-low #gi-navigation button[data-gi-action="latest"] svg,
 body.gi-gfx-low.gi-generating #gi-navigation button[data-gi-action="latest"] svg,
 body.gi-gfx-low #gi-launcher img,

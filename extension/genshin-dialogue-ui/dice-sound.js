@@ -62,6 +62,6 @@ export function createDiceSound() {
             // A burst of simultaneous contacts reads as one rattle, not a wall of noise.
             for (const event of events.slice(0, 6)) hit(event);
         },
-        dispose() { void ctx?.close?.().catch(() => {}); ctx = master = noise = undefined; },
+        dispose() { try { master?.disconnect?.(); } catch {} ctx = master = noise = undefined; },
     };
 }

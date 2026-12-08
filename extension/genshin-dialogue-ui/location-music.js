@@ -15,11 +15,11 @@ export function mountLocationMusic({host,getContext,adapter=createMediaAdapter(g
     picker.innerHTML=`<header><div><h2 id="gi-location-music-title">Waypoint music</h2><p class="gi-music-location"></p></div><button type="button" data-music="close-picker" aria-label="Close waypoint music">×</button></header>
         <p>Select exploration tracks. Multiple tracks play in a shuffled cycle.</p><div class="gi-music-choices" role="group" aria-label="Exploration music"></div>
         <section class="gi-music-combat"><h3>Battle music</h3><label>Battle track<select data-music-combat aria-label="Battle music track"></select></label><small>The battle track is excluded from exploration. It loops during a fight here, wherever it starts, then the exploration song resumes.</small></section>
-        <p class="gi-music-wilderness-note" hidden>Battle music can be set at any waypoint.</p><p class="gi-music-now" role="status" aria-live="polite"></p><p class="gi-music-status" role="status" aria-live="polite"></p>
+        <p class="gi-music-now" role="status" aria-live="polite"></p><p class="gi-music-status" role="status" aria-live="polite"></p>
         <footer><button type="button" data-music="library">Manage music library</button><button type="button" data-music="close-picker">Cancel</button><button type="button" data-music="save">Save waypoint music</button></footer>`;
     host.append(library,picker);const nowPlaying=[...library.querySelectorAll('.gi-music-now'),...picker.querySelectorAll('.gi-music-now')];
     const abort=new AbortController(),on=(node,type,handler)=>node.addEventListener(type,handler,{signal:abort.signal});
-    let disposed=false,busy=false,locationId='',draft=new Set(),combatDraft=null,lastOn=false,lastCombat=false,lastViewed=null,chatKey='';
+    let disposed=false,busy=false,locationId='',draft=new Set(),combatDraft=null,lastOn=false,lastManage=false,lastCombat=false,lastViewed=null,chatKey='';
     // A transformation shown on the battle board, before the round is saved: the music changes with it.
     const liveForms=new Set();
     const status=(dialog,text)=>{dialog.querySelector('.gi-music-status').textContent=text;};
@@ -38,8 +38,8 @@ export function mountLocationMusic({host,getContext,adapter=createMediaAdapter(g
         if(chatKey&&chatKey!==identity){library.close();picker.close();player.stopPreview();liveForms.clear();}
         const cue=locationMusicCue(ctx,lastViewed,new Set([...encounterForms(ctx),...liveForms]));
         chatKey=identity;
-        if(!lastOn){library.close();picker.close();}
-        player.configure({...cue,active:lastOn,enabled:lastOn&&prefs.locationMusicEnabled!==false,volume:volumeLevel(prefs,'music'),inCombat:Boolean(cue.location&&lastCombat)});
+        if(!lastManage){library.close();picker.close();}
+        player.configure({...cue,active:lastManage,enabled:lastOn&&prefs.locationMusicEnabled!==false,volume:volumeLevel(prefs,'music'),inCombat:Boolean(cue.location&&lastCombat)});
         paintPlaying();
     }
     function changed(){sync();onChange();}
@@ -69,7 +69,6 @@ export function mountLocationMusic({host,getContext,adapter=createMediaAdapter(g
             const text=document.createElement('span');text.textContent=track.label || track.name;const filename=document.createElement('small');filename.textContent=checkbox.disabled?'Combat only':track.name;text.append(filename);label.append(checkbox,text);choices.append(label);
         }
         if(!tracks.length){const empty=document.createElement('p');empty.textContent='Your music library is empty. Open Manage music library to upload tracks.';choices.append(empty);}
-        picker.querySelector('.gi-music-combat').hidden=false;picker.querySelector('.gi-music-wilderness-note').hidden=true;
         const combat=picker.querySelector('[data-music-combat]');combat.replaceChildren(new Option('No battle track',''),...tracks.map(track=>new Option(track.label || track.name,track.id)));combat.value=combatDraft || '';
     }
     async function upload(){
@@ -107,7 +106,7 @@ export function mountLocationMusic({host,getContext,adapter=createMediaAdapter(g
     on(library.querySelector('[data-music-volume]'),'input',event=>{musicSettings(getContext()).locationMusicVolume=Number(event.target.value)/100;library.querySelector('[data-music-volume-value]').textContent=event.target.value+'%';getContext().saveSettingsDebounced();changed();});
     on(picker,'change',event=>{const id=event.target.dataset.musicTrack;if(id){if(event.target.checked)draft.add(id);else draft.delete(id);}if(event.target.matches('[data-music-combat]')){combatDraft=event.target.value || null;if(combatDraft)draft.delete(combatDraft);renderPicker();}});
     const api={
-        sync({on,combat=false,viewed=null}){lastOn=Boolean(on);lastCombat=Boolean(combat);lastViewed=viewed;sync();},
+        sync({on,manage=on,combat=false,viewed=null}){lastOn=Boolean(on);lastManage=Boolean(manage);lastCombat=Boolean(combat);lastViewed=viewed;sync();},
         // The battle board reports a second form as it happens; once the round is saved (or abandoned) the record decides.
         formChanged(form){if(disposed||typeof form!=='string'||!form)return;liveForms.add(form);sync();},
         roundSettled(){if(liveForms.size){liveForms.clear();sync();}},

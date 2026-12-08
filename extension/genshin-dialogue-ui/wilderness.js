@@ -49,6 +49,7 @@ export function mountWildernessMenu({host,getContext,getLocation,onChange=()=>{}
     dialog.querySelector('[data-wild-close]').addEventListener('click',event=>{event.stopPropagation();dialog.close();},{signal:abort.signal});
     return {
         open(){editor.refresh();note.textContent='';dialog.querySelector('h2').textContent=getLocation()?.label || '';if(!dialog.open)dialog.showModal();},
+        close(){if(dialog.open)dialog.close();},
         dispose(){abort.abort();editor.dispose();if(dialog.open)dialog.close();dialog.remove();},
     };
 }

@@ -4,7 +4,7 @@
 // assets/card-art (tools/build-card-art.mjs); a player sets or removes one in a character's Profile, and that
 // choice is saved in the settings with the image among SillyTavern's uploaded files. Nothing is ever worked
 // out from the size of a character's image.
-import {mediaSettings} from './media-store.js';
+import {mediaSettings,localMediaPath} from './media-store.js';
 import {baseName} from './card-name.js';
 import {hasGenshinTag} from './character-properties.js';
 import {mayAssignGameContent} from './game-character-ownership.js';
@@ -25,7 +25,7 @@ const stored=ctx=>mediaSettings(ctx).cardArtImages || {};
 export function cardArtFor(ctx,card){
     if(!card?.avatar)return null;
     const own=stored(ctx)[card.avatar];
-    if(own){return own.path?{url:own.path,kind:own.kind==='tcg'?'tcg':'art',own:true}:null;}
+    if(own){const url=localMediaPath(own.path);return url?{url,kind:own.kind==='tcg'?'tcg':'art',own:true}:null;}
     // The game's art belongs to the game's cards: a player's own "Amber" keeps her own picture.
     if(!mayAssignGameContent(ctx,card)||!hasGenshinTag(ctx,card))return null;
     const entry=bundled[baseName(card)] || bundled[card.name] || bundled[String(card.avatar).replace(/\.[^.]+$/,'')];
@@ -34,7 +34,7 @@ export function cardArtFor(ctx,card){
 // What the Profile editor shows: 'own' (the player's picture), 'game', 'hidden' (the game's, switched off) or 'none'.
 export function cardArtState(ctx,card){
     const own=stored(ctx)[card?.avatar];
-    if(own)return own.path?'own':'hidden';
+    if(own)return localMediaPath(own.path)?'own':'hidden';
     return cardArtFor(ctx,card)?'game':'none';
 }
 function imageSize(file){

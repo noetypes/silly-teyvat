@@ -7,17 +7,17 @@ import { characterProperties } from './character-properties.js';
 import {personaCard,personaSpriteSettings,stageCharacter} from './persona-wardrobe.js';
 import {playedAvatars} from './persona-link.js';
 import {NARRATOR_AVATAR} from './narrator.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,cardByName} from './card-index.js';
 // Relative standing heights of Genshin's body models. In every scene the tallest
 // model's sprite reaches the Sprite height line and the others scale against it.
 export const MODEL_HEIGHTS = Object.freeze({'small female':.72,'medium female':.86,'medium male':.89,'tall female':.94,'tall male':1});
 const UNSPECIFIED_HEIGHT = .9;
 export function modelHeight(ctx,character){if(!character)return UNSPECIFIED_HEIGHT;const props=characterProperties(ctx,character);return props.modelType==='custom'?props.modelScale/100:MODEL_HEIGHTS[props.modelType] ?? UNSPECIFIED_HEIGHT;}
-export const stagingDefaults = Object.freeze({nativeStaging:true,expressionMode:'page',spriteFocusMode:'page',spriteGlobalScale:100,spriteBaseHeight:88,spriteFocus:true,spriteFocusScale:105,spriteFocusDuration:.6,spriteFocusEasing:'ease',spriteDim:true,spriteDimOpacity:.6,spriteDimBrightness:.55,spriteIdle:true,spriteCrowd:'auto',soloEnemySprite:false,soloCompanionSprite:false,spriteShadow:true,shadowX:15,shadowY:5,shadowBlur:9,spriteShake:false,spriteEmulation:false,maxViewableCharacters:5,personaSprite:false,personaSpriteFolder:'',personaSpriteExpression:'neutral',letterbox:'none',letterboxSize:8,letterboxColor:'#000000'});
+export const stagingDefaults = Object.freeze({nativeStaging:true,expressionMode:'page',spriteFocusMode:'page',spriteGlobalScale:100,spriteBaseHeight:88,spriteFocus:true,spriteFocusScale:105,spriteFocusDuration:.6,spriteFocusEasing:'ease',spriteDim:true,spriteDimBrightness:.55,spriteIdle:true,spriteCrowd:'auto',soloEnemySprite:false,soloCompanionSprite:false,spriteShadow:true,shadowX:15,shadowY:5,shadowBlur:9,spriteShake:false,spriteEmulation:false,maxViewableCharacters:5,personaSprite:false,personaSpriteFolder:'',personaSpriteExpression:'neutral',letterbox:'none',letterboxSize:8,letterboxColor:'#000000'});
 export const bounded = (value,min,max,fallback) => Number.isFinite(Number(value)) ? Math.min(max,Math.max(min,Number(value))) : fallback;
 export function characterPreferences(ctx,avatar){const p=mediaSettings(ctx);p.characterSprites ??= {};return p.characterSprites[avatar] ??= {};}
-export function expressionMode(ctx,message){const avatar=message.original_avatar || ctx.characters?.find(c=>c.name===message.name)?.avatar;const mode=ctx.extensionSettings.genshin_dialogue_ui?.characterSprites?.[avatar]?.expressionMode;return ['page','message'].includes(mode)?mode:ctx.extensionSettings.genshin_dialogue_ui?.expressionMode==='message'?'message':'page';}
-export function speakerAvatar(ctx,message){return message?.is_user?'__user__':message?.original_avatar || ctx.characters?.find(c=>c.name===message?.name)?.avatar || (!ctx.groupId?ctx.characters?.[ctx.characterId]?.avatar:'');}
+export function expressionMode(ctx,message){const avatar=message.original_avatar || cardByName(ctx,message.name)?.avatar;const mode=ctx.extensionSettings.genshin_dialogue_ui?.characterSprites?.[avatar]?.expressionMode;return ['page','message'].includes(mode)?mode:ctx.extensionSettings.genshin_dialogue_ui?.expressionMode==='message'?'message':'page';}
+export function speakerAvatar(ctx,message){return message?.is_user?'__user__':message?.original_avatar || cardByName(ctx,message?.name)?.avatar || (!ctx.groupId?ctx.characters?.[ctx.characterId]?.avatar:'');}
 export function roster(ctx){
     const group=activeGroup(ctx);
     const members=inPartyChat(ctx)?(group?.members || []).filter(a=>!group.disabled_members?.includes(a) && a!=='prome-user'): [ctx.characters?.[ctx.characterId]?.avatar];
@@ -77,7 +77,7 @@ export function createStageRoster(inventory){
             if(!isCurrent())return null;
             const current=prior?.folder===c.folder&&list.find(x=>new URL(x.path,location.href).pathname===new URL(prior.src,location.href).pathname);
             const preferred=c.avatar==='__user__'?user.expression:'neutral';
-            const exact=c.avatar==='__user__'&&list.find(s=>decodeURIComponent(new URL(s.path,location.href).pathname.split('/').at(-1)).replace(/\.[^.]+$/,'')===preferred);
+            const exact=c.avatar==='__user__'&&list.find(s=>decodeURIComponent(new URL(s.path,location.href).pathname.split('/').at(-1)).replace(/\.[^.]+$/,'').toLowerCase()===preferred.toLowerCase());
             const file=exact || (c.avatar==='__user__'?null:current) || list.find(s=>s.label===preferred) || list.find(s=>s.label===(ctx.extensionSettings.expressions?.fallback_expression || 'joy')) || list[0];
             let src=file?.path;
             if(!src&&prefs.spriteEmulation&&c.avatar!=='__user__')src=ctx.getThumbnailUrl?.('avatar',c.avatar) || `/characters/${encodeURIComponent(c.avatar)}`;

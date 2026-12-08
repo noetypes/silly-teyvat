@@ -97,6 +97,23 @@ with tempfile.TemporaryDirectory() as temp:
     (folder / 'silly-teyvat-game-data-9.9.9-002.part').unlink()
     refuses('neither in the bucket nor in', lambda: run(release, folder, Bucket()))
 
+    # Two incremental releases sharing the same part basename must not collide across version folders.
+    same_stem_v1 = b'old-part-bytes'
+    same_stem_v2 = b'new-part-bytes-longer'
+    same_release = {
+        'version': '9.9.11',
+        'chunks': [
+            {'url': f'{HOST}/v9.9.10/game-data-001.part', 'offset': 0, 'size': len(same_stem_v1), 'sha256': hashlib.sha256(same_stem_v1).hexdigest()},
+            {'url': f'{HOST}/v9.9.11/game-data-001.part', 'offset': len(same_stem_v1), 'size': len(same_stem_v2), 'sha256': hashlib.sha256(same_stem_v2).hexdigest()},
+        ],
+    }
+    v11_dir = folder / 'v9.9.11'
+    v11_dir.mkdir()
+    (v11_dir / 'game-data-001.part').write_bytes(same_stem_v2)
+    same_bucket = Bucket({'v9.9.10/game-data-001.part': same_stem_v1})
+    run(same_release, v11_dir, same_bucket)
+    assert same_bucket.puts == ['v9.9.11/game-data-001.part'], same_bucket.puts
+
 # wrangler runs from tools/r2-worker, so the part's path must not be relative to where the tool was started.
 calls = []
 real_run = upload.subprocess.run

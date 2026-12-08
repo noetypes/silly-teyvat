@@ -177,5 +177,13 @@ check('only bosses are hostile to an enemy, and never the player\'s own kind',()
     ctx.extensionSettings.genshin_dialogue_ui.locationEncounters=false;
     const stillAsked=[];await planTeleportParty(ctx,locations.find(l=>l.id==='camp'),async card=>{stillAsked.push(card.avatar);return true;});
     check('enemy departure questions also work when friendly resident encounters are off',()=>assert.deepEqual(stillAsked,['hili.png']));
+    // Declining a core friendly-enemy companion with allowMainDeparture=false still leaves them behind.
+    ctx.extensionSettings.genshin_dialogue_ui.allowMainDeparture=false;
+    ctx.chatMetadata.silly_teyvat_cast.core=['hili.png'];
+    ctx.chatMetadata.silly_teyvat_cast.managed=[];
+    const leaveCore=await planTeleportParty(ctx,locations.find(l=>l.id==='camp'),async()=>false);
+    assert.equal(commitTeleportParty(ctx,leaveCore),true);
+    teleportTo(ctx,'camp',{avatars:leaveCore.travellers,encounter:leaveCore.encounter});
+    check('declined core enemy companion stays behind even when allowMainDeparture is off',()=>!castMembership(ctx).members.includes('hili.png')&&!ctx.chatMetadata.silly_teyvat_cast.core.includes('hili.png'));
 }
 console.log(JSON.stringify({passed:checks.length,checks},null,2));

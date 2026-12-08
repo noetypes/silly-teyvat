@@ -55,8 +55,8 @@ export function mountBurstAudioEditor({panel,getContext,getCharacter,adapter,pre
         for(const file of burstAudioFiles(getContext(),card)){
             const row=document.createElement('div');row.className='gi-wardrobe-row';
             const label=document.createElement('span');label.textContent=(file.element?file.element+' · ':'')+file.name;
-            const play=document.createElement('button');play.type='button';play.textContent='Play';play.setAttribute('aria-label','Play '+file.name);play.addEventListener('click',()=>previewAudio([file]).catch(e=>status(e.message)),{signal:abort.signal});
-            const remove=document.createElement('button');remove.type='button';remove.textContent='Unlink';remove.addEventListener('click',()=>{setBurstAudioFiles(getContext(),card,burstAudioFiles(getContext(),card).filter(x=>x!==file));refresh();},{signal:abort.signal});
+            const play=document.createElement('button');play.type='button';play.textContent='Play';play.setAttribute('aria-label','Play '+file.name);play.addEventListener('click',()=>previewAudio([file]).catch(e=>status(e.message)));
+            const remove=document.createElement('button');remove.type='button';remove.textContent='Unlink';remove.addEventListener('click',()=>{setBurstAudioFiles(getContext(),card,burstAudioFiles(getContext(),card).filter(x=>x!==file));refresh();});
             row.append(label,play,remove);list.append(row);
         }
         if(!list.children.length)list.textContent='No burst audio assigned. Upload clips or restore available Japanese defaults.';

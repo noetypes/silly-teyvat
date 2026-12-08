@@ -69,10 +69,19 @@ export async function regenerateReply(ctx,state,getContext=()=>ctx) {
     message.swipe_info[oldId]={send_date:message.send_date,gen_started:message.gen_started,gen_finished:message.gen_finished,extra:structuredClone(message.extra || {})};
     message.swipe_id=message.swipes.length;message.mes='';message.extra={};
     const speaker=ctx.characters[state.characterId];
+    const speakerChanged=speaker.name!==original.name||speaker.avatar!==original.original_avatar;
     message.name=speaker.name;
     message.original_avatar=speaker.avatar;
     message.force_avatar=ctx.getThumbnailUrl?.('avatar',speaker.avatar) || `/characters/${encodeURIComponent(speaker.avatar)}`;
-    ctx.updateMessageBlock?.(id,message);
+    const repaint=()=>{
+        if(speakerChanged&&typeof ctx.addOneMessage==='function'&&typeof document!=='undefined'){
+            document.querySelector(`#chat .mes[mesid="${id}"]`)?.remove();
+            ctx.addOneMessage(message,{forceId:id,scroll:false});
+            return;
+        }
+        ctx.updateMessageBlock?.(id,message);
+    };
+    repaint();
     let restored=false;
     try{await ctx.generate('swipe',{force_chid:state.characterId});}
     finally{
@@ -81,7 +90,7 @@ export async function regenerateReply(ctx,state,getContext=()=>ctx) {
         // and the reply's other speaker parts.
         if(atReply()&&ctx.chat[id]===message&&!hasReply(message)&&ctx.chat.length===id+1){
             for(const key of Object.keys(message))delete message[key];Object.assign(message,original);
-            ctx.updateMessageBlock?.(id,message);returnParts(ctx,parts);await ctx.saveChat?.();restored=true;
+            repaint();returnParts(ctx,parts);await ctx.saveChat?.();restored=true;
         }
         if(isCurrent())ctx.swipe?.refresh?.();
     }

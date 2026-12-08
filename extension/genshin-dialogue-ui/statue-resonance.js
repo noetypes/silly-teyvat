@@ -14,6 +14,7 @@ import {mediaSettings} from './media-store.js';
 import {circularCharacterAvatar} from './character-avatars.js';
 import {elementIcon} from './battle-icons.js';
 import {cardByAvatar} from './card-index.js';
+import {castIdentity} from './location-cast.js';
 
 export const TRAVELER_ELEMENTS=Object.freeze(Object.keys(TRAVELER_KITS));
 export const isStatue=location=>Boolean(location?.statue);
@@ -45,7 +46,7 @@ export function setTravelerElement(ctx,card,element){
 
 export function mountStatueResonance({host,getContext,announce=()=>{},onChange=()=>{}}){
     const dialog=document.createElement('dialog');dialog.id='gi-statue';dialog.setAttribute('aria-labelledby','gi-statue-title');host.append(dialog);
-    const abort=new AbortController();let shownFor=null;
+    const abort=new AbortController();let shownFor=null,chatKey='';
     const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
     const current=()=>travelState(getContext()).location;
     function render(location){
@@ -92,9 +93,12 @@ export function mountStatueResonance({host,getContext,announce=()=>{},onChange=(
         // Called on every refresh. ready: the scene is on screen and nothing else (a reply, a battle, a menu) is busy.
         // Arriving at a statue with a Traveler whose element differs offers the change once for that arrival.
         sync({on,ready}){
+            const ctx=getContext(),nextChat=castIdentity(ctx);
+            if(chatKey&&nextChat!==chatKey)close();
+            chatKey=nextChat;
             if(!on){close();return;}
             if(!ready||dialog.open)return;
-            const ctx=getContext(),state=travelState(ctx),location=state.location,element=statueElement(location);
+            const state=travelState(ctx),location=state.location,element=statueElement(location);
             if(!element||!state.epoch||state.statueOffered===state.epoch)return;
             state.statueOffered=state.epoch;saveTravel(ctx);
             if(resonanceTravelers(ctx).some(t=>t.element!==element))open(location);

@@ -11,8 +11,10 @@ files whose contents the previous release's parts (on the same host) do not alre
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import struct
+from tempfile import NamedTemporaryFile
 import zipfile
 from urllib.parse import quote, unquote, urlparse
 
@@ -28,7 +30,30 @@ PERSONA_MAPS = ('personaCharacters', 'personaSprites', 'personaPortraitVersions'
 
 
 DEVICE_PREFERENCES = ('masterVolume', 'locationMusicVolume', 'voiceVolume', 'cgVolume', 'effectsVolume', 'uiSoundVolume',
-                      'frameCap', 'frameCapCustom', 'reducedMotion')
+                      'frameCap', 'frameCapCustom', 'reducedMotion', 'graphics')
+STRIPPED_SETTINGS = (
+    'choicesProfile', 'cgProfile', 'signature', 'gameData', 'nativeLook', 'activatedLorebooks',
+    'promptOrderPlacement', 'promptOrderSync', 'soloHintShown',
+    'personaSprite', 'personaSpriteFolder', 'personaSpriteExpression', 'personaWardrobeMigrated', 'unifiedPersonasVersion',
+    'combatDamageMin', 'combatDamageMax', 'enemyDamageMin', 'enemyDamageMax', 'enemyDice',
+    'userMaxHp', 'hudAllButtons', 'journeysPurged', 'autoHideSprites',
+    'narrationMode', 'personaIcon', 'spriteDimOpacity', 'healthDrawerOpen', 'gameAudioPack',
+    *DEVICE_PREFERENCES,
+)
+
+
+def atomic_write(target, data):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    raw = data.encode('utf-8') if isinstance(data, str) else data
+    with NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(raw)
+            stream.close()
+            temporary.chmod(0o644)
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def version_key(version):
@@ -160,7 +185,7 @@ class PartWriter:
         if target.exists() and target.read_bytes() != block:
             raise ValueError(f'Refusing to overwrite a different download part: {target}')
         if not target.exists():
-            target.write_bytes(block)
+            atomic_write(target, block)
         self.chunks.append({'url': f'{self.base_url}/{quote(name)}', 'offset': self.position,
                             'size': len(block), 'sha256': hashlib.sha256(block).hexdigest()})
         self.position += len(block)
@@ -256,6 +281,11 @@ def main():
     version = args.version
     previous = json.loads(args.output.read_text()) if args.output.is_file() else None
     release = build(args.zip.resolve(), args.url, version, previous)
+    if previous and version_key(version) < version_key(previous['version']):
+        raise ValueError(f'Version {version} is older than the published {previous["version"]}.')
+    if previous and version_key(version) == version_key(previous['version']) and not args.force and previous.get('sha256') != release['sha256']:
+        raise ValueError(f'Game data {version} is already published with a different file. '
+                         'Players who have it would not be offered this one: release it with a newer extension version, or pass --force.')
     if args.chunk_dir:
         chunks, reused, added = pack_archive(args.zip.resolve(), release['files'], previous, args.chunk_dir,
                                              args.chunk_base_url, args.chunk_mb << 20, args.repack)
@@ -270,21 +300,20 @@ def main():
         if unused > release['bytes'] // 3:
             print('Over a third of the hosted bytes are no longer used: consider --repack for the next release.')
     check_version(release, previous, args.force)
-    args.output.write_text(dump(release))
+    atomic_write(args.output, dump(release))
     with zipfile.ZipFile(args.zip) as archive:
         settings = json.loads(archive.read(release['manifest'])).get('settings') or {}
     # Install a playable first-run configuration before the extension fills in its defaults.
     # applyPackagedSettings leaves an existing user's preferences completely untouched.
-    # Private choices, and the developer's own device preferences (sound levels, frame rate, motion),
+    # Private choices, retired keys, and the developer's own device preferences (sound levels, frame rate, motion),
     # which a new player gets from the extension's defaults instead.
-    for key in ('choicesProfile', 'cgProfile', 'signature', 'gameData', 'promptOrderPlacement', *DEVICE_PREFERENCES):
+    for key in STRIPPED_SETTINGS:
         settings.pop(key, None)
     for key in PERSONA_MAPS:
         settings[key] = {avatar: value for avatar, value in (settings.get(key) or {}).items() if avatar in BUNDLED_PERSONAS}
-    settings.update({'master': True, 'enabled': True, 'personaSprite': False,
-                     'personaSpriteFolder': 'Aether', 'personaSpriteExpression': 'neutral'})
+    settings.update({'master': True, 'enabled': True})
     settings_output = args.settings_output or args.output.with_name('configured-settings.json')
-    settings_output.write_text(json.dumps({'settings': settings}, ensure_ascii=False, indent=1) + '\n')
+    atomic_write(settings_output, json.dumps({'settings': settings}, ensure_ascii=False, indent=1) + '\n')
     changed = sum(entry['since'] == version for entry in release['files'].values())
     print(f'Game data {version}: {len(release["files"])} files, {release["bytes"]:,} bytes; '
           f'{changed} changed in this release. Wrote {args.output.relative_to(REPO) if args.output.is_relative_to(REPO) else args.output}')

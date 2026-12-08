@@ -1,6 +1,6 @@
 import {mediaSettings} from './media-store.js';
 import {linkedPersonaAvatars,linkPersona,linkedCard,personaLinks,takeoverAvatar} from './persona-link.js';
-import {cardByAvatar,cardPosition,invalidateCardLibrary} from './card-index.js';
+import {cardByAvatar,cardByName,cardPosition,invalidateCardLibrary} from './card-index.js';
 import {cardUpdate,keepSpriteFolder,writeCardFields} from './card-profile.js';
 
 let nativePersonas;
@@ -78,7 +78,7 @@ export function personaPortrait(ctx, card) {
 }
 export function stageCharacter(ctx,sprite) {
     if (sprite.avatar==='__user__') return personaCard(ctx,sprite.personaAvatar || activePersonaAvatar(ctx));
-    return cardByAvatar(ctx,sprite.avatar) || ctx.characters?.find(c=>c.name===sprite.folder?.split('/')[0]);
+    return cardByAvatar(ctx,sprite.avatar) || cardByName(ctx,sprite.folder?.split('/')[0]);
 }
 function personaProfile(ctx,card,values){
     if (!card?.isPersona) throw new Error('Select your persona first.');
@@ -146,7 +146,7 @@ export function embodyCard(ctx,avatar,card,{replaceDescription=true}={}){
 // Returns the card, or null for a persona of the player's own.
 export async function adoptActivePersona(ctx){
     const avatar=activePersonaAvatar(ctx);let card=linkedCard(ctx,avatar);if(!card)return null;
-    const index=ctx.characters.indexOf(card);
+    const index=cardPosition(ctx,card.avatar);
     if(card.shallow&&index>=0){try{await ctx.unshallowCharacter?.(index);card=ctx.characters[index] || card;}catch(error){console.warn('[Silly Teyvat] Persona card',error);}}
     if(avatar!==activePersonaAvatar(ctx))return null;
     if(!embodyCard(ctx,avatar,card,{replaceDescription:false}))return card;
@@ -186,6 +186,10 @@ export function createPersonaAdapter(getContext) {
         async takeOver(card) {
             const ctx=getContext(),power=ctx.powerUserSettings;
             if (!power) throw new Error('Persona settings are unavailable.');
+            if (card?.shallow && ctx.unshallowCharacter) {
+                const index=cardPosition(ctx,card.avatar);
+                if (index>=0) { try { await ctx.unshallowCharacter(index); card=cardByAvatar(getContext(),card.avatar) || card; } catch (error) { console.warn('[Silly Teyvat] Takeover card', error); } }
+            }
             power.personas ??= {};power.persona_descriptions ??= {};
             let avatar=linkedPersonaAvatars(ctx,card.avatar).find(a=>Object.hasOwn(power.personas,a));
             if (!avatar) {

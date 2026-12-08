@@ -7,7 +7,7 @@ import {playedAvatars} from './persona-link.js';
 import {ABYSS_HOME,abyssAvatar} from './twin-roles.js';
 import {guildBranch,isGuildStaff,isGuildLocation,findKatheryne,guildStaffAbsent} from './guild.js';
 import {companionSide,playingEnemy} from './enemy-persona.js';
-import {cardPosition} from './card-index.js';
+import {cardPosition,hasCard} from './card-index.js';
 
 const MAX_ENCOUNTERED=3;
 // Assigned homes and this chat's travelling placements are separate from the
@@ -69,7 +69,7 @@ export function rollLocationEncounter(ctx,locationId,travellers=[],{random=Math.
     if(kind==='open'||bypass)return scene;
     const left=ctx.chatMetadata?.silly_teyvat_cast?.leftBehind || {},residents=prefs.locationEncounters===false?[]:locationResidents(ctx,locationId).filter(c=>!party.has(c.avatar));
     const stays=c=>isFavorite(c)||isGuildStaff(ctx,c.avatar)||residents.length<=MAX_ENCOUNTERED&&left[c.avatar]===locationId;
-    const leftEnemies=playingEnemy(ctx)?(ctx.characters || []).filter(c=>isEnemy(ctx,c)&&companionSide(ctx,c.avatar)&&left[c.avatar]===locationId&&!party.has(c.avatar)).map(c=>c.avatar):[];
+    const leftEnemies=playingEnemy(ctx)?Object.entries(left).filter(([avatar,home])=>home===locationId&&hasCard(ctx,avatar)&&isEnemy(ctx,avatar)&&companionSide(ctx,avatar)&&!party.has(avatar)).map(([avatar])=>avatar):[];
     const others=residents.filter(c=>!stays(c)).map(c=>c.avatar),pool=[...new Set([...wildernessCandidates(ctx,locationId,kind),...leftEnemies])].filter(a=>!party.has(a));
     scene.present=residents.filter(stays).map(c=>c.avatar);
     if(!scene.present.length&&others.length)scene.present.push(takeRandom(others,random));

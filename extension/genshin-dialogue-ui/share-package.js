@@ -12,8 +12,8 @@ export const FILE_LIST='package-files.json',CONFIG_FILE='configured-settings.jso
 const FOLDER='genshin-dialogue-ui',FORMAT=1,SET_FOLDERS=['Official Art','Chibi'],THEME='Teyvat Slate',QUICK_REPLIES='Teyvat Choices';
 // Connections belong to the player's own API setup, the signature is personal, and the installed
 // game data release describes this server only.
-const PRIVATE_SETTINGS=['choicesProfile','cgProfile','signature','gameData','nativeLook','activatedLorebooks','graphics','promptOrderPlacement',...LOCAL_PERSONA_SETTINGS];
-const RETIRED_SETTINGS=['combatDamageMin','combatDamageMax','enemyDamageMin','enemyDamageMax','enemyDice','userMaxHp','hudAllButtons','journeysPurged','autoHideSprites'];
+const PRIVATE_SETTINGS=['choicesProfile','cgProfile','signature','gameData','nativeLook','activatedLorebooks','graphics','promptOrderPlacement','promptOrderSync','soloHintShown',...LOCAL_PERSONA_SETTINGS];
+const RETIRED_SETTINGS=['combatDamageMin','combatDamageMax','enemyDamageMin','enemyDamageMax','enemyDice','userMaxHp','hudAllButtons','journeysPurged','autoHideSprites','narrationMode','personaIcon','spriteDimOpacity','healthDrawerOpen'];
 const extensionRoot=new URL('./',import.meta.url);
 const PORTABLE_ROOT='silly-teyvat:/';
 // Packaged assignments refer to this extension, regardless of the Git repository's folder name.
@@ -174,9 +174,16 @@ const GAME_LOREBOOKS=new Set(['Genshin Impact Lorebook','Paimon - Companion Note
 export async function exportGameData({ctx,sink,report=()=>{},signal,version=''}){
     const post=api(ctx,signal),settings=shareableSettings(ctx.extensionSettings[KEY]),cards=gameCards(ctx,settings),server=await post('/api/settings/get'),world=worldSettings(server.settings);
     const text=JSON.stringify(settings),personas=gamePersonas(settings),power=ctx.powerUserSettings || {},avatars=new Set(cards.map(card=>card.avatar));
+    let fullCards=cards;
+    if(cards.some(card=>card.shallow)){
+        try{
+            const all=await post('/api/characters/all');
+            if(Array.isArray(all)){const byAvatar=new Map(all.map(c=>[c.avatar,c]));fullCards=cards.map(c=>byAvatar.get(c.avatar) || c);}
+        }catch(error){console.warn('[Silly Teyvat] Full card export lookup',error);}
+    }
     const lorebookNames=new Set([
         ...(server.world_names || []).filter(name=>GAME_LOREBOOKS.has(name)),
-        ...cards.map(card=>card.data?.extensions?.world).filter(name=>typeof name==='string'&&name),
+        ...fullCards.map(card=>card.data?.extensions?.world).filter(name=>typeof name==='string'&&name),
     ]);
     const activeLorebooks=(world.globalSelect || []).filter(name=>lorebookNames.has(name));
     // SillyTavern names a character's extra lorebooks by the card's file name without its extension.
@@ -595,6 +602,7 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     const backup=manifest.characterBackup===true;
     const rawSettings=manifest.settings || {},privatePersona=privatePersonaReference(rawSettings);
     manifest.settings=relocateSettings(packagedSettings(rawSettings));
+    for(const key of PRIVATE_SETTINGS)delete manifest.settings[key];
     const privateMedia=new Set();
     for(const [kind,prefix] of [['files','/user/files/'],['backgrounds','/backgrounds/']]){
         const shared=new Set(referencedPaths(JSON.stringify(manifest.settings),prefix));
@@ -629,7 +637,7 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     const usable=entries.filter(({path})=>!kept(path));
     const present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post,matchSpriteStems:true});
     const existingCards=new Map((ctx.characters || []).map(card=>[card.avatar,card]));
-    for(const {entry} of usable)if(overwrite.has(entry.name))present.delete(entry.name.slice(root.length));
+    for(const {entry,path} of usable)if(overwrite.has(path)||overwrite.has(entry.name))present.delete(path);
     const failed=[],failures=new Map();let added=0,skipped=0,done=0;
     for(const {entry,path} of usable){
         signal?.throwIfAborted();
@@ -692,7 +700,6 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
         }
         else{
             // A merge keeps the existing assignments of same-named cards when importing preferences.
-            if(useSettings)for(const key of PRIVATE_SETTINGS)delete manifest.settings[key];
             mergeSettings(prefs,manifest.settings,replace||useSettings,useSettings?1:0);
         }
         mergeLorebookSettings({...manifest,ownSettings:ctx.extensionSettings[KEY]},info,activateDefaults);

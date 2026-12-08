@@ -15,12 +15,14 @@ const VARIANTS={namecard:{clip:'section-profile',level:.4},'section-tab':{clip:'
 const clipUrl=name=>new URL(`assets/ui-sound/${name}.mp3`,import.meta.url).href;
 
 export function createUiSound({getVolume=()=>1,makeContext=sharedAudioContext,fetchClip=url=>fetch(url)}={}){
-    const clips=new Map(),played=new Map();let ctx;
+    const clips=new Map(),played=new Map();let ctx,disposed=false,warmId=0,warmIdle=false;
+    const cancelWarm=()=>{if(!warmId)return;if(warmIdle)globalThis.cancelIdleCallback?.(warmId);else clearTimeout(warmId);warmId=0;warmIdle=false;};
     // A sound for a menu that opened on its own must not wait and play on the user's next click.
     async function ready(){
+        if(disposed)return false;
         if(!ctx)try{ctx=makeContext();}catch{return false;}
         if(ctx.state==='suspended')await Promise.race([ctx.resume().catch(()=>{}),new Promise(done=>setTimeout(done,150))]);
-        return ctx?.state==='running';
+        return !disposed&&ctx?.state==='running';
     }
     function clip(name){
         if(!clips.has(name))clips.set(name,fetchClip(clipUrl(name)).then(response=>{if(!response.ok)throw new Error(`Missing sound: ${name}`);return response.arrayBuffer();}).then(data=>ctx.decodeAudioData(data)).catch(error=>{console.warn('[Silly Teyvat]',error.message);return null;}));
@@ -30,19 +32,19 @@ export function createUiSound({getVolume=()=>1,makeContext=sharedAudioContext,fe
         // Creating the context takes tens of milliseconds, a long stall on a phone. Do it while the page is idle,
         // so the first tap does not pay for it. It starts suspended and the first gesture resumes it.
         warm(){
-            if(ctx||!getVolume())return;
-            const make=()=>{if(!ctx)try{ctx=makeContext();}catch{}};
-            if(globalThis.requestIdleCallback)requestIdleCallback(make,{timeout:5000});else setTimeout(make,1500);
+            if(disposed||ctx||warmId||!getVolume())return;
+            const make=()=>{warmId=0;warmIdle=false;if(!disposed&&!ctx)try{ctx=makeContext();}catch{}};
+            if(globalThis.requestIdleCallback){warmIdle=true;warmId=requestIdleCallback(make,{timeout:5000});}else{warmIdle=false;warmId=setTimeout(make,1500);}
         },
         async play(name){
             const volume=getVolume(),now=performance.now();
-            if(!volume||now-(played.get(name) ?? -1e3)<45)return false;
+            if(disposed||!volume||now-(played.get(name) ?? -1e3)<45)return false;
             played.set(name,now);if(!await ready())return false;
-            const {clip:file=name,level=1}=VARIANTS[name] ?? {},buffer=await clip(file);if(!buffer||ctx?.state!=='running')return false;
+            const {clip:file=name,level=1}=VARIANTS[name] ?? {},buffer=await clip(file);if(disposed||!buffer||ctx?.state!=='running')return false;
             const source=ctx.createBufferSource(),gain=ctx.createGain();
             source.buffer=buffer;gain.gain.value=volume*level;source.connect(gain).connect(ctx.destination);source.start();return true;
         },
-        dispose(){clips.clear();if(makeContext!==sharedAudioContext)void ctx?.close?.().catch(()=>{});ctx=undefined;},
+        dispose(){disposed=true;cancelWarm();clips.clear();if(makeContext!==sharedAudioContext)void ctx?.close?.().catch(()=>{});ctx=undefined;},
     };
 }
 // Game events with no button of their own, such as the teleport veil or a rise in trust.

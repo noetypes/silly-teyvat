@@ -24,6 +24,7 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
     let lastSync;
     let rendered = '';
     let suggested=true;
+    let disposed = false;
     const identity = ctx => JSON.stringify([ctx.getCurrentChatId?.() ?? ctx.chatId ?? '', ctx.characterId ?? null, ctx.groupId ?? null]);
     function render() {
         const signature = JSON.stringify([enabled, eligible, busy, sending, choices, error]);
@@ -54,7 +55,7 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
         busy = false;
     }
     async function generate() {
-        if (!enabled || !eligible || !suggested || busy || sending) return;
+        if (disposed || !enabled || !eligible || !suggested || busy || sending) return;
         clearTimeout(timer);
         const version = ++revision;
         const request = new AbortController();
@@ -91,11 +92,13 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
             if (identity(getContext()) === origin) error = cause.message || 'Could not send this reply.';
         } finally {
             sending = false;
+            if (disposed) return;
             if (lastSync) sync(lastSync);
             else render();
         }
     }
     function sync({ on, generating, suggested:showSuggestions=true }) {
+        if (disposed) return;
         lastSync = { on, generating, suggested:showSuggestions };
         suggested=showSuggestions;
         const ctx = getContext();
@@ -124,6 +127,6 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
     return {
         sync,
         reset() { cancel(); key = ''; eligible = false; choices = []; error = ''; delete panel.dataset.attempted; render(); },
-        dispose() { cancel(); enabled = false; panel.remove(); },
+        dispose() { disposed = true; lastSync = undefined; cancel(); enabled = false; panel.remove(); },
     };
 }

@@ -47,6 +47,8 @@ export function defaultCharacterLocation(ctx,avatar){
 export function placeResident(ctx,avatar,locationId){
     if(!hasCard(ctx,avatar))throw new Error('This character card is no longer installed.');
     if(isEnemy(ctx,avatar)&&locationId)throw new Error('Enemy cards belong in Wilderness encounters, not tied characters.');
+    if(isGuildStaff(ctx,avatar))throw new Error('Katheryne stays at every Adventurers’ Guild branch.');
+    if(avatar===abyssAvatar(ctx))throw new Error('The Abyss twin stays in the Chasm.');
     const target=locations(ctx).find(l=>l.id===locationId);if(locationId&&!target)throw new Error('This location no longer exists.');
     if(target)requireLocationCapacity(ctx,target,[...new Set([...assignedResidents(ctx,target),avatar])]);
     const defaults=rememberDefaultLocations(ctx);
@@ -106,7 +108,7 @@ export async function planTeleportParty(ctx,destination,ask,isCurrent=()=>true){
         base.decisions.push({avatar:character.avatar,from,to:destination.id,take:answer});
     }
     base.travellers=members.filter(a=>goes(a)&&!base.decisions.some(d=>d.avatar===a&&!d.take));
-    base.flexible=flexible;return base;
+    base.flexible=flexible||playingEnemy(ctx);return base;
 }
 export function commitTeleportParty(ctx,plan){
     if(!plan||plan.key&&castIdentity(ctx)!==plan.key||plan.from&&travelState(ctx).location?.id!==plan.from)return false;

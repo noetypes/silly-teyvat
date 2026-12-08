@@ -182,7 +182,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
     gallery.innerHTML = '<header><h2 id="gi-cg-gallery-title">Scene Gallery</h2><button type="button" aria-label="Close gallery">×</button></header><div class="gi-cg-gallery-bar"><label>Character <select></select></label><p role="status"></p></div><div class="gi-cg-gallery-grid" role="list"></div>';
     host.append(stage,frame,preview,gallery);
     const stageMedia=createCGMedia(fullImage),frameMedia=createCGMedia(frame.querySelector('img')),previewMedia=createCGMedia(preview.querySelector('img'));
-    const abort = new AbortController(); let request, revision = 0, chatKey = '', selection = '', pageKey = '', dismissed = '', frameKey = '', activeCG, on = false;
+    const abort = new AbortController(); let request, revision = 0, chatKey = '', selection = '', pageKey = '', dismissed = '', frameKey = '', frameCG, activeCG, on = false;
     const failures = new Set();
     // Paging, expression changes and presentation refreshes all share a message.
     // Keep the ledger outside reset(): revisiting its pages must not repeat a line.
@@ -192,7 +192,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
     function playSound(files,kind,key='',volume=volumeLevel(mediaSettings(getContext()),'voice')){audioKind=kind;audioCGKey=key;return sound.play(files,volume);}
     const identity = ctx => `${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
     function hideStage() { stage.hidden = true; document.body.classList.remove('gi-cg-replace'); stageMedia.stop(); }
-    function hideFrame() { frame.hidden = true; frameKey = ''; frameMedia.stop(); }
+    function hideFrame() { frame.hidden = true; frameKey = ''; frameCG = undefined; frameMedia.stop(); }
     function clearFull() { if(!stage.hidden && audioKind==='cg' && frame.hidden)stopSound(); hideStage(); }
     function closeFrame() { if(!frame.hidden && audioKind==='cg' && stage.hidden)stopSound(); hideFrame(); }
     // A saved message keeps a copy of its CG; its current settings still apply unless the CG was removed.
@@ -209,10 +209,11 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             if (dismissed === key) return;
             if (frameKey !== key) {
                 if(audioKind==='cg' && audioCGKey!==key)stopSound();
-                frameKey = key; frame.querySelector('header span').textContent = cg.label; frame.hidden = false;
+                frameKey = key; frameCG = cg; frame.querySelector('header span').textContent = cg.label; frame.hidden = false;
                 shown = frameMedia.show(cg,videoSound(prefs,cg));
                 fitFrame();
             }
+            frameCG = cg;
             shown ??= frameMedia.show(cg,videoSound(prefs,cg));
         } else {
             hideFrame();
@@ -241,7 +242,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             const message = ctx.chat[id]; if (!message) return;
             const nextPage = `${id}:${message.swipe_id || 0}:${page}`;
             if (nextPage !== pageKey) { if(audioKind==='sprite' || id < ctx.chat.length-1)stopSound(); pageKey = nextPage; }
-            if ((!prefs.spriteAudio && audioKind==='sprite') || (!prefs.cgAudio && audioKind==='cg'))stopSound();
+            if ((!prefs.spriteAudio && audioKind==='sprite') || (prefs.cgAudio === false && audioKind==='cg'))stopSound();
             const key = `${id}:${message.swipe_id || 0}`;
             if (key !== selection) { request?.abort(); request = null; revision++; dismissed = ''; selection = key; activeCG = undefined; clearFull(); }
             if (!prefs.cgEnabled) { paint(null,key); return; }
@@ -351,10 +352,10 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             if(message?.extra?.silly_teyvat?.cgs)delete message.extra.silly_teyvat.cgs[String(message.swipe_id ?? 0)];
             api.refresh();
         },
-        reset() { clearTimeout(settleTimer); settled = {key:''}; request?.abort(); request=null; revision++; selection=pageKey=frameKey=dismissed=''; activeCG=undefined; failures.clear(); stopSound(); clearFull(); closeFrame(); if(gallery.open)gallery.close(); },
-        dispose() { api.reset(); abort.abort(); sound.dispose(); if(preview.open)preview.close(); if(gallery.open)gallery.close(); stage.remove(); frame.remove(); preview.remove(); gallery.remove(); },
+        reset() { clearTimeout(settleTimer); settled = {key:''}; request?.abort(); request=null; revision++; selection=pageKey=frameKey=dismissed=''; frameCG=activeCG=undefined; failures.clear(); stopSound(); clearFull(); closeFrame(); if(gallery.open)gallery.close(); },
+        dispose() { api.reset(); previewMedia.stop(); abort.abort(); sound.dispose(); if(preview.open)preview.close(); if(gallery.open)gallery.close(); stage.remove(); frame.remove(); preview.remove(); gallery.remove(); },
     };
-    frame.querySelector('header button').addEventListener('click',()=>{if(activeCG)restCG(getContext(),activeCG,Number(frameKey.split(':')[0]));dismissed=frameKey;closeFrame();},{signal:abort.signal});
+    frame.querySelector('header button').addEventListener('click',()=>{const closing=frameCG || activeCG;if(closing)restCG(getContext(),closing,Math.max(Number(frameKey.split(':')[0]) || 0,Number(selection.split(':')[0]) || 0));dismissed=frameKey;closeFrame();},{signal:abort.signal});
     preview.querySelector('header button').addEventListener('click',()=>preview.close(),{signal:abort.signal});
     gallery.querySelector('header button').addEventListener('click',()=>gallery.close(),{signal:abort.signal});
     preview.addEventListener('close',()=>{previewMedia.stop();if(audioKind==='preview')stopSound();stageMedia.resume();frameMedia.resume();},{signal:abort.signal});

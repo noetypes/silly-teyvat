@@ -2,7 +2,7 @@ import {activeGroup,inPartyChat,noChatOpen} from './party.js';
 import {createMachine} from './machine.js';
 import {normalizeSpriteKeys} from './sprite-files.js';
 import {loadCharacterProperties,loadCharacterOwnership,registerGenshinTags} from './character-properties.js';
-import {invalidateCardLibrary} from './card-index.js';
+import {cardByAvatar,invalidateCardLibrary} from './card-index.js';
 import {registerOfficialArt} from './official-art.js';
 import {mountCombat} from './combat.js';
 import {syncCombatPrompt,activeEnemies,defeatedHere} from './combat-state.js';
@@ -69,33 +69,22 @@ import {GRAPHICS_OPTIONS,GRAPHICS_LABELS,applyGraphics,removeGraphics,detectGrap
 const KEY = 'genshin_dialogue_ui';
 // A GitHub install takes the repository's name, so the folder is read from where this file is served.
 const FOLDER = `third-party/${decodeURIComponent(new URL('./', import.meta.url).pathname.split('/').filter(Boolean).at(-1))}`;
-const defaults = Object.freeze({ ...stagingDefaults, enabled: false, choices: true, hud: true, shell: true, worldEnabled: true, battles: true, groupReplies: true, composer: true, frameCap: 'unlimited', frameCapCustom: 90, graphics: 'auto', textScale: 1, scrim: 0.8, revealSpeed: 45, tapAdvance: true, pageExpressions: true, narration: false, narrationMode: 'quotes', narrationKeyword: 'Narrator:', hideDialogueQuotes:false, nameTagFilter:true, nameTagScope:'all', nameTagExtra:'', guestSpeakers:false, wardrobe: true, locationEncounters:true, locationCharacterLimit:5, randomEncounters:true, encounterRate:40, allowMainDeparture:false, worldPromptAllRegions:false, roleplayPromptsEnabled:true, wildernessEncounters:true, maxEnemies:3, enemyStrikeBack:true,combatTriggerPhrase:'[start_combat]', combatDifficulty:'normal', battleEffects:true, battleSound:true,uiSound:true,uiSoundVolume:.7,masterVolume:1,locationMusicEnabled:true,locationMusicVolume:.45,voiceVolume:.8,cgVolume:.8,effectsVolume:.8, personaSpriteClassify:false, soloGreeting:'standard', personaIcon: 'Aether', personaIconMode:'auto', hudTopIcons:'auto', namecard:'', signature:'', trimSprites:true, cgEnabled:true, cgClassifier:'main', cgProfile:'', choicesProfile:'', cgBypassReasoning:true, choicesBypassReasoning:true, cgPrompt:defaultCGPrompt, cgDisplayMode:'each', cgCooldown:10, cgAudio:true, spriteAudio:true, burstAudio:true, diceSound:true, trustSystem:false, travelerTwin:'Aether', master:true, cardArt:true, paimonLinks:PAIMON_LINKS, paimonLinksVersion:2, paimonRestore:{} });
+const defaults = Object.freeze({ ...stagingDefaults, enabled: false, choices: true, hud: true, shell: true, worldEnabled: true, battles: true, groupReplies: true, composer: true, frameCap: 'unlimited', frameCapCustom: 90, graphics: 'auto', textScale: 1, scrim: 0.8, revealSpeed: 45, tapAdvance: true, pageExpressions: true, narration: false, narrationKeyword: 'Narrator:', hideDialogueQuotes:false, nameTagFilter:true, nameTagScope:'all', nameTagExtra:'', guestSpeakers:false, wardrobe: true, locationEncounters:true, locationCharacterLimit:5, randomEncounters:true, encounterRate:40, allowMainDeparture:false, worldPromptAllRegions:false, roleplayPromptsEnabled:true, wildernessEncounters:true, maxEnemies:3, enemyStrikeBack:true,combatTriggerPhrase:'[start_combat]', combatDifficulty:'normal', battleEffects:true, battleSound:true,uiSound:true,uiSoundVolume:.7,masterVolume:1,locationMusicEnabled:true,locationMusicVolume:.45,voiceVolume:.8,cgVolume:.8,effectsVolume:.8, personaSpriteClassify:false, soloGreeting:'standard', personaIconMode:'auto', hudTopIcons:'auto', namecard:'', signature:'', trimSprites:true, cgEnabled:true, cgClassifier:'main', cgProfile:'', choicesProfile:'', cgBypassReasoning:true, choicesBypassReasoning:true, cgPrompt:defaultCGPrompt, cgDisplayMode:'each', cgCooldown:10, cgAudio:true, spriteAudio:true, burstAudio:true, diceSound:true, trustSystem:false, travelerTwin:'Aether', master:true, cardArt:true, paimonLinks:PAIMON_LINKS, paimonLinksVersion:2, paimonRestore:{} });
 const bodyClasses = ['gi-menu-open', 'gi-enabled', 'gi-scene', 'gi-history', 'gi-hidden', 'gi-compose', 'gi-generating', 'gi-reading', 'gi-hud-enabled', 'gi-native-staging', 'gi-sprite-idle', 'gi-hud-top-off', 'gi-welcome', 'gi-classic'];
 const icons = {
     compass: '<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="m12 8 4 4-4 4-4-4Z"/>',
-    back: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
-    namecard: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.6-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13.5h3"/>',
-    auto: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>',
     history: '<path d="M7 4h13v16H7M3 7h9M3 12h9M3 17h9M15 8h2M15 12h2M15 16h2"/>',
-    hide: '<path d="M3 3 21 21M10 5a12 12 0 0 1 12 7 14 14 0 0 1-4 5M6 6a17 17 0 0 0-4 6c4 7 12 9 18 5M9 9a4 4 0 0 0 6 6"/>',
-    show: '<path d="M2 12C7 3 17 3 22 12c-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/>',
-    compose: '<path d="M4 4h16v12H9l-5 4ZM8 8h8M8 12h5"/>',
-    settings: '<path d="m12 2 2 4 4-1 1 4 3 3-3 3-1 4-4-1-2 4-2-4-4 1-1-4-3-3 3-3 1-4 4 1Z"/><circle cx="12" cy="12" r="3"/>',
     regenerate: '<path d="M20 8a8 8 0 1 0 0 8M20 3v6h-6"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     previous: '<path d="m14 5-7 7 7 7"/>',
     next: '<path d="m10 5 7 7-7 7"/>',
     latest: '<path d="m12 2 10 10-10 10L2 12Z"/><path d="m8 10 4 5 4-5"/>',
-    wardrobe: '<circle cx="12" cy="7" r="3.2"/><path d="M5.5 21c.6-4.6 3.2-7.4 6.5-7.4s5.9 2.8 6.5 7.4"/><path d="m9 14.5 3 3 3-3"/>',
-    map: '<path d="m3 6 6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18 3 20.5Z"/><path d="M9 3.5V18M15 6v14.5"/>',
-    book: '<path d="M4 4.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2v14.5c-3-1-5.5-.6-8 1.2-2.5-1.8-5-2.2-8-1.2Z"/><path d="M12 5.7v14"/>',
-    heart: '<path d="M12 20.6 4 12.6a5 5 0 0 1 7.1-7.1l.9.9.9-.9a5 5 0 0 1 7.1 7.1Z"/>',
 };
 const svg = name => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[name] || icons.compass}</svg>`;
 const button = (action, label, icon = action, tooltip = true) => `<button type="button" data-gi-action="${action}" aria-label="${label}"${tooltip ? ` title="${label}"` : ''}>${svg(icon)}<span>${label}</span></button>`;
 // Paimon menu tiles and rail use the game's own menu icons (tools/build-menu-icons.py).
-const MENU_ICONS = new Set(['auto', 'book', 'wardrobe', 'map', 'compose', 'hide', 'namecard', 'back', 'settings', 'bag', 'cg']);
+const MENU_ICONS = new Set(['auto', 'book', 'wardrobe', 'map', 'compose', 'hide', 'back', 'settings', 'bag', 'cg']);
 const menuButton = (action, label, icon = action) => MENU_ICONS.has(icon)
     ? `<button type="button" data-gi-action="${action}" aria-label="${label}"><img class="gi-pm-icon" src="${new URL(`assets/menu/${icon}.webp`, import.meta.url).href}" alt="" aria-hidden="true" draggable="false"><span>${label}</span></button>`
     : button(action, label, icon, false);
@@ -323,6 +312,8 @@ function imageLoaded(path){
 }
 function stageReady(){
     if(openingHome)return false;
+    const ctx=context(),inChat=!noChatOpen(ctx);
+    if(!inChat||!featureState(preferences(),inChat).scene)return true;
     const place=backgroundUI?.current;
     if(place&&!imageLoaded(localMediaPath(place.location.path)))return false;
     return (document.body.classList.contains('gi-scene')||document.body.classList.contains('gi-classic'))&&spriteUI?.settled !== false;
@@ -438,6 +429,7 @@ function refresh({passive=false}={}) {
     }
     const world = feature.scene, classic = world && !prefs.enabled;
     const list = world ? messages() : [];
+    if (!world || !feature.battles) for (const el of Array.from(chatWith('gi-combat-log'))) el.classList.remove('gi-combat-log');
     const sceneActive = prefs.enabled && world;
     const active = sceneActive && list.length > 0, live = world && list.length > 0;
     if ((editing() || deleting()) && active) { view.send('OPEN_REVIEW'); stopAuto(); }
@@ -456,6 +448,7 @@ function refresh({passive=false}={}) {
     // The classic chat shows every message, so the stage follows the newest one.
     if (classic) current = list.at(-1)?.getAttribute('mesid') ?? null;
     const selected = list.find(el => el.getAttribute('mesid') === current);
+    const selectedId = selected ? Number(current) : -1;
     const index = list.indexOf(selected);
     const page = pageState(selected);
     const morePages = active && page.index < page.pages.length - 1;
@@ -476,11 +469,11 @@ function refresh({passive=false}={}) {
     for (const [name, value] of Object.entries(flags)) document.body.classList.toggle(name, Boolean(value));
     // The box opens on the newest message, as SillyTavern's own chat does, with every avatar shown as its card.
     if (classic && !wasClassic) { cardArtUI?.refresh(); requestAnimationFrame(() => { const chat = document.querySelector('#chat'); if (chat) chat.scrollTop = chat.scrollHeight; }); }
-    spriteUI?.sync({ on: Boolean(world && !history && (prefs.nativeStaging || prefs.pageExpressions || prefs.enabled && prefs.narration)), id: selected ? Number(current) : -1, page: shownPage, text: page.pages[shownPage]?.textContent || '', narration: narrated || Boolean(guest), guest: Boolean(guest), classifyPages: prefs.pageExpressions, enemyAction:page.pages[shownPage]?.giEnemyAction || 'neutral', complete: !generating || index < list.length - 1 || morePages, generating });
+    spriteUI?.sync({ on: Boolean(feature.stage && !history), id: selectedId, page: shownPage, text: page.pages[shownPage]?.textContent || '', narration: narrated || Boolean(guest), guest: Boolean(guest), classifyPages: prefs.pageExpressions, enemyAction:page.pages[shownPage]?.giEnemyAction || 'neutral', complete: !generating || index < list.length - 1 || morePages, generating });
     stageEffects?.sync(Boolean(world&&!history&&!hidden),Boolean(reveal.revealing||generating));
-    mediaUI?.sync({on:Boolean(live && (feature.cgs || feature.stage || feature.story) && !history && !hidden),id:Number(current),page:shownPage,generating});
+    mediaUI?.sync({on:Boolean(live && (feature.cgs || feature.stage || feature.story) && !history && !hidden),id:selectedId,page:shownPage,generating});
     syncBackgroundMenu(prefs.worldEnabled);
-    backgroundUI?.sync({on:Boolean(placed&&!history),id:selected ? Number(current) : -1,generating:generating||openingHome});
+    backgroundUI?.sync({on:Boolean(placed&&!history),id:selectedId,generating:generating||openingHome});
     const placeNow=backgroundUI?.current;
     if(placeNow?.location?.id){if(lastPlaceId&&placeNow.location.id!==lastPlaceId)holdTravelLoad(placeNow);if(placeNow.location.id!==lastPlaceId)backgroundMenuUI?.sync();lastPlaceId=placeNow.location.id;}
     locationCastUI?.sync({on:Boolean(placed&&!openingHome),generating:generating||groupGenerating||combatUI?.busy||personaSession?.busy});
@@ -488,6 +481,7 @@ function refresh({passive=false}={}) {
     // Arriving at a Statue of The Seven offers the Traveler its element once the new place is on screen and nothing is busy.
     statueUI?.sync({on:placed,ready:Boolean(placed&&live&&!history&&!hidden&&!menuOpen&&!generating&&!groupGenerating&&!loadingUI?.visible&&!combatUI?.busy&&!combatUI?.engaged&&!locationCastUI?.busy&&!personaSession?.busy&&!worldMapUI?.busy&&!document.querySelector('dialog[open]:not(#gi-statue)'))});
     for (const el of uiActions('wardrobe')) el.hidden = !prefs.wardrobe;
+    for (const el of uiActions('persona')) el.disabled = !prefs.wardrobe;
     for (const el of uiActions('trust')) el.hidden = !prefs.trustSystem;
     // A tile is offered only while its feature set is on.
     const canSearch = feature.battles;
@@ -504,8 +498,8 @@ function refresh({passive=false}={}) {
     syncHudIcons(prefs.hud, personaMenuIcon(ctx), hideTop, prefs.shell);
     document.querySelectorAll('#gi-toolbar .gi-pm-tavern img[data-persona]').forEach(img => { const src = drawerIcon('persona-management-button', personaMenuIcon(ctx)); if (img.src !== src) img.src = src; });
     if (menuOpen) paintProfile();
-    combatUI?.sync({on:Boolean(feature.battles&&!openingHome),id:Number(current),generating:generating||groupGenerating||locationCastUI?.busy||personaSession?.busy,show:Boolean(feature.battles&&live&&!history&&!hidden),idle:!(morePages||active&&index<list.length-1||generating||reveal.revealing)});
-    locationMusicUI?.sync({on:Boolean(placed&&!openingHome),viewed:placeNow?.location || null,combat:Boolean(placed&&feature.battles&&!openingHome&&(combatUI?.busy||combatUI?.engaged||activeEnemies(ctx).some(enemy=>!activeGroup(ctx)?.disabled_members?.includes(enemy.avatar))))});
+    combatUI?.sync({on:Boolean(feature.battles&&!openingHome),id:selectedId,generating:generating||groupGenerating||locationCastUI?.busy||personaSession?.busy,show:Boolean(feature.battles&&live&&!history&&!hidden),idle:!(morePages||active&&index<list.length-1||generating||reveal.revealing)});
+    locationMusicUI?.sync({on:Boolean(placed&&!openingHome),manage:prefs.worldEnabled,viewed:placeNow?.location || null,combat:Boolean(placed&&feature.battles&&!openingHome&&(combatUI?.busy||combatUI?.engaged||activeEnemies(ctx).some(enemy=>!activeGroup(ctx)?.disabled_members?.includes(enemy.avatar))))});
     soloChatUI?.sync({on:placed});
     choiceUI?.sync({ on: Boolean(feature.choices && !soloChatUI?.solo), suggested:prefs.choices, generating:generating||groupGenerating||Boolean(combatUI?.busy)||Boolean(locationCastUI?.busy) });
     if(!feature.any)clearPromptOrder(ctx);
@@ -537,7 +531,7 @@ function refresh({passive=false}={}) {
     document.querySelector('#gi-review-heading').hidden = !active || !history;
     const navigation = document.querySelector('#gi-navigation');
     navigation.hidden = !active || history || hidden;
-    const regeneration=regenerationState(ctx,{id:Number(current),generating,editing:editing()||deleting(),busy:regenerating});
+    const regeneration=regenerationState(ctx,{id:selectedId,generating,editing:editing()||deleting(),busy:regenerating});
     const regenerateButton=document.querySelector('#gi-regenerate');
     regenerateButton.hidden=!active || history || hidden || generating || !regeneration.visible;regenerateButton.disabled=!regeneration.allowed;
     regenerateButton.title=regeneration.reason;regenerateButton.setAttribute('aria-label',regeneration.reason);
@@ -664,7 +658,7 @@ function selectMessage(index, pageIndex = 0) {
     followLatest = index >= list.length - 1;
     const page = pageState(selected);
     visit++;
-    page.index = pageIndex < 0 ? page.pages.length - 1 : Math.min(pageIndex, page.pages.length - 1);
+    page.index = pageIndex < 0 ? Math.max(0, page.pages.length - 1) : Math.max(0, Math.min(pageIndex, page.pages.length - 1));
     refresh();
     const text = selected.querySelector('.mes_text');
     if (text) text.scrollTop = 0;
@@ -779,7 +773,7 @@ function handleAction(event) {
             break;
         case 'namecard': preferences().namecard = target.dataset.namecard || ''; context().saveSettingsDebounced(); paintProfile(); announce(`Namecard: ${target.title}.`); break;
         case 'st-drawer': menu.send('CLOSE'); refresh(); document.querySelector(`#${CSS.escape(target.dataset.drawer)} > .drawer-toggle`)?.click(); break;
-        case 'persona': menu.send('CLOSE');refresh();wardrobeUI?.open({persona:true}).catch(fail);break;
+        case 'persona': if(!preferences().wardrobe)break;menu.send('CLOSE');refresh();wardrobeUI?.open({persona:true}).catch(fail);break;
         case 'map': menu.send('CLOSE'); refresh(); void openWorldMap().catch(fail); break;
         case 'toggle': togglePaimon(); break;
         case 'story': setEnabled(!preferences().enabled); syncSettings(); break;
@@ -856,7 +850,7 @@ function giftCard(id,avatar){
         .finally(schedule);
 }
 async function regenerateCurrent(){
-    const ctx=context(),state=regenerationState(ctx,{id:Number(current),generating,editing:editing()||deleting(),busy:regenerating});
+    const ctx=context(),state=regenerationState(ctx,{id:current==null?-1:Number(current),generating,editing:editing()||deleting(),busy:regenerating});
     if(!state.allowed){announce(state.reason);return;}
     regenerating=true;stopAuto();followLatest=true;view.send('SHOW');visit++;reveal.reset();
     const selected=messages().find(el=>el.getAttribute('mesid')===current);const page=pageState(selected);page.index=0;
@@ -1032,7 +1026,7 @@ async function mount(options, version) {
     trustUI = mountTrust({ host, getContext: context, announce });
     cardSearchUI = mountCardSearch({ host, getContext: context, announce, onChange: schedule });
     inventoryUI = mountInventory({ host, getContext: context, announce, onEat: ({ avatar }) => { fed.add(avatar); schedule(); }, onClose: () => { for (const avatar of fed) spriteUI?.heal(avatar); fed.clear(); },
-        gift: { people: ctx => trustEnabled(ctx) ? presentCharacters(ctx).map(avatar => ctx.characters?.find(c => c.avatar === avatar)).filter(Boolean) : null, give: (id, avatar) => giftCard(id, avatar) } });
+        gift: { people: ctx => trustEnabled(ctx) ? presentCharacters(ctx).map(avatar => cardByAvatar(ctx, avatar)).filter(Boolean) : null, give: (id, avatar) => giftCard(id, avatar) } });
     try {
         const html = await context().renderExtensionTemplateAsync(FOLDER, 'settings');
         if (!mounted || version !== mountVersion) return;
@@ -1087,7 +1081,7 @@ async function mount(options, version) {
     fullscreen.onChange(() => { paintFullscreen(); announce(fullscreen.active() ? 'Full screen on.' : 'Full screen off.'); }, abort.signal);
     document.addEventListener('keydown', handleKey, { signal: abort.signal });
     renderPromptLibrary();
-    bindRoleplayPrompts(context, abort.signal);
+    bindRoleplayPrompts(context, abort.signal, id => { if (id === 'cg') mediaUI?.refresh(); syncSettings(); });
     document.addEventListener('change', masterChanged, { signal: abort.signal });
     document.addEventListener('change', event => {
         const group = event.target.closest?.('#gi-settings [data-gi-group]');
@@ -1134,7 +1128,7 @@ async function mount(options, version) {
             if(key==='worldEnabled'){
                 void syncJourneyFilter();
                 if(value)void openPlace();
-                else{homeOpenRevision++;openingHome=false;worldMapUI?.syncPrompt(false);syncTwinPrompt(context(),false);restoreTwinCards();}
+                else{homeOpenRevision++;openingHome=false;bridgeRelease?.({unneeded:true});loadingUI?.hide();worldMapUI?.syncPrompt(false);syncTwinPrompt(context(),false);restoreTwinCards();}
             }
             if(key==='battles'&&!value){combatUI?.cancelPending?.();syncCombatPrompt(context(),false);}
             if(key==='groupReplies'&&!value){forgetGroupReply();discardSplitReplies();endGroupRound();}
@@ -1206,7 +1200,9 @@ async function mount(options, version) {
     // Run when a chat opens and when World map & travel is switched on in one. Off, the chat has no place.
     openPlace=async()=>{
         if(!preferences().worldEnabled){openingHome=false;schedule();return;}
-        const ctx=context(),freshSource=freshJourneySource(ctx),revision=++homeOpenRevision,key=castIdentity(ctx);
+        const ctx=context();
+        if(noChatOpen(ctx)){homeOpenRevision++;openingHome=false;lastPlaceId='';bridgeRelease?.({unneeded:true});schedule();return;}
+        const freshSource=freshJourneySource(ctx),revision=++homeOpenRevision,key=castIdentity(ctx);
         const isCurrent=()=>mounted&&version===mountVersion&&revision===homeOpenRevision&&preferences().worldEnabled&&castIdentity(context())===key;
         lastPlaceId='';
         // Cover the stage at once, so the previous chat's place never shows, until this chat has settled.
@@ -1241,10 +1237,11 @@ async function mount(options, version) {
     subscribe('GENERATION_STARTED',(type,params,dryRun)=>{if(preferences().groupReplies)holdGroupReply(context(),type,dryRun);});
     subscribe('GENERATION_ENDED',releaseGroupReply);
     for(const key of ['GENERATION_STOPPED','CHAT_CHANGED','CHAT_LOADED'])subscribe(key,()=>{forgetGroupReply();discardSplitReplies();});
-    subscribe('CHARACTER_MESSAGE_RENDERED',id=>{
+    subscribe('CHARACTER_MESSAGE_RENDERED',async id=>{
         if(!preferences().groupReplies)return;
         const ctx=context(),chat=castIdentity(ctx);
-        return finishSplitReply(ctx,id,()=>mounted&&version===mountVersion&&castIdentity(context())===chat&&preferences().groupReplies);
+        const split=await finishSplitReply(ctx,id,()=>mounted&&version===mountVersion&&castIdentity(context())===chat&&preferences().groupReplies);
+        if(split&&mounted&&version===mountVersion)hideChatTrustTags();
     });
     subscribe('MESSAGE_SWIPED',id=>{if(preferences().groupReplies)restoreSwipedSpeaker(context(),id);
         // Swiping to another greeting moves the opening scene to that greeting's waypoint, with its music and scenario.
@@ -1309,6 +1306,7 @@ async function mount(options, version) {
 export function dispose() {
     mounted = false;regenerating=false;groupGenerating=false;openingHome=true;homeOpenRevision++;
     mountVersion++;
+    bridgeRelease?.({unneeded:true});bridgeRelease=null;bridgeChatId=null;
     clearTimeout(readyTimer);
     ctx.eventSource.removeListener(ready, onAppReady);
     stopAuto();
@@ -1353,6 +1351,7 @@ export function dispose() {
     document.querySelectorAll('#chat .gi-current').forEach(el => el.classList.remove('gi-current'));
     document.querySelectorAll('#chat .gi-page').forEach(el => el.remove());
     document.querySelectorAll('#chat .gi-paginated').forEach(el => el.classList.remove('gi-paginated'));
+    document.querySelectorAll('#chat .gi-combat-log').forEach(el => el.classList.remove('gi-combat-log'));
     const chat=document.querySelector('#chat');if(chat)restoreRenderedTrustTags(chat);
     trustTagsMasked=false;
     pageStates = new WeakMap();

@@ -55,7 +55,7 @@ export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},
                 <label>Evasion (%)<input data-k="evasion" type="number" min="0" max="80" value="${esc(kit.evasion || 0)}"></label>
                 <label class="gi-check" title="Physical attacks deal this unit's element instead, from the start of every fight, like an infused Normal Attack in Genius Invokation"><input type="checkbox" data-k="infusion">Elemental infusion</label>`
                 :`<label>Weapon<select data-k="weapon">${WEAPONS.map(x=>opt(x,x==='none'?'None (unarmed)':x[0].toUpperCase()+x.slice(1))).join('')}</select></label>
-                <label>Burst Energy<input data-k="energy" type="number" min="1" max="5" value="${esc(kit.energy || 2)}"></label>
+                <label>Burst Energy<input data-k="energy" type="number" min="1" max="${Math.max(5,kit.resource?.max || 5)}" value="${esc(kit.energy || 2)}"></label>
                 <label>Dodge (%)<input data-k="evasion" type="number" min="0" max="90" value="${esc(kit.evasion || 0)}"></label>
                 <label class="gi-check" title="Normal Attacks deal this character's element instead of Physical damage, from the start of every fight"><input type="checkbox" data-k="infusion">Elemental infusion</label>`}
             </div>
@@ -89,7 +89,7 @@ export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},
         const next={...kit,role:value('[data-k="role"]') || kit.role};
         next.infusion=Boolean(panel.querySelector('[data-k="infusion"]')?.checked);
         if(enemy){next.element=value('[data-k="element"]') || kit.element;next.shield=num(value('[data-k="shield"]'),0,99,0);next.weakTo=value('[data-k="weakTo"]') || '';next.armor=num(value('[data-k="armor"]'),0,90,0);next.armorBreak=value('[data-k="armorBreak"]') || '';next.evasion=num(value('[data-k="evasion"]'),0,80,0);}
-        else{next.weapon=value('[data-k="weapon"]') || kit.weapon;next.energy=num(value('[data-k="energy"]'),1,5,2);next.evasion=num(value('[data-k="evasion"]'),0,90,0);}
+        else{next.weapon=value('[data-k="weapon"]') || kit.weapon;next.energy=num(value('[data-k="energy"]'),1,Math.max(5,kit.resource?.max || 5),2);next.evasion=num(value('[data-k="evasion"]'),0,90,0);}
         const element=enemy?next.element:props.element;
         next.moves=kit.moves.map((move,i)=>{
             const section=panel.querySelector(`.gi-move-edit[data-move="${i}"]`),field=name=>section.querySelector(`[data-m="${name}"]`)?.value;
@@ -160,14 +160,14 @@ export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},
         const working=kit;
         render();kit=working;
         // Restore working values into the fresh form.
-        const head=panel.querySelector('.gi-moveset-head');for(const [k,v] of Object.entries(working)){const node=head.querySelector(`[data-k="${k}"]`);if(node)node.value=v ?? '';}
+        const head=panel.querySelector('.gi-moveset-head');for(const [k,v] of Object.entries(working)){const node=head.querySelector(`[data-k="${k}"]`);if(!node)continue;if(node.type==='checkbox')node.checked=Boolean(v);else node.value=v ?? '';}
         working.moves.forEach((move,i)=>{
             const section=panel.querySelector(`.gi-move-edit[data-move="${i}"]`);
             section.querySelector('[data-m="name"]').value=move.name;for(const k of ['miss','cost','cooldown']){const n=section.querySelector(`[data-m="${k}"]`);if(n)n.value=move[k] ?? '';}
             const props=characterProperties(getContext(),card),enemy=props.role==='enemy',fallback=move.kind==='normal'&&!enemy?(working.weapon==='catalyst'?props.element:'Physical'):undefined;
             section.querySelector('[data-m="element"]').value=!move.element||move.element===fallback?'':move.element;
             section.querySelector('.gi-effects').innerHTML=move.effects.map((e,j)=>effectRow(e,i,j)).join('');
-            move.effects.forEach((e,j)=>{const row=section.querySelector(`[data-effect="${j}"]`);row.querySelector('[data-f="type"]').value=e.type;if(row.querySelector('[data-f="stat"]'))row.querySelector('[data-f="stat"]').value=e.stat;row.querySelector('[data-f="target"]').value=e.target;});
+            move.effects.forEach((e,j)=>{const row=section.querySelector(`[data-effect="${j}"]`);if(row.dataset.fixed)return;row.querySelector('[data-f="type"]').value=e.type;if(row.querySelector('[data-f="stat"]'))row.querySelector('[data-f="stat"]').value=e.stat;row.querySelector('[data-f="target"]').value=e.target;});
         });
         describe();
     }

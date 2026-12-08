@@ -44,3 +44,15 @@ check('re-enable restores placement, enable switch and editable text',o[0].ident
 clearPromptOrder(ctx);
 check('unload removes entries from the native order',ORDERED.every(i=>!p(i.key))&&!o.some(entry=>entry.identifier.startsWith('silly_teyvat_')));
 syncPromptOrder(ctx,{},ed);check('reload writes them back without adopting blanks',p('silly_teyvat_rp_character').content==='C2'&&store.character==='C2');
+// Simulating a page reload: fresh prompt objects hold the previous session's text, WeakMap is empty.
+const reloaded={prompts:settings.prompts.map(item=>({...item})),prompt_order:structuredClone(settings.prompt_order)};
+ctx.chatCompletionSettings=reloaded;
+store.style='Local edit before first sync';
+syncPromptOrder(ctx,{},ed,{preferLocal:true});
+check('Settings edit before initial sync pushes local text to AI Config',reloaded.prompts.find(x=>x.identifier==='silly_teyvat_rp_style').content==='Local edit before first sync'&&store.style==='Local edit before first sync');
+// Bundled default upgrade on reload: AI Config still holds what Silly Teyvat last wrote, while extension default changed.
+const upgraded={prompts:reloaded.prompts.map(item=>({...item})),prompt_order:structuredClone(reloaded.prompt_order)};
+ctx.chatCompletionSettings=upgraded;
+store.systems='Y2';
+syncPromptOrder(ctx,{},ed);
+check('bundled default update across reload overwrites unchanged AI Config text',upgraded.prompts.find(x=>x.identifier==='silly_teyvat_rp_systems').content==='Y2'&&store.systems==='Y2');

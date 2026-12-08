@@ -168,6 +168,11 @@ export function mountStartingTrust({panel,getContext,getCharacter,status=()=>{}}
         line.append(el('span','',name),input,scale.controls,remove);
         return line;
     }
+    function paintNames(ctx,card,taken){
+        if(!panel.open)return;
+        const names=[...(ctx.characters || []).filter(c=>c.name!==card.name&&!isEnemy(ctx,c)&&!isNarrator(c)).map(c=>c.name),...Object.values(ctx.powerUserSettings?.personas || {})];
+        $('datalist').replaceChildren(...[...new Set(names)].filter(name=>name&&!taken.has(name)).map(name=>new Option(name,name)));
+    }
     function refresh(){
         const ctx=getContext(),card=getCharacter();
         panel.hidden=!card||Boolean(card.isPersona)||isEnemy(ctx,card);if(panel.hidden)return;
@@ -175,9 +180,9 @@ export function mountStartingTrust({panel,getContext,getCharacter,status=()=>{}}
         rowsAbort.abort();rowsAbort=new AbortController();
         list.replaceChildren(...rows.map(entry=>row(card,entry)));
         if(!rows.length)list.append(el('small','','Nobody yet. Everyone starts at 0.'));
-        const names=[...(ctx.characters || []).filter(c=>c.name!==card.name&&!isEnemy(ctx,c)&&!isNarrator(c)).map(c=>c.name),...Object.values(ctx.powerUserSettings?.personas || {})];
-        $('datalist').replaceChildren(...[...new Set(names)].filter(name=>name&&!taken.has(name)).map(name=>new Option(name,name)));
+        paintNames(ctx,card,taken);
     }
+    on(panel,'toggle',()=>{if(panel.open)refresh();});
     on(add,'submit',event=>{
         event.preventDefault();event.stopPropagation();const card=getCharacter(),name=addName.value.trim();if(!card||!name)return;
         try{setStartingTrust(getContext(),card,name,addValue.value);addName.value='';addValue.value='1';addScale.refresh();refresh();status(`${name} added to ${card.name}'s starting trust.`);}catch(error){status(error.message);}

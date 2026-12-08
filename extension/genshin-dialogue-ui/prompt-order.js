@@ -26,6 +26,13 @@ const prefsOf=ctx=>ctx.extensionSettings?.genshin_dialogue_ui;
 const sessionPlacement=new WeakMap();
 let quietOnly=false;
 
+// Lightweight FNV-1a fingerprint so a bundled default update across page reloads is not mistaken for an AI Config edit.
+function fingerprint(text){
+    let hash=0x811c9dc5;
+    for(let i=0;i<text.length;i++){hash^=text.charCodeAt(i);hash=Math.imul(hash,0x01000193);}
+    return `${text.length}:${(hash>>>0).toString(36)}`;
+}
+
 export function noteGeneration(type,params={}){
     quietOnly=type==='quiet'&&!params?.quietToLoud;
 }
@@ -112,7 +119,7 @@ const promptOf = (settings, key) => settings.prompts.find(p => p.identifier === 
  * `editable` reads and writes the editable prompts ({read(id), write(id, text)}).
  * Returns true when the prompt order is in use (callers then blank their extension prompts).
  */
-export function syncPromptOrder(ctx, values = {}, editable = null) {
+export function syncPromptOrder(ctx, values = {}, editable = null, {preferLocal = false} = {}) {
     const prefs=prefsOf(ctx);
     if(prefs&&(prefs.master===false||FEATURE_KEYS.every(key=>prefs[key]===false))){
         clearPromptOrder(ctx);
@@ -122,16 +129,33 @@ export function syncPromptOrder(ctx, values = {}, editable = null) {
     if(ctx?.mainApi!=='openai'||!hasPromptOrder(settings))return false;
     const restored=restorePlacement(ctx,settings);
     let changed = ensureEntries(settings)||restored;
+    const synced = prefs?.promptOrderSync && typeof prefs.promptOrderSync === 'object' ? prefs.promptOrderSync : null;
+    const record = (prompt, key, text) => {
+        written.set(prompt, text);
+        if (prefs) {
+            const store = prefs.promptOrderSync ??= {};
+            const mark = fingerprint(text);
+            if (store[key] !== mark) { store[key] = mark; changed = true; }
+        }
+    };
     for (const item of ORDERED) {
         const prompt = promptOf(settings, item.key);
         if (!prompt) continue;
         if (item.editable && editable) {
             const mine = editable.read(item.editable), theirs = typeof prompt.content === 'string' ? prompt.content : '';
             const last = written.get(prompt);
+            const saved = synced?.[item.key];
             // Edited in AI Config since we last wrote it (or a preset brought its own text): adopt it.
-            if (theirs !== mine && (last === undefined ? theirs !== '' : theirs !== last)) { editable.write(item.editable, theirs); written.set(prompt, theirs); continue; }
+            // Skip adoption when the edit originated in Silly Teyvat's Settings panel (preferLocal),
+            // or when theirs still matches the fingerprint of what Silly Teyvat last wrote (bundled default updated).
+            const unchangedSinceWrite = last !== undefined ? theirs === last : (saved !== undefined && fingerprint(theirs) === saved);
+            if (!preferLocal && theirs !== mine && !unchangedSinceWrite && (last !== undefined || theirs !== '')) {
+                editable.write(item.editable, theirs);
+                record(prompt, item.key, theirs);
+                continue;
+            }
             if (theirs !== mine) { prompt.content = mine; changed = true; }
-            written.set(prompt, mine);
+            record(prompt, item.key, mine);
         } else if (item.key in values && prompt.content !== values[item.key]) {
             prompt.content = values[item.key]; changed = true;
         }

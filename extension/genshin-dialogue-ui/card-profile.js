@@ -8,7 +8,7 @@ import {cardGreetings,greetingScenes,normalizeScenes} from './greeting-scenes.js
 import {worldWaypoints} from './world-data.js';
 import {defaultCharacterLocation,setCharacterHome} from './location-cast.js';
 import {isEnemy} from './character-properties.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,cardPosition} from './card-index.js';
 
 // [field, label, rows, data key where the V2 card's data block names it differently]
 export const CARD_FIELDS=[
@@ -67,7 +67,7 @@ export async function writeCardFields(ctx,card,values){
 export function createCardProfileAdapter(getContext){
     const find=avatar=>cardByAvatar(getContext(),avatar);
     async function reload(card){
-        const ctx=getContext(),index=ctx.characters?.findIndex(c=>c.avatar===card.avatar);
+        const ctx=getContext(),index=cardPosition(ctx,card.avatar);
         await ctx.getOneCharacter?.(card.avatar);
         const fresh=find(card.avatar) || card;
         await ctx.eventSource?.emit?.(ctx.eventTypes?.CHARACTER_EDITED ?? 'character_edited',{detail:{id:String(index),character:fresh}});
@@ -83,7 +83,7 @@ export function createCardProfileAdapter(getContext){
     return {
         // Characters arrive "shallow" (without their long fields) until something asks for them.
         async load(card){
-            const ctx=getContext(),index=ctx.characters?.findIndex(c=>c.avatar===card.avatar);
+            const ctx=getContext(),index=cardPosition(ctx,card.avatar);
             if(index>=0&&ctx.characters[index].shallow)await ctx.unshallowCharacter?.(index);
             return find(card.avatar) || card;
         },

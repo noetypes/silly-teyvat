@@ -8,6 +8,7 @@ import {mediaSettings} from './media-store.js';
 import {baseName} from './card-name.js';
 import {bundledCharacterName} from './game-character-ownership.js';
 import {TRUST_MAX} from './relationship-trust.js';
+import {cardByName} from './card-index.js';
 
 // Opposites for gift gameplay; other off-element dice and summons remain neutral.
 const OPPOSING={Pyro:['Hydro','Cryo'],Hydro:['Pyro'],Cryo:['Pyro'],Electro:['Cryo'],Dendro:['Pyro'],Anemo:['Geo'],Geo:['Anemo']};
@@ -31,7 +32,7 @@ const INFERRED={liked:{1:.3,2:.4,3:.6},disliked:-.3};
 const tenth=n=>Math.round(n*10)/10;
 export const cleanGiftChange=value=>{const n=Number(value);return value===null||value===''||!Number.isFinite(n)?null:Math.max(-TRUST_MAX,Math.min(TRUST_MAX,tenth(n)));};
 const verdictOfChange=change=>change>GIFT_CHANGE.neutral?'liked':change<0?'disliked':'neutral';
-const resolve=(ctx,card)=>typeof card==='string'?ctx?.characters?.find(c=>c.name===card) || {name:card}:card;
+const resolve=(ctx,card)=>typeof card==='string'?cardByName(ctx,card) || {name:card}:card;
 // Only cards that exist and only numbers survive, so an imported settings file cannot add anything else.
 export function giftTrustOverrides(ctx,card){
     const saved=ctx&&card?.avatar?mediaSettings(ctx).giftTrust?.[card.avatar]:null,out={};

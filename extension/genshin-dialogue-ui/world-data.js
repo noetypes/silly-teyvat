@@ -1,12 +1,12 @@
-import {activeGroup} from './party.js';
 import {isEnemy} from './character-properties.js';
 import {newLocalId} from './local-id.js';
 import {generationPrompt,syncPromptOrder} from './prompt-order.js';
 import {mediaSettings,localMediaPath} from './media-store.js';
 import {backgroundRegions,travelState,saveTravel} from './backgrounds.js';
 import {pageSignature} from './page-sprites.js';
-import {residentsAt} from './location-cast.js';
-import {recordTravel} from './travel-history.js';
+import {locationResidentsIndex} from './location-encounters.js';
+import {openingCharacter} from './opening-scene.js';
+import {partyAvatars,recordTravel} from './travel-history.js';
 import {promptText,renderPrompt} from './prompt-templates.js';
 import {abyssAvatar} from './twin-roles.js';
 import {leaveDefeatedGuildStaff,isGuildLocation} from './guild.js';
@@ -44,19 +44,26 @@ export function worldScalePrompt(ctx){
     const points=mediaSettings(ctx).worldPromptAllRegions?all:all.filter(item=>item.region.id===scope);if(!all.length)return '';
     const current=activeWorldLocation(ctx),scale=worldScale(ctx),speed=walkingSpeed(ctx),state=travelState(ctx);
     const region=backgroundRegions(ctx).find(r=>r.id===state.regionId);
-    const party=activeGroup(ctx)?.members || [ctx.characters?.[ctx.characterId]?.avatar].filter(Boolean);
-    const abyss=abyssAvatar(ctx);
+    const companions=partyAvatars(ctx).filter(a=>!isEnemy(ctx,a));
+    const abyss=abyssAvatar(ctx),residentMap=locationResidentsIndex(ctx),scene=ctx.chatMetadata?.silly_teyvat_cast?.encounter;
+    const visibleAt=id=>{
+        const all=residentMap.get(id) || [],opening=openingCharacter(ctx,id);
+        if(opening)return all.filter(c=>c.avatar===opening);
+        if(scene?.locationId!==id)return all;
+        const visible=new Set([...(scene.present || []),...(scene.travellers || [])]);
+        return all.filter(c=>visible.has(c.avatar));
+    };
     const rows=points.flatMap(item=>{
         const distance=mapDistance(current?.point,item.point,scale);
         const minutes=distance==null?null:distance/(speed*1000/60);
-        const residents=residentsAt(ctx,item.location.id).filter(c=>c.avatar!==abyss);
+        const residents=visibleAt(item.location.id).filter(c=>c.avatar!==abyss);
         return [item.location.wilderness?renderPrompt(ctx,'world_wilderness',{location:clean(item.location.label)}):'',
             `- ${clean(item.location.label)} | Region: ${clean(item.region.name)} | ${distance==null?'Distance unknown':`${Math.round(distance)} m; direction ${directionFrom(current.point,item.point)}; baseline walking ${minutes.toFixed(1)} min`} | Coordinates: (${item.point.x.toFixed(1)}, ${item.point.y.toFixed(1)})${item.location.description?` | Description: ${clean(item.location.description)}`:''}${residents.length?` | Linked characters here: ${residents.map(c=>clean(c.name)).join(', ')}`:''}`].filter(Boolean);
     });
     const guildNote=ctx.chatMetadata?.silly_teyvat_cast?.guildStaffReturned&&isGuildLocation(current?.location)?' Katheryne is at the counter again, acting as though the earlier fight never happened; she does not acknowledge or remember it.':'';
     return renderPrompt(ctx,'world',{scale,location:clean(current?.location.label || state.location?.label || 'Unknown'),region:clean(region?.name || 'Unknown'),speed,scope:mediaSettings(ctx).worldPromptAllRegions?'entire world':'current region only',
         guests_note:mediaSettings(ctx).locationEncounters!==false?promptText(ctx,'world_guests'):'',unknown_note:current?'':promptText(ctx,'world_unknown'),
-        party:party.length?`Current party: ${party.filter(a=>!isEnemy(ctx,a)).map(a=>clean(cardByAvatar(ctx,a)?.name || a)).join(', ')}.`:'',waypoints:rows.join('\n')})+guildNote;
+        party:companions.length?`Current party: ${companions.map(a=>clean(cardByAvatar(ctx,a)?.name || a)).join(', ')}.`:'',waypoints:rows.join('\n')})+guildNote;
 }
 export function syncWorldPrompt(ctx,enabled=true){
     const value=enabled?worldScalePrompt(ctx):'';

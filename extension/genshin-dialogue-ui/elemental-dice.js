@@ -148,7 +148,7 @@ export function mountElementalDice({host,stageFactory=createStage,sound=createDi
                 for(const p of visual.positions()){
                     const die=result.dice[p.index],pick=el('button','gi-die-pick');pick.type='button';pick.dataset.index=String(p.index);pick.innerHTML=REROLL_MARK;
                     pick.style.setProperty('--el',colors[die.face]);pick.setAttribute('aria-label',`${die.face} die${die.match?die.damage===undefined?', matches your party':`, ${die.damage} damage`:''}`);pick.setAttribute('aria-pressed',String(picked.has(p.index)));
-                    pick.addEventListener('click',event=>{event.stopPropagation();if(picked.has(p.index))picked.delete(p.index);else picked.add(p.index);pick.setAttribute('aria-pressed',String(picked.has(p.index)));label();},{signal:abort.signal});
+                    pick.addEventListener('click',event=>{event.stopPropagation();if(picked.has(p.index))picked.delete(p.index);else picked.add(p.index);pick.setAttribute('aria-pressed',String(picked.has(p.index)));label();});
                     box.append(pick);
                 }
                 placePicks();label();

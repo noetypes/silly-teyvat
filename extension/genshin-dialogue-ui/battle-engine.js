@@ -198,7 +198,10 @@ export function applyInfusion(u){
     u.statuses=(u.statuses || []).filter(s=>!(s.innate&&s.stat==='infuse'));
     if(alive(u)&&u.kit?.infusion===true&&ELEMENTS.includes(u.element))u.statuses.push({stat:'infuse',amount:0,rounds:99,source:'innate',label:'Elemental infusion',element:u.element,innate:true});
     // Passive skills that answer events all fight long (kit.passives: listen statuses).
-    for(const p of u.kit?.passives || [])if(!(u.statuses || []).some(s=>s.source===`passive:${p.label}`))u.statuses.push({...structuredClone(p),stat:'listen',rounds:99,source:`passive:${p.label}`,passive:true,n:0});
+    (u.kit?.passives || []).forEach((p,i)=>{
+        const source=`passive:${i}:${p.label}`;
+        if(!(u.statuses || []).some(s=>s.source===source))u.statuses.push({...structuredClone(p),stat:'listen',rounds:99,source,passive:true,n:0});
+    });
 }
 // Moves aimed at one foe always hit the opposing active character; only ally moves are aimed by hand.
 export const moveNeedsTarget=move=>(move?.effects || []).some(e=>e.target==='ally')?'ally':null;
@@ -455,7 +458,6 @@ function core(round){
     }
     function spendNightsoul(u,amount,step,quiet=false){
         const s=statusOf(u,'nightsoul');if(!s||s.amount<amount)return false;
-        // Crucible of Death and Life: Skills spend no Nightsoul points.
         s.amount-=amount;
         push({type:'nightsoul',target:u.id,amount:s.amount,spent:amount,statuses:structuredClone(u.statuses),step,quiet});
         emit('nightsoulSpent',{actor:u,step});
@@ -497,12 +499,13 @@ function core(round){
     // Discard from hand: highest cost first, cards of a cost, or at random. A discarded card's own "after
     // you discard" effect fires (Flamestrider: Soaring Ascent).
     function discard(count,{pick='highest',cost=null,step}={}){
-        const gone=[];
+        const gone=[],cheaper=state.team.party.cheaper;
         for(let i=0;i<count;i++){
-            const costNow=id=>Math.max(0,(round.items?.[id]?.cost || 0)-(state.team.party.cheaper[id] || 0));
-            const open=round.hand.map((id,index)=>({id,index})).filter(c=>cost===null||(round.items?.[c.id]?.cost || 0)===cost);if(!open.length)break;
+            const costNow=id=>Math.max(0,(round.items?.[id]?.cost || 0)-(cheaper[id] || 0));
+            const open=round.hand.map((id,index)=>({id,index})).filter(c=>cost===null||costNow(c.id)===cost);if(!open.length)break;
             const c=pick==='random'?open[Math.floor(rand()*open.length)]:open.sort((a,b)=>costNow(b.id)-costNow(a.id))[0];
             round.hand.splice(c.index,1);gone.push(c.id);
+            if(cheaper[c.id]&&!round.hand.includes(c.id))delete cheaper[c.id];
         }
         if(!gone.length)return 0;
         push({type:'discard',cards:gone,step});
@@ -625,7 +628,8 @@ function core(round){
         if(effect.when==='charged'&&!flags.charged)return;if(effect.when==='notCharged'&&flags.charged)return;
         if(effect.when==='plunge'&&!flags.plunge)return;
         if(effect.when==='nightsoul'&&!nightsoulOf(actor))return;if(effect.when==='noNightsoul'&&nightsoulOf(actor))return;
-        if(effect.when==='cheaperInHand'&&!Object.values(state.team.party.cheaper).some(n=>n>0))return;
+        const hasCheaper=()=>(round.hand || []).some(id=>(state.team.party.cheaper[id] || 0)>0);
+        if(effect.when==='cheaperInHand'&&!hasCheaper())return;
         if(effect.when==='summonPresent'&&!state.summons.some(x=>x.side===actor.side&&x.name===effect.summon))return;
         if(effect.when==='spentAtLeast'&&(extra.spent || 0)<effect.min)return;if(effect.when==='spentBelow'&&(extra.spent || 0)>=effect.min)return;
         if(effect.when==='nightsoulFull'&&nightsoulOf(actor)<(statusOf(actor,'nightsoul')?.max || 2))return;
@@ -636,6 +640,7 @@ function core(round){
         // A party of exactly these elements, every one of them present (Nilou's Golden Chalice's Bounty).
         if(effect.when==='pureTeam'){const els=new Set(side(state,actor.side).map(u=>u.element)),want=effect.elements || [];if(!want.length||want.some(e=>!els.has(e))||[...els].some(e=>!want.includes(e)))return;}
         if(effect.unless==='summonPresent'&&state.summons.some(x=>x.side===actor.side&&x.name===effect.summon))return;
+        if(effect.unless==='cheaperInHand'&&hasCheaper())return;
         const inHand=id=>(round.hand || []).filter(h=>h===id).length;
         const scaled=n=>effect.per==='cardsInHand'?n+Math.min(effect.cap || 99,inHand(effect.card))*(effect.each || REACTION_UNIT):effect.per==='spent'?(extra.spent || 0)*(effect.each || REACTION_UNIT):effect.per==='bond'?Math.min(effect.cap || 99,extra.bond || 0)*(effect.each || REACTION_UNIT):n;
         switch(effect.type){
@@ -666,15 +671,28 @@ function core(round){
             case 'dice':addDice(effect.faces || Array(Math.max(1,effect.amount || 1)).fill(effect.face || 'Omni'),actor,move.name);break;
             case 'convertDice':if(round.dice){let n=effect.amount || 2;round.dice=round.dice.map(d=>{if(n>0&&d.face!=='Omni'&&d.face!==(effect.face==='self'?actor.element:effect.face || 'Omni')){n--;return {face:effect.face==='self'?actor.element:effect.face || 'Omni'};}return d;});push({type:'dice',dice:[],source:move.name,converted:true,step});}break;
             case 'prepare':prepare(actor,{name:effect.name,kind:move.kind,effects:effect.effects || [],element:effect.element || move.element},step);break;
-            case 'switchNext':{if(actor.side!=='party'||!isActive(state,actor))break;const list=side(state,'party'),i=list.indexOf(actor),next=[...list.slice(i+1),...list.slice(0,i)].find(alive);if(next&&next!==actor){state.active.party=next.id;next.plungeRound=state.round;push({type:'switch',side:'party',from:actor.id,to:next.id,free:true,step});}break;}
+            case 'switchNext':case 'switchPrev':{
+                if(actor.side!=='party'||!isActive(state,actor))break;
+                const list=side(state,'party'),i=list.indexOf(actor);
+                const order=effect.type==='switchNext'?[...list.slice(i+1),...list.slice(0,i)]:[...list.slice(0,i).reverse(),...list.slice(i+1).reverse()];
+                const next=order.find(alive);
+                if(next&&next!==actor){
+                    actor.statuses=(actor.statuses || []).filter(s=>s.stat!=='preparing');
+                    state.active.party=next.id;next.plungeRound=state.round;
+                    emit('switchOut',{actor,step});
+                    push({type:'switch',side:'party',from:actor.id,to:next.id,free:true,step});
+                    supportFire('switch',next,step);
+                    emit('switchIn',{actor:next,step});
+                }
+                break;
+            }
             case 'shock':shock(effect.amount || 1,step);break;
             // Discard one named card from hand (Mutual Weapons Mentorship at the start of a round).
-            case 'discardCard':{const i=round.hand.indexOf(effect.card);if(i<0)break;round.hand.splice(i,1);push({type:'discard',cards:[effect.card],step});for(const e of round.items?.[effect.card]?.onDiscard || [])perk(front(),e,round.items[effect.card].name,{step});break;}
+            case 'discardCard':{const i=round.hand.indexOf(effect.card);if(i<0)break;round.hand.splice(i,1);if(state.team.party.cheaper[effect.card]&&!round.hand.includes(effect.card))delete state.team.party.cheaper[effect.card];push({type:'discard',cards:[effect.card],step});for(const e of round.items?.[effect.card]?.onDiscard || [])perk(front(),e,round.items[effect.card].name,{step});break;}
             // Discard cards and gain a resource for each (Havoc: Extinction).
             case 'discardFor':{const n=discard(effect.amount || 1,{pick:effect.pick || 'highest',cost:effect.cost ?? null,step});if(n&&effect.resource)gainResource(actor,resourceOf(actor)?.kind,n*effect.resource,step);break;}
             case 'cheaperCard':{const team=state.team.party;let n=effect.amount || 1;for(const id of round.hand)if(id===effect.card&&n>0&&(team.cheaper[id] || 0)<(round.items[id]?.cost || 0)){team.cheaper[id]=(team.cheaper[id] || 0)+1;n--;}push({type:'cheaper',cheaper:{...team.cheaper},step});break;}
             case 'uncheapen':{const team=state.team.party,ids=Object.keys(team.cheaper).filter(k=>team.cheaper[k]>0);const id=ids[Math.floor(rand()*ids.length)];if(id){team.cheaper[id]--;if(!team.cheaper[id])delete team.cheaper[id];push({type:'cheaper',cheaper:{...team.cheaper},step});}break;}
-            case 'switchPrev':{if(actor.side!=='party'||!isActive(state,actor))break;const list=side(state,'party'),i=list.indexOf(actor),prev=[...list.slice(0,i).reverse(),...list.slice(i+1).reverse()].find(alive);if(prev&&prev!==actor){state.active.party=prev.id;prev.plungeRound=state.round;push({type:'switch',side:'party',from:actor.id,to:prev.id,free:true,step});}break;}
             // Mualani's Bite Target: stacks on a foe, spent by her next hit (or Shark Missile's) for +2 each.
             case 'bite':for(const t of targets()){const b=statusOf(t,'bite');if(b)b.amount+=effect.amount || 1;else t.statuses.push({stat:'bite',amount:effect.amount || 1,rounds:99,source:'bite',label:'Bite Target',by:actor.id});push({type:'debuff',actor:actor.id,target:t.id,stat:'bite',amount:effect.amount || 1,statuses:structuredClone(t.statuses),step});}break;
             case 'summonFire':{const mine=state.summons.filter(x=>x.side===actor.side&&x.power>0);const pick=mine[Math.floor(rand()*mine.length)];if(pick){const t=activeOf(state,other(actor.side));if(t){push({type:'summon-act',summon:pick.id,name:pick.name,side:pick.side,element:pick.element});damage(unitById(state,pick.owner) || actor,t,pick.power,pick.element,{source:pick.name,noCrit:true,step});}}break;}
@@ -689,7 +707,8 @@ function core(round){
                     const power=scaled(effect.power)+(effect.plus?.charged&&flags.charged?effect.plus.charged:0)+(effect.plus?.plunge&&flags.plunge?effect.plus.plunge:0);
                     // Arlecchino: consume up to N stacks of the target's Bond of Life for +1 each.
                     let bonus=0;if(effect.consumeBond){const t=targets()[0],b=statusOf(t,'bond');if(b){const n=Math.min(effect.consumeBond,b.amount);b.amount-=n;bonus=n*REACTION_UNIT;if(b.amount<=0)t.statuses=t.statuses.filter(s=>s!==b);}}
-                    for(const t of targets())damage(actor,t,power+bonus+(actor.side==='party'?listenBonus('dealt',move.kind):0),effect.piercing||effect.target==='standby'?'Piercing':element,{step,kind:move.kind,piercing:effect.piercing||effect.target==='standby'});
+                    const piercing=effect.piercing ?? (effect.target==='standby');
+                    for(const t of targets())damage(actor,t,power+bonus+(actor.side==='party'?listenBonus('dealt',move.kind):0),piercing?'Piercing':element,{step,kind:move.kind,piercing});
                     if(!foesOf(state,actor).length)break;
                 }
                 break;
@@ -710,7 +729,7 @@ function core(round){
                 const summon={id:`${actor.id}:${effect.name}`,owner:actor.id,side:actor.side,name:effect.name || move.name,element,power:effect.power || 0,heal:effect.heal || 0,rounds:effect.rounds || 1,target:effect.target,targetId:first?.id || null,decoy:Boolean(effect.decoy),move:move.name};
                 state.summons.push(summon);push({type:'summon',actor:actor.id,summon:structuredClone(summon),step});break;
             }
-            case 'energy':for(const t of targets()){t.energy=Math.max(0,Math.min(t.maxEnergy || 2,(t.energy || 0)+effect.amount));push({type:'energy',actor:actor.id,target:t.id,energy:t.energy,step});}break;
+            case 'energy':for(const t of targets()){if(resourceOf(t))continue;t.energy=Math.max(0,Math.min(t.maxEnergy || 2,(t.energy || 0)+effect.amount));push({type:'energy',actor:actor.id,target:t.id,energy:t.energy,step});}break;
             case 'cleanse':for(const t of targets()){t.statuses=(t.statuses || []).filter(s=>!['vuln','weaken','stun','frozen','burning','charged'].includes(s.stat));setAura(t,innateAura(t)?[innateAura(t)]:[]);push({type:'cleanse',actor:actor.id,target:t.id,statuses:structuredClone(t.statuses),step});}break;
             case 'hpcost':for(const t of targets()){const cost=Math.min(t.hp-1,Math.ceil(t.hp*(effect.amount || 0)/100));if(cost>0){t.hp-=cost;push({type:'hpcost',actor:actor.id,target:t.id,amount:cost,hpAfter:t.hp,step});}}break;
         }
@@ -754,7 +773,7 @@ function core(round){
             case 'standby':return lowest(party.filter(u=>u!==lead));
             case 'standbyAll':return party.filter(u=>u!==lead);
             // The first character without full Energy, the active one first.
-            case 'needy':{const list=[lead,...party.filter(u=>u!==lead)].filter(u=>u&&(u.energy || 0)<(u.maxEnergy || 2));return list.slice(0,1);}
+            case 'needy':{const list=[lead,...party.filter(u=>u!==lead)].filter(u=>u&&!resourceOf(u)&&(u.energy || 0)<(u.maxEnergy || 2));return list.slice(0,1);}
             case 'foe':{const t=activeOf(state,'enemy');return t?[t]:[];}
             default:return lowest(party);
         }
@@ -805,7 +824,7 @@ function core(round){
         switch(effect.type){
             case 'heal':for(const t of list())heal(cards,t,amount,{source,step});break;
             case 'shield':for(const t of list()){const n=Math.round(amount*(resonant('Geo')?1.5:1));t.shield=Math.min(SHIELD_CAP,(t.shield || 0)+n);push({type:'shield',actor:'items',target:t.id,amount:n,shieldAfter:t.shield,source,step});}break;
-            case 'energy':for(const t of list()){t.energy=Math.min(t.maxEnergy || 2,(t.energy || 0)+amount);push({type:'energy',actor:'items',target:t.id,energy:t.energy,step});}break;
+            case 'energy':for(const t of list()){if(resourceOf(t))continue;t.energy=Math.min(t.maxEnergy || 2,(t.energy || 0)+amount);push({type:'energy',actor:'items',target:t.id,energy:t.energy,step});}break;
             case 'buff':for(const t of list()){addStatus(t,{stat:effect.stat,amount,rounds:effect.rounds || 1,source:`perk:${source}`,label:source});push({type:'buff',actor:'items',target:t.id,stat:effect.stat,amount,rounds:effect.rounds || 1,statuses:structuredClone(t.statuses),step});}break;
             case 'cleanse':for(const t of list()){t.statuses=(t.statuses || []).filter(x=>!['vuln','weaken','stun','frozen','burning','charged'].includes(x.stat));push({type:'cleanse',actor:'items',target:t.id,statuses:structuredClone(t.statuses),step});}break;
             case 'dice':addDice(effect.faces || Array(Math.max(1,amount)).fill(effect.face || 'Omni'),owner,source);break;
@@ -825,9 +844,10 @@ function core(round){
             }
             case 'freeSwitch':round.freeSwitch=true;break;
             case 'addCard':addCards(effect.cards || [],{to:effect.to || 'hand',choose:Boolean(effect.choose),at:effect.at ?? null,step});break;
+            case 'discard':discard(Math.max(1,amount),{pick:effect.pick || 'highest',cost:effect.cost ?? null,step});break;
             case 'cheaper':cheapen(Math.max(1,amount),step);break;
             case 'nightsoul':for(const t of list())gainNightsoul(t,amount,{enter:effect.enter!==false,max:effect.max || 2,step});break;
-            case 'resource':for(const t of list())gainResource(t,t.kit?.resource?.kind,amount,step);break;
+            case 'resource':if(effect.kind)gainResource(front() || cards,effect.kind,amount,step);else for(const t of list())gainResource(t,t.kit?.resource?.kind,amount,step);break;
             case 'skill':{const lead=front();if(lead){const move={name:source,kind:'technique'};for(const e of effect.effects || [])apply(lead,move,e,null,step);}break;}
             case 'enemyDamage':{const t=activeOf(state,'enemy');if(t)damage(cards,t,amount,effect.element || 'Physical',{source,noCrit:true,step});break;}
             case 'technique':case 'status':{const t=effect.skirk?side(state,'party').find(u=>alive(u)&&resourceOf(u)?.kind==='serpent'):list()[0] || front();if(t)apply(t,{name:source,kind:'status'},effect,null,step);break;}
@@ -955,7 +975,7 @@ export function useSkill(round,moveIndex,{target=null,dice}={}){
     round.moveFlags=null;
     settle(round);
     // A fast Technique (Blazing Trail) keeps the turn.
-    if(!(move.kind==='technique'&&move.fast)||round.over)passTurn(round,'party');
+    if(!(move.kind==='technique'&&move.fast))passTurn(round,'party');
     return {ok:true,events:slice(round,start)};
 }
 // A prepared skill is the character's next action. It is taken on its own when the party's turn comes.
@@ -1001,8 +1021,9 @@ export function switchTo(round,id,{dice}={}){
     round.timeline.push({type:'switch',side:'party',from,to:id,free:forced||!cost.total,fast});
     c.supportFire('switch',u,round.step);
     c.emit('switchIn',{actor:u,step:round.step});
+    settle(round);
     if(forced){round.needsActive=null;return {ok:true,events:slice(round,start)};}
-    if(fast){if(round.fastSwitch)round.fastSwitch=false;else if(agile)team.agile--;else{fastSupport.n=(fastSupport.n || 0)+1;c.spendSupport(fastSupport);}settle(round);return {ok:true,events:slice(round,start)};}
+    if(fast){if(round.fastSwitch)round.fastSwitch=false;else if(agile)team.agile--;else{fastSupport.n=(fastSupport.n || 0)+1;c.spendSupport(fastSupport);}return {ok:true,events:slice(round,start)};}
     passTurn(round,'party');
     return {ok:true,events:slice(round,start)};
 }
@@ -1045,7 +1066,7 @@ export function cardCheck(round,handIndex,target,picked){
 export function playCard(round,handIndex,{target=null,dice}={}){
     if(!ready(round,'party'))return fail('It is not your turn.');
     const check=cardCheck(round,handIndex,target,dice);if(!check.ok)return fail(check.reason);
-    const start=round.timeline.length,{item,id}=check,priced=cardCost(round,item,id),discount=check.cost.total<item.cost?priced.support:null;
+    const start=round.timeline.length,{item,id}=check,priced=cardCost(round,item,id),afterCheaper=Math.max(0,(item.cost || 0)-priced.cheaper),discount=afterCheaper>0&&check.cost.total<afterCheaper?priced.support:null;
     spend(round,check.dice);round.hand.splice(handIndex,1);round.played.push({id,target});
     if(priced.cheaper){const team=round.state.team.party;team.cheaper[id]-=priced.cheaper;if(team.cheaper[id]<=0)delete team.cheaper[id];}
     if(discount){discount.n=(discount.n || 0)+1;core(round).spendSupport(discount);}
@@ -1078,6 +1099,7 @@ export function tuneDie(round,dieIndex,handIndex){
     const card=round.hand[handIndex];if(!card)return fail('Choose a card to tune with.');
     const start=round.timeline.length,from=round.dice[dieIndex].face;
     round.hand.splice(handIndex,1);round.deck.push(card);round.dice[dieIndex]={face:check.element};
+    if(round.state.team?.party?.cheaper?.[card]&&!round.hand.includes(card))delete round.state.team.party.cheaper[card];
     round.timeline.push({type:'tune',card,from,to:check.element});
     return {ok:true,events:slice(round,start)};
 }
@@ -1168,7 +1190,7 @@ export function endPhase(round){
     for(const u of side(state,'party').filter(alive)){
         const ward=statusSum(u,'ward'),charge=statusSum(u,'charge');
         if(ward>0&&(u.shield || 0)<ward){u.shield=Math.min(SHIELD_CAP,ward);push({type:'shield',actor:'items',target:u.id,amount:ward,shieldAfter:u.shield,source:'Equipment'});}
-        if(charge>0&&(u.energy || 0)<(u.maxEnergy || 2)){u.energy=Math.min(u.maxEnergy || 2,(u.energy || 0)+charge);push({type:'energy',actor:'items',target:u.id,energy:u.energy});}
+        if(charge>0&&!resourceOf(u)&&(u.energy || 0)<(u.maxEnergy || 2)){u.energy=Math.min(u.maxEnergy || 2,(u.energy || 0)+charge);push({type:'energy',actor:'items',target:u.id,energy:u.energy});}
     }
     const c=core(round);c.supportFire('end',null,round.step);
     for(const entry of state.supports || []){const keep=round.items?.[entry.item]?.support?.bank;if(keep&&round.dice?.length){entry.banked=round.dice.slice(0,keep).map(d=>d.face);round.dice=round.dice.slice(keep);push({type:'support',action:'act',support:entry.id,name:entry.name,supports:structuredClone(state.supports)});}}

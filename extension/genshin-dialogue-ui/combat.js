@@ -196,7 +196,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             // Toss-Up returns to the Roll Phase with the dice you have left.
             // Only the dice that match nobody still standing start selected; Omni always matches.
             const onReroll=async(current,live)=>{
-                const state=live?.units?live:snapshot,elements=partyElements(state);
+                const state=live?.state?.units?live.state:live?.units?live:snapshot,elements=partyElements(state);
                 let sub={kind:'fuel',dice:current.map(d=>({face:d.face,match:d.face==='Omni'||elements.has(d.face)})),allies:[],rerolls:0};
                 const ok=await dice.roll(sub,{describe:describe(state),heading:'Toss-Up',pickAll:true,reroll:picked=>(sub=rerollFuel(state,sub,picked)),volume:volumeOf(ctx,'diceSound'),instant,isCurrent:valid});
                 return ok&&valid()?sub.dice.map(d=>({face:d.face})):null;

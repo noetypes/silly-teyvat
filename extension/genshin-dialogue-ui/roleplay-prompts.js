@@ -118,9 +118,9 @@ export function setRoleplayPrompt(ctx, id, value) {
 }
 
 const editable = ctx => ({read: id => roleplayPromptText(ctx, id), write: (id, text) => { setRoleplayPrompt(ctx, id, text); paintRoleplayPrompts(ctx); }});
-export function syncRoleplayPrompts(ctx, enabled = true) {
+export function syncRoleplayPrompts(ctx, enabled = true, options = {}) {
     // Chat Completion filters ordered entries in the prompt manager.
-    const ordered = syncPromptOrder(ctx, {}, editable(ctx));
+    const ordered = syncPromptOrder(ctx, {}, editable(ctx), options);
     const on = !ordered && enabled && settingsOf(ctx)?.roleplayPromptsEnabled !== false;
     for (const slot of SLOTS) {
         const value = on ? generationPrompt(roleplayPromptText(ctx, slot.id).trim()) : '';
@@ -158,21 +158,23 @@ export function paintRoleplayPrompts(ctx, root = document) {
         if (document.activeElement !== input) input.value = roleplayPromptText(ctx, input.dataset.giPrompt);
     }
 }
-export function bindRoleplayPrompts(getContext, signal) {
+export function bindRoleplayPrompts(getContext, signal, onChange = () => {}) {
     document.addEventListener('change', event => {
         const input = event.target.closest?.('#gi-settings [data-gi-prompt]');
         if (!input) return;
-        const ctx = getContext();
-        setRoleplayPrompt(ctx, input.dataset.giPrompt, input.value);
-        ctx.saveSettingsDebounced();syncRoleplayPrompts(ctx, true);
+        const ctx = getContext(), id = input.dataset.giPrompt;
+        setRoleplayPrompt(ctx, id, input.value);
+        ctx.saveSettingsDebounced();syncRoleplayPrompts(ctx, true, {preferLocal: true});
+        onChange(id);
     }, {signal});
     document.addEventListener('click', event => {
         const button = event.target.closest?.('#gi-settings [data-gi-prompt-reset]');
         if (!button) return;
         const ctx = getContext(), id = button.dataset.giPromptReset;
         setRoleplayPrompt(ctx, id, null);
-        ctx.saveSettingsDebounced();syncRoleplayPrompts(ctx, true);
+        ctx.saveSettingsDebounced();syncRoleplayPrompts(ctx, true, {preferLocal: true});
         const input = document.querySelector(`#gi-settings [data-gi-prompt="${id}"]`);
         if (input) input.value = roleplayPromptText(ctx, id);
+        onChange(id);
     }, {signal});
 }

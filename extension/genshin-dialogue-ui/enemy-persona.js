@@ -11,7 +11,7 @@ import {NARRATOR_AVATAR} from './narrator.js';
 import {combatTrigger} from './enemy-actions.js';
 import {promptText,renderPrompt} from './prompt-templates.js';
 import {generationPrompt,syncPromptOrder} from './prompt-order.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,cardByName} from './card-index.js';
 
 // The enemy card the player is playing, or null.
 export function playedEnemy(ctx){const card=linkedCard(ctx);return card&&isEnemy(ctx,card)?card:null;}
@@ -30,7 +30,7 @@ export function hostileEnemy(ctx,avatar){
 // enemy, apart from the Narrator), so their reply can start a fight the way a hostile enemy's does.
 export function hostileSpeaker(ctx,message){
     if(!playingEnemy(ctx)||!message||message.is_user||message.is_system||message.extra?.type==='narrator')return null;
-    const card=message.original_avatar?cardOf(ctx,message.original_avatar):ctx.characters?.find(c=>c.name===message.name);
+    const card=message.original_avatar?cardOf(ctx,message.original_avatar):cardByName(ctx,message.name);
     return card&&card.avatar!==NARRATOR_AVATAR&&!isEnemy(ctx,card)?card:null;
 }
 // Where an enemy persona's solo journey begins: a random Wilderness waypoint where that enemy appears, or, when

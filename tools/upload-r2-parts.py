@@ -20,9 +20,13 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import ssl
 import subprocess
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
 from urllib.error import HTTPError
 from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
@@ -62,15 +66,40 @@ def wrangler_put(bucket, key, path):
                    cwd=WORKER, check=True, stdout=subprocess.DEVNULL)
 
 
+def bucket_from_wrangler(path):
+    text = path.read_text()
+    if tomllib is not None:
+        return tomllib.loads(text)['r2_buckets'][0]['bucket_name']
+    match = re.search(r'^\s*bucket_name\s*=\s*"([^"]+)"', text, re.M)
+    if not match:
+        raise ValueError(f'No bucket_name found in {path}.')
+    return match.group(1)
+
+
 def plan(release, chunk_dir):
     """Each part as (url, bucket key, local file, size, md5), after checking the local copy. Parts that
     an earlier release added, and that are not in chunk_dir, have no local file or MD5."""
+    chunks = release.get('chunks') or []
+    if not chunks:
+        raise ValueError('The release manifest lists no download parts. Split the export with --chunk-dir first.')
+    keys = [unquote(urlparse(chunk['url']).path.lstrip('/')) for chunk in chunks]
+    folders = [Path(key).parent.name for key in keys]
+    if release.get('version'):
+        current_folder = f'v{release["version"]}'
+    elif chunk_dir.name in folders:
+        current_folder = chunk_dir.name
+    else:
+        current_folder = folders[-1]
     parts = []
-    for chunk in release.get('chunks') or []:
+    for chunk, key, folder in zip(chunks, keys, folders):
         url = chunk['url']
-        key = unquote(urlparse(url).path.lstrip('/'))
-        path = chunk_dir / Path(key).name
-        if not path.is_file():
+        versioned = chunk_dir / key
+        flat = chunk_dir / Path(key).name
+        if versioned.is_file():
+            path = versioned
+        elif folder == current_folder and flat.is_file():
+            path = flat
+        else:
             # A part an earlier release added: it must already be in the bucket.
             parts.append((url, key, None, chunk['size'], None))
             continue
@@ -78,8 +107,6 @@ def plan(release, chunk_dir):
         if path.stat().st_size != chunk['size'] or sha != chunk['sha256']:
             raise ValueError(f'{path} does not match the release manifest.')
         parts.append((url, key, path, chunk['size'], md5))
-    if not parts:
-        raise ValueError('The release manifest lists no download parts. Split the export with --chunk-dir first.')
     return parts
 
 
@@ -90,7 +117,13 @@ def hosted(url):
         return None
     if status != 200:
         raise ValueError(f'{url} answered {status}.')
-    return int(headers['Content-Length']), headers['ETag'].strip('"')
+    length, etag = headers.get('Content-Length'), headers.get('ETag')
+    if length is None or etag is None:
+        raise ValueError(f'{url} did not return Content-Length and ETag headers.')
+    try:
+        return int(length), etag.strip('"')
+    except ValueError as error:
+        raise ValueError(f'{url} returned an invalid Content-Length: {length!r}') from error
 
 
 def matches(found, size, md5):
@@ -133,7 +166,7 @@ def main():
     parser.add_argument('--chunk-dir', type=Path, required=True, help='the folder release-game-data.py split the parts into')
     parser.add_argument('--dry-run', action='store_true', help='check the parts and the bucket without uploading')
     args = parser.parse_args()
-    bucket = tomllib.loads((WORKER / 'wrangler.toml').read_text())['r2_buckets'][0]['bucket_name']
+    bucket = bucket_from_wrangler(WORKER / 'wrangler.toml')
     upload(json.loads(args.release.read_text()), args.chunk_dir, bucket, args.dry_run)
 
 

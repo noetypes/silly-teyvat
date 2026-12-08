@@ -12,7 +12,7 @@ import {giftTastes} from './gift-tastes.js';
 import {trustChange,stripTrustTags} from './trust-tags.js';
 import {TRUST_MAX,startingTrust} from './relationship-trust.js';
 import {defaultPrompt,promptText,renderPrompt} from './prompt-templates.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,cardByName,cardPosition} from './card-index.js';
 
 export {TRUST_MAX};
 export const TRUST_BANDS=[
@@ -33,7 +33,7 @@ function bandMeaning(ctx,band){
 const tenth=n=>Math.round(n*10)/10;
 const clamp=n=>Math.max(0,Math.min(TRUST_MAX,tenth(n)));
 export function speakerCard(ctx,message){
-    return (message?.original_avatar&&cardByAvatar(ctx,message.original_avatar)) || ctx.characters?.find(c=>c.name===message?.name) || null;
+    return (message?.original_avatar&&cardByAvatar(ctx,message.original_avatar)) || cardByName(ctx,message?.name) || null;
 }
 // The change a chat message makes, if any. A gift's change lives on its narration, and the reply to a
 // gift never counts on its own, so regenerating that reply cannot change the result of the gift.
@@ -102,10 +102,12 @@ export async function askThoughts(getContext,avatar,{loadScript=()=>import('/scr
     const script=await loadScript();let ctx=getContext();
     if(script.isGenerating()||script.isChatSaving)throw new Error('Wait for the current reply to finish, then ask again.');
     if(ctx.onlineStatus==='no_connection')throw new Error('Connect your main API to hear what they think.');
-    const card=cardByAvatar(ctx,avatar);if(!card)throw new Error('This character card is no longer installed.');
-    const index=ctx.characters.indexOf(card),chat=ctx.getCurrentChatId?.();
+    let card=cardByAvatar(ctx,avatar);if(!card)throw new Error('This character card is no longer installed.');
+    let index=cardPosition(ctx,avatar);const chat=ctx.getCurrentChatId?.();
     await script.unshallowCharacter?.(index);
-    ctx=getContext();const level=trustOf(ctx,avatar);
+    ctx=getContext();card=cardByAvatar(ctx,avatar) || card;index=cardPosition(ctx,avatar);
+    if(index<0)throw new Error('This character card is no longer installed.');
+    const level=trustOf(ctx,avatar);
     const text=cleanThoughts(await ctx.generateQuietPrompt({quietPrompt:thoughtsPrompt(ctx,card,level),quietToLoud:false,forceChId:index,responseLength:260,removeReasoning:true}),card.name);
     ctx=getContext();
     if(ctx.getCurrentChatId?.()!==chat)return null;

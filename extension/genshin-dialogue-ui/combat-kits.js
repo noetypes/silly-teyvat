@@ -379,10 +379,10 @@ function cleanEffect(effect){
     if(!effect||typeof effect!=='object'||!EFFECT_TYPES.includes(effect.type))return null;
     const out={type:effect.type},keep=(key,value)=>{if(value!==undefined)out[key]=value;};
     keep('target',pick(effect.target,Object.keys(TARGETS)));keep('stat',pick(effect.stat,[...BUFF_STATS,...DEBUFF_STATS]));keep('element',pick(effect.element,ELEMENT_NAMES));keep('name',text(effect.name));
-    for(const key of ['power','amount','hits','rounds','heal','each','cap','min','consumeBond'])keep(key,whole(effect[key],0,100));
+    for(const key of ['power','amount','hits','rounds','heal','each','cap','min','consumeBond'])keep(key,whole(effect[key],key==='amount'&&effect.type==='energy'?-10:0,100));
     if(effect.decoy)out.decoy=true;if(effect.piercing)out.piercing=true;
     // Genius Invokation conditions on an ordinary effect (a Charged Attack bonus, damage per point spent…).
-    keep('when',pick(effect.when,WHEN));keep('unless',pick(effect.unless,WHEN));keep('per',pick(effect.per,['spent','bond','cardsInHand']));
+    keep('when',pick(effect.when,WHEN));keep('unless',pick(effect.unless,WHEN));keep('per',pick(effect.per,['spent','bond','cardsInHand']));keep('card',text(effect.card));
     if(Array.isArray(effect.elements)){const els=effect.elements.filter(e=>ELEMENTS.includes(e));if(els.length)out.elements=[...new Set(els)];}
     keep('whenReaction',pick(effect.whenReaction,['Lunar-Charged','Lunar-Bloom','Lunar-Crystallize']));keep('summon',text(effect.summon));
     if(effect.plus&&typeof effect.plus==='object'){const plus={};for(const key of ['charged','plunge']){const n=whole(effect.plus[key],0,100);if(n!==undefined)plus[key]=n;}if(Object.keys(plus).length)out.plus=plus;}
@@ -424,7 +424,7 @@ export const KIND_LABEL={normal:'Normal Attack',skill:'Elemental Skill',burst:'E
 const STAT_LABEL={atk:'damage dealt',guard:'damage taken',crit:'critical hit chance',dodge:'dodge chance',regen:'healing each round',infuse:'elemental infusion',vuln:'damage taken',weaken:'damage dealt',stun:'stun'};
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
 export function describeEffect(effect,element){
-    const t=TARGETS[effect.target] || effect.target,el=effect.element || element;
+    const t=TARGETS[effect.target] || effect.target || 'target',el=effect.element || element;
     const elText=el&&el!=='None'?`${el} `:'';
     const when={charged:'As a Charged Attack: ',plunge:'As a Plunging Attack: ',nightsoul:'In Nightsoul\'s Blessing: ',firstUse:'First use this round: ',repeatUse:'Used again this round: ',cheaperInHand:'With a cheaper card in hand: ',summonPresent:`With ${effect.summon} out: `,spentAtLeast:`Having spent ${effect.min} or more: `,spentBelow:`Having spent less than ${effect.min}: `,nightsoulFull:'At full Nightsoul: ',nightsoulNotFull:''}[effect.when] || (effect.whenReaction?`After ${effect.whenReaction}: `:'');
     const text=describeOne(effect,{t,el,elText,element});

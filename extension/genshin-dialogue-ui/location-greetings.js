@@ -64,7 +64,7 @@ export async function deliverLocationGreeting(getContext,entry,isCurrent,{loadSc
     const locations=backgroundRegions(ctx).flatMap(r=>r.locations),destination=locations.find(l=>l.id===entry.locationId),home=locations.find(l=>l.id===entry.defaultLocationId);
     if(!character||!destination)return true;
     // Generated solo greetings replace the card's written one; enemies keep their own encounter prompt.
-    const solo=ctx.extensionSettings.genshin_dialogue_ui?.soloGreeting==='generated'&&soloMeeting(entry)&&!isEnemy(ctx,character);
+    const solo=ctx.extensionSettings?.genshin_dialogue_ui?.soloGreeting==='generated'&&soloMeeting(entry)&&!isEnemy(ctx,character);
     const written=!solo&&entry.mode==='written'&&soloMeeting(entry)?writtenGreetings(character,entry.locationId,entry.defaultLocationId):[];
     const dynamic=!written.length;
     let text;

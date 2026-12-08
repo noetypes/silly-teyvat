@@ -9,12 +9,13 @@ export function mountBackgrounds({host,getContext,onChange=()=>{}}){
     let chatKey='',active=false,current=null,paintKey='';
     const identity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
     const cached=(message)=>message?.extra?.silly_teyvat?.backgrounds?.[String(message.swipe_id ?? 0)];
+    const freshFor=(record,state)=>!record?.location?.id||record.location.id!==state.location?.id||(record.location.path===state.location.path&&record.location.label===state.location.label);
     function paint(location,regionId=getContext().chatMetadata?.silly_teyvat_world?.regionId){const path=localMediaPath(location?.path);layer.hidden=!active||!path;layer.style.backgroundImage=path?`url(${JSON.stringify(path)})`:'';layer.dataset.location=location?.label || '';current=active&&location?{location,regionId}:null;const key=JSON.stringify(current);if(key!==paintKey){paintKey=key;onChange();}}
     function previous(ctx,id,state){
         const latest=id===ctx.chat.length-1,travel=i=>ctx.chat[i]?.extra?.silly_teyvat_travel;
         if(!latest&&travel(id)?.to)return travel(id).to;
         for(let i=id-1;i>=0;i--){
-            const record=cached(ctx.chat[i]);if(record&&(!latest||record.epoch===state.epoch)&&record.signature===pageSignature(ctx.chat[i].mes || ''))return record.location;
+            const record=cached(ctx.chat[i]);if(record&&(!latest||(record.epoch===state.epoch&&freshFor(record,state)))&&record.signature===pageSignature(ctx.chat[i].mes || ''))return record.location;
             if(!latest&&travel(i)?.to)return travel(i).to;
         }
         // A message skipped by a teleport was never drawn, so the journey record says where it happened.
@@ -39,7 +40,7 @@ export function mountBackgrounds({host,getContext,onChange=()=>{}}){
             const signature=pageSignature(message.mes || '');
             const record=cached(message),latest=id===ctx.chat.length-1;
             if(latest&&state.manualAt?.id===id&&state.manualAt.swipe===String(message.swipe_id ?? 0)&&state.manualAt.signature===signature){paint(state.location);return;}
-            if(record?.signature===signature&&(!latest||record.epoch===state.epoch)){paint(record.location,record.regionId);return;}
+            if(record?.signature===signature&&(!latest||(record.epoch===state.epoch&&freshFor(record,state)))){paint(record.location,record.regionId);return;}
             const region=backgroundRegions(ctx).find(r=>r.id===state.regionId),base=previous(ctx,id,state);
             paint(region?base:null);
             // Locations only change through the player. Record where this message happened.

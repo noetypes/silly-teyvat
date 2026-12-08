@@ -107,8 +107,10 @@ def effects(text, skill_element):
     if boost and rounds:
         party = not infuse and bool(re.search(r'your characters|all your|Field', own))
         out.append({'type': 'buff', 'stat': 'atk', 'amount': 20 * int(boost.group(1)), 'rounds': int(rounds.group(1)), 'target': 'party' if party else 'self'})
-    energy = re.search(r'(?:this character |)gains? (\d+) Energy', own)
-    if energy and 'Elemental Burst' not in own[:20]: out.append({'type': 'energy', 'amount': int(energy.group(1)), 'target': 'self'})
+    energy = re.search(r'(?:all your other characters |your other characters |this character |)gains? (\d+) Energy', own, re.I)
+    if energy and 'Elemental Burst' not in own[:20]:
+        target = 'others' if 'other characters' in energy.group(0).lower() else 'self'
+        out.append({'type': 'energy', 'amount': int(energy.group(1)), 'target': target})
     return out
 
 def kit(card):

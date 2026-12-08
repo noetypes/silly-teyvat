@@ -274,7 +274,22 @@ export function flightPins(map,pins){
         if(animating)pane.classList.add('leaflet-zoom-anim');
     });
     // A waypoint chosen mid-flight starts another flight without landing: what is selected has changed.
+    let unloaded=false;
+    const rawStop=map._stop;
+    if(typeof rawStop==='function'){
+        map._stop=function(...args){
+            const flying=Boolean(this._flyToFrame);
+            const result=rawStop.apply(this,args);
+            // Scroll-at-zoom-limit or an unmoved two-finger tap calls _stop() without firing moveend/zoomanim.
+            if(flying&&api.active)queueMicrotask(()=>{
+                if(!unloaded&&api.active&&!this._flyToFrame&&!this._animatingZoom&&!this.dragging?.moving?.()&&!this.touchZoom?._zooming){
+                    if(typeof this._moveEnd==='function')this._moveEnd(true);else land();
+                }
+            });
+            return result;
+        };
+    }
     map.on('movestart',()=>{if(api.active)load();});
-    map.on('moveend',land);map.on('unload',()=>{land();canvas.remove();});
+    map.on('moveend',land);map.on('unload',()=>{unloaded=true;land();canvas.remove();});
     return api;
 }

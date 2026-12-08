@@ -28901,14 +28901,6 @@
       "bytes": 19832,
       "sha256": "719e1fc3941065b440639da959c1f84285d0fdd72be06ecb71c7213612771ba0"
     },
-    "extension/genshin-dialogue-ui/assets/npcs/Katheryne-neutral.png": {
-      "bytes": 309567,
-      "sha256": "1614c2fff61540a06db43afd0d9ad9cadba5d580db48ea07fda9b6583150899d"
-    },
-    "extension/genshin-dialogue-ui/assets/npcs/Katheryne.png": {
-      "bytes": 274991,
-      "sha256": "454d043a324e27532dd1d185bac0f20fcd2c3df81e92daa2cfece02d49acc4c8"
-    },
     "extension/genshin-dialogue-ui/assets/regions/fontaine.webp": {
       "bytes": 17972,
       "sha256": "dfb357197548b3ddf952a5b31279dff5441b11bf1e55554e669157be1a5a5b0a"

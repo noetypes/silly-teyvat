@@ -21,8 +21,17 @@ def data_root(value=None):
 
 
 def digest(path):
+    if hasattr(hashlib, 'file_digest'):
+        with path.open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest()
+    sha = hashlib.sha256()
     with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+        while True:
+            block = stream.read(1 << 20)
+            if not block:
+                break
+            sha.update(block)
+    return sha.hexdigest()
 
 
 def entries():

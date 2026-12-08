@@ -84,7 +84,7 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
             reconcile();
         },
         preview(track){if(disposed||!localMediaPath(track?.path))return;if(same(previewTrack,track)){previewTrack=null;clear(preview);}else{previewTrack=track;blocked=false;}reconcile();},
-        stopPreview(){previewTrack=null;clear(preview);reconcile();},
+        stopPreview(){if(disposed)return;previewTrack=null;clear(preview);reconcile();},
         unlock(){if(disposed)return;blocked=false;failed.clear();reconcile();},
         get status(){return status();},
         dispose(){disposed=true;for(const channel of channels)clear(channel);previewTrack=null;},

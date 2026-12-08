@@ -268,11 +268,38 @@ export function mountShare({getContext,announce,signal:mountSignal}){
         // The same undo that deleting the extension runs, for a player who wants their own look back and to keep playing.
         async restoreSillyTavern(){
             await run('Restoring SillyTavern',async({signal})=>{
-                const ctx=getContext(),done=await restoreSillyTavern(ctx);
-                signal.throwIfAborted();
-                if(!done.look&&!done.lorebooks.length){paint('Nothing to restore: the Teyvat Slate theme is not in use and the game\u2019s lorebooks are not switched on for every chat.');return;}
-                await (await import('/script.js')).saveSettings();
-                signal.throwIfAborted();
+                const ctx=getContext(),prefs=ctx.extensionSettings?.[KEY] || {},power=ctx.powerUserSettings;
+                const savedLook=Object.hasOwn(prefs,'nativeLook')?structuredClone(prefs.nativeLook):undefined;
+                const hadLook=Object.hasOwn(prefs,'nativeLook');
+                const savedBooks=Object.hasOwn(prefs,'activatedLorebooks')?structuredClone(prefs.activatedLorebooks):undefined;
+                const hadBooks=Object.hasOwn(prefs,'activatedLorebooks');
+                const lookKeys=['theme',...Object.keys(savedLook?.values || {})];
+                const savedPower=power?new Map(lookKeys.filter(key=>Object.hasOwn(power,key)).map(key=>[key,structuredClone(power[key])])):null;
+                let info=null,savedSelected=null,savedGlobal=null,hadGlobal=false;
+                if(prefs.activatedLorebooks?.length){
+                    try{
+                        info=await import('/scripts/world-info.js');
+                        savedSelected=[...(info.selected_world_info || [])];
+                        hadGlobal=Boolean(info.world_info&&Object.hasOwn(info.world_info,'globalSelect'));
+                        savedGlobal=hadGlobal?structuredClone(info.world_info.globalSelect):undefined;
+                    }catch{}
+                }
+                const rollback=()=>{
+                    if(power&&savedPower)for(const key of lookKeys)if(savedPower.has(key))power[key]=savedPower.get(key);else delete power[key];
+                    if(hadLook)prefs.nativeLook=savedLook;else delete prefs.nativeLook;
+                    if(hadBooks)prefs.activatedLorebooks=savedBooks;else delete prefs.activatedLorebooks;
+                    if(info&&savedSelected){
+                        info.selected_world_info?.splice(0,info.selected_world_info.length,...savedSelected);
+                        if(info.world_info){if(hadGlobal)info.world_info.globalSelect=savedGlobal;else delete info.world_info.globalSelect;}
+                    }
+                };
+                const done=await restoreSillyTavern(ctx,info?{loadWorldInfo:async()=>info}:{});
+                try{
+                    signal.throwIfAborted();
+                    if(!done.look&&!done.lorebooks.length){paint('Nothing to restore: the Teyvat Slate theme is not in use and the game\u2019s lorebooks are not switched on for every chat.');return;}
+                    await saveShareSettings();
+                    signal.throwIfAborted();
+                }catch(error){rollback();throw error;}
                 const parts=[done.look&&'your previous theme is back',done.lorebooks.length&&`${done.lorebooks.join(' and ')} ${done.lorebooks.length===1?'is':'are'} no longer sent with every chat`].filter(Boolean);
                 paint(`Done: ${parts.join(', and ')}. Reload the page to finish.`);announce('SillyTavern restored. Reload the page to finish.');
             });

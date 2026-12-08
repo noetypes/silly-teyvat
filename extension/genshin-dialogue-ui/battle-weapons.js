@@ -26,7 +26,7 @@ const RAD=180/Math.PI;
 export function createWeaponFx({dialog,cards,centerOf,particles,sound,colors,speed,effectsOn,skipped}){
     const on=()=>effectsOn()&&!skipped();
     const ms=n=>Math.max(60,n/speed());
-    const later=(fn,delay)=>setTimeout(fn,ms(delay));
+    const later=(fn,delay)=>setTimeout(()=>{if(dialog.isConnected&&dialog.open)fn();},ms(delay));
     // Where the attacker aims: towards its first target, or across the table when it has none.
     function aimOf(actorId,targetId){
         const a=centerOf(actorId),card=cards.get(actorId),down=card?.classList.contains('tb-enemy')?1:-1;
@@ -140,7 +140,7 @@ export function createWeaponFx({dialog,cards,centerOf,particles,sound,colors,spe
         const anim=node.animate([{transform:`translate(-50%,-50%) ${turn} scale(.7)`},{transform:`translate(calc(${(b.x-a.x).toFixed(1)}px - 50%),calc(${(b.y-a.y).toFixed(1)}px - 50%)) ${turn} scale(1.05)`}],{duration:time,easing:kind==='arrow'?'cubic-bezier(.3,0,.9,.7)':'cubic-bezier(.5,0,.9,.6)'});
         return new Promise(resolve=>{
             let raf=0;const tick=()=>{const t=anim.effect?.getComputedTiming().progress;if(t!=null&&(kind!=='arrow'||element!=='Physical'))particles.trail(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,element);raf=requestFrame(tick);};raf=requestFrame(tick);
-            const done=()=>{cancelFrame(raf);node.remove();resolve();};anim.onfinish=done;setTimeout(done,time+80);
+            const done=()=>{cancelFrame(raf);node.remove();resolve();};anim.onfinish=done;anim.oncancel=done;setTimeout(done,time+80);
         });
     }
     // ---- Hits: the weapon's mark on each target. ----

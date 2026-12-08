@@ -4,6 +4,7 @@ import {createZipWriter,readZip,crc32} from '../../extension/genshin-dialogue-ui
 import {applyPackagedSettings,exportExtension,exportGameData,shareableSettings,relocateSettings,mergeSettings,referencedPaths,spriteFolders,diskFolder,gamePersonas,gameCards,isSafeEntry,spriteUpload,shippedEntry,foreignCards,leaveCharacters} from '../../extension/genshin-dialogue-ui/share-package.js';
 import {mayAssignGameContent,verifyGameCards} from '../../extension/genshin-dialogue-ui/game-character-ownership.js';
 import {cardUpdate} from '../../extension/genshin-dialogue-ui/card-profile.js';
+import {cardArtFor} from '../../extension/genshin-dialogue-ui/card-art-store.js';
 import {registerOfficialArt} from '../../extension/genshin-dialogue-ui/official-art.js';
 import {seedCharacterHomes} from '../../extension/genshin-dialogue-ui/character-homes.js';
 import {execFileSync} from 'node:child_process';
@@ -267,5 +268,20 @@ try{
     await registerOfficialArt(later,async()=>({names:['Amber','Venti','Klee'],equipByDefault:['Amber','Venti','Klee']}));
     assert.deepEqual(later.extensionSettings.expressionOverrides,[{name:'Amber-player',path:'Amber'},{name:'Venti',path:'Venti/Official Art'}]);
     assert.deepEqual(Object.keys(later.extensionSettings.genshin_dialogue_ui.outfits),['Venti.png']);
+
+    // Custom card art paths must stay same-origin local paths, never off-origin URLs.
+    const prevLocation=globalThis.location;
+    globalThis.location={href:'http://localhost:8000/',origin:'http://localhost:8000'};
+    try{
+        const artCtx={extensionSettings:{genshin_dialogue_ui:{cardArtImages:{'Amber.png':{path:'https://evil.example/a.png',kind:'art'},'Klee.png':{path:'/user/files/klee.webp',kind:'art'}}}}};
+        assert.equal(cardArtFor(artCtx,{avatar:'Amber.png',name:'Amber'}),null,'off-origin custom card art is rejected');
+        assert.equal(cardArtFor(artCtx,{avatar:'Klee.png',name:'Klee'})?.url,'/user/files/klee.webp');
+    }finally{globalThis.location=prevLocation;}
+
+    // First-run configured-settings.json must not ship private or retired keys.
+    const packaged=JSON.parse(fs.readFileSync(new URL('../../extension/genshin-dialogue-ui/configured-settings.json',import.meta.url),'utf8')).settings;
+    for(const dead of ['soloHintShown','autoHideSprites','healthDrawerOpen','narrationMode','personaIcon','spriteDimOpacity']){
+        assert.equal(dead in packaged,false,`configured-settings.json must not ship ${dead}`);
+    }
 }finally{globalThis.fetch=nativeFetch;}
 console.log('share package ok');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {giftTastes,giftChange} from '../../extension/genshin-dialogue-ui/gift-tastes.js';
 import {tastesOf,CHARACTER_TASTES} from '../../extension/genshin-dialogue-ui/character-tastes.js';
-import {startingTrustList,setStartingTrust} from '../../extension/genshin-dialogue-ui/relationship-trust.js';
+import {startingTrust,startingTrustList,setStartingTrust} from '../../extension/genshin-dialogue-ui/relationship-trust.js';
 import {giftVerdict,giveGift,giftReplyPrompt} from '../../extension/genshin-dialogue-ui/gifts.js';
 import {ITEMS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 import {trustOf,trustPrompt} from '../../extension/genshin-dialogue-ui/trust.js';
@@ -116,4 +116,11 @@ prefs.startingTrust={[klee.avatar]:{Traveler:1.5}};
 assert.equal(sceneTrustLevels(ctx,message)(klee.avatar),2,'starting Trust counts');
 prefs.trustSystem=false;
 assert.ok(cgTrustAllowed(ctx,{requiredTrust:5},0),'Trust off bypasses the gate');
+// Playing as a renamed card still matches starting trust via its baseName.
+{
+    const renamedAmber={name:'Outrider Amber',avatar:'Amber.png',data:{extensions:{silly_teyvat:{baseName:'Amber'}}}};
+    const eula={name:'Eula',avatar:'Eula.png'};
+    const rctx={name1:'Outrider Amber',userAvatar:'takeover-amber.png',characters:[renamedAmber,eula],extensionSettings:{genshin_dialogue_ui:{personaCharacters:{'takeover-amber.png':'Amber.png'}}}};
+    assert.ok(startingTrust(rctx,eula.avatar)>0,'playing a renamed character keeps built-in starting trust');
+}
 console.log('Expanded gift preferences, recorded Trust changes and scene requirements: all checks passed.');

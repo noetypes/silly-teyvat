@@ -21,15 +21,16 @@ export function mountSoloChat({getContext,identity,adapter=createSoloChatAdapter
     const handling=()=>solo()||enabled&&identity?.busy;
     async function send(){
         if(busy)return;const input=document.querySelector('#send_textarea'),text=input?.value || '';
-        if(!text.trim()){announce('You are travelling alone. Use the world map to meet another character.');return;}
+        if(solo()&&!text.trim()){announce('You are travelling alone. Use the world map to meet another character.');return;}
         busy=true;
         try{
             await identity?.flush();
             if(!enabled||abort.signal.aborted)return;
             if(!solo()){
-                if(input.value===text)await adapter.nativeSend();
+                if(!input||input.value===text)await adapter.nativeSend();
                 return;
             }
+            if(!text.trim()){announce('You are travelling alone. Use the world map to meet another character.');return;}
             await adapter.send(getContext(),text);
             if(input.value===text){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
             onChange();
@@ -39,12 +40,12 @@ export function mountSoloChat({getContext,identity,adapter=createSoloChatAdapter
     document.addEventListener('click',event=>{
         if(!handling())return;
         const button=event.target.closest('#send_but,#option_regenerate,#option_continue,#mes_continue');if(!button)return;
+        if(button.id!=='send_but'&&!solo())return;
         event.preventDefault();event.stopImmediatePropagation();
         if(button.id==='send_but')void send();else announce('Travel to meet another character before requesting a reply.');
     },{capture:true,signal:abort.signal});
     document.addEventListener('keydown',event=>{
         if(!handling()||event.target.id!=='send_textarea'||event.isComposing||event.shiftKey||event.altKey||event.key!=='Enter'||!event.ctrlKey&&!event.metaKey&&!adapter.shouldSendOnEnter())return;
-        if((event.ctrlKey||event.metaKey)&&event.target.value.trim()&&!adapter.shouldSendOnEnter())return;
         event.preventDefault();event.stopImmediatePropagation();void send();
     },{capture:true,signal:abort.signal});
     return {

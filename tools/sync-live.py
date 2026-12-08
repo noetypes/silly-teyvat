@@ -104,10 +104,8 @@ def main():
         raise ValueError('Choose a live extension or preview directory.')
     destination = Path(args.live).expanduser().resolve()
     for protected in (data.REPO, root):
-        if destination == protected or destination in protected.parents:
+        if destination == protected or protected in destination.parents or destination in protected.parents:
             raise ValueError(f'The live extension folder must be separate from {protected}.')
-    if root in destination.parents:
-        raise ValueError(f'The live extension folder must be outside {root}.')
     if not destination.is_dir():
         raise ValueError(f'Live extension not found: {destination}')
     files = data.entries()

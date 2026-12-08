@@ -30,7 +30,7 @@ export function normalizeScenes(scenes,count){
 export function greetingIndex(ctx,character=ctx.characters?.[ctx.characterId]){
     const message=ctx.chat?.[0];if(!character||!message||message.is_user||message.is_system)return -1;
     const greetings=cardGreetings(character),offset=greetings[0].trim()?0:1,index=Number(message.swipe_id ?? 0)+offset;
-    return Number.isInteger(index)&&index<greetings.length&&greetings[index].trim()?index:-1;
+    return Number.isInteger(index)&&index>=0&&index<greetings.length&&greetings[index].trim()?index:-1;
 }
 
 // The greeting's scenario becomes the chat's scenario override, which SillyTavern uses in place of

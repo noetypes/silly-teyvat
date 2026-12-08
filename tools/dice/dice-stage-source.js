@@ -1,6 +1,7 @@
 import {Scene,PerspectiveCamera,WebGLRenderer,Mesh,MeshBasicMaterial,CircleGeometry,RingGeometry,Vector3,Matrix4,Quaternion,Euler,DirectionalLight,HemisphereLight,PMREMGenerator,ACESFilmicToneMapping} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+export {WebGLRenderer,Scene,PerspectiveCamera,Mesh,MeshBasicMaterial,CircleGeometry,RingGeometry,Vector3,Matrix4,Quaternion,Euler,DirectionalLight,HemisphereLight,PMREMGenerator,GLTFLoader,RoomEnvironment};
 
 // The shared mesh and four textures come from the user's supplied glTF bundle.
 // Placement uses its local mesh coordinates, omitting the export viewer's camera transform.

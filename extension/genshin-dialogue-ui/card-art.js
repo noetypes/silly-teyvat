@@ -124,8 +124,8 @@ export function mountCardArt({getContext, root = document}) {
         refresh: scan,
         dispose() {
             disposed = true; observer.disconnect(); recent.disconnect(); cancelAnimationFrame(frame);
-            for (const img of root.querySelectorAll(`${TARGETS}, img[data-gi-thumb]`)) clear(img);
-            for (const box of root.querySelectorAll('.avatar.gi-mes-card')) { box.classList.remove('gi-mes-card', 'gi-mes-card-tcg', 'gi-card-art'); box.style.removeProperty('--gi-mes-card'); }
+            for (const img of root.querySelectorAll(`${TARGETS}, img[data-gi-thumb], img.gi-card-img, img.gi-card-img-frame`)) clear(img);
+            for (const box of root.querySelectorAll('.avatar.gi-mes-card, .avatar.gi-card-frame, .avatar.gi-card-art')) { box.classList.remove('gi-mes-card', 'gi-mes-card-tcg', 'gi-card-art', 'gi-card-tcg', 'gi-card-frame'); box.style.removeProperty('--gi-mes-card'); }
             document.body.classList.remove('gi-card-art-on');
         },
     };

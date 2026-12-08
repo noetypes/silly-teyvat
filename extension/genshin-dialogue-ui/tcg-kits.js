@@ -227,7 +227,7 @@ export const TCG_KITS={"Aino":{"energy":2,"normal":{"name":"Bish-Bash-Bosh Repai
 "burst":{"name":"Adeptus Art: Preserver of Fortune","cost":3,"effects":[{"type":"damage","power":6,"target":"one"},{"type":"heal","amount":4,"target":"lowest"}]}},
 "Raiden Shogun":{"energy":2,"normal":{"name":"Origin","power":4,"element":"Physical"},
 "skill":{"name":"Transcendence: Baleful Omen","cost":3,"effects":[{"type":"summon","name":"Eye of Stormy Judgment","power":2,"rounds":3,"target":"one","element":"Electro"}]},
-"burst":{"name":"Secret Art: Musou Shinsetsu","cost":3,"effects":[{"type":"damage","power":6,"target":"one"},{"type":"energy","amount":2,"target":"self"}]}},
+"burst":{"name":"Secret Art: Musou Shinsetsu","cost":3,"effects":[{"type":"damage","power":6,"target":"one"},{"type":"energy","amount":2,"target":"others"}]}},
 "Razor":{"energy":2,"normal":{"name":"Steel Fang","power":4,"element":"Physical"},
 "skill":{"name":"Claw and Thunder","cost":3,"effects":[{"type":"damage","power":6,"target":"one"}]},
 "burst":{"name":"Lightning Fang","cost":3,"effects":[{"type":"damage","power":6,"target":"one"}]}},

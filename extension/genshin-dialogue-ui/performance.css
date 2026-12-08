@@ -3,6 +3,10 @@
 
 /* Balanced and Low: no frosted glass. A blur of what is behind a panel is repainted whenever anything
    under it changes, and without a graphics card it is drawn on the processor. Panels keep their tint. */
+body.gi-gfx-balanced #gi-wardrobe::backdrop,
+body.gi-gfx-balanced #gi-world-map::backdrop,
+body.gi-gfx-balanced #gi-travel-party::backdrop,
+body.gi-gfx-balanced #gi-location-characters::backdrop,
 body.gi-gfx-balanced #gi-toolbar,
 body.gi-gfx-balanced.gi-scene #sheld,
 body.gi-gfx-balanced.gi-scene:not(.gi-history) #chat,
@@ -16,7 +20,6 @@ body.gi-gfx-balanced #gi-elemental-roll::backdrop,
 body.gi-gfx-balanced #gi-menu-scrim,
 body.gi-gfx-balanced #gi-toolbar.gi-paimon,
 body.gi-gfx-balanced.gi-scene.gi-hidden #gi-toolbar.gi-paimon,
-body.gi-gfx-balanced #gi-world-map::backdrop,
 body.gi-gfx-balanced #gi-world-map.gi-map-moving :is(.gi-map-round, .gi-map-region-current),
 body.gi-gfx-balanced #gi-world-map .gi-map-round,
 body.gi-gfx-balanced #gi-world-map .gi-map-zoom,
@@ -48,6 +51,9 @@ body.gi-gfx-balanced.gi-classic #send_form {
 
 /* Low: looping glows, pulses and bobbing stop. Only animations that are nothing but a loop are listed,
    so nothing that waits for an animation to finish is affected. */
+body.gi-gfx-low.gi-sprite-idle #gi-sprite-stage img[data-layout="stage"]:not([data-leaving="true"]),
+body.gi-gfx-low #gi-sprite-stage img[data-shake="true"]:not([data-leaving="true"]),
+body.gi-gfx-low.gi-sprite-idle #gi-sprite-stage img[data-layout="stage"][data-shake="true"]:not([data-leaving="true"]),
 body.gi-gfx-low #gi-navigation button[data-gi-action="latest"] svg,
 body.gi-gfx-low.gi-generating #gi-navigation button[data-gi-action="latest"] svg,
 body.gi-gfx-low #gi-launcher img,

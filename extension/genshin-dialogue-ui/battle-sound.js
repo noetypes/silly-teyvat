@@ -3,7 +3,7 @@
 // clips: false keeps every sound synthesised (the audition page compares both).
 import {sharedAudioContext} from './audio-context.js';
 export function createBattleSound({clips = true} = {}) {
-    let ctx, master, air, hall, noise, volume = 0;
+    let ctx, master, air, airTone, airFeedback, hall, hallGain, noise, volume = 0;
     function ready() {
         if (!volume) return false;
         try {
@@ -12,12 +12,12 @@ export function createBattleSound({clips = true} = {}) {
             if (!master) {
                 master = ctx.createDynamicsCompressor(); master.threshold.value = -14; master.ratio.value = 4; master.connect(ctx.destination);
                 // A short feedback echo gives bursts and fanfares some space.
-                air = ctx.createDelay(.5); air.delayTime.value = .13; const feedback = ctx.createGain(); feedback.gain.value = .32; const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2600;
-                air.connect(tone).connect(feedback).connect(air); tone.connect(master);
+                air = ctx.createDelay(.5); air.delayTime.value = .13; airFeedback = ctx.createGain(); airFeedback.gain.value = .32; airTone = ctx.createBiquadFilter(); airTone.type = 'lowpass'; airTone.frequency.value = 2600;
+                air.connect(airTone).connect(airFeedback).connect(air); airTone.connect(master);
                 // A generated hall (decaying stereo noise) gives Bursts a big room to ring in.
                 hall = ctx.createConvolver(); const len = Math.floor(ctx.sampleRate * 2.2), ir = ctx.createBuffer(2, len, ctx.sampleRate);
                 for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
-                hall.buffer = ir; const hallGain = ctx.createGain(); hallGain.gain.value = .55; hall.connect(hallGain).connect(master);
+                hall.buffer = ir; hallGain = ctx.createGain(); hallGain.gain.value = .55; hall.connect(hallGain).connect(master);
             }
             if (!noise) {
                 noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1.2), ctx.sampleRate);
@@ -88,6 +88,9 @@ export function createBattleSound({clips = true} = {}) {
         Quicken(at, out) { tone(at, {type: 'square', freq: 660, to: 1320, gain: .07, decay: .15, out}); tone(at + .06, {type: 'triangle', freq: 990, gain: .12, decay: .2, out}); },
         Aggravate(at, out) { REACTION['Electro-Charged'](at, out); thud(at, out, .5); },
         Spread(at, out) { REACTION.Bloom(at, out); thud(at, out, .5); },
+        'Lunar-Charged'(at, out) { REACTION['Electro-Charged'](at, out); chord(at + .04, [1319, 1976], {type: 'sine', gain: .08, step: .04, decay: .5, out}); },
+        'Lunar-Bloom'(at, out) { REACTION.Bloom(at, out); chord(at + .04, [1047, 1568], {type: 'sine', gain: .08, step: .04, decay: .5, out}); },
+        'Lunar-Crystallize'(at, out) { REACTION.Crystallize(at, out); thud(at, out, .45); },
     };
     const SHIMMER = {Pyro: [523, 659, 784], Hydro: [587, 740, 880], Anemo: [659, 880, 1109], Electro: [554, 698, 831], Dendro: [523, 698, 880], Cryo: [784, 1046, 1318], Geo: [440, 554, 659], Physical: [523, 659, 784]};
     // An Elemental Skill's cast flourish.
@@ -195,7 +198,7 @@ export function createBattleSound({clips = true} = {}) {
         tune(element = 'Omni') { if (!ready()) return; const at = now(), out = bus(.55, {wet: .4}); hiss(at, {freq: 900, to: 5000, q: 3, gain: .25, attack: .2, decay: .1, out}); chord(at + .25, (SHIMMER[element] || SHIMMER.Physical).map(f => f * 2), {gain: .07, step: .04, decay: .6, out}); },
         cardFlash() { if (!ready()) return; const at = now(), out = bus(.6, {wet: .4, room: .3}); hiss(at, {type: 'highpass', freq: 3000, to: 9000, gain: .3, attack: .02, decay: .3, out}); chord(at, [1047, 1568, 2093], {type: 'sine', gain: .08, step: .03, decay: .7, out}); },
         finale() { if (!ready()) return; const at = now(), out = bus(.8, {wet: .4, room: .7}); tone(at, {freq: 55, to: 30, gain: .9, decay: 1.4, out}); hiss(at, {type: 'lowpass', freq: 5000, to: 200, gain: .45, attack: .02, decay: 1.2, out}); chord(at + .2, [523, 784, 1047], {type: 'sine', gain: .06, step: .1, decay: 1.4, out}); },
-        dispose() { void ctx?.close?.().catch(() => {}); ctx = master = air = hall = noise = undefined; },
+        dispose() { for (const node of [air, airTone, airFeedback, hall, hallGain, master]) try { node?.disconnect?.(); } catch {} ctx = master = air = airTone = airFeedback = hall = hallGain = noise = undefined; },
     };
     return clips ? withClips(api, () => (ready() ? {ctx, out: bus(1, {wet: .1})} : null)) : api;
 }

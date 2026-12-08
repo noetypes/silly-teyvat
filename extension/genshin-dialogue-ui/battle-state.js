@@ -116,7 +116,7 @@ export function battleSnapshot(ctx,{portrait=()=>'',duel=null,includeEnemies=fal
         const card=ally.avatar===USER_KEY?linkedCard(ctx):cardByAvatar(ctx,ally.avatar);
         const own=combatArt(ctx,ally.avatar===USER_KEY?personaCard(ctx):card),known=bundledCharacterName(ctx,card);
         units.push({id:ally.avatar,side:'party',name:m.name,card:known,img:portrait(ctx,ally.avatar),circle:circularCharacterAvatar(ctx,ally.avatar===USER_KEY?personaCard(ctx):card) || portrait(ctx,ally.avatar),art:own.card || tcgArt(known),customArt:Boolean(own.card),burstArt:own.burst || travelerSplash(known,allyElement(ctx,ally)),moveArt:own.moves,element:allyElement(ctx,ally),isUser:ally.avatar===USER_KEY,
-            hp:m.hp,maxHp:m.maxHp,shield:keep.shield || 0,energy:keep.energy ?? 0,maxEnergy:Math.max(1,Math.min(5,Number(kit.energy)||2)),aura:keep.aura || null,statuses:keep.statuses || [],evasion:Math.max(0,Math.min(90,Number(kit.evasion)||0)),kit});
+            hp:m.hp,maxHp:m.maxHp,shield:keep.shield || 0,energy:keep.energy ?? 0,maxEnergy:kit.resource?.max || Math.max(1,Math.min(5,Number(kit.energy)||2)),aura:keep.aura || null,statuses:keep.statuses || [],evasion:Math.max(0,Math.min(90,Number(kit.evasion)||0)),kit});
     }
     for(const avatar of duel || []){
         const card=cardByAvatar(ctx,avatar),m=partyMember(ctx,avatar),element=characterProperties(ctx,card).element,kit=foeKit(kitForCard(ctx,card)),own=combatArt(ctx,card),known=bundledCharacterName(ctx,card);
@@ -270,7 +270,7 @@ export function roundNarration(before,result){
             case 'switch':if(e.quiet)break;flush();lines.push(e.side==='party'?`${name(e.to)} stepped forward${e.forced&&!e.defeated?' (knocked back by Overloaded)':''}.`:`${name(e.to)} took the front${e.forced&&!e.defeated?' after Overloaded':''}.`);break;
             case 'end-round':flush();lines.push(e.side==='party'?'The party ended its round.':'The enemies ended their round.');break;
             case 'dispel':extra.push(`dispelled ${e.name}`);break;
-            case 'field':if(e.name)extra.push(`created ${e.name==='Dendro Core'?'a Dendro Core':'a Catalyzing Field'}`);break;
+            case 'field':if(e.name)extra.push(`created ${e.name==='Electric Shock'?'Electric Shock':`a ${e.name}`}`);break;
             case 'flee':{flush();const foes=list(before.units.filter(u=>u.side==='enemy'&&u.hp>0).map(u=>u.name));lines.push(e.success?`The party fled from ${foes}.`:`The party tried to flee from ${foes} but could not get away.`);break;}
         }
     }

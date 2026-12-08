@@ -1,7 +1,7 @@
 // Saved movesets come from the player's settings, which a shared package can also fill. mergeKit
 // must hand the battle screen only what the moveset editor can write.
 import assert from 'node:assert/strict';
-import {defaultKit,mergeKit,ROLES} from '../../extension/genshin-dialogue-ui/combat-kits.js';
+import {defaultKit,mergeKit,describeEffect,ROLES} from '../../extension/genshin-dialogue-ui/combat-kits.js';
 import {BOSS_ROWS} from '../../extension/genshin-dialogue-ui/boss-kits.js';
 
 const evil='"><img src=x onerror=alert(1)>';
@@ -60,5 +60,12 @@ assert.equal(stale.moves[2].cost,klee.moves[2].cost,'a free Burst costs its dice
 // Enemies pay no dice, so their free moves stay free.
 const slime=defaultKit('Hydro Slime',{enemy:true});
 assert.equal(mergeKit(slime,{moves:[{cost:0}]}).moves[0].cost,0);
+
+// 6. Special kit fields (Flins negative energy, Nefer card reference) round-trip cleanly, and describeEffect handles missing target.
+const flins=defaultKit('Flins',{element:'Electro'});
+assert.deepEqual(strip(mergeKit(flins,structuredClone(flins))),flins,'Flins negative energy effect round-trips');
+const nefer=defaultKit('Nefer',{element:'Dendro'});
+assert.deepEqual(strip(mergeKit(nefer,structuredClone(nefer))),nefer,'Nefer cardsInHand card reference round-trips');
+assert.equal(typeof describeEffect({type:'buff',stat:'regen',amount:2,rounds:1},'Hydro'),'string','describeEffect handles missing target');
 
 console.log(`Saved kits: ${checked} bundled kits round-trip unchanged, edits apply, hostile values are dropped.`);

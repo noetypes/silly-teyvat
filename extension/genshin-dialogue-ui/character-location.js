@@ -11,6 +11,7 @@ import {isNarrator} from './narrator.js';
 import {enemyNative} from './enemy-regions.js';
 import {abyssAvatar} from './twin-roles.js';
 import {applyGreetingScenario,greetingIndex,greetingScene} from './greeting-scenes.js';
+import {baseName} from './card-name.js';
 
 // Called when a solo card opens a new chat. A chat that already has a saved location
 // resumes there instead, and group conversion or history views never move it.
@@ -23,7 +24,7 @@ export function startCharacterAtHome(ctx,random=Math.random){
     if(character.avatar!==abyssAvatar(ctx))applyGreetingScenario(ctx,character);
     const points=worldWaypoints(ctx),enemy=isEnemy(ctx,character),defaultHome=defaultCharacterLocation(ctx,character.avatar);
     const habitats=enemy?points.filter(({location})=>location.wilderness&&(location.enemyPool || []).includes(character.avatar)):[];
-    const regional=enemy?points.filter(({region,location})=>location.wilderness&&enemyNative(character.name,region.name)):[];
+    const regional=enemy?points.filter(({region,location})=>location.wilderness&&enemyNative(baseName(character),region.name)):[];
     const options=habitats.length?habitats:regional;
     // The opening greeting's own waypoint comes first; without one, enemies roam and everyone else is at home.
     const home=greetingPlace(ctx,character) || (options.length?options[Math.min(options.length-1,Math.floor(random()*options.length))].location:null) || points.find(item=>item.location.id===defaultHome?.id)?.location || points[0]?.location;

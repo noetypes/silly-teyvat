@@ -30,7 +30,7 @@ export function mountCombatArtEditor({panel,getContext,getCharacter,adapter,stat
         ];
         panel.innerHTML=`<h3>Art</h3><div class="gi-art-grid">${tiles.join('')}</div>`;
         // Art the game lacks shows the empty tile; Burst art without a splash shows the card, as in battle.
-        for(const img of panel.querySelectorAll('img'))img.addEventListener('error',()=>{const next=img.dataset.fallback;if(next){img.dataset.fallback='';img.src=next;}else img.remove();},{signal:abort.signal});
+        for(const img of panel.querySelectorAll('img'))img.addEventListener('error',()=>{const next=img.dataset.fallback;if(next){img.dataset.fallback='';img.src=next;}else img.remove();});
     }
     async function change(slot,file){
         const card=getCharacter(),ctx=getContext(),key=combatArtKey(ctx,card),token=revision;

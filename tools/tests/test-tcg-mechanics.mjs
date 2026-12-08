@@ -2,7 +2,7 @@
 // Checks the Genius Invokation mechanics in battle-engine.js with the real kits: Nightsoul's Blessing and
 // Techniques, Fighting Spirit, Serpent's Subtlety, Bond of Life, Lunar reactions, created cards and choices,
 // card Cost Reduction, Agile Switch, Charged and Plunging Attacks, prepared skills and Piercing damage.
-import {startRound,useSkill,switchTo,playCard,chooseCard,preparedDue,usePrepared,movesOf,nightsoulOf,bondOf,cardCost,moveCheck,burstReady,bestAction} from '../../extension/genshin-dialogue-ui/battle-engine.js';
+import {startRound,useSkill,switchTo,playCard,tuneDie,chooseCard,preparedDue,usePrepared,movesOf,nightsoulOf,bondOf,cardCost,moveCheck,burstReady,bestAction} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {defaultKit,mergeKit} from '../../extension/genshin-dialogue-ui/combat-kits.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 
@@ -106,4 +106,30 @@ check('Mirror Reflection of Doom summons a Reflection that takes a hit and deals
 const kept=mergeKit(base,saved);check('a saved moveset keeps Nightsoul, the card choice and the Fighting Spirit Burst',kept.moves[1].effects.some(e=>e.type==='nightsoul')&&kept.moves[1].effects.some(e=>e.type==='addCard'&&e.choose)&&kept.moves[2].effects.some(e=>e.per==='spent'));
 saved.moves[0].effects.push({type:'technique',name:'<img src=x onerror=alert(1)>',cost:0,effects:[{type:'damage',power:99}]});
 check('a saved moveset cannot add a mechanic its bundled kit lacks',!mergeKit(base,saved).moves[0].effects.some(e=>e.type==='technique'));}
+// Ororon: both Nightshade Synesthesia passives register, so an ally's Normal/Skill/Burst grants him Nightsoul points.
+{const r=board([unit('Bennett','party','Pyro'),unit('Ororon','party','Electro')]);
+check('Ororon registers both Nightshade Synesthesia passives',u(r,'Ororon').statuses.filter(s=>s.passive&&s.label==='Nightshade Synesthesia').length===2);
+useSkill(r,1);check('Ororon gains Nightsoul from his second passive when an ally acts',nightsoulOf(u(r,'Ororon'))>=1);}
+// Aino: unless cheaperInHand prevents firing both Skill branches when a discounted card is in hand.
+{const r=board([unit('Aino','party','Hydro')],{hand:['strategize'],team:{party:{agile:0,efficient:0,cheaper:{strategize:1},listen:[]},enemy:{agile:0,efficient:0,cheaper:{},listen:[]}}});
+const before=hp(r,'foe');useSkill(r,1);check('Aino Skill with cheaper card in hand deals 6 (not 4+6)',before-hp(r,'foe')===6);}
+// Tuning away a discounted card clears team.cheaper so cheaperInHand becomes false.
+{const r=board([unit('Aino','party','Hydro')],{hand:['strategize'],team:{party:{agile:0,efficient:0,cheaper:{strategize:1},listen:[]},enemy:{agile:0,efficient:0,cheaper:{},listen:[]}}});
+r.dice=[{face:'Pyro'},...omni(11)];
+check('tuning a discounted card succeeds and clears its stale discount',tuneDie(r,0,0).ok&&!r.state.team.party.cheaper.strategize);}
+// Void Rift discards a 3-cost card and grants Skirk Serpent's Subtlety even when target is none.
+{const r=board([unit('Skirk','party','Cryo'),unit('Bennett','party','Pyro')],{hand:['void-rift','skyward-atlas']});
+check('Void Rift discards a 3-cost card and grants Skirk Serpent\'s Subtlety',playCard(r,0).ok&&!r.hand.includes('skyward-atlas')&&u(r,'Skirk').energy===2);}
+// Raiden Shogun Burst grants Energy to other party members, not to herself.
+{const r=board([unit('Raiden Shogun','party','Electro'),unit('Bennett','party','Pyro')]);u(r,'Raiden Shogun').energy=2;
+useSkill(r,2);check('Raiden Shogun Burst charges allies instead of looping her own Energy',u(r,'Raiden Shogun').energy===0&&u(r,'Bennett').energy===2);}
+// Generic Energy effects must not clamp Mavuika's Fighting Spirit or Skirk's Serpent's Subtlety.
+{const r=board([unit('Mavuika','party','Pyro',{energy:6,maxEnergy:6}),unit('Bennett','party','Pyro')],{hand:['liu-su']});
+const raiden=board([unit('Raiden Shogun','party','Electro'),unit('Mavuika','party','Pyro',{energy:6,maxEnergy:6})]);
+u(raiden,'Raiden Shogun').energy=2;useSkill(raiden,2);
+check('generic Energy effects never clamp Mavuika\'s Fighting Spirit',u(raiden,'Mavuika').energy===6);void r;}
+// Normal switch that defeats the last enemy via switchIn settles victory immediately.
+{const r=board([unit('Xianyun','party','Anemo'),unit('Bennett','party','Pyro')],{foes:[foe({hp:1,maxHp:1})]});
+useSkill(r,1);again(r);switchTo(r,'Bennett');again(r);switchTo(r,'Xianyun');
+check('switchIn defeating the last enemy settles victory on normal switch',r.over==='victory');}
 console.log(`${passed} Genius Invokation mechanics checks passed`);

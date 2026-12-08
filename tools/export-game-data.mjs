@@ -38,7 +38,14 @@ const out=path.resolve(values.out),partial=out+'.partial';
 fs.mkdirSync(path.dirname(out),{recursive:true});
 const handle=await fs.promises.open(partial,'wx');let last=0;
 try{
-    const result=await exportGameData({ctx,version,sink:{async write(part){await handle.write(part instanceof Blob?new Uint8Array(await part.arrayBuffer()):part);}},
+    const result=await exportGameData({ctx,version,sink:{async write(part){
+        const bytes=part instanceof Blob?new Uint8Array(await part.arrayBuffer()):part;
+        for(let offset=0;offset<bytes.byteLength;){
+            const {bytesWritten}=await handle.write(bytes,offset,bytes.byteLength-offset);
+            if(!bytesWritten)throw new Error('Short write while exporting game data.');
+            offset+=bytesWritten;
+        }
+    }},
         report(done,total){if(Date.now()-last>5000||done===total){console.log(`Exporting ${done}/${total}`);last=Date.now();}}});
     if(result.missing.length)throw new Error(`Missing ${result.missing.length} referenced files:\n${result.missing.join('\n')}`);
     await handle.close();fs.renameSync(partial,out);

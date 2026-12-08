@@ -154,7 +154,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         const ctx=getContext(),counts=new Map(),searching=searchedCards(ctx);
         residents=locationResidentsIndex(ctx);points=worldWaypoints(ctx);presentations.clear();targetCache=null;
         for(const item of points){
-            const badges=waypointBadges(ctx,item.location,residents),boss=waypointBoss(ctx,item.location),enemy=waypointEnemy(ctx,item.location,item.region,counts),quest=questCardsAt(ctx,item.location,searching);
+            const badges=waypointBadges(ctx,item.location,residents),boss=waypointBoss(ctx,item.location),enemy=boss?'':waypointEnemy(ctx,item.location,item.region,counts),quest=questCardsAt(ctx,item.location,searching);
             const labels=[badgeLabels(badges,boss,enemy),questLabel(quest)].filter(Boolean),markup=badgeMarkup(badges,boss,enemy)+questMarkup(quest);
             // A Statue of The Seven keeps its own pin; a boss-only waypoint shows the Domain marker; the rest the Teleport Waypoint.
             const glyph=isStatue(item.location)?statueIcon:isBossArena(ctx,item.location)?domainIcon:'';
@@ -202,14 +202,15 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         if(draft)list.push(waypointPin(toLatLng(draft),{draft:true,order:2000}));
         return list;
     }
-    let pins;
+    let pins,minimapTimer=0;
+    const clearMinimapTimer=()=>{if(minimapTimer){clearTimeout(minimapTimer);minimapTimer=0;}};
     function ensureMap(){
         if(map)return;map=makeMap($('.gi-map-canvas'),{zoomControl:false,animate:true});
         pins=flightPins(map,flightList);pins.prepare([waypointGlyph,statueIcon,domainIcon,QUEST_MARKER]);
         markers=L.layerGroup().addTo(map);
         const range=$('.gi-map-zoom-range');range.min=map.getMinZoom();range.max=map.getMaxZoom();
         map.setView([1700,500],-3);map.on('zoomend moveend',updateScale);map.on('move zoom',scheduleCull);map.on('zoomend moveend',()=>cullMarkers());map.on('moveend',paintRegionBar);
-        map.on('movestart zoomstart',()=>dialog.classList.add('gi-map-moving'));
+        map.on('movestart zoomstart',()=>{clearMinimapTimer();dialog.classList.add('gi-map-moving');});
         map.on('moveend zoomend',()=>dialog.classList.remove('gi-map-moving'));
         map.on('moveend',()=>{cameraGoal=null;});
         map.on('click',event=>{if(!placing()||busy())return;const point=toMapPoint(event.latlng);if(!validMapPoint(point)){status('Choose a point inside the drawn map.');return;}draft=point;paintDraft();if(!editing())showEditor();else $('#gi-map-coordinates').textContent=`x ${draft.x}, y ${draft.y}`;});
@@ -359,8 +360,9 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         status('Uploading image...');
         try{
             const {path}=await adapter.upload(file,'image');
+            if(disposed)return;
             setWaypointArtwork(getContext(),item.location.id,path);onChange();refresh({sidebarRefresh:true});status(`Image updated for ${item.location.label}.`);
-        }catch(error){status(error.message || 'Could not change the image.');}
+        }catch(error){if(!disposed)status(error.message || 'Could not change the image.');}
     }
     function showDetails(item){
         selectedId=item.location.id;const body=document.createElement('div');body.className='gi-map-card-body';
@@ -455,7 +457,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         renderList();paintMarkers();updateScale();
         if(sidebarRefresh&&!view.is('editor','place')){const item=points.find(w=>w.location.id===selectedId);if(item)showDetails(item);else listWaypoints();}
     }
-    function close(){revision++;clearTimeout(cullFrame);cullFrame=0;map?.stop();dialog.classList.remove('gi-map-moving');regionMenu(false);rosterPicker.close();if(dialog.open)dialog.close();go('CLOSE');stopPlacing();opener?.focus?.();}
+    function close(){revision++;clearMinimapTimer();clearTimeout(cullFrame);cullFrame=0;map?.stop();dialog.classList.remove('gi-map-moving');regionMenu(false);rosterPicker.close();wildMenu.close();cardPoolMenu.close();if(dialog.open)dialog.close();go('CLOSE');stopPlacing();opener?.focus?.();}
     function removeMap(instance){
         if(!instance)return;
         instance.stop();
@@ -495,7 +497,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             const item=points.find(w=>w.location.id===options.locationId),current=activeWorldLocation(getContext());
             if(item){showDetails(item);paintMarkers();renderList();map.setView(toLatLng(item.point),-1.5);flyTo(item.point,-1.5);}
             else if(options.locationId){if(current)map.setView(toLatLng(current.point),-1.5);startPlacement(options.locationId);}
-            else {listWaypoints();status('');if(current){map.setView(toLatLng(current.point),from?-1.5:-2);if(from)setTimeout(()=>{if(dialog.open&&view.is('list'))map.flyTo(toLatLng(current.point),-2.5,{duration:.7});},180);}}
+            else {listWaypoints();status('');if(current){map.setView(toLatLng(current.point),from?-1.5:-2);clearMinimapTimer();if(from)minimapTimer=setTimeout(()=>{minimapTimer=0;if(!disposed&&dialog.open&&view.is('list'))map.flyTo(toLatLng(current.point),-2.5,{duration:.7});},180);}}
             if(browsing()&&!item){
                 const saved=$('.gi-saved-journeys');saved.open=(getContext().groups || []).some(isJourneyGroup);
                 setPanel(true);if(saved.open)saved.scrollIntoView({block:'nearest'});
@@ -526,7 +528,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         },
         syncPrompt(on=enabled){return syncWorldPrompt(getContext(),on);},
         close,
-        dispose(){if(disposed)return;disposed=true;enabled=false;api.syncPrompt(false);abort.abort();close();clearTimeout(veilTimer);clearTimeout(bannerTimer);veil?.remove();banner?.remove();rosterPicker.dispose();wildMenu.dispose();cardPoolMenu.dispose();removeMap(map);removeMap(minimap);markerCache.clear();listCache.clear();presentations.clear();residents=new Map();points=[];targetCache=null;mini.remove();dialog.remove();},
+        dispose(){if(disposed)return;disposed=true;enabled=false;api.syncPrompt(false);abort.abort();close();clearTimeout(veilTimer);clearTimeout(bannerTimer);veil?.remove();banner?.remove();rosterPicker.dispose();wildMenu.dispose();cardPoolMenu.dispose();removeMap(map);removeMap(minimap);map=minimap=null;markerCache.clear();listCache.clear();presentations.clear();residents=new Map();points=[];targetCache=null;mini.remove();dialog.remove();},
     };
     // With no chat open, a solo journey is started at the waypoint instead of teleporting. The map closes first so
     // the loading screen is not hidden behind it, and opens again on this waypoint if the journey could not start.
@@ -607,7 +609,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
                 try{
                     if(file)args.path=(await adapter.upload(file,'image')).path;
                     if(token!==revision||startChat!==identity(getContext()))return;
-                    const saved=saveWaypoint(ctx,args);selectedId=saved.location.id;onChange();showDetails(saved);refresh();status(`Saved ${saved.location.label} in ${saved.region.name}.`);
+                    const saved=saveWaypoint(ctx,args);selectedId=saved.location.id;onChange();cacheWaypoints();showDetails(saved);refresh();status(`Saved ${saved.location.label} in ${saved.region.name}.`);
                 }finally{task.send('DONE');sidebar.removeAttribute('aria-busy');for(const [e,wasDisabled] of controls)if(e.isConnected)e.disabled=wasDisabled;}
             }
         }catch(error){status(error.message || 'Could not update the map.');}
@@ -617,7 +619,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     void iconsReady.then(()=>{if(!disposed&&dialog.open){cacheWaypoints();paintMarkers();renderList();}});
     dialog.addEventListener('click',event=>{const b=event.target.closest('[data-map]');if(b){event.stopPropagation();void action(b.dataset.map,b);}},{signal:abort.signal});
     dialog.addEventListener('input',event=>{if(event.target.matches('.gi-map-zoom-range')&&map)map.setZoom(Number(event.target.value));},{signal:abort.signal});
-    dialog.addEventListener('change',event=>{const pref={'gi-map-main-departure':'allowMainDeparture','gi-map-world-scope':'worldPromptAllRegions'}[event.target.id];if(pref){mediaSettings(getContext())[pref]=event.target.checked;getContext().saveSettingsDebounced();api.syncPrompt();onChange();refresh();}if(event.target.id==='gi-map-encounters'){mediaSettings(getContext()).locationEncounters=event.target.checked;getContext().saveSettingsDebounced();onChange();refresh();}if(event.target.id==='gi-map-region'){updateLinks();}if(event.target.id==='gi-map-link'){const location=backgroundRegions(getContext()).flatMap(r=>r.locations).find(l=>l.id===event.target.value);if(location){$('#gi-map-name').value=location.label;$('#gi-map-description').value=location.description || '';$('#gi-map-aliases').value=(location.classifications || []).join('\n');}}},{signal:abort.signal});
+    dialog.addEventListener('change',event=>{const pref={'gi-map-main-departure':'allowMainDeparture','gi-map-world-scope':'worldPromptAllRegions'}[event.target.id];if(pref){mediaSettings(getContext())[pref]=event.target.checked;getContext().saveSettingsDebounced();api.syncPrompt();onChange();refresh();}if(event.target.id==='gi-map-encounters'){mediaSettings(getContext()).locationEncounters=event.target.checked;getContext().saveSettingsDebounced();onChange();refresh();}if(event.target.id==='gi-map-region'){updateLinks();}if(event.target.id==='gi-map-link'){const location=backgroundRegions(getContext()).flatMap(r=>r.locations).find(l=>l.id===event.target.value);if(location){$('#gi-map-name').value=location.label;$('#gi-map-description').value=location.description || '';$('#gi-map-aliases').value=(location.classifications || []).join('\n');$('#gi-map-statue').value=STATUE_KINDS.includes(location.statue)?location.statue:'';}}},{signal:abort.signal});
     dialog.addEventListener('cancel',event=>{event.preventDefault();if(!$('.gi-map-region-menu').hidden)regionMenu(false);else if(!view.is('list')&&!busy())void action('cancel');else close();},{signal:abort.signal});
     dialog.addEventListener('pointerdown',event=>{if(!$('.gi-map-region-menu').hidden&&!event.target.closest('.gi-map-regionbar'))regionMenu(false);},{signal:abort.signal});
     window.addEventListener('resize',()=>{if(dialog.open){map?.invalidateSize();updateScale();}if(!mini.hidden)minimap?.invalidateSize();},{signal:abort.signal,passive:true});

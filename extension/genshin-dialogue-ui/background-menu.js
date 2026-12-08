@@ -28,7 +28,7 @@ export function mountBackgroundMenu({getContext,inJourney=()=>false,canTeleport=
     let painted='',busy=false;
 
     function locations(ctx){
-        return backgroundRegions(ctx).map(region=>({region,places:(region.locations || []).filter(l=>l.path&&!l.blank)})).filter(r=>r.places.length);
+        return backgroundRegions(ctx).map(region=>({region,places:(region.locations || []).filter(l=>localMediaPath(l.path)&&!l.blank)})).filter(r=>r.places.length);
     }
     function findByPath(ctx,value){
         const want=pathOf(value);if(!want)return null;
@@ -43,6 +43,7 @@ export function mountBackgroundMenu({getContext,inJourney=()=>false,canTeleport=
         return b;
     }
     function paint(){
+        if(!panel.isConnected)return;
         const ctx=getContext(),groups=locations(ctx),key=JSON.stringify(groups.map(g=>[g.region.id,g.places.map(p=>[p.id,p.path,p.label])]));
         if(key!==painted){
             painted=key;
