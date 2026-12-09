@@ -3,6 +3,9 @@ import {battleSnapshot,commitRound,partyBag,unpaidEnemies} from '../../extension
 import {battleDeck,startRound,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,flee} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 import {activeEnemies,combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
+import {cleanDeck} from '../../extension/genshin-dialogue-ui/starter-decks.js';
+
+assert.deepEqual(cleanDeck({toString:4,constructor:4,'sweet-madame':2}),{'sweet-madame':2},'only real cards count toward a starter deck');
 
 const ctx={characterId:0,name1:'Traveler',chat:[],chatMetadata:{},groups:[],characters:[{name:'Klee',avatar:'Klee.png'}],extensionSettings:{genshin_dialogue_ui:{}}};
 const snapshot=()=>battleSnapshot(ctx,{duel:['Klee.png']});

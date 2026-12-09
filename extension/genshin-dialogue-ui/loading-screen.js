@@ -85,7 +85,7 @@ export function createLoadingScreen({random=Math.random,isReady=()=>true,onChang
         // Wait for the scene, then a short quiet spell in which no new work starts.
         const poll=()=>{
             if(token!==epoch||holds.size)return;
-            let ready=false;try{ready=Boolean(isReady());}catch{ready=true;}
+            let ready;try{ready=Boolean(isReady());}catch{ready=true;}
             readyStreak=ready?readyStreak+1:0;
             if(readyStreak<2&&performance.now()-startedAt<READY_TIMEOUT){settleTimer=setTimeout(poll,SETTLE_STEP);return;}
             target=ELEMENTS.length;animate();

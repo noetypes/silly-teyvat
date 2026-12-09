@@ -20,8 +20,8 @@ The browser fixtures live in `tools/preview/`. The development sync copies them 
 extension so they still run under the same URLs. Distribution builds and Share exports omit them.
 Each sync records the files it installed in `.silly-teyvat-sync.json`. A subsequent sync removes
 unchanged obsolete files from that inventory. It stops for local edits and reports untracked files
-separately. Older installs acquire the inventory on their first sync. Check any pre-existing,
-untracked files before removing them.
+separately. On the first sync of an older install, compare any differing files with the source
+and move them aside after preserving any local edits. The first successful sync records the inventory.
 To run the browser checks without the live SillyTavern profile, stage a fresh preview on port 8765:
 
 ```sh

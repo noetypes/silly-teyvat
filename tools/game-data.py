@@ -57,18 +57,21 @@ def validate(root, files):
         raise ValueError('\n'.join(errors))
 
 
-def link(root, files, destination=REPO, prefix=''):
+def link(root, files, destination=REPO, prefix='', *, previous_links=None):
     # Validate the entire pack before changing any existing installation.
     validate(root, files)
     plan = []
     for name in files:
         if not name.startswith(prefix):
             continue
-        target = destination / name[len(prefix):]
+        relative = name[len(prefix):]
+        target = destination / relative
         asset = source(root, name)
-        if target.is_symlink() and target.resolve() == asset.resolve():
+        is_link = target.is_symlink()
+        if is_link and target.resolve() == asset.resolve():
             continue
-        if target.exists() and (not target.is_file() or digest(target) != files[name]['sha256']):
+        managed = is_link and previous_links and os.readlink(target) == previous_links.get(relative)
+        if not managed and target.exists() and (not target.is_file() or digest(target) != files[name]['sha256']):
             raise ValueError(f'Refusing to replace different local data: {target}')
         plan.append((target, asset))
     for target, asset in plan:
@@ -149,7 +152,8 @@ def main():
     else:
         files = entries()
         validate(root, files)
-        broken = [name for name in files if not (REPO / name).is_file() or digest(REPO / name) != files[name]['sha256']]
+        broken = [name for name in files if not (REPO / name).is_symlink()
+                  or (REPO / name).resolve() != source(root, name).resolve()]
         if broken:
             raise ValueError('Missing or incorrect workspace links:\n' + '\n'.join(broken))
         print(f'Verified {len(files)} media files and workspace links ({sum(x["bytes"] for x in files.values()):,} bytes)')

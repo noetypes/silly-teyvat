@@ -91,6 +91,10 @@ export async function runDuelTests(){
         {const {ctx,ui,log}=fixture();ui.sync({on:true,id:0,idle:true});await sendArmed(ctx,ui);const sent=ctx.chat.at(-1);
         dialog().querySelector('[data-answer="cancel"]').click();await until(()=>sent.extra?.silly_teyvat_send_attack?.status==='declined','the declined battle');
         check('choosing not to battle sends the message as plain words',log.rolls===0&&shouldGenerateAfterSend(sent)&&ui.armed);ui.dispose();}
+        {const {ctx,ui,log}=fixture();ui.sync({on:true,id:0,idle:true});await sendArmed(ctx,ui);const sent=ctx.chat.at(-1);
+        ui.sync({on:false,id:ctx.chat.length-1});
+        await until(()=>sent.extra?.silly_teyvat_send_attack?.status==='cancelled','the disabled battle');
+        check('disabling battles closes the chooser and cancels its pending attack',!dialog().open&&log.rolls===0&&!ui.armed);ui.dispose();}
         // Two friends can fall in one round. The first one leaving must not abandon the second.
         {const {ctx,ui,log}=fixture();delete partyBag(ctx)['fried-egg'];
         for(const avatar of ['Klee.png','Nahida.png']){partyMember(ctx,avatar);partyStore(ctx)[avatar].hp=1;}

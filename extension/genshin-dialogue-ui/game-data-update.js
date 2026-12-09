@@ -286,7 +286,7 @@ export async function checkLocal(ctx,release,plan,options={}){
     const {signal}=options,paths=[...plan.paths,...(plan.restore || [])].filter(name=>name!==release.manifest);
     const checkParts=plan.kind==='repair'||Boolean(plan.restore);
     const [present,missingParts]=await Promise.all([
-        existingFiles(ctx,paths,{signal,matchSpriteStems:true}),
+        existingFiles(ctx,paths,{signal}),
         checkParts?missingPublishedParts(ctx,Object.keys(release.parts || {}),{signal}):[],
     ]);
     return localPlan(release,{...plan,missingParts},{...options,present});

@@ -60,7 +60,9 @@ export function characterDeck(ctx,avatar){
     const deck={...STARTER_BAG},card=avatar?cardByAvatar(ctx,avatar):null;
     if(!card)return deck;
     const props=characterProperties(ctx,card),element=props.element,known=bundledCharacterName(ctx,card);
-    let weapon='';try{weapon=kitOverrides(ctx)[avatar]?.weapon || defaultKit(known,{element}).weapon || '';}catch{weapon='';}
+    let weapon;
+    try{weapon=kitOverrides(ctx)[avatar]?.weapon || defaultKit(known,{element}).weapon;}
+    catch{weapon='';}
     const [woven,artifact,resonance]=ELEMENT_CARDS[element] || [];
     swap(deck,'treasure-seelie',woven);swap(deck,'capricious-visage',artifact);swap(deck,'heavy-strike',resonance);
     swap(deck,'thundering-poise',WEAPON_CARD[weapon]);

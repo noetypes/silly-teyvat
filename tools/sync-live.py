@@ -31,8 +31,18 @@ def file_list(names):
 
 def source_files(prefix):
     source = data.REPO / prefix
-    return {p.relative_to(source).as_posix(): p for p in source.rglob('*')
-            if p.is_file() and not p.is_symlink() and p.name != '.DS_Store' and '__pycache__' not in p.parts}
+    files = {}
+    loose_media = []
+    for path in source.rglob('*'):
+        if not path.is_file() or path.is_symlink() or path.name == '.DS_Store' or '__pycache__' in path.parts:
+            continue
+        if path.suffix.lower() in data.MEDIA_SUFFIXES:
+            loose_media.append(path.relative_to(data.REPO).as_posix())
+        else:
+            files[path.relative_to(source).as_posix()] = path
+    if loose_media:
+        raise ValueError('Link or migrate these media files before building:\n' + '\n'.join(sorted(loose_media)))
+    return files
 
 
 def live_target(destination, name):
@@ -145,7 +155,7 @@ def main():
             raise ValueError('\n'.join(differences))
         print('Live source and external media match the repository.')
         return
-    for name in expected if previous else ():
+    for name in expected:
         path = targets[name]
         if ((path.exists() or path.is_symlink()) and not unchanged(path, expected[name])
                 and (name not in previous or not unchanged(path, previous[name]))):
@@ -153,10 +163,13 @@ def main():
     if edited:
         raise ValueError('\n'.join(f'Refusing to overwrite or remove locally edited file: {name}' for name in sorted(edited)))
     # Check for conflicting live media before installing any code.
-    data.link(root, runtime_media, destination, PREFIX)
-    data.link(root, preview_media, destination, PREVIEW_PREFIX)
+    previous_links = {name: info['link'] for name, info in previous.items() if 'link' in info}
+    data.link(root, runtime_media, destination, PREFIX, previous_links=previous_links)
+    data.link(root, preview_media, destination, PREVIEW_PREFIX, previous_links=previous_links)
     for name, path in code.items():
         target = targets[name]
+        if unchanged(target, expected[name]):
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.is_symlink():
             target.unlink()

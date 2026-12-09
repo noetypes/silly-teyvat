@@ -174,16 +174,9 @@ const GAME_LOREBOOKS=new Set(['Genshin Impact Lorebook','Paimon - Companion Note
 export async function exportGameData({ctx,sink,report=()=>{},signal,version=''}){
     const post=api(ctx,signal),settings=shareableSettings(ctx.extensionSettings[KEY]),cards=gameCards(ctx,settings),server=await post('/api/settings/get'),world=worldSettings(server.settings);
     const text=JSON.stringify(settings),personas=gamePersonas(settings),power=ctx.powerUserSettings || {},avatars=new Set(cards.map(card=>card.avatar));
-    let fullCards=cards;
-    if(cards.some(card=>card.shallow)){
-        try{
-            const all=await post('/api/characters/all');
-            if(Array.isArray(all)){const byAvatar=new Map(all.map(c=>[c.avatar,c]));fullCards=cards.map(c=>byAvatar.get(c.avatar) || c);}
-        }catch(error){console.warn('[Silly Teyvat] Full card export lookup',error);}
-    }
     const lorebookNames=new Set([
         ...(server.world_names || []).filter(name=>GAME_LOREBOOKS.has(name)),
-        ...fullCards.map(card=>card.data?.extensions?.world).filter(name=>typeof name==='string'&&name),
+        ...cards.map(card=>card.data?.extensions?.world).filter(name=>typeof name==='string'&&name),
     ]);
     const activeLorebooks=(world.globalSelect || []).filter(name=>lorebookNames.has(name));
     // SillyTavern names a character's extra lorebooks by the card's file name without its extension.
@@ -213,7 +206,7 @@ export async function exportGameData({ctx,sink,report=()=>{},signal,version=''})
     await zip.close();
     return {cards:cards.length,files:files.length-missing.length,missing};
 }
-function formFor(ctx,fields,file){
+function formFor(fields,file){
     const form=new FormData();for(const [key,value] of Object.entries(fields))form.append(key,value);
     form.append('avatar',file);return form;
 }
@@ -224,18 +217,18 @@ function uploaders(ctx,signal){
     const send=async(url,form,what)=>ok(await fetch(url,{method:'POST',headers:ctx.getRequestHeaders({omitContentType:true}),body:form,signal}),what);
     return {
         async cards(path,blob){
-            const response=await send('/api/characters/import',formFor(ctx,{file_type:'png',preserved_name:path},new File([blob],path)),`Card ${path}`);
+            const response=await send('/api/characters/import',formFor({file_type:'png',preserved_name:path},new File([blob],path)),`Card ${path}`);
             if((await response.json()).error)throw new Error(`Card ${path} was refused.`);
         },
         async sprites(path,blob){
             const {folder,file,spriteName,label}=spriteUpload(path);
-            await send('/api/sprites/upload',formFor(ctx,{name:folder,label,spriteName},new File([blob],file)),`Sprite ${path}`);
+            await send('/api/sprites/upload',formFor({name:folder,label,spriteName},new File([blob],file)),`Sprite ${path}`);
         },
         async files(path,blob){
             await ok(await fetch('/api/files/upload',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify({name:path,data:await asDataBase64(blob)}),signal}),`File ${path}`);
         },
-        async backgrounds(path,blob){await send('/api/backgrounds/upload',formFor(ctx,{},new File([blob],path)),`Background ${path}`);},
-        async avatars(path,blob){await send('/api/avatars/upload',formFor(ctx,{overwrite_name:path},new File([blob],path)),`Persona ${path}`);},
+        async backgrounds(path,blob){await send('/api/backgrounds/upload',formFor({},new File([blob],path)),`Background ${path}`);},
+        async avatars(path,blob){await send('/api/avatars/upload',formFor({overwrite_name:path},new File([blob],path)),`Persona ${path}`);},
     };
 }
 function characterBackupState(card){
@@ -279,10 +272,11 @@ class NameSet extends Set{
     add(name){return super.add(gameNameKey(name));}
     delete(name){return super.delete(gameNameKey(name));}
 }
-export async function existingFiles(ctx,paths,{signal,post=api(ctx,signal),matchSpriteStems=false}={}){
-    const present=new NameSet((ctx.characters || []).map(card=>`cards/${card.avatar}`));
-    for(const image of (await post('/api/backgrounds/all')).images || [])present.add(`backgrounds/${image.filename ?? image}`);
-    for(const avatar of await post('/api/avatars/get'))present.add(`avatars/${avatar}`);
+export async function existingFiles(ctx,paths,{signal,post=api(ctx,signal)}={}){
+    const kinds=new Set(paths.map(path=>path.split('/')[0])),present=new NameSet();
+    if(kinds.has('cards'))for(const card of ctx.characters || [])present.add(`cards/${card.avatar}`);
+    if(kinds.has('backgrounds'))for(const image of (await post('/api/backgrounds/all')).images || [])present.add(`backgrounds/${image.filename ?? image}`);
+    if(kinds.has('avatars'))for(const avatar of await post('/api/avatars/get'))present.add(`avatars/${avatar}`);
     const uploads=paths.filter(path=>path.startsWith('files/')).map(path=>`/user/files/${path.slice(6)}`);
     if(uploads.length)for(const [url,exists] of Object.entries(await post('/api/files/verify',{urls:uploads})))if(exists)present.add(`files/${url.split('/').at(-1)}`);
     const spritePaths=paths.filter(path=>path.startsWith('sprites/'));
@@ -290,10 +284,8 @@ export async function existingFiles(ctx,paths,{signal,post=api(ctx,signal),match
     const sprites=await listSprites(ctx,[...folders],signal);
     for(const {name} of sprites)present.add(name);
     // The upload endpoint replaces the sprite stem even across different image formats.
-    if(matchSpriteStems){
-        const existingStems=new NameSet(sprites.map(({name})=>stem(name)));
-        for(const path of spritePaths)if(existingStems.has(stem(path)))present.add(path);
-    }
+    const existingStems=new NameSet(sprites.map(({name})=>stem(name)));
+    for(const path of spritePaths)if(existingStems.has(stem(path)))present.add(path);
     return present;
 }
 // The player's own characters among the game's. Every game card carries data.extensions.silly_teyvat.
@@ -635,8 +627,13 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     });
     const kept=leaveCharacters(manifest,[...leave,...blocked]);
     const usable=entries.filter(({path})=>!kept(path));
-    const present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post,matchSpriteStems:true});
-    const existingCards=new Map((ctx.characters || []).map(card=>[card.avatar,card]));
+    const present=replace?new Set():await existingFiles(ctx,usable.map(item=>item.path),{signal,post});
+    const existingCards=new Map(),cardAliases=new Map();
+    for(const card of ctx.characters || []){
+        existingCards.set(card.avatar,card);
+        const alias=gameNameKey(card.avatar);
+        cardAliases.set(alias,cardAliases.has(alias)?null:card);
+    }
     for(const {entry,path} of usable)if(overwrite.has(path)||overwrite.has(entry.name))present.delete(path);
     const failed=[],failures=new Map();let added=0,skipped=0,done=0;
     for(const {entry,path} of usable){
@@ -649,7 +646,12 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
             const protectedUpload=trackUpload?.(path);
             const uploader=protectedUpload?protectedSend:send;
             if(backup&&kind==='cards')await restoreCharacterCard(ctx,uploader,name,blob,manifest.characterState?.[name],signal);
-            else if(kind==='cards'&&!protectedUpload&&existingCards.has(name))await updateCharacterCard(ctx,existingCards.get(name),blob,signal);
+            else if(kind==='cards'&&!protectedUpload){
+                const card=existingCards.get(name) ?? cardAliases.get(gameNameKey(name));
+                if(card===null)throw new Error(`More than one existing character matches ${name}.`);
+                if(card)await updateCharacterCard(ctx,card,blob,signal);
+                else await uploader.cards(name,blob);
+            }
             else await uploader[kind](name,blob);
             added++;
         }

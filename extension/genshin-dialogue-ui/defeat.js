@@ -4,7 +4,7 @@ import {defaultCharacterLocation,locationCastState} from './location-cast.js';
 import {noteLocationArrival} from './arrival-policy.js';
 import {partyAvatars} from './travel-history.js';
 import {characterProperties,isEnemy} from './character-properties.js';
-import {healParty,USER_KEY} from './combat-state.js';
+import {healParty} from './combat-state.js';
 import {newLocalId} from './local-id.js';
 import {enemyStartPoint,playedEnemy} from './enemy-persona.js';
 
@@ -76,4 +76,3 @@ export function defeatNarration(result,userName){
     if(result.enemy)return `${userName} ran out of HP. Hurt and chased off from ${result.from?.label || 'the wilds'}, they slipped away to ${result.guild.label} and rested there until fully healed.`;
     return `${userName} ran out of HP. Adventurers from the Guild found the party near ${result.from?.label || 'the wilds'}, carried everyone to ${result.guild.label} and healed them. The party is back at full health.`;
 }
-export {USER_KEY};

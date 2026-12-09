@@ -88,17 +88,21 @@ try{
     assert.equal(uploads.length,1);
     assert.match(uploads[0],/filename="fear\.png"/);
     console.log('ZIP import preserves same-named cards, their outfits and existing sprites across formats.');
+    const unavailable='**/api/{backgrounds/all,avatars/get}';
+    await page.route(unavailable,route=>route.fulfill({status:503}));
     const updated=await page.evaluate(async()=>{
-        const {importArchive,GAME_MANIFEST}=await import('./share-package.js'),path='cards/Existing.png';
+        const {importArchive,GAME_MANIFEST}=await import('./share-package.js'),path='cards/existing.png';
         const entries=new Map([path,GAME_MANIFEST].map(name=>[name,{name}]));
         const zip={entries,read:async({name})=>new Blob([name===path?'updated card':'{"format":1}'])};
         const ctx={extensionSettings:{},characters:[{avatar:'Existing.png',fav:true,chat:'Saved journey',create_date:'2026-01-10'}],
             getRequestHeaders:()=>({'Content-Type':'application/json'})};
         return importArchive({ctx,zip,overwrite:new Set([path])});
     });
+    await page.unroute(unavailable);
     assert.deepEqual(updated,{added:1,skipped:0,failed:[]});
+    assert.match(uploads.at(-1),/filename="Existing\.png"/);
     assert.deepEqual(cardStates,[{avatar:'Existing.png',fav:true,chat:'Saved journey',create_date:'2026-01-10',data:{extensions:{fav:true}}}]);
-    console.log('Overwriting a card preserves its native favorite, chat pointer and creation date.');
+    console.log('Updating a card preserves its native filename, favorite, chat pointer and creation date, even when the archive spells the name differently.');
     const entry={offset:0,size:1,since:'1.87.0',sha256:'0123456789abcdef'};
     await page.route('**/game-data-release.json',route=>route.fulfill({json:{
         format:1,version:'1.87.0',bytes:1,url:'https://example.invalid/game-data.zip',
@@ -117,6 +121,24 @@ try{
     });
     assert.deepEqual(checked,{installed:'1.87.1',status:'Game data 1.87.1 is up to date.'});
     console.log('Checking an older release leaves the installed game-data version intact.');
+
+    const lateCancel=await page.evaluate(async()=>{
+        const {mountShare}=await import('./share-ui.js');
+        const prefs={nativeLook:{theme:'My theme',values:{},applied:{}}};
+        const ctx={extensionSettings:{genshin_dialogue_ui:prefs},powerUserSettings:{theme:'Teyvat Slate'}};
+        const share=mountShare({getContext:()=>ctx,announce(){}});
+        const fetcher=globalThis.fetch;
+        let saving=false;
+        globalThis.fetch=(url,...args)=>{
+            if(url==='/api/settings/save'){saving=true;share.cancel();}
+            return fetcher(url,...args);
+        };
+        try{await share.restoreSillyTavern();}
+        finally{globalThis.fetch=fetcher;}
+        return {saving,theme:ctx.powerUserSettings.theme,ownsTheme:Boolean(prefs.nativeLook)};
+    });
+    assert.deepEqual(lateCancel,{saving:true,theme:'My theme',ownsTheme:false});
+    console.log('Cancelling during the final settings write keeps the restored theme when that write succeeds.');
 
     const manifestName='silly-teyvat-game-data.json',version='1.87.1',url='https://example.invalid/repair.zip';
     const lorebook={entries:{}},theme={name:'Teyvat Slate',custom_css:'/* game */'};

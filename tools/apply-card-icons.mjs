@@ -42,7 +42,7 @@ function retainMetadata(image,original){
 }
 const plan=[],left=[];
 for(const file of fs.readdirSync(path.join(user,'characters')).filter(name=>name.toLowerCase().endsWith('.png')).sort()){
-    const native=path.join(user,'characters',file),bytes=fs.readFileSync(native);let meta={};try{meta=metadata(bytes);}catch{continue;}
+    const native=path.join(user,'characters',file),bytes=fs.readFileSync(native);let meta;try{meta=metadata(bytes);}catch{continue;}
     const card=meta.ccv3 || meta.chara,info=card?.data || card || {};
     if(!card||!(info.tags || []).some(tag=>['genshin','genshin impact'].includes(String(tag).trim().toLowerCase())))continue;
     const name=info.extensions?.silly_teyvat?.baseName || info.name || file.replace(/\.png$/i,'');

@@ -229,7 +229,7 @@ try{
     const privateBooks=['Personal Campaign Notes','My Paimon Homebrew'];
     const world={globalSelect:[...realBooks,...privateBooks],charLore:[{name:'Klee',extraBooks:[...realBooks,...privateBooks]},{name:'Amber',extraBooks:realBooks}]};
     const bookReads=[];
-    const exporter={characters:[{name:'Klee',avatar:'Klee.png',tags:['Genshin'],data:{extensions:{world:realBooks.at(-1)}}}],
+    const exporter={characters:[{name:'Klee',avatar:'Klee.png',shallow:true,tags:['Genshin'],data:{extensions:{world:realBooks.at(-1)}}}],
         extensionSettings:{genshin_dialogue_ui:{}},getRequestHeaders:()=>({})};
     globalThis.fetch=async(url,options)=>{
         if(url==='/api/settings/get')return Response.json({settings:JSON.stringify({world_info_settings:{world_info:world}}),world_names:[...realBooks,...privateBooks]});

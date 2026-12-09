@@ -131,6 +131,13 @@ class ExternalDataTests(unittest.TestCase):
             rejected = subprocess.run(command[:-1] + [protected], capture_output=True)
             self.assertNotEqual(rejected.returncode, 0)
         self.assertFalse((self.repo / 'index.js').exists())
+        index = live / 'index.js'
+        index.write_text('// independent work\n')
+        check = subprocess.run(command, capture_output=True, text=True)
+        self.assertIn('Refusing to overwrite or remove locally edited file: index.js', check.stderr)
+        self.assertEqual(index.read_text(), '// independent work\n')
+        self.assertFalse((live / 'assets').exists())
+        index.unlink()
         subprocess.run(command, check=True, capture_output=True)
         self.assertTrue((live / 'assets/test.png').is_symlink())
         self.assertEqual((live / 'index.js').read_text(), 'export const test = true;\n')
@@ -148,6 +155,16 @@ class ExternalDataTests(unittest.TestCase):
         subprocess.run(relocated, check=True, capture_output=True)
         self.assertEqual((live / 'assets/test.png').resolve(), (new_pack / self.name).resolve())
         subprocess.run(relocated + ['--check'], check=True, capture_output=True)
+
+        updated = self.pack / self.name
+        updated.write_bytes(b'updated original')
+        files = data.entries()
+        files[self.name] = {'bytes': updated.stat().st_size, 'sha256': data.digest(updated)}
+        data.write_manifest(files)
+        subprocess.run(command, check=True, capture_output=True)
+        self.assertEqual((live / 'assets/test.png').read_bytes(), b'updated original')
+        self.assertEqual((new_pack / self.name).read_bytes(), b'original-image')
+        (new_pack / self.name).write_bytes(updated.read_bytes())
         command = relocated
         obsolete.unlink()
         (live / 'local.js').write_text('// independent work\n')
@@ -162,6 +179,14 @@ class ExternalDataTests(unittest.TestCase):
         subprocess.run(command, check=True, capture_output=True)
         self.assertFalse((live / 'old-runtime.js').exists())
         self.assertEqual((live / 'local.js').read_text(), '// independent work\n')
+
+        self.media.unlink()
+        self.media.write_bytes(updated.read_bytes())
+        check = subprocess.run(command, capture_output=True, text=True)
+        self.assertIn('Link or migrate these media files before building', check.stderr)
+        check = subprocess.run(['python3', str(tools / 'game-data.py'), 'check', '--data-root', str(new_pack)],
+                               capture_output=True, text=True)
+        self.assertIn('Missing or incorrect workspace links', check.stderr)
 
 
 if __name__ == '__main__':

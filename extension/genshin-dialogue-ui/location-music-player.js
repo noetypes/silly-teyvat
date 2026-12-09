@@ -41,8 +41,8 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
             const wasBlocked=blocked;blocked=true;pause(channel);emit();if(!wasBlocked)onError('Music was blocked. Open Music library and choose Enable audio.');return;
         }
         const track=channel.track;
-        if(track)failed.add(track.id);
         if(channel===preview)previewTrack=null;
+        else if(track)failed.add(track.id);
         clear(channel);onError(error.message || 'Music could not be played.');reconcile();
     }
     function play(channel,track,loop=false){
@@ -82,7 +82,7 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
             if(!same(combat,combatTrack)){if(combat)failed.delete(combat.id);clear(battle);}
             tracks=incoming;combatTrack=combat;inCombat=Boolean(scene.inCombat);enabled=Boolean(scene.enabled);volume=Math.max(0,Math.min(1,Number(scene.volume)||0));
             for(const channel of channels)channel.audio.volume=volume;
-            if(scene.active===false){previewTrack=null;enabled=false;}
+            if(scene.active===false){if(previewTrack)clear(preview);previewTrack=null;enabled=false;}
             reconcile();
         },
         preview(track){if(disposed||!localMediaPath(track?.path))return;if(same(previewTrack,track)){previewTrack=null;clear(preview);}else{previewTrack=track;blocked=false;}reconcile();},

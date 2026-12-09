@@ -167,6 +167,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         announce(armed?(duelOnly?'Attack is on. When you send your next message you choose who to battle, or no one.':'Attack is on. Your next messages will also start a battle round.'):'Attack is off. Your messages will only speak.');return armed;
     }
     const current=(identity,token)=>!disposed&&enabled&&token===revision&&combatIdentity(getContext())===identity;
+    function cancelPending(){revision++;dice.cancel?.();battle.cancel?.();if(settle)closeAsk(null);}
     const prefs=ctx=>mediaSettings(ctx),volumeOf=(ctx,key)=>prefs(ctx)[key]===false?0:volumeLevel(prefs(ctx),'effects');
     // One full round in the manner of Genius Invokation: Roll Phase, then turns in alternation on the board, then the End Phase.
     // The finished round is saved and narrated, then the board shows Victory or the round's summary.
@@ -360,7 +361,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
     return {
         get busy(){return busy();},get engaged(){return engaged();},attack,
         get armed(){return armed;},setArmed,
-        cancelPending(){revision++;dice.cancel?.();battle.cancel?.();if(settle)closeAsk(null);},
+        cancelPending,
         async onUserMessage(id){
             const ctx=getContext(),index=Number.isInteger(Number(id))?Number(id):ctx.chat.length-1,message=ctx.chat[index];
             // A message sent with Attack off ends the battle music of a duel.
@@ -370,7 +371,8 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             if(!enemy&&!duelCandidates(ctx).length)return null;
             const identity=combatIdentity(ctx),record={id:newLocalId('send-attack'),avatar:automatic[0] || enemy?.avatar || '',visit:enemy?.key || 'duel',status:enemy||automatic.length?'rolling':'asking'};
             message.extra ??= {};message.extra.silly_teyvat_send_attack=record;
-            const same=()=>!disposed&&enabled&&combatIdentity(getContext())===identity&&getContext().chat.includes(message);
+            const sameChat=()=>!disposed&&combatIdentity(getContext())===identity&&getContext().chat.includes(message);
+            const same=()=>enabled&&sameChat();
             let event;
             if(automatic.length){
                 record.duel=true;duelMusic=true;
@@ -378,26 +380,34 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             }else if(enemy)event=await attack(enemy.avatar,{duringSend:true,react:false,attackId:record.id});
             else{
                 // Only friends here: hold the message until you choose who to battle, or no one.
+                const choosing=revision;
                 const foes=await chooseDuel();
-                if(!same())return null;
+                if(!sameChat())return null;
+                if(revision!==choosing){record.status='cancelled';await ctx.saveChat?.();return null;}
                 if(!foes.length){record.status='declined';await ctx.saveChat?.();return null;}
                 Object.assign(record,{avatar:foes[0],status:'rolling',duel:true});duelMusic=true;
                 event=await attack(foes[0],{duringSend:true,react:false,attackId:record.id,duel:foes});
-                if(!same())return null;
+                if(!sameChat())return null;
                 // A friend beaten in a duel was revived or has left already; the conversation carries on.
                 Object.assign(record,{status:event?'resolved':'cancelled',defeated:false});
                 await ctx.saveChat?.();return event;
             }
-            if(!same())return null;
+            if(!sameChat())return null;
             Object.assign(record,{status:event?'resolved':'cancelled',defeated:Boolean(event?.defeated)});
             await ctx.saveChat?.();
-            if(event)await adapter.finishSend?.(getContext(),event,same);
+            if(event&&same())await adapter.finishSend?.(getContext(),event,same);
             return event;
         },
         sync({on,id,generating=false,show=true,idle=true}={}){
             burstVoice.sync({enabled:on});
             const hadCombat=enabled;
-            const ctx=getContext(),nextKey=combatIdentity(ctx);if(nextKey!==key){revision++;dice.cancel?.();battle.cancel?.();if(settle&&key)closeAsk(null);key=nextKey;paint='';armed=false;target='';visit='';duelMusic=false;calmedFor='';}if(enabled&&!on){revision++;dice.cancel?.();battle.cancel?.();armed=false;}enabled=Boolean(on);writing=generating;lastId=id;lastView={show,idle};
+            const ctx=getContext(),nextKey=combatIdentity(ctx);
+            if(nextKey!==key||enabled&&!on){cancelPending();armed=false;duelMusic=false;}
+            if(nextKey!==key){
+                key=nextKey;paint='';partyPaint='';target='';visit='';calmedFor='';lastFoes=[];
+                hits.clear();shown.clear();partyShown.clear();
+            }
+            enabled=Boolean(on);writing=generating;lastId=id;lastView={show,idle};
             if(hadCombat||enabled)syncCombatPrompt(ctx,enabled);
             const here=sceneKey(ctx);if(sceneFor!==here){sceneFor=here;if(!busy())duelMusic=false;calmedFor='';}
             const disabled=activeGroup(ctx)?.disabled_members || [];

@@ -165,7 +165,7 @@ export function mountShare({getContext,announce,signal:mountSignal}){
         const replacement=adjustPlan(release,plan,avatars,'replace');
         const sink=await openSink(backupName,signal,()=>paint('Nothing was changed.'));
         if(!sink)return null;
-        let saved=null;const close=progressPopup(label);
+        let saved;const close=progressPopup(label);
         const report=(done,total)=>paint(`${label}: ${done} of ${total}`,done,total);
         try{saved=await setAsideCards(ctx,groups,{sink,folders:avatars.flatMap(avatar=>characterFolders(release,avatar)),replacePaths:replacement.overwrite,backupName,signal,report});}
         catch(error){await sink.abort().catch(()=>{});throw error;}
@@ -298,7 +298,6 @@ export function mountShare({getContext,announce,signal:mountSignal}){
                     signal.throwIfAborted();
                     if(!done.look&&!done.lorebooks.length){paint('Nothing to restore: the Teyvat Slate theme is not in use and the game\u2019s lorebooks are not switched on for every chat.');return;}
                     await saveShareSettings();
-                    signal.throwIfAborted();
                 }catch(error){rollback();throw error;}
                 const parts=[done.look&&'your previous theme is back',done.lorebooks.length&&`${done.lorebooks.join(' and ')} ${done.lorebooks.length===1?'is':'are'} no longer sent with every chat`].filter(Boolean);
                 paint(`Done: ${parts.join(', and ')}. Reload the page to finish.`);announce('SillyTavern restored. Reload the page to finish.');

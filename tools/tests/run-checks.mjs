@@ -21,7 +21,7 @@ const checks = readdirSync(tests).sort()
     .filter(name => /^test-.*\.(mjs|py)$/.test(name) && !name.endsWith('-browser.mjs') && wanted(name))
     .map(name => ({name, command: name.endsWith('.py') ? 'python3' : process.execPath, args: [join(tests, name)]}));
 const modules = [extension,join(repo,'tools','preview')].flatMap(dir =>
-    readdirSync(dir).filter(name => name.endsWith('.js')).sort().map(name => join(dir,name)));
+    readdirSync(dir,{recursive:true}).filter(name => name.endsWith('.js')).sort().map(name => join(dir,name)));
 if (!filters.length || filters.includes('syntax'))
     checks.unshift({name: `node --check (${modules.length} runtime and preview modules)`, command: process.execPath,
         args: ['-e', `for (const f of ${JSON.stringify(modules)}) require('node:child_process').execFileSync(process.execPath, ['--check', f], {stdio:'inherit'})`]});
@@ -31,6 +31,7 @@ function run({name, command, args}) {
         const started = Date.now();
         const child = spawn(command, args, {cwd: repo, stdio: ['ignore', 'pipe', 'pipe']});
         let output = '';
+        child.on('error', error => output += `\n${error.message}`);
         child.stdout.on('data', chunk => output += chunk);
         child.stderr.on('data', chunk => output += chunk);
         // A hung check must not block the run (macOS has no `timeout`).

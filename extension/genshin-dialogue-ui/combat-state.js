@@ -15,7 +15,7 @@ import {COMBAT_COMPANIONS,defaultKit} from './combat-kits.js';
 import {hostileEnemy,playingEnemy} from './enemy-persona.js';
 import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar,hasCard} from './card-index.js';
-export const combatIdentity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
+export const combatIdentity=ctx=>JSON.stringify([ctx.groupId ?? null,ctx.characterId ?? null,ctx.getCurrentChatId?.() || ctx.chatId || '']);
 // Version 2 is the turn-based system. Health and battles saved by the older dice combat are discarded.
 const COMBAT_VERSION=2;
 export function combatState(ctx){
