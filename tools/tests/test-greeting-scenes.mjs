@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import {followGreeting,startCharacterAtHome} from '../../extension/genshin-dialogue-ui/character-location.js';
+import {followGreeting,startCharacterAtHome,startGreetingAt} from '../../extension/genshin-dialogue-ui/character-location.js';
 import {greetingIndex,normalizeScenes} from '../../extension/genshin-dialogue-ui/greeting-scenes.js';
 import {writtenGreetings} from '../../extension/genshin-dialogue-ui/location-greetings.js';
 import {cardUpdate} from '../../extension/genshin-dialogue-ui/card-profile.js';
-import {setCharacterHome} from '../../extension/genshin-dialogue-ui/location-cast.js';
+import {moveCharacter,setCharacterHome} from '../../extension/genshin-dialogue-ui/location-cast.js';
 import {seedCharacterHomes} from '../../extension/genshin-dialogue-ui/character-homes.js';
 import {readFileSync} from 'node:fs';
 globalThis.location=new URL('http://localhost/');
@@ -69,6 +69,39 @@ assert.deepEqual(regions.find(l=>l.id==='hq').residents,[]);
 assert.equal(ctx.extensionSettings.genshin_dialogue_ui.defaultCharacterLocations['Klee.png'],'winery');
 startCharacterAtHome(ctx);assert.equal(at(ctx),'winery');
 console.log('PASS setting a home from Profile moves the resident and the default start');
+
+// A journey begun on the world map with Klee at a waypoint: her chat opens on a greeting set there, and starts there.
+for(const [place,swipes] of [['lake',[1]],['hq',[0,2]]]){
+    for(const roll of [0,.99]){
+        ctx=world();startCharacterAtHome(ctx);
+        assert.equal(startGreetingAt(ctx,place,()=>roll),true);
+        assert.ok(swipes.includes(ctx.chat[0].swipe_id),`${place} opens on a greeting set there`);
+        assert.equal(ctx.chat[0].mes,ctx.chat[0].swipes[ctx.chat[0].swipe_id]);
+        assert.equal(at(ctx),place);assert.equal(ctx.chatMetadata.silly_teyvat_cast.opening.locationId,place);
+    }
+}
+ctx=world();startCharacterAtHome(ctx);startGreetingAt(ctx,'winery',()=>.99);
+assert.equal(at(ctx),'winery','a place with no greeting of its own still starts there');
+assert.equal(ctx.chat[0].swipe_id,2,'on a greeting set nowhere');
+assert.equal(ctx.chatMetadata.silly_teyvat_cast.placements['Klee.png'],'winery');
+console.log('PASS a journey started on the map opens on a greeting set at that waypoint and starts there');
+
+// The map's character picker: with no chat open it moves where Klee lives; in a chat, only where she is in it.
+ctx=world();ctx.characterId=undefined;ctx.chatMetadata={};
+moveCharacter(ctx,'Klee.png','winery');
+let places=ctx.extensionSettings.genshin_dialogue_ui.backgroundRegions[0].locations;
+assert.deepEqual(places.find(l=>l.id==='winery').residents,['Klee.png']);
+assert.equal(ctx.extensionSettings.genshin_dialogue_ui.defaultCharacterLocations['Klee.png'],'winery');
+assert.equal(ctx.chatMetadata.silly_teyvat_cast,undefined,'nothing is written to the welcome page');
+ctx=world();moveCharacter(ctx,'Klee.png','lake');
+places=ctx.extensionSettings.genshin_dialogue_ui.backgroundRegions[0].locations;
+assert.deepEqual(places.find(l=>l.id==='hq').residents,['Klee.png'],'where she lives is unchanged');
+assert.equal(ctx.extensionSettings.genshin_dialogue_ui.defaultCharacterLocations['Klee.png'],'hq');
+assert.equal(ctx.chatMetadata.silly_teyvat_cast.placements['Klee.png'],'lake');
+moveCharacter(ctx,'Klee.png',null);
+assert.equal(ctx.chatMetadata.silly_teyvat_cast.placements['Klee.png'],null,'removed from the place in this chat only');
+assert.deepEqual(places.find(l=>l.id==='hq').residents,['Klee.png']);
+console.log('PASS map moves change the default with no chat open and only the chat with one open');
 
 const catalog=JSON.parse(readFileSync(new URL('../../extension/genshin-dialogue-ui/assets/world-locations/character-homes.json',import.meta.url),'utf8'));
 const move=catalog.relocations.find(item=>item.name==='Aether');

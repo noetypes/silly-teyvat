@@ -7,7 +7,8 @@ import {localMediaPath,createMediaAdapter,mediaSettings} from './media-store.js'
 import {backgroundRegions,travelState,saveTravel} from './backgrounds.js';
 import {REGION_NAMES,STATUE_KINDS,worldSettings,worldWaypoints,activeWorldLocation,worldScale,walkingSpeed,mapDistance,directionFrom,formatDistance,syncWorldPrompt,worldScalePrompt,saveWaypoint,unpinWaypoint,teleportTo,validMapPoint,setWaypointArtwork} from './world-data.js';
 import {L,makeMap,mapMarker,flightPins,toLatLng,toMapPoint,waypointIcon,waypointPin,playerIcon,playerPin,waypointGlyph} from './map-engine.js';
-import {locationResidentsIndex,encountersBypassed,toggleEncounterBypass} from './location-encounters.js';
+import {locationResidents,locationResidentsIndex,encountersBypassed,toggleEncounterBypass} from './location-encounters.js';
+import {cardPortrait} from './card-art.js';
 import {mountLocationRosterPicker} from './location-roster-picker.js';
 import {musicSummary} from './location-music-state.js';
 import {isJourneyGroup,createJourneyLibraryAdapter} from './journey-library.js';
@@ -95,6 +96,23 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     const browsing=()=>Boolean(startJourney)&&noChatOpen(getContext());
     const go=(event,payload)=>{const was=view.state,ok=view.send(event,payload);if(ok&&(was==='place'||was==='editor')&&!view.is('place','editor'))stopPlacing();return ok;};
     const rosterPicker=mountLocationRosterPicker({host,getContext,onChange:()=>{onChange();refresh({sidebarRefresh:true});}});
+    // Starting a journey at a waypoint where several characters live: the player chooses who to begin it with.
+    const chooser=document.createElement('dialog');chooser.id='gi-journey-start';chooser.setAttribute('aria-labelledby','gi-journey-start-title');
+    chooser.innerHTML='<small>Silly Teyvat · New journey</small><h2 id="gi-journey-start-title"></h2><p>Choose who to begin your journey with. They greet you with one of their greetings set here.</p><div class="gi-journey-start-grid" aria-label="Characters here"></div><button type="button" data-journey="cancel">Cancel</button>';
+    host.append(chooser);let chosen=null;
+    function finishChoice(value){if(chooser.open)chooser.close();const resolve=chosen;chosen=null;resolve?.(value);}
+    function chooseCharacter(item,cast){
+        finishChoice(null);const ctx=getContext();
+        chooser.querySelector('h2').textContent=`Who would you like to meet at ${item.location.label}?`;
+        chooser.querySelector('.gi-journey-start-grid').replaceChildren(...cast.map(card=>{
+            const b=document.createElement('button');b.type='button';b.dataset.journey='character';b.dataset.character=card.avatar;
+            b.append(cardPortrait(ctx,card),element('span',card.name));return b;
+        }));
+        chooser.showModal();chooser.querySelector('[data-journey="character"]')?.focus();
+        return new Promise(resolve=>{chosen=resolve;});
+    }
+    chooser.addEventListener('click',event=>{const b=event.target.closest('[data-journey]');if(b)finishChoice(b.dataset.journey==='character'?b.dataset.character:null);},{signal:abort.signal});
+    chooser.addEventListener('cancel',event=>{event.preventDefault();finishChoice(null);},{signal:abort.signal});
     const wildMenu=mountWildernessMenu({host:dialog,getContext,getLocation:()=>wildLocation,onChange:()=>{onChange();refresh({sidebarRefresh:true});},status:text=>status(text)});
     const cardPoolMenu=mountCardPoolMenu({host:dialog,getContext,getLocation:()=>wildLocation,onChange:()=>{onChange();refresh({sidebarRefresh:true});},status:text=>status(text)});
     const identity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
@@ -389,7 +407,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         const actions=document.createElement('div');actions.className='gi-map-card-actions';
         const edit=button('','edit');edit.className='gi-map-round';edit.innerHTML=ICON.edit;edit.setAttribute('aria-label','Edit waypoint');edit.title='Edit waypoint';
         const teleport=button('','teleport');teleport.className='gi-map-teleport';teleport.dataset.giSound='none';const glyph=document.createElement('img');glyph.src=waypointGlyph;glyph.alt='';teleport.append(glyph,element('span',browse?'Start journey here':'Teleport'));
-        if(browse){teleport.title='Start a new solo journey at this waypoint';actions.append(edit,teleport);}
+        if(browse){teleport.title=present.length>1?'Choose who to start a new journey with at this waypoint':present.length?`Start a new journey with ${present[0].name} at this waypoint`:'Start a new solo journey at this waypoint';actions.append(edit,teleport);}
         else{
             const bypass=button('Bypass Encounters','bypass');bypass.className='gi-map-bypass';bypass.setAttribute('aria-pressed',String(encountersBypassed(getContext(),item.location.id)));bypass.title='Arrive here without meeting any characters or enemies';
             actions.append(bypass,edit,teleport);
@@ -457,7 +475,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         renderList();paintMarkers();updateScale();
         if(sidebarRefresh&&!view.is('editor','place')){const item=points.find(w=>w.location.id===selectedId);if(item)showDetails(item);else listWaypoints();}
     }
-    function close(){revision++;clearMinimapTimer();clearTimeout(cullFrame);cullFrame=0;map?.stop();dialog.classList.remove('gi-map-moving');regionMenu(false);rosterPicker.close();wildMenu.close();cardPoolMenu.close();if(dialog.open)dialog.close();go('CLOSE');stopPlacing();opener?.focus?.();}
+    function close(){revision++;finishChoice(null);clearMinimapTimer();clearTimeout(cullFrame);cullFrame=0;map?.stop();dialog.classList.remove('gi-map-moving');regionMenu(false);rosterPicker.close();wildMenu.close();cardPoolMenu.close();if(dialog.open)dialog.close();go('CLOSE');stopPlacing();opener?.focus?.();}
     function removeMap(instance){
         if(!instance)return;
         instance.stop();
@@ -528,14 +546,21 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         },
         syncPrompt(on=enabled){return syncWorldPrompt(getContext(),on);},
         close,
-        dispose(){if(disposed)return;disposed=true;enabled=false;api.syncPrompt(false);abort.abort();close();clearTimeout(veilTimer);clearTimeout(bannerTimer);veil?.remove();banner?.remove();rosterPicker.dispose();wildMenu.dispose();cardPoolMenu.dispose();removeMap(map);removeMap(minimap);map=minimap=null;markerCache.clear();listCache.clear();presentations.clear();residents=new Map();points=[];targetCache=null;mini.remove();dialog.remove();},
+        dispose(){if(disposed)return;disposed=true;enabled=false;api.syncPrompt(false);abort.abort();close();clearTimeout(veilTimer);clearTimeout(bannerTimer);veil?.remove();banner?.remove();rosterPicker.dispose();finishChoice(null);chooser.remove();wildMenu.dispose();cardPoolMenu.dispose();removeMap(map);removeMap(minimap);map=minimap=null;markerCache.clear();listCache.clear();presentations.clear();residents=new Map();points=[];targetCache=null;mini.remove();dialog.remove();},
     };
-    // With no chat open, a solo journey is started at the waypoint instead of teleporting. The map closes first so
-    // the loading screen is not hidden behind it, and opens again on this waypoint if the journey could not start.
+    // With no chat open, a journey is started at the waypoint instead of teleporting: with the one character who lives
+    // there, with the one the player chooses when several do, or alone when nobody does. The map closes first so the
+    // loading screen is not hidden behind it, and opens again on this waypoint if the journey could not start.
     async function beginJourney(item){
         // A start from the Backgrounds menu never had the map open, so a failure leaves it closed.
         let started=false;const wasOpen=dialog.open;task.send('JOURNEY');
-        try{close();started=Boolean(await startJourney(item.location.id));}
+        try{
+            const cast=locationResidents(getContext(),item.location.id);
+            const avatar=cast.length>1?await chooseCharacter(item,cast):cast[0]?.avatar || '';
+            // Cancelled, or a chat opened meanwhile: the map stays as it was.
+            if(avatar==null||disposed||!browsing())return false;
+            close();started=Boolean(await startJourney(item.location.id,avatar));
+        }
         catch(error){announce(error.message || 'The journey could not be started.');}
         finally{task.send('DONE');}
         if(!started&&wasOpen&&!disposed&&browsing())api.open({locationId:item.location.id});

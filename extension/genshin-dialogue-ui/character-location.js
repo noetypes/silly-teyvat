@@ -10,7 +10,7 @@ import {beginOpeningScene} from './opening-scene.js';
 import {isNarrator} from './narrator.js';
 import {enemyNative} from './enemy-regions.js';
 import {abyssAvatar} from './twin-roles.js';
-import {applyGreetingScenario,greetingIndex,greetingScene} from './greeting-scenes.js';
+import {applyGreetingScenario,cardGreetings,greetingIndex,greetingScene} from './greeting-scenes.js';
 import {baseName} from './card-name.js';
 
 // Called when a solo card opens a new chat. A chat that already has a saved location
@@ -61,6 +61,26 @@ export function followGreeting(ctx,random=Math.random){
     const target=greetingPlace(ctx,character) || (isEnemy(ctx,character)?null:points.find(item=>item.location.id===home?.id)?.location);
     if(!target||target.id===travelState(ctx).location?.id){if(scenario)saveTravel(ctx);return scenario;}
     opening.locationId=target.id;openAt(ctx,character,target);return true;
+}
+
+// A journey begun on the world map with a character who lives at a waypoint, in a chat that has just been created.
+// It opens on one of their greetings set there (at their home, also those set nowhere), chosen at random, and starts
+// at that waypoint whichever greeting it is. Without one for the place, a greeting set nowhere, then any greeting.
+export function startGreetingAt(ctx,locationId,random=Math.random){
+    if(ctx.groupId||inPartyChat(ctx))return false;
+    const character=ctx.characters?.[ctx.characterId],message=ctx.chat?.[0];
+    const target=worldWaypoints(ctx).find(item=>item.location.id===locationId)?.location;
+    if(!character||!target||!message||message.is_user||message.is_system||playedAvatars(ctx).has(character.avatar))return false;
+    const greetings=cardGreetings(character),offset=greetings[0].trim()?0:1,count=Array.isArray(message.swipes)?message.swipes.length:1;
+    const home=defaultCharacterLocation(ctx,character.avatar)?.id;
+    const usable=greetings.map((text,index)=>({index,text,location:greetingScene(character,index).location})).filter(g=>g.text.trim()&&g.index-offset>=0&&g.index-offset<count);
+    const here=usable.filter(g=>g.location?g.location===target.id:target.id===home),unlinked=usable.filter(g=>!g.location);
+    const pool=here.length?here:unlinked.length?unlinked:usable,pick=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];
+    if(pick&&Array.isArray(message.swipes)){const swipe=pick.index-offset;message.swipe_id=swipe;message.mes=message.swipes[swipe];}
+    applyGreetingScenario(ctx,character);
+    const opening=locationCastState(ctx).opening;if(opening?.avatar===character.avatar)opening.locationId=target.id;
+    else beginOpeningScene(ctx,character.avatar,target.id);
+    openAt(ctx,character,target);return true;
 }
 
 // A brand-new group has no location. Start it at the home of a random member

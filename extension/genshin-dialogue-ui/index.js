@@ -34,7 +34,7 @@ import {enemySpeaker} from './enemy-actions.js';
 import {hostileSpeaker,syncEnemyPersonaPrompt} from './enemy-persona.js';
 import { mountLocationCast, castIdentity, defaultCharacterLocation } from './location-cast.js';
 import { loadCharacterHomes } from './character-homes.js';
-import { followGreeting, startCharacterAtHome } from './character-location.js';
+import { followGreeting, startCharacterAtHome, startGreetingAt } from './character-location.js';
 import { loadStarterLocations } from './starter-locations.js';
 import { loadStarterCGs } from './starter-cgs.js';
 import { alignEnemyPools, addNewEnemies } from './enemy-regions.js';
@@ -722,6 +722,25 @@ async function startSoloJourney(locationId=''){
     try{await personaSession.flush({startJourney:true,startAt:locationId});}finally{release?.();}
     return !noChatOpen(context());
 }
+// A journey begun on the world map with a character who lives at that waypoint: a new chat with them. CHAT_CREATED
+// (below) opens it on one of their greetings set there and starts it at that waypoint. Selecting the card opens its
+// last chat first; a card with no chats gets its new one then, so no second chat is made for it.
+let pendingStart=null,chatsCreated=0;
+async function startCharacterJourney(avatar,locationId){
+    const ctx=context(),id=ctx.characters?.findIndex(c=>c.avatar===avatar);
+    if(id==null||id<0)throw new Error('This character card is no longer installed.');
+    const script=await import('/script.js');
+    if(script.isGenerating()||script.isChatSaving)throw new Error('Wait for the current chat operation to finish before starting a journey.');
+    const release=loadingUI?.hold(loadingPlace(ctx,avatar,locationId));
+    pendingStart={avatar,locationId};
+    try{
+        const created=chatsCreated;
+        await script.selectCharacterById(id);
+        if(context().characters?.[context().characterId]?.avatar!==avatar)return false;
+        if(chatsCreated===created)await script.doNewChat();
+        return context().characters?.[context().characterId]?.avatar===avatar;
+    }finally{pendingStart=null;release?.();}
+}
 function toggleHistory() {
     if (inReview() && (editing() || deleting())) { announce('Finish or cancel message editing or deletion before closing Dialogue Review.'); return; }
     visit++;
@@ -1010,7 +1029,7 @@ async function mount(options, version) {
     locationMusicUI=mountLocationMusic({host,getContext:context,adapter:mediaAdapter,announce,onChange:schedule});
     worldMapUI=mountWorldMap({host,getContext:context,adapter:mediaAdapter,announce,
         openMusic:id=>locationMusicUI.openLocation(id),openMusicLibrary:()=>locationMusicUI.openLibrary(),openCardSearch:()=>cardSearchUI?.open(),
-        openJourney:id=>journeyAdapter.open(id),startJourney:id=>startSoloJourney(id),
+        openJourney:id=>journeyAdapter.open(id),startJourney:(id,avatar)=>avatar?startCharacterJourney(avatar,id):startSoloJourney(id),
         prepareTeleport:location=>locationCastUI.prepareTeleport(location),commitTeleport:plan=>locationCastUI.commitTeleport(plan),onTeleport:jumpToArrival,retryCast:()=>locationCastUI.retry(),
         openStatue:location=>statueUI?.open(location),
         onChange:schedule});
@@ -1224,8 +1243,14 @@ async function mount(options, version) {
         finally{if(revision===homeOpenRevision)openingHome=false;release?.();schedule();}
     };
     subscribe('CHAT_CREATED',async()=>{
-        // A random greeting starts the chat at that greeting's own waypoint, with its scenario.
-        const ctx=context();if(!preferences().worldEnabled)return;if(!keepAbyssGreeting(ctx)&&!randomizeGreeting(ctx))return;followGreeting(ctx);
+        chatsCreated++;
+        // A random greeting starts the chat at that greeting's own waypoint, with its scenario. A journey begun on the
+        // world map with this character starts at the waypoint chosen there, on a greeting set at it.
+        const ctx=context(),start=pendingStart?.avatar===ctx.characters?.[ctx.characterId]?.avatar?pendingStart:null;pendingStart=null;
+        if(!preferences().worldEnabled)return;
+        const abyss=keepAbyssGreeting(ctx);
+        if(start&&!abyss){if(!startGreetingAt(ctx,start.locationId))return;}
+        else{if(!abyss&&!randomizeGreeting(ctx))return;followGreeting(ctx);}
         const release=loadingUI?.hold(loadingPlace(ctx),{instant:true});
         try{await ctx.saveChat?.();await ctx.reloadCurrentChat?.();}finally{release?.();}
     });

@@ -1,4 +1,4 @@
-import {activeGroup,inPartyChat} from './party.js';
+import {activeGroup,inPartyChat,noChatOpen} from './party.js';
 import {beginOpeningScene,openingCharacter} from './opening-scene.js';
 import {isEnemy} from './character-properties.js';
 import {activeEnemies,friendlyEnemies,healParty} from './combat-state.js';
@@ -8,7 +8,7 @@ import {deliverLocationGreeting} from './location-greetings.js';
 import {partyAvatars} from './travel-history.js';
 import {arrivalReply,narratorArrival} from './arrival-policy.js';
 import {assignedResidents,requireLocationCapacity} from './location-capacity.js';
-import {encounterResidents,rollLocationEncounter} from './location-encounters.js';
+import {encounterResidents,locationResidents,rollLocationEncounter} from './location-encounters.js';
 import {newLocalId} from './local-id.js';
 import {playedAvatars} from './persona-link.js';
 import {ABYSS_HOME,abyssAvatar} from './twin-roles.js';
@@ -31,7 +31,7 @@ export function rememberDefaultLocations(ctx){
     if(changed)ctx.saveSettingsDebounced();return prefs.defaultCharacterLocations;
 }
 export function residentLocation(ctx,avatar){
-    const placements=locationCastState(ctx).placements || {};
+    const placements=noChatOpen(ctx)?{}:locationCastState(ctx).placements || {};
     const id=Object.hasOwn(placements,avatar)?placements[avatar]:locations(ctx).find(l=>l.residents?.includes(avatar))?.id;
     return locations(ctx).find(l=>l.id===id) || null;
 }
@@ -45,17 +45,43 @@ export function defaultCharacterLocation(ctx,avatar){
     return locations(ctx).find(l=>l.id===id) || locations(ctx).find(l=>l.id===defaults[avatar]) || null;
 }
 export function placeResident(ctx,avatar,locationId){
-    if(!hasCard(ctx,avatar))throw new Error('This character card is no longer installed.');
-    if(isEnemy(ctx,avatar)&&locationId)throw new Error('Enemy cards belong in Wilderness encounters, not tied characters.');
-    if(isGuildStaff(ctx,avatar))throw new Error('Katheryne stays at every Adventurers’ Guild branch.');
-    if(avatar===abyssAvatar(ctx))throw new Error('The Abyss twin stays in the Chasm.');
-    const target=locations(ctx).find(l=>l.id===locationId);if(locationId&&!target)throw new Error('This location no longer exists.');
+    const target=requirePlaceable(ctx,avatar,locationId);
     if(target)requireLocationCapacity(ctx,target,[...new Set([...assignedResidents(ctx,target),avatar])]);
     const defaults=rememberDefaultLocations(ctx);
     if(target&&!Object.hasOwn(defaults,avatar))defaults[avatar]=target.id;
     for(const location of locations(ctx))location.residents=(location.residents || []).filter(a=>a!==avatar);
     if(target)target.residents.push(avatar);
-    delete locationCastState(ctx).placements[avatar];delete locationCastState(ctx).leftBehind?.[avatar];ctx.saveSettingsDebounced();saveTravel(ctx);
+    ctx.saveSettingsDebounced();
+    // The welcome page's metadata belongs to no chat, so there is nothing of a journey to clear or save.
+    if(noChatOpen(ctx))return;
+    delete locationCastState(ctx).placements[avatar];delete locationCastState(ctx).leftBehind?.[avatar];saveTravel(ctx);
+}
+function requirePlaceable(ctx,avatar,locationId){
+    if(!hasCard(ctx,avatar))throw new Error('This character card is no longer installed.');
+    if(isEnemy(ctx,avatar)&&locationId)throw new Error('Enemy cards belong in Wilderness encounters, not tied characters.');
+    if(isGuildStaff(ctx,avatar))throw new Error('Katheryne stays at every Adventurers’ Guild branch.');
+    if(avatar===abyssAvatar(ctx))throw new Error('The Abyss twin stays in the Chasm.');
+    const target=locations(ctx).find(l=>l.id===locationId);if(locationId&&!target)throw new Error('This location no longer exists.');
+    return target || null;
+}
+// Who counts towards a location's character limit. With no chat open, those who live there. In a journey,
+// whoever is there in it, apart from companions travelling with the party from elsewhere, who use no slots.
+export function locationHeadcount(ctx,location){
+    if(noChatOpen(ctx))return assignedResidents(ctx,location);
+    const party=new Set(partyAvatars(ctx)),abyss=abyssAvatar(ctx),lives=new Set(location.residents || []);
+    return locationResidents(ctx,location.id).map(c=>c.avatar).filter(a=>(lives.has(a)||!party.has(a))&&!isGuildStaff(ctx,a)&&a!==abyss);
+}
+// A move made on the map during a journey belongs to that journey alone. Where the character lives in every
+// other journey (their default, set on the map with no chat open, or in Profile) stays as it was.
+export function placeInChat(ctx,avatar,locationId){
+    const target=requirePlaceable(ctx,avatar,locationId);
+    if(target)requireLocationCapacity(ctx,target,[...new Set([...locationHeadcount(ctx,target),avatar])]);
+    const state=locationCastState(ctx);state.placements[avatar]=target?.id || null;delete state.leftBehind?.[avatar];saveTravel(ctx);
+}
+// The map's character picker: with no chat open it moves where the character lives, their default for every
+// journey; with one open, only where they are in it.
+export function moveCharacter(ctx,avatar,locationId){
+    if(noChatOpen(ctx))setCharacterHome(ctx,avatar,locationId);else placeInChat(ctx,avatar,locationId);
 }
 // Profile's Home waypoint: where the character lives, and where a greeting with no waypoint of its own
 // starts. None (null) is remembered too, so the bundled home is not given back on the next start.

@@ -1,3 +1,4 @@
+import {noChatOpen} from './party.js';
 import {openingCharacter} from './opening-scene.js';
 import {isEnemy} from './character-properties.js';
 import {wildernessCandidates,wildernessEncounterRate,wildernessLocation,maxEnemies} from './wilderness.js';
@@ -10,13 +11,15 @@ import {companionSide,playingEnemy} from './enemy-persona.js';
 import {cardPosition,hasCard} from './card-index.js';
 
 const MAX_ENCOUNTERED=3;
+// Where characters are in the open chat. With no chat open (SillyTavern's welcome page) everyone is where they live.
+const chatPlacements=ctx=>noChatOpen(ctx)?{}:ctx.chatMetadata?.silly_teyvat_cast?.placements || {};
 // Assigned homes and this chat's travelling placements are separate from the
 // sampled scene. Editing a location always shows its full roster.
 export function locationResidents(ctx,id){
     const homes=new Map();
     for(const location of (mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations))for(const avatar of location.residents || [])homes.set(avatar,location.id);
     const abyss=abyssAvatar(ctx);if(abyss)homes.set(abyss,ABYSS_HOME);
-    for(const [avatar,destination] of Object.entries(ctx.chatMetadata?.silly_teyvat_cast?.placements || {}))homes.set(avatar,destination);
+    for(const [avatar,destination] of Object.entries(chatPlacements(ctx)))homes.set(avatar,destination);
     // A card the player has taken over as their persona never appears as a resident.
     const played=playedAvatars(ctx);
     // Katheryne is at every Guild branch and nowhere else, wherever her card says she lives.
@@ -35,7 +38,7 @@ export function locationResidentsIndex(ctx){
     const locations=(mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations),homes=new Map(),result=new Map();
     for(const location of locations)for(const avatar of location.residents || [])homes.set(avatar,location.id);
     const abyss=abyssAvatar(ctx);if(abyss)homes.set(abyss,ABYSS_HOME);
-    for(const [avatar,destination] of Object.entries(ctx.chatMetadata?.silly_teyvat_cast?.placements || {}))homes.set(avatar,destination);
+    for(const [avatar,destination] of Object.entries(chatPlacements(ctx)))homes.set(avatar,destination);
     const played=playedAvatars(ctx),staff=findKatheryne(ctx)?.avatar,branches=locations.filter(isGuildLocation).map(l=>l.id);
     for(const card of ctx.characters || []){
         if(played.has(card.avatar)||isEnemy(ctx,card))continue;

@@ -44,17 +44,33 @@ export async function runTravelTests(){
   // SillyTavern's welcome page: no chat is open, so the map browses instead of starting a journey on its own.
   const openChar=ctx.characterId,groupCount=ctx.groups.length,placeBefore=travelState(ctx).location?.id,started=[];let startResult=false;ctx.characterId=undefined;
   ctx.groups.push({id:'saved',name:'Teyvat journey: Traveler',chat_id:'Silly-Teyvat-saved',chats:['Silly-Teyvat-saved'],members:[],silly_teyvat_journey:{version:1,managed:true}});
-  map=mountWorldMap({host,getContext:()=>ctx,startJourney:async id=>{started.push(id);return startResult;}});map.sync({on:true});map.open();await pause();
+  // A journey's own placements are not where people live: with no chat open, everyone is at their default.
+  const chatMetaBefore=ctx.chatMetadata;check('browsing leaves the last chat’s place alone',travelState(ctx).location?.id===placeBefore);ctx.chatMetadata={silly_teyvat_cast:{core:null,managed:[],placements:{'Qiqi.png':'road'}}};
+  map=mountWorldMap({host,getContext:()=>ctx,startJourney:async(id,avatar)=>{started.push(avatar?`${id}:${avatar}`:id);return startResult;}});map.sync({on:true});map.open();await pause();
   check('with no chat open the map opens on Saved journeys without starting one',host.querySelector('.gi-saved-journeys').open&&host.querySelector('.gi-saved-journeys select').value==='saved'&&!started.length);
   host.querySelector('[data-map="select"][data-location="bubu"]').click();await pause();
+  check('with no chat open the map shows everyone where they live, not where a journey moved them',/Qiqi/.test(host.querySelector('.gi-map-sidebar .gi-map-residents').textContent));
   const startButton=host.querySelector('.gi-map-sidebar [data-map="teleport"]');
   check('a waypoint offers Start journey here and nothing that writes to a chat',startButton?.textContent==='Start journey here'&&!host.querySelector('.gi-map-sidebar [data-map="bypass"]')&&!host.querySelector('.gi-map-sidebar [data-map="card-search"]'));
-  startButton.click();await pause();
-  check('Start journey here asks for a journey at that waypoint and reopens on it if none started',started.join()==='bubu'&&host.querySelector('#gi-world-map').open&&host.querySelector('.gi-map-sidebar [data-map="teleport"]')?.textContent==='Start journey here'&&travelState(ctx).location?.id===placeBefore);
+  startButton.click();await pause();const chooser=host.querySelector('#gi-journey-start');
+  check('where several characters live, Start journey here asks who to begin with',chooser?.open&&[...chooser.querySelectorAll('[data-journey="character"]')].map(b=>b.dataset.character).sort().join()==='Baizhu.png,Qiqi.png'&&!started.length);
+  chooser.querySelector('[data-journey="cancel"]').click();await pause();
+  check('cancelling the choice starts nothing and leaves the map open on the waypoint',!chooser.open&&!started.length&&host.querySelector('#gi-world-map').open&&host.querySelector('.gi-map-sidebar [data-map="teleport"]'));
+  host.querySelector('.gi-map-sidebar [data-map="teleport"]').click();await pause();chooser.querySelector('[data-character="Qiqi.png"]').click();await pause();
+  check('the chosen character begins the journey at that waypoint, and the map reopens on it if none started',started.join()==='bubu:Qiqi.png'&&host.querySelector('#gi-world-map').open&&host.querySelector('.gi-map-sidebar [data-map="teleport"]')?.textContent==='Start journey here'&&!travelState(ctx).location);
+  host.querySelector('[data-map="select"][data-location="echoes"]').click();await pause();host.querySelector('.gi-map-sidebar [data-map="teleport"]').click();await pause();
+  check('where one character lives, the journey begins with them without asking',started.at(-1)==='echoes:Kachina.png'&&!chooser.open);
+  host.querySelector('[data-map="select"][data-location="road"]').click();await pause();
   startResult=true;host.querySelector('.gi-map-sidebar [data-map="teleport"]').click();await pause();
-  check('once the journey starts the map stays closed',started.join()==='bubu,bubu'&&!host.querySelector('#gi-world-map').open);
-  startResult=false;await map.teleport('bubu');await pause();
-  check('a start from the Backgrounds menu that fails does not open the map',started.join()==='bubu,bubu,bubu'&&!host.querySelector('#gi-world-map').open);
+  check('where nobody lives a solo journey begins, and once it starts the map stays closed',started.at(-1)==='road'&&!chooser.open&&!host.querySelector('#gi-world-map').open);
+  startResult=false;await map.teleport('road');await pause();
+  check('a start from the Backgrounds menu that fails does not open the map',started.length===4&&started.at(-1)==='road'&&!host.querySelector('#gi-world-map').open);
+  // With no chat open the character picker changes where a character lives, their default for every journey.
+  map.open({locationId:'road'});await pause();host.querySelector('.gi-map-sidebar [data-map="residents"]').click();await pause();
+  const picker=host.querySelector('#gi-location-characters');picker.querySelector('[data-character="Kachina.png"]').click();picker.querySelector('[data-picker="confirm"]')?.click();await pause();
+  check('moving a character with no chat open changes where they live',road.residents.includes('Kachina.png')&&!old.residents.includes('Kachina.png')&&mediaSettings(ctx).defaultCharacterLocations['Kachina.png']==='road'&&!Object.hasOwn(ctx.chatMetadata.silly_teyvat_cast.placements,'Kachina.png'));
+  picker.querySelector('[data-picker="close"]').click();
+  road.residents=road.residents.filter(a=>a!=='Kachina.png');old.residents.push('Kachina.png');mediaSettings(ctx).defaultCharacterLocations['Kachina.png']='echoes';ctx.chatMetadata=chatMetaBefore;
   map.dispose();map=null;ctx.characterId=openChar;ctx.groups.length=groupCount;
   map=mountWorldMap({host,getContext:()=>ctx,startJourney:async id=>{started.push(id);return true;}});map.sync({on:true});map.open();await pause();
   check('with a chat open the map keeps Teleport',!host.querySelector('.gi-saved-journeys').open);
