@@ -17205,10 +17205,6 @@
       "bytes": 16072,
       "sha256": "e76bac8a5ed7b3c6307f65f050040e5f3efc44513c2ce1ae3a6db2e0b48d006f"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/arama-2f9f98.webp": {
-      "bytes": 18312,
-      "sha256": "7625a7e46133196227c6a276c4b0c042837f320c62ada43926b335a1902e86b9"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/arataki-itto-1540a8.webp": {
       "bytes": 26594,
       "sha256": "ccd85b7246a56786c4f6d9c2a27a8204d7e3faacff9103897f12be3a6b525089"
@@ -17577,10 +17573,6 @@
       "bytes": 27282,
       "sha256": "e9ba0bc8173e1c1d89cc3559eeb8a2e2083edc250c135cbe5277c1975c51e1ca"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/mitya-supplied-fe5a5d08ab.webp": {
-      "bytes": 32380,
-      "sha256": "fe5a5d08ab1b1c59e9775770b27f9c31442e8c5601d3bc5c5a54af6f4baa365d"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/mona-1ac040.webp": {
       "bytes": 28362,
       "sha256": "94d5134c7d5a1af740fc938700369499645ffbffd2a9753e0b9e00ed440af82b"
@@ -17753,10 +17745,6 @@
       "bytes": 63954,
       "sha256": "8acef682353f76ce075d356481726023b63e1d9064f6a8210f4a082ffa5c8e2b"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-adel-2ad61af5b1.webp": {
-      "bytes": 44054,
-      "sha256": "917c092d8632abdfc5059e7eb10d60b900b674252fc3953413bd31c9360e38a2"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-adel-e7e0ea47a9.webp": {
       "bytes": 44854,
       "sha256": "6ce9955ca067c4e1c96cb00e77685fe8b0f40be441ea5bc8b61bacb6df6cae7b"
@@ -17764,10 +17752,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-all-devouring-narwhal-608d01f8b9.webp": {
       "bytes": 71062,
       "sha256": "2097da644da8b40e3b38c45e991350e1158ca6707723f533eb27617e809d3cf0"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aloha-16820c0297.webp": {
-      "bytes": 33150,
-      "sha256": "f271689cf037b3943fcefc19e63e03c09d30ac83089e05f040ba744e6f72d4e3"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aloha-2696df7cff.webp": {
       "bytes": 38056,
@@ -17789,37 +17773,17 @@
       "bytes": 44158,
       "sha256": "fe62abb4da09aa8806e2af7b226de475b5f89410bd050257ba2e83c6920ea8f0"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-anselm-d2a82f9315.webp": {
-      "bytes": 43294,
-      "sha256": "3bf4c13e17b6ed0c141a35974e198667c945f58d517c3fb4a7512a27f842072f"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-araja-7d742b0751.webp": {
-      "bytes": 53020,
-      "sha256": "37fcd275c6045f0ae95d4fe61984c82b5b6f40d9e4e45658a5535fcabff07069"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-araja-a1553b169d.webp": {
       "bytes": 52006,
       "sha256": "8da423e3f2273e3bce2f47a6b979e983acee41881e61cdcdca607a11a470c466"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-arama-87eb61bd72.webp": {
-      "bytes": 43774,
-      "sha256": "f115cd9ff773ad9e72da5c636a41c2abafb3219eeb10451ae14bcb83de0ee7b7"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-arama-e6e7134b30.webp": {
       "bytes": 47834,
       "sha256": "530b0da25562d8a2ed557fd5eb91979e018e216582adbb65b1607f82baec7d57"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aranakula-25e5c15264.webp": {
-      "bytes": 55688,
-      "sha256": "acb08c91a1bf1a5f310c4b79360213c7ca49867a619f617c5fe31b427cfa573d"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aranakula-4432d28efb.webp": {
       "bytes": 55146,
       "sha256": "68bbeefe74beb38142d2c08e59bcd7d29d4155d6b30ed78d608a95d4c8d6842a"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-areta-3547cb132f.webp": {
-      "bytes": 41244,
-      "sha256": "7174e1930c6f968748fcfebad4bc5c486ef59cf3f87368f9f603941aaa6d1072"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-areta-b2d3f051a2.webp": {
       "bytes": 45396,
@@ -17841,17 +17805,9 @@
       "bytes": 62948,
       "sha256": "9ea9f5e0c8657d1beba6d91643f63e3ecaa6af4c48b26ac78a72f4bd7df9e4d4"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aurelius-19f7e59262.webp": {
-      "bytes": 46188,
-      "sha256": "8757b15f8d3c6e3421bd7bc90d00fffc26b0fccdb5c6cbdd4708c414f4982507"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aurelius-4c83f1bcc2.webp": {
       "bytes": 46102,
       "sha256": "d0df02119eb308d9924e618d3de994eeb7e8d8e7354f36decfae0166187c1929"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aybak-9868e41460.webp": {
-      "bytes": 41610,
-      "sha256": "303f5e48767d16ce8442f3da3b510d2d8bbbf269ced0b8872174c4215ca4aaf8"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-aybak-a4c1f8847c.webp": {
       "bytes": 39806,
@@ -17860,10 +17816,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-azhdaha-4a221a2bf8.webp": {
       "bytes": 76378,
       "sha256": "595ee91d8581ef5b64769a1e21df6075bb4e6c7705d38f0bf1b44c91f7d281b6"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-babel-c5505c7f80.webp": {
-      "bytes": 61432,
-      "sha256": "b4874c536930f413dcdfc8c816aa531dc65b7fef11c4d6a915b18f69a2de4ba7"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-babel-ccbdd05b4f.webp": {
       "bytes": 67688,
@@ -17929,10 +17881,6 @@
       "bytes": 53480,
       "sha256": "6ef078294a79472a1070fdc72917c51dceba930ad40fc5e898b45fea544c243b"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-egle-128752ba8b.webp": {
-      "bytes": 37570,
-      "sha256": "4e102cce6dc30b5426368393791d52be1fbbc5aa3dd71df355f85ad33107e38f"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-egle-e04cc43d27.webp": {
       "bytes": 44704,
       "sha256": "955e59f3b099a74ecc35321580f8651c8371c50dde833ab3fca58c9e1986a13b"
@@ -17988,10 +17936,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-eveliina-3097f131b8.webp": {
       "bytes": 45444,
       "sha256": "ac415cdbf66c593c2e6a980650e546b2c276276dbc434abc38a110f13c739133"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-eveliina-bd220d651d.webp": {
-      "bytes": 42830,
-      "sha256": "1a43db830436009603cced86c00673c99849f870e7ad86042808b29a7e75701e"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-experimental-field-generator-c45227ea2f.webp": {
       "bytes": 80834,
@@ -18057,10 +18001,6 @@
       "bytes": 71636,
       "sha256": "e9254a76287f0d903d9127e8ce636f932ed49c5bda533872848a84484dde69e5"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-granny-ruoxin-63c7acbca5.webp": {
-      "bytes": 39606,
-      "sha256": "81462282a10d6b435d82e978755f6cd4abe1301d4c49c00f1e8e929c1aae85fb"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-granny-ruoxin-e532b88fbe.webp": {
       "bytes": 46216,
       "sha256": "274160d9d2eab8a964f704c522f44338027c436cb56bc0f2b344f1151d6f5761"
@@ -18121,17 +18061,9 @@
       "bytes": 72526,
       "sha256": "7cbc883413435d04df9660ad265dda5c534002df834b1a9c75331b4a8c2ede61"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-jakob-b2340a1487.webp": {
-      "bytes": 41344,
-      "sha256": "873313467329c4804149c0b01fb0d5b759e9d79ce0a865251f4bf18417a3409e"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-jakob-b34e62d3b9.webp": {
       "bytes": 47008,
       "sha256": "be0373b0424143316bec7e5b01914b300a42ae230b0820e526eb3637a258b0f3"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-jeht-21f8edfddd.webp": {
-      "bytes": 66550,
-      "sha256": "fb59e885479d46655fb14ab1af61b4c294f4eb0e7653e79b9cb4ea9765a94792"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-jeht-f97ab45c41.webp": {
       "bytes": 64486,
@@ -18149,29 +18081,13 @@
       "bytes": 54610,
       "sha256": "7864a26c1371aa17b5eeac2fe52c407430dfeb13b43b225f898ec48fbd8b2aa7"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-katheryne-341462c12e.webp": {
-      "bytes": 43504,
-      "sha256": "642c06ce13caa843d90da5de6d28a91406a347e9c13e92508f14c599a8c9e914"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-knyazev-d29182a1ae.webp": {
       "bytes": 47276,
       "sha256": "be9921ab4627228b2f02b4cee2d08bdcc4b1938725885726c6650669c3af1a73"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-knyazev-d4833a8450.webp": {
-      "bytes": 41914,
-      "sha256": "3bbcda416aef2a76854347d285384a6950d8585bd5793ff9644eb39152b6ea64"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-komaki-1978fb49e4.webp": {
       "bytes": 37684,
       "sha256": "f061dce782deab039c1cb817d24279b0755610d9bbba4753d522d49117f62961"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-komaki-e9d00a09bd.webp": {
-      "bytes": 37938,
-      "sha256": "2e7a406db82b50f8c27cff652b6d4ceabecb321ec8fbf5fbef918c947eb265cf"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-kujou-masahito-223d63ae1d.webp": {
-      "bytes": 54004,
-      "sha256": "6113a0159c50deeb5472462491c5516c93e6dd7d2d0d0024091f2e55d433c6dc"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-kujou-masahito-ad99d4e59b.webp": {
       "bytes": 50572,
@@ -18180,10 +18096,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-kukkia-0e77be4bcf.webp": {
       "bytes": 48198,
       "sha256": "eba7e357bfd1d3cd021ba770614b6f85a997dc8b28cfa4667d280a1f05b5680c"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-kukkia-222d024a7b.webp": {
-      "bytes": 49198,
-      "sha256": "b067672b8a0f7dd6cc534269c818c7668ce208612df826f0cb45f8fc66983412"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-la-signora-e91c7d51a2.webp": {
       "bytes": 51172,
@@ -18205,10 +18117,6 @@
       "bytes": 55264,
       "sha256": "e1c0ea0b77c633f5841d943ccd98d6f1d9570e550a18201ba2272c3ce57efc59"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-lasselin-137a12a138.webp": {
-      "bytes": 42382,
-      "sha256": "eb7e6c2c2aa3d9be5d96cae7085d3f4d4d313658fe06adf73c4b5b6eb199b83d"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-lasselin-ac6009e685.webp": {
       "bytes": 47546,
       "sha256": "ba621728881f7ed7de5f58defd5f1fd8c1708bb31021ffe0b5b0e9c32f3eb54f"
@@ -18221,25 +18129,13 @@
       "bytes": 62448,
       "sha256": "1466566159b9a8d4146a9a709d527d58962f0bf7b49848bb11697318fa27f9d9"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-lyris-cb133bc889.webp": {
-      "bytes": 59602,
-      "sha256": "33c5d37eb6ca36e4c911030c2f99a5a2b38edea65b7951da5d3c03d4bc2f7859"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-m-cantre-31f0454246.webp": {
       "bytes": 40498,
       "sha256": "1c5d4c12bd6333da618b1b4eebd26c72a9c5392e6a92c5db47dc776efa3808fd"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-m-cantre-5019668e79.webp": {
-      "bytes": 39370,
-      "sha256": "4532d1860885fa7be00a05012f915e2bfb512e79fe9b4425ce70f5b9557cd45d"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-maguu-kenki-97e3b7f90d.webp": {
       "bytes": 91036,
       "sha256": "e6ce91924de3920d175f2e3f801071deaeecdd66a2af9af0f756d08259889943"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-maryam-01eda5f783.webp": {
-      "bytes": 36674,
-      "sha256": "05455a1df446f82b62d687f10b2f7842a1bc05fee9756b2359d3872acb2c43e7"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-maryam-4edbfb8199.webp": {
       "bytes": 42094,
@@ -18249,21 +18145,9 @@
       "bytes": 37350,
       "sha256": "8ac82c28202eb0a87932d70eae979d442977fbe6586bcc7d39f3a55367972a67"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-master-lu-fc639d0e27.webp": {
-      "bytes": 36990,
-      "sha256": "1dc62af54df84c5ea9bdc3c566fc0def2e36c9355feceb5097d69d102b21a5ef"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-mayskaya-58db1d4275.webp": {
       "bytes": 51386,
       "sha256": "a8a5eb50cad532c24ec982a92417f7bf5a5c51640365e99fe5f280804c38e440"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-mayskaya-7eb2bdc7f7.webp": {
-      "bytes": 47866,
-      "sha256": "87b50a592407f778606087686b944c000d74846939d570c0cb5eece8e5a1a8bd"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-mazatl-9e98ea4a8a.webp": {
-      "bytes": 36286,
-      "sha256": "b1ba1a1bef976f662345d341a28a014319b0253d2c5c2449c81e12e972bee657"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-mazatl-c5ed4ef4e3.webp": {
       "bytes": 41058,
@@ -18277,25 +18161,13 @@
       "bytes": 66446,
       "sha256": "592769001668e7d942b76175a1cc360744be1adf9aafa61bbbd0a6ecb530ff25"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-mitya-b0f3d8cba4.webp": {
-      "bytes": 60742,
-      "sha256": "9985dd35f3190d3657addc78de98e88fc370d6e9f11b2399d69d61a0d584c0fa"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-neko-01cd37142c.webp": {
       "bytes": 27192,
       "sha256": "fb1cbbc4a8124c60e0f268c4328bd32c615889d98e3be8e5a74a279d795ef926"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-neko-35bb74f92a.webp": {
-      "bytes": 26326,
-      "sha256": "1892de7a309469c69bd7236a0f61c01d3a97466be480513ad26e9c7ece965000"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-nishikino-reirei-7b50c81c4e.webp": {
       "bytes": 41970,
       "sha256": "338a390f245af8cb7d3311e36d9ab8efee715547f42e0a3d9413ac19f12c65ff"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-nishikino-reirei-a35771856a.webp": {
-      "bytes": 35994,
-      "sha256": "15df2c14ad4bc5d2c21d75ef14af8dd8b12359e9c4fa3f1bd7312d97e60606d5"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-nobushi-hitsukeban-f7b13652c5.webp": {
       "bytes": 55294,
@@ -18313,17 +18185,9 @@
       "bytes": 55668,
       "sha256": "c2e2c2e3796a3bc4adcb353caa50a79bdfffb197da6db03bee074d7ef05a150d"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-pitot-a2b450aa65.webp": {
-      "bytes": 40568,
-      "sha256": "4b24390a5b8b5ebf79053a8acd8953fc802db3724d6c05ef7f822e0f5d9cf4eb"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-pitot-abdcf57208.webp": {
       "bytes": 41724,
       "sha256": "addadcf73506ecc9b87fed9b0eebb9bd4f79ed9c73fd2e38a667b6076d7870f6"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-plate-360cb11b05.webp": {
-      "bytes": 52202,
-      "sha256": "45a45a122c6258d41625a8f64efa7c1f35ead973a2bd4f618994ab93f0d0f6e3"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-plate-8874046fee.webp": {
       "bytes": 53304,
@@ -18340,10 +18204,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-rene-0c607d9d24.webp": {
       "bytes": 57892,
       "sha256": "474784839f4e3692d3ce73a9813ff99fe07d252e1ce9c56243ecc688f0aab319"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-rene-5a22b79863.webp": {
-      "bytes": 57908,
-      "sha256": "d857d62378d3f47f6dd85eb5d941614c91f44f0bbc3bca793e3f28f7b4d13a5e"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-rhodeia-of-loch-f03b80ba49.webp": {
       "bytes": 61094,
@@ -18369,14 +18229,6 @@
       "bytes": 48270,
       "sha256": "05299e7e2c9c208a87f8b9f4e2d6db71b7b24faaaf79d0733a6fe5ce415541de"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-sedile-aae39e8a67.webp": {
-      "bytes": 50182,
-      "sha256": "7fc9510c683742c2bf535d7888cd08c1ee4f909c348018ed0e9240e911e37b17"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-shajar-1312efd50e.webp": {
-      "bytes": 36940,
-      "sha256": "673da3a6b17c628dde29c2a146c70f7aab3879c893ba7d871e5d03b37f682621"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-shajar-fa095adaca.webp": {
       "bytes": 41814,
       "sha256": "d5e32db5b0a951e88708a8d01e97064a5de12aab7d2d97c90be44c54170090b4"
@@ -18397,25 +18249,13 @@
       "bytes": 62804,
       "sha256": "3a5826cbf8ab2f70ce91b49bc7e32ebbfef63449730485c3928397d8d2d367cc"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-taroumaru-0172d62fe3.webp": {
-      "bytes": 50372,
-      "sha256": "c4f09a3202ae921839e98006700ed017c03c5161e447ec79a7a3c3ff191ead95"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-taroumaru-d4c1dd51b9.webp": {
       "bytes": 51846,
       "sha256": "8b323c6f00df8847e2957eac7160310e522781e28d99556983ce4e3a5e68741e"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tetreaux-7f9396223d.webp": {
-      "bytes": 33352,
-      "sha256": "a4eaaea1586f903a2e68ed4aa2f1837326a8537cff7eb57955753fb574941136"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tetreaux-e46390cd11.webp": {
       "bytes": 38710,
       "sha256": "7a8e34db3bb04d7be23cbfde3da07e3ec2a31cb0a21fbd887801cf1788696f21"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-teucer-4e37b4a146.webp": {
-      "bytes": 49984,
-      "sha256": "9b97c2d5a221efef20d6c9726c80be53c0b2038a594e333bd0e232d5148a4b03"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-teucer-d1acbd1133.webp": {
       "bytes": 48424,
@@ -18433,14 +18273,6 @@
       "bytes": 48940,
       "sha256": "b16841579f7348bf87f337db59a446f443534fed94932377d1571dd69eed949d"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tiepolo-d448b90a0c.webp": {
-      "bytes": 45868,
-      "sha256": "7512238ca22a75914ddbef3dced7e7c9576401af82f241bd2b4a486f6db144fa"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tisoc-2b93cda05b.webp": {
-      "bytes": 35030,
-      "sha256": "d84a8ab318697213e83204d13fbfa25ac330921eb675c11167ddc5135c337574"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tisoc-f02dcd7412.webp": {
       "bytes": 40792,
       "sha256": "d51f96b98289d0586211ccac9fc1feb03b45c83d7050d01bf630acd2b9da611e"
@@ -18448,14 +18280,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tlapalli-b205c4bb2a.webp": {
       "bytes": 49866,
       "sha256": "e6d89b4056434ab77861f3de7ab4445fc721d84c213012c9368a876460a50c90"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tlapalli-bc2f6115e1.webp": {
-      "bytes": 47082,
-      "sha256": "69d18d22299f1de93e2df0eb1feec9ebd0847bfe6e1d9e63255e9452d4757192"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tonia-382999cb2d.webp": {
-      "bytes": 56794,
-      "sha256": "639e4f4a3ef2399cc681095d70c6d1511149208d0090796b4966ec032c47fc40"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tonia-b5eec9f823.webp": {
       "bytes": 56834,
@@ -18477,29 +18301,13 @@
       "bytes": 44658,
       "sha256": "cae4ec4a03a8e5fd106610a8d2dbf900f00119cee004bf25ead41e05d1975f13"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tzompantli-413a04709e.webp": {
-      "bytes": 56346,
-      "sha256": "65ebb5b09e69bbc85996c7f35844dac46bad90b5b33cfea55030a0f116c448fe"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-tzompantli-bc258510cf.webp": {
       "bytes": 55742,
       "sha256": "d0ce10691658b980980c1f9dbabee92ee258b5b49b7068efba7f6dd43f8d877b"
     },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-valdis-44b331cbc2.webp": {
-      "bytes": 33244,
-      "sha256": "7c4592565ee25363137f385dd73ba68e1ac4abaeda14c8b7b623501785fa5db5"
-    },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-valdis-f08fa1c82b.webp": {
       "bytes": 38896,
       "sha256": "0b236e51d3e8fdfffa3f40f771377cee827a17854c87b79e59c4e0640642f0e7"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-valeriy-6963c560be.webp": {
-      "bytes": 60882,
-      "sha256": "0f548b05d58b13d4fca05527ec534b8eada60849f2a5d7d088669b3d418fd3ab"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-virda-37e2d544aa.webp": {
-      "bytes": 46904,
-      "sha256": "c8c2428923736aaa3918c9c0338ec454980f43dba35cbec958e459cff6732775"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-virda-dae401c6b6.webp": {
       "bytes": 47424,
@@ -18508,10 +18316,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-wayward-hermetic-spiritspeaker-ef944e8bda.webp": {
       "bytes": 79606,
       "sha256": "3b99ab0491d9c15635efc65c47113ae8bf68f27f92519f813c64307446ffc8d3"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-whistle-47fb52951c.webp": {
-      "bytes": 41208,
-      "sha256": "ee74201269f6f29a24f9b73e1988f8179316049237edd1a89139195465c09199"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-whistle-ea6566ab51.webp": {
       "bytes": 42412,
@@ -18528,10 +18332,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-wooden-shieldwall-mitachurl-8496890775.webp": {
       "bytes": 51526,
       "sha256": "5ca2c58c11c921cf478e63540cf485526fdcf72fded77b58f2617ad969017b5b"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-xavier-9529f374ac.webp": {
-      "bytes": 36474,
-      "sha256": "dc9510c90bba371543322f4b75e796cd8819d743a42ac22c54d010652780227d"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/sprite-xavier-b59a65d538.webp": {
       "bytes": 39226,
@@ -18576,10 +18376,6 @@
     "extension/genshin-dialogue-ui/assets/avatar-icons/valeriy-face-0483f3bc05.webp": {
       "bytes": 23384,
       "sha256": "0483f3bc05eee11de00f705c7c197b78391820d9500b3bb9dec9bac6a531c5d4"
-    },
-    "extension/genshin-dialogue-ui/assets/avatar-icons/valeriy-supplied-aec1f92760.webp": {
-      "bytes": 30072,
-      "sha256": "aec1f92760e95e7ccdbc21228e7303f1362880de2ecd27ff7ebdf429d6bb94a9"
     },
     "extension/genshin-dialogue-ui/assets/avatar-icons/varesa-f8be31.webp": {
       "bytes": 26788,
@@ -19420,14 +19216,6 @@
     "extension/genshin-dialogue-ui/assets/battle/icons/maguu-kenki.webp": {
       "bytes": 8710,
       "sha256": "b5b3ef435fd22c6a5c545811637f0c1e0b310887cd406df09572ecb994f820f4"
-    },
-    "extension/genshin-dialogue-ui/assets/battle/icons/manekin.webp": {
-      "bytes": 6180,
-      "sha256": "93098a629f4a66333adcc4e8ed94b61f88a8623ee4df5f425e657eb3f17a30c5"
-    },
-    "extension/genshin-dialogue-ui/assets/battle/icons/manekina.webp": {
-      "bytes": 6644,
-      "sha256": "1aac361f029fecfd5cc3f76a51b799ec6fe365eae22f861a2aa62af9d4ed11d0"
     },
     "extension/genshin-dialogue-ui/assets/battle/icons/mavuika.webp": {
       "bytes": 9244,

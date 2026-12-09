@@ -1,20 +1,18 @@
-# Silly Teyvat 1.75.1: Original enemy cards
+# Combat
+
+## Original enemy cards
 
 Eight previously makeshift enemy cards have one-pass original illustrations: Cryo Whopperflower, Geo Slime, Large Electro Slime, Large Pyro Slime, Treasure Hoarders - Marksman, Treasure Hoarders - Scout, Treasure Hoarders: Gravedigger and Treasure Hoarders: Pyro Potioneer. Their battle art and native character portraits match. They are fan-made, not official TCG cards. Prompts and the review gallery are in `art/tcg/enemy-cards/`.
 
 The small Geo Slime fights physically; the large slimes and Cryo Whopperflower have 56 base HP like comparable large-slime and Pyro Whopperflower kits. The marksman targets weak party members, the scout throws knives and dodges, the gravedigger weakens with dust, and the potioneer leaves a brief Pyro reagent. The Whopperflower's charging shield and the slimes' sustained elemental effects approximate their overworld behavior with supported combat mechanics. Sources: [TCG card gallery](https://genshin-impact.fandom.com/wiki/Genius_Invokation_TCG/Gallery/Cards), [slime group](https://genshin-impact.fandom.com/wiki/Slime), [Cryo Whopperflower](https://genshin-impact.fandom.com/wiki/Cryo_Whopperflower), [Treasure Hoarder group](https://genshin-impact.fandom.com/wiki/Treasure_Hoarders/Enemy_Group) and [Pyro Potioneer behavior](https://genshin-impact.fandom.com/wiki/Mutual_Security_Enhancing_Simulation/Synthesized_Intel). Existing battles keep their stored HP; custom moveset and HP overrides are preserved.
 
-# Silly Teyvat 1.75: NPC battles and wilderness openings
+## NPC battles and wilderness openings
 
 All 46 bundled NPCs have individual three-move kits and original character card art. Most NPCs have 16–30 HP and their victories grant weak-tier location card drops; experienced fighters and unusual beings are stronger. Katheryne has 110 HP, stronger moves and boss-tier loot. If defeated at a Guild, she is absent for the rest of that visit; leaving restores her health and the next Guild encounter has a fresh Katheryne who acts as though nothing happened. A player's saved HP or moveset overrides remain in force.
 
 Starting a new enemy-card chat chooses a random wilderness waypoint whose pool includes that card, or a region-appropriate wilderness fallback if no pool includes it, and starts the enemy encounter immediately. Resuming a saved chat keeps its location. Card Search can be opened from any location.
 
-# Silly Teyvat 1.33: Wilderness encounters and turn-based elemental combat
-
-Installed in the local SillyTavern user extension directory. Refresh SillyTavern on each device to load the update and the newly tagged cards. Your chats, portraits, greetings and original sprite files are preserved.
-
-## Set up an encounter
+## Set up a wilderness encounter
 
 1. Open **Character Customization**, choose a card, and expand **Character & enemy properties**. Choose **Hostile enemy** for enemy cards. Set its maximum HP and death message, then save. The 20 imported enemy cards are already marked as enemies, with balanced HP from their movesets.
 2. Open a waypoint on the **World map** and expand **Wilderness encounters**.
@@ -60,7 +58,7 @@ Since 1.62 each character's Normal Attack, Elemental Skill and Elemental Burst a
 
 The round is saved once both sides have ended it (or the battle is won, lost or fled). Enemy HP, party HP, Energy, shields, statuses, elements, summons, active characters and your hand are saved per encounter in chat metadata. Historical pages show their saved health without replaying anything. An enemy at 0 HP gets its death message and leaves the active group; its card and earlier messages remain.
 
-## Character kits from the Genius Invokation cards (1.66)
+## Character kits from the Genius Invokation cards
 
 Every playable character with a Genius Invokation character card (108) fights with that card's kit. `tools/build-tcg-kits.py` reads the cards fetched from the Genshin Impact Wiki (`work/tcg-character-kits-2026-11-07/fetch.py`) and writes `tcg-kits.js`: skill names, dice costs, Burst Energy, and what the card text says the skill does, converted at one TCG point = 2 (damage, healing, shields, summon damage), with summons' usages as rounds, "converted to X DMG" as an infusion, a lasting "+N DMG" as a damage buff, Piercing DMG as a light hit on every foe and a prepared skill folded into the move that prepares it. A move whose text has nothing the engine can play keeps Silly Teyvat's own effects, and characters without a card keep their whole kit. Health stays Silly Teyvat's.
 
@@ -68,7 +66,7 @@ Every playable character with a Genius Invokation character card (108) fights wi
 
 **Playing an enemy card:** its moves become a character's (first Attack → Normal Attack, second Attack or Special → Skill, Special at 1.5× → Burst, 2 Energy), its health is held between 24 and 40, and characters you beat in a duel drop cards like enemies.
 
-**Genius Invokation mechanics (1.67).** `battle-engine.js` plays these from each card's wiki text; the hand-written kits that use them are in `tcg-special-kits.js`, and `tools/tests/test-tcg-mechanics.mjs` checks them:
+**Genius Invokation mechanics.** `battle-engine.js` plays these from each card's wiki text; the hand-written kits that use them are in `tcg-special-kits.js`, and `tools/tests/test-tcg-mechanics.mjs` checks them:
 
 | Mechanic | How it works here |
 |---|---|
@@ -85,7 +83,7 @@ Every playable character with a Genius Invokation character card (108) fights wi
 
 A few generated kits lost card text the engine can play, so `tcg-special-kits.js` writes them by hand too: Nilou's Bountiful only comes with a party of Hydro and Dendro characters and no other element (the `pureTeam` condition); Xianyun's Skill gives an Efficient Switch and Driftcloud Wave (2 Anemo when she is switched in) and her Burst heals the whole party and adds Starwicker (+2 to the next Normal Attack); Mona's Reflection takes a hit and strikes at the End Phase and her Illusory Bubble adds 4 to the next Skill; Lan Yan's Swallow-Wisp Shield gives the active character 4 shield from her Skill and Burst.
 
-**Balance (1.67).** `tools/simulate-battles.mjs` plays whole fights with these kits, the Starter deck, rerolls and the Auto planner. Ordinary enemies have 70% of their table health (`NORMAL_ENEMY_HP` in battle-engine.js), and common ones (40 table health or less: hilichurls, slimes, samachurls, Treasure Hoarders…) a further 65% of that (`COMMON_ENEMY_HP`) for short encounters; bosses 55% of their table health and 90% of their damage (boss-kits.js). Four characters: one or two weak enemies ~3 rounds; two or three mixed ~5; a tough pair ~6; a boss ~8 (90th percentile 12), costing about 40% of the party's health, someone falling in about a third of fights, nearly always won with good play and about two thirds of the time by a player who never tunes dice. An enemy's own element deals a quarter less to it.
+**Balance.** `tools/simulate-battles.mjs` plays whole fights with these kits, the Starter deck, rerolls and the Auto planner. Ordinary enemies have 70% of their table health (`NORMAL_ENEMY_HP` in battle-engine.js), and common ones (40 table health or less: hilichurls, slimes, samachurls, Treasure Hoarders…) a further 65% of that (`COMMON_ENEMY_HP`) for short encounters; bosses 55% of their table health and 90% of their damage (boss-kits.js). Four characters: one or two weak enemies ~3 rounds; two or three mixed ~5; a tough pair ~6; a boss ~8 (90th percentile 12), costing about 40% of the party's health, someone falling in about a third of fights, nearly always won with good play and about two thirds of the time by a player who never tunes dice. An enemy's own element deals a quarter less to it.
 
 ## Genius Invokation TCG enemies
 
@@ -97,7 +95,7 @@ Since 1.63, 18 more enemies come from the *obtainable* character cards of monste
 
 Since 1.65 La Signora is a boss (`boss-kits.js`): boss balance, the guaranteed rare drop and the boss badge on her arena, which shows her own icon like every boss arena. She keeps her card's Might of Delusion. She becomes the **Crimson Witch of Embers** for the rest of the encounter when she uses Carmine Chrysalis, when a round starts with her at 40% HP or less, or when a blow would defeat her (she survives at 1 HP instead, once). The Crimson Witch is Pyro and weak to Hydro, fights with Crimson Lotus Moth, Decimating Lash (Blazing Heat) and Whirling Blaze, and shows her own TCG card on the board (`assets/tcg/forms`). After that, including once the fight is over, the stage shows her `crimson_witch` sprite. Nothing else picks it: enemies are never classified, and `crimson_witch` is not an expression label. A form is a `transform` in an enemy's kit row (`combat-kits.js`); the engine's `applyForm` and `transform` handle it, and `node tools/tests/test-enemy-forms.mjs` checks it. Her arena plays Chrysalis Suspirii (phase 1) in combat and switches to Saltatio Favillae (phase 2) the moment she transforms (`formTracks` in LOCATION-MUSIC.md). `tools/fetch-tcg-enemies.py --new` lists such cards, and `tools/build-tcg-enemy-cards.py --data work/tcg-enemies/new-cards.json` builds them.
 
-## Playing an enemy (1.76)
+## Playing an enemy
 
 When the persona is linked to an enemy card, `enemy-persona.js` reverses the sides. Only bosses are hostile to the player (never the player's own kind); every other enemy is a friend and takes no part in the fight. Every character who is not an enemy is hostile: Attack fights all present non-enemies without a target confirmation, including hostile bosses in that encounter, and defeated hostile characters leave without a revive question. Non-boss enemies can travel with the player: departure asks about each one, accepted companions remain at the destination, and declined companions stay where they were left. Non-enemies and bosses do not follow. A solo journey starts alone at a random Wilderness waypoint where the enemy appears (otherwise any Wilderness waypoint), with no residents or enemies on the opening visit. Encounters begin after travel; other enemies of the player's kind can still appear then. The stage puts you and your kind on the left and the characters (and any hostile boss) on the right; your own sprite stands first on the left and is sized and spaced exactly as when you play a character. The *Enemy persona* prompt, rewritten every turn, lists who is friendly and who is hostile. Defeat sends you to a Wilderness refuge, not a Guild. Battle music: friendly enemies do not start it; hostile characters do until you win or flee.
 
@@ -163,7 +161,7 @@ The party shares a bag of Genius Invokation cards, saved per chat. A new journey
 
 The 29 cards from Northern Smoked Chicken down were added in 1.53. Silly Teyvat has no dice discounts, card draw or Max HP, so cards built on those have the nearest effect the battle engine offers.
 
-### Weapons, Artifacts, Supports and Summons (1.63)
+### Weapons, Artifacts, Supports and Summons
 
 1.63 adds 128 cards from the Genshin Impact Wiki's card lists (`tools/fetch-tcg-cards.py`, defined in `battle-cards.js`): 28 Weapons, 25 Artifacts, 31 Supports, 25 Summon cards and 19 Events. Their names and art are the game's; their numbers are Silly Teyvat's (about 2 damage, 3 healing and 2 shield per point in the game), and only what the battle engine models is kept, so read each card's text in the hand or the Inventory.
 
@@ -317,4 +315,4 @@ Browser checks use disposable preview chats and mock model services. Native card
 
 ### TCG boss encounters
 
-Twenty normal and weekly bosses (La Signora since 1.65) have optional enemy cards, TCG card artwork and Original neutral sprites. Their moves are adapted from the corresponding Genshin Impact Wiki TCG character cards: damage and HP use Silly Teyvat balance, and TCG-specific deck, preparation, switching, revival and stacking mechanics are approximated with supported damage, shields, status effects and summons. Each boss has its own arena waypoint (catalog version 11) with the boss as the only enemy at a fixed 100% encounter chance, and bosses are also available for selection in their regional enemy pools; existing waypoint pools are not automatically replaced. Since 1.45 each boss's HP and damage are balanced in `boss-kits.js` for a challenging fight: simulated against an auto-played four-member party without food, a normal boss takes 8 to 11 rounds and costs the party about half to two thirds of its health, while Dvalin, Azhdaha, the All-Devouring Narwhal, the Lord of Eroded Primal Fire and the Guardian of Apep's Oasis hit harder or last longer. Enemy HP and damage still scale with party size, so smaller parties face a proportionally smaller boss but have fewer members to absorb it; flee or bring food. The health written on older boss cards is ignored in favour of these rows unless you set a custom value in Character Customization. Defeating a boss grants one guaranteed rare battle card and a Woven card matching its element, including when other enemies remain; a victory also grants the usual loot. The rare rewards are existing consumable cards, not persistent artifact equipment.
+Twenty normal and weekly bosses (La Signora among them) have optional enemy cards, TCG card artwork and Original neutral sprites. Their moves are adapted from the corresponding Genshin Impact Wiki TCG character cards: damage and HP use Silly Teyvat balance, and TCG-specific deck, preparation, switching, revival and stacking mechanics are approximated with supported damage, shields, status effects and summons. Each boss has its own arena waypoint (catalog version 11) with the boss as the only enemy at a fixed 100% encounter chance, and bosses are also available for selection in their regional enemy pools; existing waypoint pools are not automatically replaced. Since 1.45 each boss's HP and damage are balanced in `boss-kits.js` for a challenging fight: simulated against an auto-played four-member party without food, a normal boss takes 8 to 11 rounds and costs the party about half to two thirds of its health, while Dvalin, Azhdaha, the All-Devouring Narwhal, the Lord of Eroded Primal Fire and the Guardian of Apep's Oasis hit harder or last longer. Enemy HP and damage still scale with party size, so smaller parties face a proportionally smaller boss but have fewer members to absorb it; flee or bring food. The health written on older boss cards is ignored in favour of these rows unless you set a custom value in Character Customization. Defeating a boss grants one guaranteed rare battle card and a Woven card matching its element, including when other enemies remain; a victory also grants the usual loot. The rare rewards are existing consumable cards, not persistent artifact equipment.

@@ -15,7 +15,7 @@ The result is an integration of Leaflet and Kongying's map-coordinate approach w
 
 ## Map artwork and coordinates
 
-The public [HoYoLAB map metadata](https://sg-public-api-static.hoyolab.com/common/map_user/ys_obc/v1/map/info?map_id=2&app_sn=ys_obc&lang=en-us) supplies the current Teyvat `detail_v2` grid. The bundled snapshot is recorded in `assets/map/map.json`:
+The public [HoYoLAB map metadata](https://sg-public-api-static.hoyolab.com/common/map_user/ys_obc/v1/map/info?map_id=2&app_sn=ys_obc&lang=en-us) supplies the current Teyvat `detail_v2` grid. The snapshot is recorded in [teyvat-map-snapshot.json](teyvat-map-snapshot.json); the extension reads the same values from `TEYVAT_MAP` in `world-data.js`:
 
 - Map ID 2, tile version `bd70cde160dbd523926208d9fa8961a1` (updated 6 November 2026; previously `eea752b746ae1f2e0c1988a574f2b7b0`).
 - Grid 36,864 × 32,768 native units; origin at (24,207, 16,411) (previously 36,864 × 18,432 at (24,206, 8,918)).
@@ -75,4 +75,4 @@ The live official map anchor and point APIs include mainland Snezhnaya as well a
 
 ## Map art update, 6 November 2026
 
-The HoYoLAB map had moved to tile version `bd70cde160dbd523926208d9fa8961a1`, which draws eastern Snezhnaya (Novokitezhgrad and Wingspan Peak). The old art showed only sea there. The current `detail_v2` metadata gives a taller grid (36,864 × 32,768) with its origin at (24,207, 16,411). Marker coordinates are unchanged between versions: every existing waypoint and the 80 catalog-14 pins were plotted on the new overview and land on the same terrain. Only the tile grid moved, so no waypoint migration was needed; the one-unit change in the x origin is the API's own value. `world-data.js` (`TEYVAT_MAP`) and `assets/map/map.json` carry the new contract. The 162 old overview tiles were moved, not deleted, to `silly-teyvat-data/backups/map-overview-eea752b-2026-11-06/` and replaced with the 288 tiles of the new grid.
+The HoYoLAB map had moved to tile version `bd70cde160dbd523926208d9fa8961a1`, which draws eastern Snezhnaya (Novokitezhgrad and Wingspan Peak). The old art showed only sea there. The current `detail_v2` metadata gives a taller grid (36,864 × 32,768) with its origin at (24,207, 16,411). Marker coordinates are unchanged between versions: every existing waypoint and the 80 catalog-14 pins were plotted on the new overview and land on the same terrain. Only the tile grid moved, so no waypoint migration was needed; the one-unit change in the x origin is the API's own value. `world-data.js` (`TEYVAT_MAP`) carries the new contract, and [teyvat-map-snapshot.json](teyvat-map-snapshot.json) records it. The 162 old overview tiles were moved, not deleted, to `silly-teyvat-data/backups/map-overview-eea752b-2026-11-06/` and replaced with the 288 tiles of the new grid.
