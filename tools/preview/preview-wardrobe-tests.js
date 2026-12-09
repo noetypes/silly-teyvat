@@ -140,7 +140,7 @@ export async function runWardrobeAndCanvasTests(){
         check('quiet and dry-run generations change nothing',(()=>{const q=splitReceivedReply({chat:[{name:'Nahida',mes:'Klee: Hi'}],characters:ctx.characters,groupId:'group',groups:ctx.groups},0,'normal');return !q;})()&&!holdGroupReply(ctx,'quiet')&&!holdGroupReply(ctx,'normal',true)&&!power.disable_group_trimming&&ctx.groups[0].generation_mode===0);
         check('a journey reply holds off the native cut and shows every present card',holdGroupReply(ctx,'swipe')&&power.disable_group_trimming&&ctx.groups[0].generation_mode===1&&/Klee|\{\{char\}\}/.test(ctx.groups[0].generation_mode_join_prefix));
         releaseGroupReply();check('the native cut and card mode are restored when the generation ends, even before the reply is handled',power.disable_group_trimming===false&&ctx.groups[0].generation_mode===0);
-        const added=[],emitted=[];ctx.addOneMessage=m=>added.push(m);ctx.eventTypes={MESSAGE_RECEIVED:'mr',CHARACTER_MESSAGE_RENDERED:'cr'};ctx.eventSource={emit:async(t,id)=>emitted.push(`${t}:${id}`)};
+        const added=[],emitted=[];ctx.addOneMessage=(message,options)=>added.push({message,options});ctx.eventTypes={MESSAGE_RECEIVED:'mr',CHARACTER_MESSAGE_RENDERED:'cr'};ctx.eventSource={emit:async(t,id)=>emitted.push(`${t}:${id}`)};
         ctx.chat.push({name:'Nahida',original_avatar:'Nahida.png',mes:opener,swipes:['',opener],swipe_id:1,swipe_info:[{},{extra:{}}],extra:{api:'x'}});
         check('the received reply keeps its first part and takes that speaker',splitReceivedReply(ctx,2,'swipe')&&ctx.chat[2].name==='Klee'&&ctx.chat[2].original_avatar==='Klee.png'&&ctx.chat[2].mes==='Klee bounced on her toes.\n\n"Boom!"'&&ctx.chat[2].swipes[1]===ctx.chat[2].mes&&ctx.chat[2].silly_teyvat_owner.name==='Nahida');
         await finishSplitReply(ctx,2);
@@ -148,6 +148,8 @@ export async function runWardrobeAndCanvasTests(){
         check('the new parts are rendered and announced like any reply',added.length===3&&emitted.join()==='mr:3,cr:3,mr:4,cr:4');
         check('a later part regenerates the whole reply from its first part, for its own character',(()=>{const st=regenerationState(ctx,{id:4});return st.allowed&&st.targetId===2&&st.partsAfter===2&&st.characterId===1;})());
         ctx.chat[2].extra.silly_teyvat_speaker=undefined;check('swiping back to an earlier variant restores the speaker it was written for',restoreSwipedSpeaker(ctx,2)&&ctx.chat[2].name==='Nahida');
+        const refreshed=added.at(-1);
+        check('restoring a speaker asks SillyTavern to update the existing message in place',refreshed.message===ctx.chat[2]&&refreshed.options.type==='swipe'&&refreshed.options.forceId===2);
         let deleted=0;ctx.deleteLastMessage=async()=>{deleted++;ctx.chat.pop();};const priorGen=ctx.generate;ctx.generate=async()=>{};let kept='';
         try{await regenerateReply(ctx,regenerationState(ctx,{id:4}));}catch(error){kept=error.message;}
         check('an empty regeneration puts the reply\'s other parts back',deleted===2&&ctx.chat.length===5&&ctx.chat[4].name==='Narrator'&&/kept/.test(kept));

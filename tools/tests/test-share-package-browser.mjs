@@ -16,6 +16,7 @@ try{
             case '/api/backgrounds/all':return route.fulfill({json:{}});
             case '/api/settings/get':return route.fulfill({json:{themes}});
             case '/api/settings/save':return route.fulfill({status:rejectSaves?503:200});
+            case '/api/characters/all':return route.fulfill({json:[{name:'Venti',avatar:'Venti.png',data:{extensions:{silly_teyvat:{role:'character'}}}}]});
             case '/api/avatars/get':return route.fulfill({json:[]});
             case '/api/worldinfo/list':return route.fulfill({json:worlds});
             case '/api/worldinfo/edit':{
@@ -103,6 +104,18 @@ try{
     assert.match(uploads.at(-1),/filename="Existing\.png"/);
     assert.deepEqual(cardStates,[{avatar:'Existing.png',fav:true,chat:'Saved journey',create_date:'2026-01-10',data:{extensions:{fav:true}}}]);
     console.log('Updating a card preserves its native filename, favorite, chat pointer and creation date, even when the archive spells the name differently.');
+    const replaced=await page.evaluate(async()=>{
+        const {importArchive,GAME_MANIFEST}=await import('./share-package.js'),card='cards/Klee.png';
+        const entries=new Map([card,GAME_MANIFEST].map(name=>[name,{name}]));
+        const zip={entries,read:async({name})=>new Blob([name===card?'replacement card':'{"format":1,"settings":{"enabled":true}}'])};
+        const ctx={characterId:0,characters:[{avatar:'player-Klee.png'}],extensionSettings:{},
+            getRequestHeaders:()=>({'Content-Type':'application/json'}),
+            getCharacters(){throw new Error('The native character refresh would reload this active card.');}};
+        const result=await importArchive({ctx,zip,trackUpload:()=>true,finishSettings:prefs=>{prefs.gameData={version:'1.87.1'};}});
+        return {result,prefs:ctx.extensionSettings.genshin_dialogue_ui};
+    });
+    assert.deepEqual(replaced,{result:{added:1,skipped:0,failed:[]},prefs:{enabled:true,activatedLorebooks:[],gameData:{version:'1.87.1'}}});
+    console.log('Replacing the active card saves the game data before SillyTavern can reload.');
     const entry={offset:0,size:1,since:'1.87.0',sha256:'0123456789abcdef'};
     await page.route('**/game-data-release.json',route=>route.fulfill({json:{
         format:1,version:'1.87.0',bytes:1,url:'https://example.invalid/game-data.zip',
@@ -158,7 +171,7 @@ try{
         const {mountShare}=await import('./share-ui.js'),{selected_world_info}=await import('/scripts/world-info.js');
         selected_world_info.push('Player notes');
         const offers=[],ctx={
-            characters:[{name:'Venti',avatar:'Venti.png',data:{extensions:{silly_teyvat:{role:'character'}}}}],
+            characters:[],
             extensionSettings:{genshin_dialogue_ui:{gameData:{version}}},
             powerUserSettings:{theme:'My theme'},POPUP_TYPE:{CONFIRM:1,TEXT:2},
             getRequestHeaders:()=>({'Content-Type':'application/json'}),saveSettingsDebounced(){},
@@ -186,7 +199,7 @@ try{
     assert.equal(themeWrites,1);
     assert.equal(repair.theme,'My theme');
     assert.deepEqual(repair.books,['Player notes']);
-    console.log('Repair restores missing lorebook and theme files without downloading present media or changing active settings.');
+    console.log('Repair uses the server library before the browser list is populated, restores only missing files, and preserves active settings.');
 
     const conflict=await page.evaluate(async()=>{
         const {mountShare}=await import('./share-ui.js');

@@ -145,6 +145,16 @@ try{
     });
     assert.equal(await retry.locator('body.gi-enabled #gi-root').count(),1);
     assert.equal(await retry.locator('#gi-settings').count(),1);
+    const dormant=await retry.evaluate(async()=>{
+        const extension=await import('./index.js'),ctx=SillyTavern.getContext();
+        extension.dispose();
+        const prefs=ctx.extensionSettings.genshin_dialogue_ui;
+        Object.assign(prefs,{master:false,groupReplies:false,groupTrimmingHeld:true});
+        ctx.powerUserSettings.disable_group_trimming=true;
+        await extension.initialize();
+        return {mounted:Boolean(document.querySelector('#gi-root')),held:prefs.groupTrimmingHeld,disabled:ctx.powerUserSettings.disable_group_trimming};
+    });
+    assert.deepEqual(dormant,{mounted:false,held:undefined,disabled:false},'a stale hold is restored even with the game switched off');
     console.log('Feature switches preserve Trust and native chat, and initialization recovers from a failed catalog request.');
 
     const choices=await browser.newPage();

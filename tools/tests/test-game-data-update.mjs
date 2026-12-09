@@ -17,7 +17,7 @@ async function exportZip(name,files){
     await zip.close();
     const file=path.join(folder,name);fs.writeFileSync(file,Buffer.from(await new Blob(parts).arrayBuffer()));return file;
 }
-const manifest=lore=>JSON.stringify({format:1,lorebooks:{Teyvat:{entries:{0:{content:lore}}}},theme:{name:'Teyvat Slate',blur:1},settings:{}});
+const manifest=lore=>JSON.stringify({format:1,lorebooks:{Teyvat:{entries:{0:{content:lore}}}},theme:{name:'Teyvat Slate',blur:1},settings:{groupTrimmingHeld:true}});
 const release=(zip,version,...extra)=>{
     execFileSync('python3',[tool,zip,'--url',`https://data.example/${version}.zip`,'--version',version,'--output',path.join(folder,'release.json'),...extra],{stdio:'pipe'});
     return JSON.parse(fs.readFileSync(path.join(folder,'release.json'),'utf8'));
@@ -34,6 +34,7 @@ const klee=new Uint8Array(5000).map((_,i)=>i%7),joy=new Uint8Array(3000).map((_,
 const first=await exportZip('a.zip',{'cards/Klee.png':klee,'sprites/Klee/joy.png':joy,'silly-teyvat-game-data.json':manifest('old')});
 const one=release(first,'1.0.0');
 assert.ok(validRelease(one));
+assert.equal(JSON.parse(fs.readFileSync(path.join(folder,'configured-settings.json'),'utf8')).settings.groupTrimmingHeld,undefined);
 assert.equal(one.bytes,fs.statSync(first).size);
 assert.deepEqual(Object.keys(one.parts).sort(),['lorebooks/Teyvat','theme']);
 assert.deepEqual(updatePlan(one,undefined),{kind:'install',paths:Object.keys(one.files),bytes:one.bytes},'a player without game data downloads all of it');

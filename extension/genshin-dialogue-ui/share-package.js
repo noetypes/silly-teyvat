@@ -6,13 +6,12 @@ import {createZipWriter,readZip} from './zip-store.js';
 import {newUuid} from './local-id.js';
 import {isBundledPersona,LOCAL_PERSONA_SETTINGS,ownPersonaSettings,privatePersonaReference,withBundledPersonas} from './bundled-personas.js';
 import {cardFileStem as stem,diskFolder,gameCardMatches,gameCardOwned,gameNameKey} from './game-character-ownership.js';
-export {diskFolder};
 const KEY='genshin_dialogue_ui';
 export const FILE_LIST='package-files.json',CONFIG_FILE='configured-settings.json',GAME_MANIFEST='silly-teyvat-game-data.json';
 const FOLDER='genshin-dialogue-ui',FORMAT=1,SET_FOLDERS=['Official Art','Chibi'],THEME='Teyvat Slate',QUICK_REPLIES='Teyvat Choices';
 // Connections belong to the player's own API setup, the signature is personal, and the installed
 // game data release describes this server only.
-const PRIVATE_SETTINGS=['choicesProfile','cgProfile','signature','gameData','nativeLook','activatedLorebooks','graphics','promptOrderPlacement','promptOrderSync','soloHintShown',...LOCAL_PERSONA_SETTINGS];
+const PRIVATE_SETTINGS=['choicesProfile','cgProfile','signature','gameData','nativeLook','activatedLorebooks','graphics','promptOrderPlacement','promptOrderSync','soloHintShown','groupTrimmingHeld',...LOCAL_PERSONA_SETTINGS];
 const RETIRED_SETTINGS=['combatDamageMin','combatDamageMax','enemyDamageMin','enemyDamageMax','enemyDice','userMaxHp','hudAllButtons','journeysPurged','autoHideSprites','narrationMode','personaIcon','spriteDimOpacity','healthDrawerOpen'];
 const extensionRoot=new URL('./',import.meta.url);
 const PORTABLE_ROOT='silly-teyvat:/';
@@ -34,12 +33,11 @@ const IMAGE_FILE=/\.(png|webp|jpe?g|gif|avif)$/i;
 function packagedSettings(settings){
     const copy=withBundledPersonas(settings || {});
     for(const key of RETIRED_SETTINGS)delete copy[key];
+    for(const key of PRIVATE_SETTINGS)delete copy[key];
     return copy;
 }
 export function shareableSettings(prefs){
-    const copy=packagedSettings(prefs);
-    for(const key of PRIVATE_SETTINGS)delete copy[key];
-    return relocateSettings(copy,extensionRoot.pathname,true);
+    return relocateSettings(packagedSettings(prefs),extensionRoot.pathname,true);
 }
 export function referencedPaths(text,prefix){
     const found=String(text).match(new RegExp(`${prefix.replace(/[/]/g,'\\/')}[^"\\\\?#]+`,'g')) || [];
@@ -102,6 +100,11 @@ async function ok(response,what){if(!response.ok)throw new Error(`${what} failed
 function api(ctx,signal){
     return async(url,body)=>(await ok(await fetch(url,{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(body ?? {}),signal}),url)).json();
 }
+// Extensions can start while SillyTavern's browser character list is still empty.
+export async function withCharacterLibrary(ctx,{signal,post=api(ctx,signal)}={}){
+    if(ctx.characters?.length||!ctx.getRequestHeaders)return ctx;
+    return {...ctx,characters:await post('/api/characters/all')};
+}
 // First run after unzipping an export: the package's settings become this player's settings.
 export async function applyPackagedSettings(ctx,{loadRelease=async()=>null,fetcher=fetch,post=api(ctx)}={}){
     if(Object.keys(ctx.extensionSettings[KEY] || {}).length)return false;
@@ -111,9 +114,7 @@ export async function applyPackagedSettings(ctx,{loadRelease=async()=>null,fetch
     const release=await loadRelease();
     const avatars=release?Object.keys(release.files).filter(path=>path.startsWith('cards/')).map(path=>path.slice(6)):[];
     if(!avatars.length)walkStrings(manifest.settings,value=>{if(/^[^/\\]+\.png$/i.test(value)&&!isBundledPersona(value))avatars.push(value);});
-    // Native activation can run before the character list has populated in the browser.
-    const characters=ctx.characters?.length||!ctx.getRequestHeaders?ctx.characters:await post('/api/characters/all');
-    const groups=await foreignCards({...ctx,characters},avatars,{post});
+    const groups=await foreignCards(await withCharacterLibrary(ctx,{post}),avatars,{post});
     leaveCharacters(manifest,groups.map(group=>group.avatar));
     if(Object.keys(ctx.extensionSettings[KEY] || {}).length)return false;
     ctx.extensionSettings[KEY]=manifest.settings;
@@ -594,7 +595,6 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     const backup=manifest.characterBackup===true;
     const rawSettings=manifest.settings || {},privatePersona=privatePersonaReference(rawSettings);
     manifest.settings=relocateSettings(packagedSettings(rawSettings));
-    for(const key of PRIVATE_SETTINGS)delete manifest.settings[key];
     const privateMedia=new Set();
     for(const [kind,prefix] of [['files','/user/files/'],['backgrounds','/backgrounds/']]){
         const shared=new Set(referencedPaths(JSON.stringify(manifest.settings),prefix));
@@ -669,7 +669,10 @@ export async function importArchive({ctx,zip,replace=false,overwrite=new Set(),l
     if((trackUpload||finishSettings)&&failed.length)return {added,skipped,failed};
     const worlds=new Set((await post('/api/worldinfo/list')).map(world=>world.file_id));
     for(const [name,data] of Object.entries(manifest.lorebooks || {}))if(replace||!worlds.has(name)||overwrite.has(`lorebooks/${name}`))await post('/api/worldinfo/edit',{name,data});
-    await ctx.getCharacters?.();
+    // During a replacement the active character may have been set aside. Native
+    // getCharacters would then reload the page before these settings can be saved.
+    // The successful replacement already offers a reload after the save.
+    if(!trackUpload)await ctx.getCharacters?.();
     const [info,script]=await Promise.all([import('/scripts/world-info.js'),import('/script.js')]);
     await info.updateWorldInfoList();
     const server=await post('/api/settings/get');

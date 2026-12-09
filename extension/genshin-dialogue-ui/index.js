@@ -940,6 +940,7 @@ async function mount(options, version) {
         const ctx=context();freshenTwinPersonas(ctx);await loadPersonaSupport(ctx);
         if(mounted&&version===mountVersion&&anyFeatureOn(preferences()))syncPersonaSettings(context());
     };
+    repairGroupTrimming(context());
     // Inspect the stored switch without filling defaults: that would make a fresh install
     // look configured already and prevent applyPackagedSettings from loading the game defaults.
     if (context().extensionSettings[KEY]?.master === false) { await mountDormant(version); return; }
@@ -1279,7 +1280,6 @@ async function mount(options, version) {
     subscribe('CHARACTER_FIRST_MESSAGE_SELECTED',args=>{if(!preferences().worldEnabled)return;const text=abyssGreeting(context(),args?.character);if(text)args.output=text;});
     subscribe('GROUP_WRAPPER_STARTED',args=>{groupGenerating=true;if(preferences().groupReplies)startGroupRound(context(),args?.type);schedule();});
     subscribe('GROUP_MEMBER_DRAFTED',id=>{if(preferences().groupReplies)draftGroupMember(context(),Number(id));});
-    if(preferences().groupReplies)repairGroupTrimming(context());
     // manifest.json names this as the generation interceptor. It skips a character who already spoke this round.
     globalThis.sillyTeyvatGenerateInterceptor=async(chat,contextSize,abort,type)=>{if(preferences().groupReplies)skipSpokenMember(context(),type,abort);};
     subscribe('GROUP_WRAPPER_FINISHED',()=>{groupGenerating=false;endGroupRound();forgetGroupReply();if(preferences().groupReplies)repairGroupTrimming(context());schedule();});
@@ -1337,7 +1337,7 @@ export function dispose() {
     choiceUI?.dispose();
     choiceUI = undefined;
     disposeHudIcons();
-    restoreTwinCards();forgetGroupReply();discardSplitReplies();endGroupRound();delete globalThis.sillyTeyvatGenerateInterceptor;clearPromptOrder(context());
+    restoreTwinCards();forgetGroupReply();repairGroupTrimming(context());discardSplitReplies();endGroupRound();delete globalThis.sillyTeyvatGenerateInterceptor;clearPromptOrder(context());
     noteGeneration('normal');
     abort?.abort();shareUI=undefined;
     for (const [source, type, handler] of subscriptions) source.removeListener(type, handler);

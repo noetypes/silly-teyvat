@@ -128,10 +128,10 @@ already present and failed.
 removed the game's characters can get them back without reinstalling anything. With the recorded
 release current, this is a repair. It offers missing media, lorebook files and the Teyvat Slate
 theme file. Repair preserves the player's active theme and global lorebook selections. With an
-older release, the update also adds back unchanged files that are missing. At startup
-only the character list is consulted (no requests); the same complete check runs when more than
-half of the release's cards are gone from it. Uninstalling the extension does not clear the
-recorded release, so this is what brings deleted data back after a reinstall.
+older release, the update also adds back unchanged files that are missing. At startup, the same
+complete check runs when more than half of the release's cards are gone. If SillyTavern is still
+loading the character list, the extension reads it from the server first. The recorded release
+survives uninstall, so a fresh install can still detect and restore deleted data.
 
 Every game card declares a gameplay role in `data.extensions.silly_teyvat.role`. Before installing,
 the check looks for cards without a gameplay role that have a game card's file name or a game

@@ -45,7 +45,7 @@ export function forgetGroupReply(){releaseGroupReply();expecting=false;}
 // an interrupted generation) is undone, so the player's own group trimming setting is never left off.
 export function repairGroupTrimming(ctx){
     if(held)return false;
-    const prefs=mediaSettings(ctx),power=ctx?.powerUserSettings;
+    const prefs=ctx?.extensionSettings?.genshin_dialogue_ui,power=ctx?.powerUserSettings;
     if(!prefs?.groupTrimmingHeld)return false;
     delete prefs.groupTrimmingHeld;
     if(power)power.disable_group_trimming=false;
@@ -136,8 +136,9 @@ export function splitReceivedReply(ctx,id,type){
     return true;
 }
 function rerender(ctx,id,message){
-    document.querySelector(`#chat .mes[mesid="${id}"]`)?.remove();
-    ctx.addOneMessage?.(message,{forceId:id,scroll:false});
+    // SillyTavern's swipe renderer updates the existing node, including its
+    // speaker and portrait. Re-appending it would move it past later messages.
+    ctx.addOneMessage?.(message,{type:'swipe',forceId:id,scroll:false});
 }
 // CHARACTER_MESSAGE_RENDERED: the first part shows its own speaker, and every other part becomes its own message.
 export async function finishSplitReply(ctx,id,isCurrent=()=>true){

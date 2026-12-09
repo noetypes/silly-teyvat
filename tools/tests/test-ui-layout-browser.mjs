@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
-const output='work/ui-review-2026-10-28/layout';fs.mkdirSync(output,{recursive:true});
+const output=process.env.LAYOUT_OUTPUT || 'work/ui-review-2026-10-28/layout';fs.mkdirSync(output,{recursive:true});
 const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const results=[];
 try{
@@ -13,7 +13,7 @@ try{
         for(let attempt=1;;attempt++){try{await page.goto(base+'/preview.html');await page.waitForFunction(()=>document.body.classList.contains('gi-enabled'),null,{timeout:20000});break;}catch(error){if(attempt>=3)throw error;}}
         await page.evaluate(async crowd=>{(await import('./index.js')).dispose();await (await import('./preview-battle-layout.js')).showBattleLayout({crowd});},crowd);
         // The demo opens on the round banner, the Roll Phase and your turn; measure once it is yours.
-        await page.waitForFunction(()=>document.querySelector('#gi-battle[data-mode="turn"][data-turn="party"]'),{timeout:20000});await page.waitForTimeout(600);
+        await page.waitForFunction(()=>document.querySelector('#gi-battle[data-mode="turn"][data-turn="party"]'),null,{timeout:20000});await page.waitForTimeout(600);
         const checks=await page.evaluate(()=>{
             const q=s=>document.querySelector('#gi-battle '+s),rect=e=>e.getBoundingClientRect();
             const a=rect(q('.tb-end')),b=rect(q('.tb-board')),hand=rect(q('.tb-hand')),skills=rect(q('.tb-skills')),mid=rect(q('.tb-midline'));

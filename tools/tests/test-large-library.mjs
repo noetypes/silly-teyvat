@@ -22,6 +22,11 @@ assert.equal(cardByName(ctx,'Katheryne').avatar,'Katheryne.png');
 assert.equal(findKatheryne(ctx),characters[20001]);
 assert.equal(isGuildStaff(ctx,'Katheryne.png'),true);
 assert.equal(isGuildStaff(ctx,'Klee.png'),false);
+const personal={...card('Katheryne'),avatar:'my-katheryne.png'};
+const bundled={...card('Receptionist','Katheryne.png'),data:{extensions:{silly_teyvat:{role:'character',baseName:'Katheryne'}}}};
+const nativeGuild={characters:[personal,bundled],getRequestHeaders:()=>({})};
+assert.equal(findKatheryne(nativeGuild),bundled,'a renamed game card stays at the Guild, even with a same-named player card ahead of it');
+assert.equal(findKatheryne({...nativeGuild,characters:[personal]}),undefined,'a personal card never becomes the Guild receptionist');
 
 // Residents come back in library order, Katheryne stands at the Guild, and a home naming a missing card is ignored.
 assert.deepEqual(locationResidents(ctx,'guild').map(c=>c.name),['Katheryne','Amber']);

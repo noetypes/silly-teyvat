@@ -84,7 +84,7 @@ export function kitForAlly(ctx,ally){
     const key=personaKey(activePersonaAvatar(ctx));
     return mergeKit({...travelerKit(element),name:ally.name},kitOverrideFor(ctx,key,'Traveler',element));
 }
-export const battleKey=enemies=>[...new Set(enemies.map(e=>e.key))].sort().join('|') || 'none';
+const battleKey=enemies=>[...new Set(enemies.map(e=>e.key))].sort().join('|') || 'none';
 const duelKey=avatars=>`duel:${[...avatars].sort().join('|')}`;
 const encounterKey=(foes,duel)=>{
     const visit=battleKey(foes);

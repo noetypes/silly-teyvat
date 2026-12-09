@@ -27,7 +27,7 @@ To run the browser checks without the live SillyTavern profile, stage a fresh pr
 ```sh
 preview_dir=$(mktemp -d)
 python3 tools/sync-live.py --live "$preview_dir"
-python3 -m http.server 8765 --bind 127.0.0.1 --directory "$preview_dir"
+python3 tools/serve-preview.py --directory "$preview_dir"
 ```
 
 ## Switching Silly Teyvat off

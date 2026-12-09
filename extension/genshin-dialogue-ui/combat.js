@@ -182,6 +182,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         const identity=combatIdentity(ctx),token=++revision,visitKey=enemy.key,id=attackId || newLocalId(duel?'duel':'attack');fight.send('BEGIN');paintControls();onChange();
         const stillThere=ctx=>duel?duel.every(a=>duelCandidates(ctx).includes(a)):activeEnemies(ctx).some(e=>e.key===visitKey&&e.avatar===avatar);
         const active=()=>current(identity,token),valid=()=>active()&&stillThere(getContext());
+        let event;
         try{
             const snapshot=battleSnapshot(ctx,{portrait:fullPortrait,duel,includeEnemies:Boolean(duel&&playingEnemy(ctx)&&duel.some(a=>!isEnemy(ctx,a)))});
             if(enemyFirst)snapshot.enemyFirst=true;
@@ -221,15 +222,15 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             const saved=commitRound(getContext(),snapshot,result,id,{items:used,loot,duelDrops:fallen.filter(u=>u.duel)});if(!saved){battle.cancel?.();return;}
             if(duel&&!result.victory&&!result.fled&&!result.wiped)lastFoes=lastFoes.filter(foe=>!saved.defeated.includes(foe));
             if(duel&&(result.victory||result.fled||result.wiped))endDuelMusic(true);
-            // A searched card in the loot is found: its Quest markers go, and the search ends with the last one.
-            const quest=completeCardSearch(getContext(),loot);
             const target=result.state.units.find(u=>u.id===avatar),before=snapshot.units.find(u=>u.id===avatar);
             const gone=[...saved.defeated,...saved.fled];
-            const event={...saved,avatar,key:visitKey,damage:before.hp-target.hp,hpBefore:before.hp,hpAfter:target.hp,maxHp:before.maxHp,defeated:target.hp<=0,fled:saved.fled,defeatedAvatars:gone,duelFoes:duel,removed:[],wiped:result.wiped};
+            event={...saved,avatar,key:visitKey,damage:before.hp-target.hp,hpBefore:before.hp,hpAfter:target.hp,maxHp:before.maxHp,defeated:target.hp<=0,fled:saved.fled,defeatedAvatars:gone,duelFoes:duel,removed:[],wiped:result.wiped};
+            syncCombatPrompt(ctx,enabled);
+            // A searched card in the loot is found: its Quest markers go, and the search ends with the last one.
+            const quest=completeCardSearch(getContext(),loot);
             for(const u of result.state.units.filter(u=>u.side==='enemy'))hits.set(u.id,result.timeline.filter(e=>e.type==='hit'&&e.target===u.id).map(e=>({face:e.element,damage:e.amount+e.shieldHit})));
             await adapter.append(ctx,{text:roundNarration(snapshot,result),event:{...event,kind:'round'}},active);
             if(!active())return event;
-            syncCombatPrompt(ctx,enabled);
             for(const fallen of saved.defeated.filter(a=>!snapshot.units.find(u=>u.id===a)?.duel)){
                 const unit=snapshot.units.find(u=>u.id===fallen),info=visits[unit?.visit]?.enemies?.[fallen];
                 const death=String(info?.deathMessage || '{name} falls still. The threat has passed.').replaceAll('{name}',unit?.name || 'Enemy');
@@ -259,7 +260,13 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             }
             if(active()&&result.wiped)await defeat(ctx,active);
             return event;
-        }catch(error){battle.cancel?.();if(current(identity,token)){announce(error.message);globalThis.toastr?.error?.(error.message,'Silly Teyvat');console.warn('[Silly Teyvat] Combat',error);}}
+        }catch(error){
+            battle.cancel?.();
+            if(active()){
+                announce(error.message);globalThis.toastr?.error?.(error.message,'Silly Teyvat');console.warn('[Silly Teyvat] Combat',error);
+            }
+            return event;
+        }
         finally{fight.send(fight.context.forced?'END_FORCED':'END');paintControls();onChange({roundSettled:true});}
     }
     // Battle cards are larger than SillyTavern's thumbnails, so they use the full portrait.

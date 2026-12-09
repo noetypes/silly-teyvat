@@ -1,8 +1,8 @@
 // Exports round-trip through the ZIP code, and nothing private leaves in a shared package.
 import assert from 'node:assert/strict';
 import {createZipWriter,readZip,crc32} from '../../extension/genshin-dialogue-ui/zip-store.js';
-import {applyPackagedSettings,exportExtension,exportGameData,shareableSettings,relocateSettings,mergeSettings,referencedPaths,spriteFolders,diskFolder,gamePersonas,gameCards,isSafeEntry,spriteUpload,shippedEntry,foreignCards,leaveCharacters} from '../../extension/genshin-dialogue-ui/share-package.js';
-import {mayAssignGameContent,verifyGameCards} from '../../extension/genshin-dialogue-ui/game-character-ownership.js';
+import {applyPackagedSettings,exportExtension,exportGameData,shareableSettings,relocateSettings,mergeSettings,referencedPaths,spriteFolders,gamePersonas,gameCards,isSafeEntry,spriteUpload,shippedEntry,foreignCards,leaveCharacters} from '../../extension/genshin-dialogue-ui/share-package.js';
+import {diskFolder,mayAssignGameContent,verifyGameCards} from '../../extension/genshin-dialogue-ui/game-character-ownership.js';
 import {cardUpdate} from '../../extension/genshin-dialogue-ui/card-profile.js';
 import {cardArtFor} from '../../extension/genshin-dialogue-ui/card-art-store.js';
 import {registerOfficialArt} from '../../extension/genshin-dialogue-ui/official-art.js';
@@ -209,7 +209,7 @@ assert.ok(await applyPackagedSettings(firstRun,{
 const active=firstRun.extensionSettings.genshin_dialogue_ui;
 assert.equal(active.enabled,true,'the first-run general preferences still apply');
 assert.equal(active.enemyDice,undefined,'old packages cannot reintroduce retired settings');
-assert.deepEqual(shareableSettings({enemyDice:4,enabled:true,promptOrderPlacement:{private:true}}),{enabled:true});
+assert.deepEqual(shareableSettings({enemyDice:4,enabled:true,promptOrderPlacement:{private:true},groupTrimmingHeld:true}),{enabled:true});
 assert.deepEqual(active.outfits,{'Venti.png':[]});
 assert.deepEqual(active.defaultCharacterLocations,{});
 assert.deepEqual(active.backgroundRegions[0].locations[0].residents,['Venti.png']);

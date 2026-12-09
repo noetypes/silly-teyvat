@@ -33,7 +33,7 @@ DEVICE_PREFERENCES = ('masterVolume', 'locationMusicVolume', 'voiceVolume', 'cgV
                       'frameCap', 'frameCapCustom', 'reducedMotion', 'graphics')
 STRIPPED_SETTINGS = (
     'choicesProfile', 'cgProfile', 'signature', 'gameData', 'nativeLook', 'activatedLorebooks',
-    'promptOrderPlacement', 'promptOrderSync', 'soloHintShown',
+    'promptOrderPlacement', 'promptOrderSync', 'soloHintShown', 'groupTrimmingHeld',
     'personaSprite', 'personaSpriteFolder', 'personaSpriteExpression', 'personaWardrobeMigrated', 'unifiedPersonasVersion',
     'combatDamageMin', 'combatDamageMax', 'enemyDamageMin', 'enemyDamageMax', 'enemyDice',
     'userMaxHp', 'hudAllButtons', 'journeysPurged', 'autoHideSprites',
@@ -285,7 +285,7 @@ def main():
         raise ValueError(f'Version {version} is older than the published {previous["version"]}.')
     if previous and version_key(version) == version_key(previous['version']) and not args.force and previous.get('sha256') != release['sha256']:
         raise ValueError(f'Game data {version} is already published with a different file. '
-                         'Players who have it would not be offered this one: release it with a newer extension version, or pass --force.')
+                         'Players who have it would not be offered this one: use a newer game data version, or pass --force.')
     if args.chunk_dir:
         chunks, reused, added = pack_archive(args.zip.resolve(), release['files'], previous, args.chunk_dir,
                                              args.chunk_base_url, args.chunk_mb << 20, args.repack)

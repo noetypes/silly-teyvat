@@ -1,10 +1,16 @@
 // The Adventurers' Guild and its receptionist. Katheryne stands at the counter of every Guild branch
 // at once, the way a town's healer is waiting in every town: she is met at each branch, never leaves
-// with the party and is never asked to. Imports only the card index, so any module can use it.
+// with the party and is never asked to.
 import {libraryMemo} from './card-index.js';
+import {bundledCharacterName,cardFileStem,gameCardMetadata} from './game-character-ownership.js';
 export const isGuildLocation=location=>location?.guild===true||/adventurers['’]\s+guild/i.test(location?.label || '');
-// Asked about every card on a refresh, so the library is searched once and remembered until it changes.
-export const findKatheryne=ctx=>libraryMemo(ctx,'katheryne',list=>list.find(c=>/^kath[ae]r[iy]ne$/i.test(String(c.name).trim())));
+const katheryneName=name=>/^kath[ae]r[iy]ne$/i.test(String(name).trim());
+export function findKatheryne(ctx){
+    // Cache candidates. Ownership of shallow cards can be confirmed after the first lookup.
+    const candidates=libraryMemo(ctx,'katheryne',list=>list.filter(card=>
+        katheryneName(card.name)||katheryneName(cardFileStem(card.avatar))||katheryneName(gameCardMetadata(card)?.baseName)));
+    return candidates.find(card=>katheryneName(bundledCharacterName(ctx,card)));
+}
 // Guild staff: present at every branch, and stays behind whenever the party moves on.
 export const isGuildStaff=(ctx,avatar)=>Boolean(avatar)&&findKatheryne(ctx)?.avatar===avatar;
 export const guildBranch=(ctx,id)=>isGuildLocation((ctx.extensionSettings?.genshin_dialogue_ui?.backgroundRegions || []).flatMap(r=>r.locations || []).find(l=>l.id===id));

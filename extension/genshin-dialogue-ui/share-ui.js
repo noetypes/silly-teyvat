@@ -1,5 +1,5 @@
 // Settings > Share: one long job at a time, with progress and a way to stop it.
-import {exportExtension,exportGameData,foreignCards,importArchive,importGameData,restoreSillyTavern,saveShareSettings,setAsideCards} from './share-package.js';
+import {exportExtension,exportGameData,foreignCards,importArchive,importGameData,restoreSillyTavern,saveShareSettings,setAsideCards,withCharacterLibrary} from './share-package.js';
 import {openDownload} from './zip-store.js';
 import {gameNameKey} from './game-character-ownership.js';
 import {adjustPlan,characterFolders,checkLocal,compareVersions,formatBytes,loadRelease,missingCards,releaseArchive,repairPublishedSettings,updatePlan} from './game-data-update.js';
@@ -124,7 +124,8 @@ export function mountShare({getContext,announce,signal:mountSignal}){
                 step(`${kept+added+(tally.failed || 0)} of ${files(total)}`);counts({added,have:kept,failed:tally.failed});
             };
             const install=async trackUpload=>{
-                const settings={ctx,overwrite,leave,report:installing,signal,trackUpload,activateDefaults:plan.kind!=='repair',
+                const library=plan.need.some(path=>path.startsWith('cards/'))?await withCharacterLibrary(ctx,{signal}):ctx;
+                const settings={ctx:library,overwrite,leave,report:installing,signal,trackUpload,activateDefaults:plan.kind!=='repair',
                     finishSettings:prefs=>record(prefs,release.version,leave)};
                 const report=(done,size)=>{paint('Downloading game data',done,size);step(`${formatBytes(done)} of ${formatBytes(size)}`);};
                 const zip=await releaseArchive(release,plan,{signal,report},error=>console.info('[Silly Teyvat]',error.message,'Downloading whole parts instead.'));
@@ -194,15 +195,17 @@ export function mountShare({getContext,announce,signal:mountSignal}){
             const ctx=getContext(),prefs=ctx.extensionSettings[KEY] ??= {},installed=prefs.gameData?.version;
             if(!release){if(!startup)paint('This copy of Silly Teyvat has no published game data.');return;}
             if(compareVersions(installed,'1.87.1')>=0&&repairPublishedSettings(prefs,release.version))ctx.saveSettingsDebounced();
-            let plan=updatePlan(release,installed,{complete:!startup||Boolean(installed)&&missingCards(ctx,release,kept())>.5});
-            if(plan.kind==='none'){if(!startup)paint(`Game data ${installed} is up to date.`);return;}
             if(startup&&prefs.gameData?.declined===release.version)return;
+            const avatars=Object.keys(release.files).filter(name=>name.startsWith('cards/')).map(name=>name.slice(6));
+            const library=avatars.length&&compareVersions(installed,release.version)<=0?await withCharacterLibrary(ctx,{signal}):ctx;
+            let plan=updatePlan(release,installed,{complete:!startup||Boolean(installed)&&missingCards(library,release,kept())>.5});
+            if(plan.kind==='none'){if(!startup)paint(`Game data ${installed} is up to date.`);return;}
             // Files are checked against the release with SubtleCrypto, which a page served over plain http (a phone on the home network) does not have.
             if(!globalThis.crypto?.subtle){if(!startup)paint('Game data can only be downloaded and checked on a secure page. Open SillyTavern at https:// or localhost, or import an exported game data ZIP.');return;}
             paint('Checking your game data...');
-            plan=adjustPlan(release,await checkLocal(ctx,release,plan,{signal,report:(done,total)=>paint('Checking your game data',done,total)}),kept(),'keep');
+            plan=adjustPlan(release,await checkLocal(library,release,plan,{signal,report:(done,total)=>paint('Checking your game data',done,total)}),kept(),'keep');
             const leave=new Set(kept().map(gameNameKey));
-            const conflicts=await foreignCards(ctx,Object.keys(release.files).filter(name=>name.startsWith('cards/')).map(name=>name.slice(6)),{signal});
+            const conflicts=await foreignCards(library,avatars,{signal});
             const groups=conflicts.filter(group=>!leave.has(gameNameKey(group.avatar)));
             signal.throwIfAborted();
             if(!plan.paths.length&&!groups.length){await alreadyHave(release,plan,{startup,signal});return;}

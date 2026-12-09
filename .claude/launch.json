@@ -6,7 +6,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "mkdir -p /tmp/silly-teyvat-preview-8765 && python3 tools/sync-live.py --live /tmp/silly-teyvat-preview-8765 && exec python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/silly-teyvat-preview-8765"
+        "mkdir -p /tmp/silly-teyvat-preview-8765 && python3 tools/sync-live.py --live /tmp/silly-teyvat-preview-8765 && exec python3 tools/serve-preview.py --directory /tmp/silly-teyvat-preview-8765"
       ],
       "port": 8765
     },
@@ -15,7 +15,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "mkdir -p /tmp/silly-teyvat-preview-8766 && python3 tools/sync-live.py --live /tmp/silly-teyvat-preview-8766 && exec python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/silly-teyvat-preview-8766"
+        "mkdir -p /tmp/silly-teyvat-preview-8766 && python3 tools/sync-live.py --live /tmp/silly-teyvat-preview-8766 && exec python3 tools/serve-preview.py --port 8766 --directory /tmp/silly-teyvat-preview-8766"
       ],
       "port": 8766
     },
@@ -24,7 +24,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "mkdir -p /tmp/silly-teyvat-preview-8791 && python3 tools/sync-live.py --live /tmp/silly-teyvat-preview-8791 && exec python3 -c \"import functools,http.server as h\nclass S(h.ThreadingHTTPServer):\n    request_queue_size=1024\n    daemon_threads=True\nS(('127.0.0.1',8791),functools.partial(h.SimpleHTTPRequestHandler,directory='/tmp/silly-teyvat-preview-8791')).serve_forever()\""
+        "mkdir -p /tmp/silly-teyvat-preview-8791 && python3 tools/sync-live.py --live /tmp/silly-teyvat-preview-8791 && exec python3 tools/serve-preview.py --port 8791 --directory /tmp/silly-teyvat-preview-8791"
       ],
       "port": 8791,
       "autoPort": false

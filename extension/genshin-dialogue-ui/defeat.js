@@ -11,7 +11,6 @@ import {enemyStartPoint,playedEnemy} from './enemy-persona.js';
 // Running out of HP sends the party to the nearest Adventurers' Guild, where Katheryne
 // explains how they were found and healed.
 import {isGuildLocation,findKatheryne} from './guild.js';
-export {isGuildLocation,findKatheryne};
 export function nearestGuild(ctx){
     const guilds=worldWaypoints(ctx).filter(w=>isGuildLocation(w.location));
     if(!guilds.length)return null;
