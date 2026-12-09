@@ -30,5 +30,5 @@
 
 - [Release verification](releases/)
 - [UI reviews](ui-reviews/) and [performance reviews](performance/)
-- Screenshots live under `docs/screenshots/` in the [local media pack](development/GAME-DATA.md#set-up-a-checkout).
+- The screenshots cited by the archived 1.11 verification live under `docs/screenshots/` in the [local media pack](development/GAME-DATA.md#set-up-a-checkout).
 - [Archive](archive/): verification results from private pre-alpha builds
