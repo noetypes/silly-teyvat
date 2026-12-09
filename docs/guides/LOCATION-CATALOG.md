@@ -1,6 +1,6 @@
 # Location catalog
 
-268 bundled destinations: the original set, 42 additions across the eight mapped regions, 20 boss arenas (La Signora’s since catalog 17), the 80 catalog-14 places and a Statue of The Seven in every region (catalog 21; see the last three sections). Existing IDs and user artwork are preserved; verified coordinate corrections migrate only untouched bundled positions. Character defaults follow the five-resident cap. Meeting points do not imply permanent canonical homes.
+270 bundled destinations: the original set, an Adventurers’ Guild branch in every region but Snezhnaya, 42 additions across the eight mapped regions, 20 boss arenas (La Signora’s since catalog 17), the 80 catalog-14 places and a Statue of The Seven in every region (catalog 21). The sections after the eight regions list them by catalog version. Existing IDs and user artwork are preserved; verified coordinate corrections migrate only untouched bundled positions. Character defaults follow the five-resident cap. Meeting points do not imply permanent canonical homes.
 
 Images were visually reviewed for playable characters, game HUD, captions and aerial viewpoints. Ordinary NPCs and official logos may remain. Some backgrounds show an approach or adjacent scenery, disclosed below. Svetloledovka retains its earlier disclosed AI-cleaned screenshot. Distances are straight-line map estimates, not canonical travel times. Surface-map coordinates cannot represent vertical floors.
 
@@ -1375,6 +1375,24 @@ Default characters: None. Unoccupied location.
 Pin: x -7450, y -6320. Custom point placed in the currently mapped Fellfrost Peak anchor (bounds x=-7686..-6448, y=-6486..-5339), outside its named child anchors. The parent subregion is verified; the exact gorge/bridge subspot is inferred from the official press-gallery scenery, not a separately named map anchor.
 
 Image review: Snow-level canyon-edge view looking across a frozen river and railway bridge, not overhead. Wider than a street scene, with foreground snow and cliffs that keep the viewpoint grounded.  
+
+## Adventurers’ Guild branches (catalog version 6)
+
+Every region but Snezhnaya has an Adventurers’ Guild branch. Mondstadt’s is listed with the other Mondstadt places above; the other six follow. Katheryne stands at the counter of every branch and nowhere else, whatever her card says, and a party that falls in battle is carried to the nearest branch. No other character lives at a branch by default. No official Guild coordinate was found, so each pin is the centre of the city’s map label from the [HoYoLAB anchor list](https://sg-public-api-static.hoyolab.com/common/map_user/ys_obc/v1/map/map_anchor/list?map_id=2&app_sn=ys_obc&lang=en-us), nudged 30 units off the settlement pin.
+
+The backgrounds were replaced on 7 November 2026 with user-approved AI-generated interpretations (1672×941, installed at 1920×1080); see the [art run](../../art/location-backgrounds/2026-11-06/manifest.json). The earlier wiki screenshots are kept in the catalog record as `previousImage`.
+
+- **Adventurers’ Guild, Liyue Harbor** (Liyue): Liyue's branch of the Adventurers' Guild, led by Lan, where Katheryne hands out commissions beside the harbor. Pin: (-927, 2817). [Background](../../extension/genshin-dialogue-ui/assets/world-locations/guild-liyue-harbor.webp) · [Lore](https://genshin-impact.fandom.com/wiki/Katheryne)
+
+- **Adventurers’ Guild, Inazuma City** (Inazuma): The Inazuma City branch of the Adventurers' Guild, a lantern-lit hall where Katheryne posts commissions. Pin: (3820, 5578). [Background](../../extension/genshin-dialogue-ui/assets/world-locations/guild-inazuma-city.webp) · [Lore](https://genshin-impact.fandom.com/wiki/Katheryne)
+
+- **Adventurers’ Guild, Sumeru City** (Sumeru): Sumeru City's branch of the Adventurers' Guild, led by Kamal, with Katheryne at the commissions desk. Pin: (-3489, 2718.5). [Background](../../extension/genshin-dialogue-ui/assets/world-locations/guild-sumeru-city.webp) · [Lore](https://genshin-impact.fandom.com/wiki/Katheryne)
+
+- **Adventurers’ Guild, Court of Fontaine** (Fontaine): The Court of Fontaine branch of the Adventurers' Guild, a polished storefront where Katheryne takes commissions. Pin: (-5263, -1169). [Background](../../extension/genshin-dialogue-ui/assets/world-locations/guild-court-of-fontaine.webp) · [Lore](https://genshin-impact.fandom.com/wiki/Katheryne)
+
+- **Adventurers’ Guild, Stadium of the Sacred Flame** (Natlan): Natlan's branch of the Adventurers' Guild, led by Mansa, set up at the Stadium of the Sacred Flame with Katheryne at the counter. Pin: (-9802, 4232). [Background](../../extension/genshin-dialogue-ui/assets/world-locations/guild-stadium-of-the-sacred-flame.webp) · [Lore](https://genshin-impact.fandom.com/wiki/Katheryne)
+
+- **Adventurers’ Guild, Nasha Town** (Nod-Krai): Nod-Krai's branch of the Adventurers' Guild in Nasha Town, with Katheryne serving the frontier's commissions. Pin: (-10104, 821.5). [Background](../../extension/genshin-dialogue-ui/assets/world-locations/guild-nasha-town.webp) · [Lore](https://genshin-impact.fandom.com/wiki/Katheryne)
 
 ## Additional destinations (catalog versions 8 and 9)
 

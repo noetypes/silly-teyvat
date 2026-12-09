@@ -3,7 +3,7 @@
 **Checked:** 2026-10-26  
 **Scope:** exact 127 card names present in the 62-card location-linked catalog and 65-card playable expansion catalog. The 20 enemy cards in the separate enemy library are outside this set and are not marked as playable characters here.
 
-`records.json` contains one record for each exact `cardName`/`name`, with `playable`, `element`, `modelType`, `region`, explicit exception notes, confidence, and source URLs. The consuming extension should use the `element` field for combat matching. `visionStatus` prevents a combat element from being mistaken for proof that a character literally holds a Vision.
+The research run's `records.json`, which was not carried into this repository, contained one record for each exact `cardName`/`name`, with `playable`, `element`, `modelType`, `region`, explicit exception notes, confidence, and source URLs. The consuming extension should use the `element` field for combat matching. `visionStatus` prevents a combat element from being mistaken for proof that a character literally holds a Vision.
 
 ## Source method
 
