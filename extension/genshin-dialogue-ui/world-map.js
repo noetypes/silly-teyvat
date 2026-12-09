@@ -98,7 +98,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     const rosterPicker=mountLocationRosterPicker({host,getContext,onChange:()=>{onChange();refresh({sidebarRefresh:true});}});
     // Starting a journey at a waypoint where several characters live: the player chooses who to begin it with.
     const chooser=document.createElement('dialog');chooser.id='gi-journey-start';chooser.setAttribute('aria-labelledby','gi-journey-start-title');
-    chooser.innerHTML='<small>Silly Teyvat · New journey</small><h2 id="gi-journey-start-title"></h2><p>Choose who to begin your journey with. They greet you with one of their greetings set here.</p><div class="gi-journey-start-grid" aria-label="Characters here"></div><button type="button" data-journey="cancel">Cancel</button>';
+    chooser.innerHTML='<small>Silly Teyvat · New journey</small><h2 id="gi-journey-start-title"></h2><div class="gi-journey-start-grid" aria-label="Characters here"></div><button type="button" data-journey="cancel">Cancel</button>';
     host.append(chooser);let chosen=null;
     function finishChoice(value){if(chooser.open)chooser.close();const resolve=chosen;chosen=null;resolve?.(value);}
     function chooseCharacter(item,cast){
