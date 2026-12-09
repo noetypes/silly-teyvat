@@ -3,15 +3,15 @@
     {
       "status": "technical_error",
       "error": "Expected a PNG with visible and transparent pixels",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e2d02575-e31e-4547-9a97-c41c4081a984.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Thoma/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e2d02575-e31e-4547-9a97-c41c4081a984.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Thoma/anger.png",
       "raw_sha256": "3e9bed4d775c1adaf2e7a612877769c90a5e84504b8caa4a08160c268035d2ad"
     },
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e2d02575-e31e-4547-9a97-c41c4081a984.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Thoma/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Thoma/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e2d02575-e31e-4547-9a97-c41c4081a984.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Thoma/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Thoma/anger.png",
       "sha256": "3e9bed4d775c1adaf2e7a612877769c90a5e84504b8caa4a08160c268035d2ad",
       "dimensions": [
         1024,

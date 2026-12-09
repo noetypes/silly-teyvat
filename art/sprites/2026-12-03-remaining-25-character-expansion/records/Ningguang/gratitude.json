@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1cb842ea-7dd8-4a55-910d-6e3df0069396.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ningguang/gratitude.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ningguang/gratitude.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1cb842ea-7dd8-4a55-910d-6e3df0069396.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ningguang/gratitude.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ningguang/gratitude.png",
       "sha256": "f0ba1d8ec48d97c1de70c8c8a76b6ae0daf241090b10c9308e1e8bedd4bd1ba4",
       "dimensions": [
         1046,

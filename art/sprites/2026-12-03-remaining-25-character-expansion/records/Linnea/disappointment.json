@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-25667f99-65fe-47b1-89aa-578c1ecd63ec.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-25667f99-65fe-47b1-89aa-578c1ecd63ec.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/disappointment.png",
       "sha256": "0a2a30bd19e23d4b1ed5d76713c15e6306001eabbb5d1b82efa5e06d289bf963",
       "dimensions": [
         1134,

@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-28723064-9ed1-4041-8b31-a017606830a4.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-28723064-9ed1-4041-8b31-a017606830a4.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/disgust.png",
       "sha256": "88706abafa0d69e90ec157cf63912f1947306c4d144eb174b7a31b30d1f38289",
       "dimensions": [
         908,

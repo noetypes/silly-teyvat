@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1a5ff5db-9d63-48cd-ba4c-725c9d1da5a3.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1a5ff5db-9d63-48cd-ba4c-725c9d1da5a3.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/disgust.png",
       "sha256": "5741c7ddabb31b8fc221c61150cd649966a2c54892920d79ea34b929066a54f7",
       "dimensions": [
         1145,

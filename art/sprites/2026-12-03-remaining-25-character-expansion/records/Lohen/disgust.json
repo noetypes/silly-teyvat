@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1839ae1c-0ac5-4000-9a9c-b9c6a8210139.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-1839ae1c-0ac5-4000-9a9c-b9c6a8210139.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/disgust.png",
       "sha256": "f176b53973f346109bdcf4e6e749272b3af80b4921e353cd22a48427388b3724",
       "dimensions": [
         1145,

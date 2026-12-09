@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-da5b1e26-3547-4727-9553-6c3aa39371c7.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-da5b1e26-3547-4727-9553-6c3aa39371c7.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/anger.png",
       "sha256": "df13ac2a9848bb7571d86dfa9a0e1b6bae1fbc0ed225d4ab51fbfdd55512e9fc",
       "dimensions": [
         1105,

@@ -68,7 +68,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel annoyance sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: His easy smile has faded into a small tight closed mouth, eyebrows lowered in irritated disbelief. He turns slightly aside, left hand on his hip while his right palm lifts near his waist as if asking why a needless rule exists. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -88,8 +88,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-016d5d32-9956-4cd4-8212-8273653a8058.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-016d5d32-9956-4cd4-8212-8273653a8058.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-016d5d32-9956-4cd4-8212-8273653a8058.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-016d5d32-9956-4cd4-8212-8273653a8058.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/annoyance.png",
@@ -136,7 +136,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel annoyance sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A controlled irritated expression, narrowed open eyes, slightly lowered brows and one firm closed mouth. Turn his torso slightly, armored left hand at his belt, right open palm held near his lower chest as if requesting an overdue explanation. Disciplined impatience without shouting. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -156,8 +156,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-75ad7d92-965e-4681-9b67-f02ee29b522b.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-75ad7d92-965e-4681-9b67-f02ee29b522b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-75ad7d92-965e-4681-9b67-f02ee29b522b.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-75ad7d92-965e-4681-9b67-f02ee29b522b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/annoyance.png",
@@ -204,7 +204,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel smug sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A clever lopsided closed smile, one eyebrow raised and a playful sidelong look. Lean his torso back a little with his right hand lightly at his chin, left arm settled behind his back: a researcher whose loophole worked perfectly. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -224,8 +224,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c812bf22-e8f1-4272-b111-9a0c411b291f.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c812bf22-e8f1-4272-b111-9a0c411b291f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c812bf22-e8f1-4272-b111-9a0c411b291f.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c812bf22-e8f1-4272-b111-9a0c411b291f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/smug.png",
@@ -272,7 +272,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel smug sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A restrained self-assured half-smile and one subtly raised eyebrow, eyes steady. Stand at a confident three-quarter angle, armored left hand on his belt and right fingertips brushing his lapel, quietly certain that preparation has paid off. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -292,8 +292,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f748b832-af66-41e8-b2eb-7e8fb01b5d0d.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f748b832-af66-41e8-b2eb-7e8fb01b5d0d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f748b832-af66-41e8-b2eb-7e8fb01b5d0d.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f748b832-af66-41e8-b2eb-7e8fb01b5d0d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/smug.png",
@@ -340,7 +340,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel confusion sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: Brows lift unevenly, eyes openly questioning, one simple slightly parted mouth. Tilt his head, right fingertips resting below his chin without covering his mouth, left hand held palm-up beside his waist as he puzzles over an unexpected result. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -360,8 +360,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-73b3e184-9928-4bf2-8e3d-5e586c3a51ea.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-73b3e184-9928-4bf2-8e3d-5e586c3a51ea.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-73b3e184-9928-4bf2-8e3d-5e586c3a51ea.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-73b3e184-9928-4bf2-8e3d-5e586c3a51ea.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/confusion.png",
@@ -408,7 +408,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel confusion sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A measured questioning look, one brow lifted, the other gently knitted, with a simple slightly parted mouth. His right hand rests below his chin in thought and armored left arm lowers beside him. Tilt his head slightly without turning him into a comic caricature. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -428,8 +428,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c0b0c6d3-8c53-40e5-8ad0-e76227d2ff5c.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c0b0c6d3-8c53-40e5-8ad0-e76227d2ff5c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c0b0c6d3-8c53-40e5-8ad0-e76227d2ff5c.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-c0b0c6d3-8c53-40e5-8ad0-e76227d2ff5c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/confusion.png",
@@ -476,7 +476,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel love sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A warm sincere affectionate smile with soft open eyes and a gentle blush. Turn his torso toward the viewer and tip his head, left hand resting over his heart while his right arm hangs loosely, shoulders relaxed: uncomplicated fondness. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -496,8 +496,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-fc3d1a5a-7ddf-46e3-9aac-643bbeeefea6.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-fc3d1a5a-7ddf-46e3-9aac-643bbeeefea6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-fc3d1a5a-7ddf-46e3-9aac-643bbeeefea6.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-fc3d1a5a-7ddf-46e3-9aac-643bbeeefea6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/love.png",
@@ -544,7 +544,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel love sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A rare openly warm affectionate closed smile, soft open eyes and restrained cheek blush. Relax his commanding posture; right hand rests over his heart, armored left arm hangs comfortably, head tilted a little toward the viewer with sincere fondness. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -564,8 +564,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-2f06dd23-206b-485a-ab74-9ed7ba892c95.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-2f06dd23-206b-485a-ab74-9ed7ba892c95.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-2f06dd23-206b-485a-ab74-9ed7ba892c95.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-2f06dd23-206b-485a-ab74-9ed7ba892c95.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/love.png",
@@ -612,7 +612,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel excitement sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: He has just made an intriguing discovery: wide bright eyes, raised brows and one joyful open smile. Lean forward slightly with both elbows bent, right open hand lifted beside his chest and left open hand near his waist, animated but readable. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -632,8 +632,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8172e626-5346-4aff-8dfa-7d39e1810153.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8172e626-5346-4aff-8dfa-7d39e1810153.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8172e626-5346-4aff-8dfa-7d39e1810153.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8172e626-5346-4aff-8dfa-7d39e1810153.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/excitement.png",
@@ -680,7 +680,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel excitement sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: Contained but unmistakable enthusiasm: bright widened eyes, lifted brows and a confident open smile. Lean slightly forward, right open hand lifted near his chest in an animated decisive gesture, armored left hand resting at his belt. An officer energized by good news. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -700,8 +700,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f836ce8f-79b5-47f2-8b92-a503b3fe1f4f.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f836ce8f-79b5-47f2-8b92-a503b3fe1f4f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f836ce8f-79b5-47f2-8b92-a503b3fe1f4f.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f836ce8f-79b5-47f2-8b92-a503b3fe1f4f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/excitement.png",
@@ -748,7 +748,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel joy sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: Open delighted laughter, cheeks lifted and eyes softly smiling. Turn his shoulders in an easy buoyant stance, right hand brushing his chest and left hand extended a little to his side with a relaxed open palm, sharing a good joke. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -768,8 +768,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0abe9537-907a-4cdd-9b5d-edb9c9d65910.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0abe9537-907a-4cdd-9b5d-edb9c9d65910.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0abe9537-907a-4cdd-9b5d-edb9c9d65910.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0abe9537-907a-4cdd-9b5d-edb9c9d65910.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/joy.png",
@@ -816,7 +816,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel joy sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A genuine relaxed laugh, raised cheeks and smiling eyes, shoulders loosened. Turn slightly toward the viewer with his right hand resting against his chest and armored left arm relaxed down, allowing his usually reserved warmth to show. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -836,8 +836,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-bf0f0f78-271c-4464-a902-35579eab8687.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-bf0f0f78-271c-4464-a902-35579eab8687.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-bf0f0f78-271c-4464-a902-35579eab8687.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-bf0f0f78-271c-4464-a902-35579eab8687.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/joy.png",
@@ -884,7 +884,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel fear sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: His eyes widen, brows pinch upward and one small parted mouth shows a startled breath. Draw his shoulders inward and lean away slightly, right open palm lifted close to his chest in a cautious stop gesture, left hand held low and tense. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -904,8 +904,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a9be38e6-a068-4fe8-ad5b-c31275006b9a.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a9be38e6-a068-4fe8-ad5b-c31275006b9a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a9be38e6-a068-4fe8-ad5b-c31275006b9a.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a9be38e6-a068-4fe8-ad5b-c31275006b9a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/fear.png",
@@ -952,7 +952,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel fear sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: An alert shaken look: widened eyes, brows lifted at the center and one small parted mouth. Shift his weight back with both feet still planted, right open palm raised near his chest to caution someone, armored left arm bent protectively at waist level. Fear restrained by training. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -972,8 +972,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aec5932e-ed3f-4075-b8ad-8a4ae5ea9d5e.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aec5932e-ed3f-4075-b8ad-8a4ae5ea9d5e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aec5932e-ed3f-4075-b8ad-8a4ae5ea9d5e.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aec5932e-ed3f-4075-b8ad-8a4ae5ea9d5e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/fear.png",
@@ -1020,7 +1020,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel pride sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: Quietly pleased with an elegant solution, he stands upright with bright steady eyes, lifted chin and a satisfied closed smile. Left hand at his waist, right hand offered palm-up near his chest as though presenting the conclusion. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1040,8 +1040,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-87b60b51-1889-4bc8-b1d5-d823063a5e13.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-87b60b51-1889-4bc8-b1d5-d823063a5e13.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-87b60b51-1889-4bc8-b1d5-d823063a5e13.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-87b60b51-1889-4bc8-b1d5-d823063a5e13.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/pride.png",
@@ -1088,7 +1088,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel pride sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A dignified satisfied closed smile, steady eyes and a modestly raised chin. Stand tall with square relaxed shoulders, armored left hand settled on his belt and right arm extended slightly from his torso with a calm open palm, crediting a successful operation. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1108,8 +1108,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-048a7b11-2764-46b5-8207-e6cd26204c45.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-048a7b11-2764-46b5-8207-e6cd26204c45.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-048a7b11-2764-46b5-8207-e6cd26204c45.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-048a7b11-2764-46b5-8207-e6cd26204c45.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/pride.png",
@@ -1156,7 +1156,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel desire sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: Tasteful romantic yearning: noticeably flushed cheeks, soft open eyes with normal pupils, raised inner brows and a small gently parted mouth. A slight forward lean and hopeful gaze toward the viewer; right fingertips touch his upper chest, left hand rests behind his waist. Fully clothed, tender and non-explicit. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1176,8 +1176,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0f4c6380-e31e-4290-972e-f53df3bc408c.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0f4c6380-e31e-4290-972e-f53df3bc408c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0f4c6380-e31e-4290-972e-f53df3bc408c.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0f4c6380-e31e-4290-972e-f53df3bc408c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/desire.png",
@@ -1224,7 +1224,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel desire sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: Tasteful restrained romantic yearning: soft open eyes with ordinary pupils, visibly flushed cheeks, raised inner brows and a small slightly parted mouth. Lean subtly toward the viewer, right fingertips touching his chest near the sash and armored left hand loosely at his waist; a composed man briefly losing his words. Fully clothed and non-explicit. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1244,8 +1244,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-ea5a7c8b-4172-4f85-8148-1c8c8932e4d1.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-ea5a7c8b-4172-4f85-8148-1c8c8932e4d1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-ea5a7c8b-4172-4f85-8148-1c8c8932e4d1.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-ea5a7c8b-4172-4f85-8148-1c8c8932e4d1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/desire.png",
@@ -1292,7 +1292,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel anger sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: His playful manner disappears into a direct angry stare, furrowed brows and one firm closed mouth. Square his shoulders, right hand held palm-out close to his torso in a clear boundary gesture, left hand down at his side with fingers tense but naturally open. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1312,8 +1312,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8a605756-63e4-46c5-a50a-68cb6e026caf.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8a605756-63e4-46c5-a50a-68cb6e026caf.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8a605756-63e4-46c5-a50a-68cb6e026caf.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8a605756-63e4-46c5-a50a-68cb6e026caf.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/anger.png",
@@ -1360,7 +1360,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel anger sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A direct stern angry stare, deeply furrowed brows and one tight closed mouth. Square his stance, armored left hand at his belt while his right palm is held outward near his sternum in a firm stop gesture. Controlled moral anger rather than wild aggression. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1380,8 +1380,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-dd1188e7-65b8-48b4-9351-8aa7ad7ea22f.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-dd1188e7-65b8-48b4-9351-8aa7ad7ea22f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-dd1188e7-65b8-48b4-9351-8aa7ad7ea22f.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-dd1188e7-65b8-48b4-9351-8aa7ad7ea22f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/anger.png",
@@ -1428,7 +1428,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel grief sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A deeply sorrowful expression, brows drawn upward at the center, damp lowered open eyes and a small trembling closed mouth. His head bows, right hand presses over his heart and left arm hangs heavily; shoulders slump in a moment of personal loss. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1448,8 +1448,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-201ba665-4aba-4a9a-9d9e-80c4cba18fae.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-201ba665-4aba-4a9a-9d9e-80c4cba18fae.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-201ba665-4aba-4a9a-9d9e-80c4cba18fae.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-201ba665-4aba-4a9a-9d9e-80c4cba18fae.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/grief.png",
@@ -1496,7 +1496,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel grief sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: His composure gives way to profound loss: raised inner brows, damp lowered eyes and a small closed pained mouth. Bow his head, shoulders heavy, right hand pressed to his chest while armored left arm hangs at his side; keep the posture grounded and dignified. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1516,8 +1516,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a3d745fc-4764-48ad-8349-8126958e313b.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a3d745fc-4764-48ad-8349-8126958e313b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a3d745fc-4764-48ad-8349-8126958e313b.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-a3d745fc-4764-48ad-8349-8126958e313b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/grief.png",
@@ -1564,7 +1564,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel sadness sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A subdued downcast gaze, gently knitted brows and a small closed frown. He turns inward slightly with his right hand resting lightly on his left upper arm, left arm relaxed at his side, losing his usual conversational energy. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1584,8 +1584,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-98acf5a8-8b91-46e4-857d-76d504d3927c.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-98acf5a8-8b91-46e4-857d-76d504d3927c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-98acf5a8-8b91-46e4-857d-76d504d3927c.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-98acf5a8-8b91-46e4-857d-76d504d3927c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/sadness.png",
@@ -1632,7 +1632,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel sadness sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A quiet downcast look, softened knitted brows and a small closed frown. His head turns slightly down, right hand loosely resting on his sash and armored left hand lowered, posture gently slumped without theatrical sobbing. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1652,8 +1652,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aebb9659-5732-4f61-a991-4c3c630f94cb.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aebb9659-5732-4f61-a991-4c3c630f94cb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aebb9659-5732-4f61-a991-4c3c630f94cb.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-aebb9659-5732-4f61-a991-4c3c630f94cb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/sadness.png",
@@ -1700,7 +1700,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel disgust sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A small closed displeased mouth, restrained nose scrunch and narrowed skeptical eyes. Lean his torso slightly away; left hand at his hip, right hand held low with its palm angled outward as if declining something unpleasant. Keep one coherent simple mouth. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1720,8 +1720,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4bcbb4d5-1452-469b-8f1c-6c6258f40115.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4bcbb4d5-1452-469b-8f1c-6c6258f40115.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4bcbb4d5-1452-469b-8f1c-6c6258f40115.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4bcbb4d5-1452-469b-8f1c-6c6258f40115.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/disgust.png",
@@ -1768,7 +1768,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel disgust sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A restrained nose scrunch, narrowed eyes and one small closed displeased mouth. Turn his head and torso slightly away, armored left hand at his belt and right palm held low, angled outward in a courteous but unmistakable refusal. No contorted mouth or exaggerated teeth. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1788,8 +1788,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f5c515e5-1c1a-4b46-b921-6f3b3b50dbd0.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f5c515e5-1c1a-4b46-b921-6f3b3b50dbd0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f5c515e5-1c1a-4b46-b921-6f3b3b50dbd0.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-f5c515e5-1c1a-4b46-b921-6f3b3b50dbd0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/disgust.png",
@@ -1836,7 +1836,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel disappointment sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: His shoulders settle, brows tilt inward and eyes look softly down, lips in a restrained closed frown. His right palm lowers near his waist as if letting go of an explanation while his left hand rests at his side: an idea did not work out. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1856,8 +1856,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88a3a52b-ceb5-465b-a148-a6da36a84d87.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88a3a52b-ceb5-465b-a148-a6da36a84d87.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88a3a52b-ceb5-465b-a148-a6da36a84d87.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88a3a52b-ceb5-465b-a148-a6da36a84d87.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/disappointment.png",
@@ -1904,7 +1904,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel disappointment sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: Lowered eyes, brows drawn together with concern and a firm small closed frown. His right palm drops open near his waist as if a report has fallen short, armored left arm relaxed at his side and shoulders settling in controlled disappointment. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1924,8 +1924,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0d80bbcb-763c-4ce9-80b7-fdcb506fdefa.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0d80bbcb-763c-4ce9-80b7-fdcb506fdefa.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0d80bbcb-763c-4ce9-80b7-fdcb506fdefa.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-0d80bbcb-763c-4ce9-80b7-fdcb506fdefa.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/disappointment.png",
@@ -1972,7 +1972,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel relief sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: The tension has just left him: softened brows, open gentle eyes, a small relieved smile and a visible relaxed exhale. Right hand rests against his upper chest, left hand drops open at his side, weight settling comfortably onto one leg. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -1992,8 +1992,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-cab1bcd3-021f-46a5-838f-3793196827ac.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-cab1bcd3-021f-46a5-838f-3793196827ac.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-cab1bcd3-021f-46a5-838f-3793196827ac.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-cab1bcd3-021f-46a5-838f-3793196827ac.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/relief.png",
@@ -2040,7 +2040,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel relief sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: Eyes soften and brows release, a small genuine relieved smile forming as he exhales. Right hand rests flat over his upper chest, armored left hand opens naturally beside his hip, shoulders easing while he keeps an upright grounded stance. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2060,8 +2060,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e22360ff-f8b7-40ae-a890-2b3bd717fc3f.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e22360ff-f8b7-40ae-a890-2b3bd717fc3f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e22360ff-f8b7-40ae-a890-2b3bd717fc3f.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e22360ff-f8b7-40ae-a890-2b3bd717fc3f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/relief.png",
@@ -2108,7 +2108,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel admiration sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: He is absorbed by someone else's ingenuity, open bright eyes, gently lifted brows and an appreciative small parted smile. Lean forward attentively, right fingertips under his chin and left hand at his waist, listening rather than boasting. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2128,8 +2128,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-3c3ede0a-20fd-440b-997a-4a1dbf22ac21.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-3c3ede0a-20fd-440b-997a-4a1dbf22ac21.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-3c3ede0a-20fd-440b-997a-4a1dbf22ac21.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-3c3ede0a-20fd-440b-997a-4a1dbf22ac21.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/admiration.png",
@@ -2176,7 +2176,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel admiration sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: An attentive impressed look with open bright eyes, raised brows and a faint appreciative smile. Lean slightly forward, right hand near his chin in thoughtful regard and armored left arm resting beside him, acknowledging another person's skill. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2196,8 +2196,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-b3ee99b0-4cdf-430e-8352-eb75d3f4d7eb.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-b3ee99b0-4cdf-430e-8352-eb75d3f4d7eb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-b3ee99b0-4cdf-430e-8352-eb75d3f4d7eb.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-b3ee99b0-4cdf-430e-8352-eb75d3f4d7eb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/admiration.png",
@@ -2244,7 +2244,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel gratitude sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A sincere warm smile and softened open eyes, with a small respectful dip of his head. Right hand over his heart, left palm offered loosely near his waist, posture open and appreciative without forcing a handshake. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2264,8 +2264,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-1134cda2-0e43-4a93-bee3-c295613c45e0.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-1134cda2-0e43-4a93-bee3-c295613c45e0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-1134cda2-0e43-4a93-bee3-c295613c45e0.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-1134cda2-0e43-4a93-bee3-c295613c45e0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/gratitude.png",
@@ -2312,7 +2312,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel gratitude sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: Sincere gratitude with a warm restrained smile and soft open eyes. Give him a modest bow of the head and upper torso, right palm over his heart and armored left arm relaxed at his side, a respectful personal acknowledgement. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2332,8 +2332,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8f1c71e6-49e4-418a-9612-99b901d13ee8.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8f1c71e6-49e4-418a-9612-99b901d13ee8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8f1c71e6-49e4-418a-9612-99b901d13ee8.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-8f1c71e6-49e4-418a-9612-99b901d13ee8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/gratitude.png",
@@ -2380,7 +2380,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel embarrassment sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: A clear blush, shy sideways open gaze and a small awkward closed smile. Turn his head slightly away, right hand rubbing the back of his neck with a naturally folded elbow while his left hand rests by his coat, shoulders tucked a little. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2400,8 +2400,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e8fc4a0b-0615-4695-8099-3689f3793b1b.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e8fc4a0b-0615-4695-8099-3689f3793b1b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e8fc4a0b-0615-4695-8099-3689f3793b1b.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-e8fc4a0b-0615-4695-8099-3689f3793b1b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/embarrassment.png",
@@ -2448,7 +2448,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel embarrassment sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A clear warm blush, open eyes glancing aside, lifted inner brows and a small awkward closed smile. His right hand touches the back of his neck, armored left hand at his belt; shoulders slightly less assured, a rare moment of bashfulness. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2468,8 +2468,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-127ed75e-619a-4a69-bddd-058776d48463.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-127ed75e-619a-4a69-bddd-058776d48463.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-127ed75e-619a-4a69-bddd-058776d48463.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-127ed75e-619a-4a69-bddd-058776d48463.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/embarrassment.png",
@@ -2516,7 +2516,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel caring sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: Gentle attentive eyes, a reassuring closed smile and softened brows. Bend forward just a little as if listening carefully, right open hand held low in a calm reassuring gesture, left hand resting on his own chest. No other person appears. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2536,8 +2536,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-10611d1a-1556-4fbf-b8b7-866b59f3b736.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-10611d1a-1556-4fbf-b8b7-866b59f3b736.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-10611d1a-1556-4fbf-b8b7-866b59f3b736.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-10611d1a-1556-4fbf-b8b7-866b59f3b736.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/caring.png",
@@ -2584,7 +2584,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel caring sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: A gentle reassuring closed smile and attentive open eyes. Incline his upper body slightly toward the viewer, right open palm held low and close in a calm steadying gesture, armored left arm relaxed at his side. Protective kindness without a weapon or another person. Use his normal iris and pupil design from the neutral; ordinary eyes without alternate symbols. Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2604,8 +2604,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-677f3402-07ec-45a0-8876-5d1bade9b899.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-677f3402-07ec-45a0-8876-5d1bade9b899.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-677f3402-07ec-45a0-8876-5d1bade9b899.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-677f3402-07ec-45a0-8876-5d1bade9b899.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/caring.png",
@@ -2652,7 +2652,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel love-1 sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: An openly affectionate happy smile, flushed cheeks, raised brows and BOTH EYES visibly OPEN. He leans toward the viewer with his left hand over his heart and right palm softly open beside his chest, an exuberant affectionate pose. In EACH intact violet iris replace only the pupil with ONE solid WHITE heart-shaped pupil, clearly centered inside the retained colored iris and visible iris border. Hearts are pupils, not catchlights, whole-eye replacements or floating symbols.  Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2672,8 +2672,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88814a04-a46d-4936-b575-dc1e4b357b14.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88814a04-a46d-4936-b575-dc1e4b357b14.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88814a04-a46d-4936-b575-dc1e4b357b14.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-88814a04-a46d-4936-b575-dc1e4b357b14.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/love-1.png",
@@ -2720,7 +2720,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel love-1 sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: An unusually open affectionate smile, visibly flushed cheeks, softly raised brows and BOTH EYES visibly OPEN. His right hand rests over his heart, armored left hand gently open near his waist as he turns toward the viewer with warm confidence. In EACH intact violet iris replace only the pupil with ONE solid WHITE heart-shaped pupil, centered inside the retained colored iris and visible iris border. These hearts are pupils, not catchlights, whole-eye replacements or floating symbols.  Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2740,8 +2740,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4cc26655-c0c6-463a-b7f6-71ef2630ebb1.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4cc26655-c0c6-463a-b7f6-71ef2630ebb1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4cc26655-c0c6-463a-b7f6-71ef2630ebb1.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4cc26655-c0c6-463a-b7f6-71ef2630ebb1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/love-1.png",
@@ -2788,7 +2788,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel desire-1 sprite of Mitya from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his silver-white wavy hair, violet iris design, white cravat and atom pendant, navy-purple coat with gold orbital ornamentation, turquoise tassels and lining, fitted trousers and purple-cuffed black-gold boots. Retain his petite slender Medium Male anime proportions, at least as compact as the approved neutral, with no elongated torso or legs. EXPRESSION AND ACTING: Tasteful romantic longing distinct from joyful love: a wistful small parted mouth, raised inner brows, visibly flushed cheeks and BOTH EYES visibly OPEN, gaze turned slightly aside before returning toward the viewer. Lean subtly forward, right fingertips near his heart and left hand behind his waist. In EACH intact violet iris replace only the pupil with ONE solid WHITE heart-shaped pupil, with the colored iris detail and border preserved around it. Hearts are pupils, not highlights, replacement eyes or floating symbols. Fully clothed and non-explicit.  Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Mitya/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2808,8 +2808,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4070ca1f-8bb3-4509-8ec4-d42c2ebe5093.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4070ca1f-8bb3-4509-8ec4-d42c2ebe5093.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4070ca1f-8bb3-4509-8ec4-d42c2ebe5093.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-4070ca1f-8bb3-4509-8ec4-d42c2ebe5093.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Mitya/desire-1.png",
@@ -2856,7 +2856,7 @@
       "actual_arguments": {
         "prompt": "Use case: stylized-concept. Generate ONE full-body transparent visual-novel desire-1 sprite of Valeriy from Genshin Impact. The supplied image is his exact USER-APPROVED NEUTRAL and is the SOLE image reference for identity, face, anatomy, proportions, costume, colors and polished 2D linework/cel-shading. Independently start from this neutral; do not use another expression. Preserve his dark layered hair, violet irises, navy-gold uniform, diagonal sash, chain, double belts, pale purple-lined fur-edged cape and tall boots. Preserve the exact armor asymmetry: silver armor on his LEFT shoulder and arm, fur and cape at his RIGHT shoulder. Retain his Tall Male proportions and broad shoulders without elongation or added bulk. EXPRESSION AND ACTING: Tasteful yearning distinct from joyful affection: a slightly averted hopeful gaze with BOTH EYES visibly OPEN, raised inner brows, noticeably flushed cheeks and one small softly parted mouth. Lean subtly forward, right fingertips near his collarbone while armored left hand rests loosely by his waist. In EACH intact violet iris replace only the pupil with ONE solid WHITE heart-shaped pupil, preserving the colored iris and its border around it. Hearts are pupils, not highlights, replacement eyes or floating symbols. Fully clothed and non-explicit.  Change pose, head angle and body language to act this emotion; do not retain the neutral pose and change only the face. Hands should stay near the torso and mostly in the image plane: each visible hand has a palm, four naturally articulated fingers and one separate opposable thumb, clearly distinct from sleeves. Exactly two arms, two legs and two feet belonging to one pelvis, feet separated or only slightly staggered; no crossed legs or extreme foreshortening. Keep one coherent mouth. Entire silhouette, hair, cape or coat tails, both hands where visible and both boot soles inside frame; 92–96 percent visible height with 2–4 percent top/bottom padding. One isolated character on genuine transparent alpha. No scenery, props, weapons, floor, cast shadow, UI, labels, watermark, floating symbols or effects. This is a new expression candidate for user review.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
+          "art/sprites/2026-11-13-valeriy-mitya-full-22/references/Valeriy/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -2876,8 +2876,8 @@
         ]
       },
       "returned_result": {
-        "original_output_path": "/Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-862dae48-ccc4-4ffe-b3c4-8ce238da97bd.png",
-        "output_hint": "Generated images are saved to /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as /Users/alexachan/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-862dae48-ccc4-4ffe-b3c4-8ce238da97bd.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+        "original_output_path": "~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-862dae48-ccc4-4ffe-b3c4-8ce238da97bd.png",
+        "output_hint": "Generated images are saved to ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d as ~/.codex/generated_images/01a1d338-c611-7c50-9d89-98c76ede327d/exec-862dae48-ccc4-4ffe-b3c4-8ce238da97bd.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
       },
       "raw": {
         "path": "art/sprites/2026-11-13-valeriy-mitya-full-22/raw/Valeriy/desire-1.png",
@@ -2948,7 +2948,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "8afc3dd1f90954240306f5f95e5362a59d7883d6a772629657bfe414978dd505"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/neutral.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/neutral.png"
     },
     {
       "name": "Mitya",
@@ -2971,7 +2971,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "b15824e7e77f6bed9c3dee4f220b5712f2aba93d7203975b76aa0fb12497593c"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/annoyance.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/annoyance.png"
     },
     {
       "name": "Mitya",
@@ -2994,7 +2994,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "fe3a291c967a5c8021d604bcf573a9d1791cf73bd7838ae29f1069bc5a96ee77"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/smug.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/smug.png"
     },
     {
       "name": "Mitya",
@@ -3017,7 +3017,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "c79a175fefa4bddd4f86e611f4e539eebe022727fa2fe436ba16ad71edb35531"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/confusion.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/confusion.png"
     },
     {
       "name": "Mitya",
@@ -3040,7 +3040,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "eca40585c7107ffcf0a7e1de5a57c3bb4725f65cb26a762dddf4a2b050c07ce9"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/love.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/love.png"
     },
     {
       "name": "Mitya",
@@ -3063,7 +3063,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "a4d2c2e8cefb3ec189ea5a3f1f7e000e169c6c56a97c095f94465bc30eccf01f"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/excitement.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/excitement.png"
     },
     {
       "name": "Mitya",
@@ -3086,7 +3086,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "2419da0795ad0cd6f2dc2a18401bd92f2182329a014a26f1e701a380fcff373c"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/joy.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/joy.png"
     },
     {
       "name": "Mitya",
@@ -3109,7 +3109,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "2dbd2618d8dcd1c3d57083c57b4dd946c0fcee93c81abac28c66a70754c1f384"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/fear.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/fear.png"
     },
     {
       "name": "Mitya",
@@ -3132,7 +3132,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "d2d3d53700779f4a440bbf71ed37deac567d7ca16f834189eb739d1fdcf42d57"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/pride.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/pride.png"
     },
     {
       "name": "Mitya",
@@ -3155,7 +3155,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "cf3bdc86dc58035f96694d12bbd9a1f7b5b0af3fad957571da2ffa56e520fa89"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/desire.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/desire.png"
     },
     {
       "name": "Mitya",
@@ -3178,7 +3178,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "c58d9e567f73f2669b86b2fc95e6921b16e0dd7b57b95f0d59ba4bf6eba577cc"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/anger.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/anger.png"
     },
     {
       "name": "Mitya",
@@ -3201,7 +3201,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "c866c1c2d08197849ba2c7182e6659907b70f0bccd937bee8a56c777b8c6f337"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/grief.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/grief.png"
     },
     {
       "name": "Mitya",
@@ -3224,7 +3224,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "b7bc5cc0085f25cd1c1d5ea274015243d32976f59b3848748219a90f3e714517"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/sadness.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/sadness.png"
     },
     {
       "name": "Mitya",
@@ -3247,7 +3247,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "16bb7b0921285b6623f62ecee67a727dd72b72f1b18dc901c9c754bde18a0dc7"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/disgust.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/disgust.png"
     },
     {
       "name": "Mitya",
@@ -3270,7 +3270,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "df271f6831835cefa5536138c3f2ef2f3be2d9ab3b2e3f6784b552b11fd391b2"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/disappointment.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/disappointment.png"
     },
     {
       "name": "Mitya",
@@ -3293,7 +3293,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "4b9e8d4c6b4c28e951499c0cf39c06f54b0f4c7df47a8b784d70a0b18fee3506"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/relief.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/relief.png"
     },
     {
       "name": "Mitya",
@@ -3316,7 +3316,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "5d6f7868b8b38499e295c29f73b68666cd493b0d34f946cf567463583f124052"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/admiration.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/admiration.png"
     },
     {
       "name": "Mitya",
@@ -3339,7 +3339,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "337e647aea39de343b4bb3a97194351d91c0326e6ed3d538af7fc417de60d88f"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/gratitude.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/gratitude.png"
     },
     {
       "name": "Mitya",
@@ -3362,7 +3362,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "154db7b3312678dc0f4a633d5b71b0b8c3d85c4e501b66a1a79c5700ed3024e4"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/embarrassment.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/embarrassment.png"
     },
     {
       "name": "Mitya",
@@ -3385,7 +3385,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "1252eda8af9da1c99ec8d704f2485fa0aefdf884ad3853ac21341a8e989d4040"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/caring.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/caring.png"
     },
     {
       "name": "Mitya",
@@ -3408,7 +3408,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "8e56c63c4bde45a5c62f2c2e844b25b8f8469dbbf276489e607a2125ca053c4e"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/love-1.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/love-1.png"
     },
     {
       "name": "Mitya",
@@ -3431,7 +3431,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "6e6ba7410005c353e8a674d16d5b83d7ae2b0a3a721109ae4bf8a7791ca599f7"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/desire-1.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya/desire-1.png"
     },
     {
       "name": "Valeriy",
@@ -3454,7 +3454,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "14481e6dccc092b8dfa03fd294f6dc1320d55fb1f137baa38733247c08c7ae9a"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/neutral.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/neutral.png"
     },
     {
       "name": "Valeriy",
@@ -3477,7 +3477,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "3cd53d6cedd7c5ae2a985053c8e312505c50f4b1e8e5a00233b19eaf26d51aa4"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/annoyance.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/annoyance.png"
     },
     {
       "name": "Valeriy",
@@ -3500,7 +3500,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "f331e4a73d30ad84071eb8e3cd76fdaf9d995c5242712894bed3bb203439002b"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/smug.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/smug.png"
     },
     {
       "name": "Valeriy",
@@ -3523,7 +3523,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "ffde396c622aeb57aad03b40dd18f2a2472c72c3db510f03abaafcbc9cfdc433"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/confusion.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/confusion.png"
     },
     {
       "name": "Valeriy",
@@ -3546,7 +3546,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "06308dfbcd3481f9bda35f30098459e6f657790d169098cd6d554f8f84d9eaf8"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/love.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/love.png"
     },
     {
       "name": "Valeriy",
@@ -3569,7 +3569,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "8828d722fbadfdba76f3315bd07d7a70b026d0298596bc57106bfbfdfb4380d0"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/excitement.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/excitement.png"
     },
     {
       "name": "Valeriy",
@@ -3592,7 +3592,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "8b8de75e6e6480698568675d32c691690dc57e61ecc689b5d9a71e7f9a5d9303"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/joy.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/joy.png"
     },
     {
       "name": "Valeriy",
@@ -3615,7 +3615,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "b858037c86c938ea5a4b30e794d8e514c32466765683fe6bfd3fd44d5407d193"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/fear.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/fear.png"
     },
     {
       "name": "Valeriy",
@@ -3638,7 +3638,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "e2a3ba5eb55eca4d997a19ff0c786c0a87deddd3f1d3b4106584afd20ed9972b"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/pride.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/pride.png"
     },
     {
       "name": "Valeriy",
@@ -3661,7 +3661,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "3f9726cbe862f17dbddf3d58246efb5fbe8ef1075fed6446c41a82e7cca7feb7"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/desire.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/desire.png"
     },
     {
       "name": "Valeriy",
@@ -3684,7 +3684,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "439caf4eba6984f0ab8b02d2bd5025ef457e10cf092bf9a89cb3037168d02a69"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/anger.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/anger.png"
     },
     {
       "name": "Valeriy",
@@ -3707,7 +3707,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "3492c056cbe65238eef648aee6834c7cd52748832e56532811b9ca0cdae623e3"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/grief.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/grief.png"
     },
     {
       "name": "Valeriy",
@@ -3730,7 +3730,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "bb83f5dce6009b54c015103f266609fece954faf9aba642e0b349fff8bd76fee"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/sadness.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/sadness.png"
     },
     {
       "name": "Valeriy",
@@ -3753,7 +3753,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "b8232d089ccc8c078da2405518403aade89e3c7754c1154d40dfb5ab389aa59d"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/disgust.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/disgust.png"
     },
     {
       "name": "Valeriy",
@@ -3776,7 +3776,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "9a865b79dd8a1d6b58846ad6fe84c1c216ed43e176fffc4ca68edcf16da93bef"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/disappointment.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/disappointment.png"
     },
     {
       "name": "Valeriy",
@@ -3799,7 +3799,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "0026788588047f544b7f6f2dd148fb2a4d41f303aedd3191948e1f61603ad97f"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/relief.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/relief.png"
     },
     {
       "name": "Valeriy",
@@ -3822,7 +3822,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "b526333a8b92d97ff0cd97e0429aea67f1731b8fb76b715eb3765754e94fb502"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/admiration.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/admiration.png"
     },
     {
       "name": "Valeriy",
@@ -3845,7 +3845,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "fcc18d6a25920e7de4653b513892ad35024847332bba559bc49359dc08f16b0e"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/gratitude.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/gratitude.png"
     },
     {
       "name": "Valeriy",
@@ -3868,7 +3868,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "ab9155439838aa0f34a3c54a6141c135e35e2079dc3ee2c3af65e6c05a464441"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/embarrassment.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/embarrassment.png"
     },
     {
       "name": "Valeriy",
@@ -3891,7 +3891,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "b37170560c63779109d95f2bd6ae9e2ab9d256ade480b3885d4d46ef17ae8f78"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/caring.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/caring.png"
     },
     {
       "name": "Valeriy",
@@ -3914,7 +3914,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "4c1205123be1f36fa7b1d9c166e329ca71e4fd85fdb9e9af1861fbe03f211a4e"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/love-1.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/love-1.png"
     },
     {
       "name": "Valeriy",
@@ -3937,7 +3937,7 @@
         "message": "All approved, put them in their respective folders.",
         "approved_sha256": "6a678db07f138727cf53b511fdc28e0cef889eb6a18cc8f0fa25097c9e8e5ecc"
       },
-      "installed_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/desire-1.png"
+      "installed_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy/desire-1.png"
     }
   ],
   "preview_sheets": [

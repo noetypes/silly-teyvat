@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e95d6245-a41c-4aea-b5b8-4bcb3da7cfc5.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/smug.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/smug.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e95d6245-a41c-4aea-b5b8-4bcb3da7cfc5.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/smug.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/smug.png",
       "sha256": "4c46422a6fa80adf25dce0920b3511fff90f0f92eafc953c6dbb5ac65613375c",
       "dimensions": [
         1145,

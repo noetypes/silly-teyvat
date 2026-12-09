@@ -52,7 +52,7 @@
   ],
   "user_reported_defect": "messed up hands",
   "candidate_sha256": "d7679a1a0213b632ec8f58080578448255b2d31b26ab85813a45c9cdcd0ce9b9",
-  "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-86146343-dd6c-45de-b474-71eda1aa205e.png",
+  "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-86146343-dd6c-45de-b474-71eda1aa205e.png",
   "file_metadata": {
     "format": "PNG",
     "dimensions": [
@@ -63,11 +63,11 @@
     "has_alpha": true
   },
   "actual_reference_paths": [
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
   ],
   "user_requested_change": "thighs should be chubbier",
   "superseded_by": "candidates/Paimon/neutral-v003.png"

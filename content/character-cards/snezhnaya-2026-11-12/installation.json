@@ -20,7 +20,7 @@
       "modelType": "medium male",
       "hp": 32,
       "role": "Sub-DPS",
-      "native_card": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya.png",
+      "native_card": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya.png",
       "native_card_sha256": "6ee28c5036a84d4552292c546b6bd42f9693b9388005b0fa22b0de923bca50d8",
       "native_import": "SillyTavern native PNG import endpoint; standard V2 conversion; API read-back verified",
       "card_art_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Mitya_Item.webp"
@@ -38,14 +38,14 @@
       "modelType": "tall male",
       "hp": 38,
       "role": "Shielder",
-      "native_card": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy.png",
+      "native_card": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy.png",
       "native_card_sha256": "8f6b935acfbe76d957b06114ecc8c61a843f35d033def1d1bec5f3438ff3b3bb",
       "native_import": "SillyTavern native PNG import endpoint; standard V2 conversion; API read-back verified",
       "card_art_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Valeriy_Item.webp"
     }
   ],
   "installed": true,
-  "settings_backup": "/Users/alexachan/Documents/Codex/silly-teyvat-data/backups/mitya-valeriy-card-install-2026-11-13/settings-before-import.json",
+  "settings_backup": "../silly-teyvat-data/backups/mitya-valeriy-card-install-2026-11-13/settings-before-import.json",
   "home_settings_verified": true,
   "sprite_icons": "art/sprites/2026-11-13-valeriy-mitya-head-icons/run.json",
   "verification": {

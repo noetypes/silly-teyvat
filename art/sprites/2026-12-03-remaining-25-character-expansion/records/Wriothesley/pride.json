@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-adcd3d09-c511-4b45-afec-db150e1cf47b.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-adcd3d09-c511-4b45-afec-db150e1cf47b.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/pride.png",
       "sha256": "a4f6c33026b1b7935f1d9fe906fafc6c583a56da2db9f8a665b98ad47f02879a",
       "dimensions": [
         1017,

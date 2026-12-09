@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-16731678-43b7-44eb-ad3b-cb2cf55ced1a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-16731678-43b7-44eb-ad3b-cb2cf55ced1a.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/disappointment.png",
       "sha256": "23a9c38d472452d84e945d2cd25b182baa37a81c3103050ac5e783da5cb73093",
       "dimensions": [
         909,

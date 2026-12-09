@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-de2bf47c-f58b-4bac-af4a-20aedbbef69b.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/desire-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/desire-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-de2bf47c-f58b-4bac-af4a-20aedbbef69b.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/desire-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/desire-1.png",
       "sha256": "e838a8b17a004c339ded08829e1a36e6a89813b7cd7d78cc8b87da62feea2a1c",
       "dimensions": [
         1145,

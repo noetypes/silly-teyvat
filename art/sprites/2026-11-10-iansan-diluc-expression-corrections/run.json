@@ -15,12 +15,12 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Iansan embarrassment expression to correct. Image 2 is a separate transparent annotation layer aligned to image 1: magenta rectangles mark hand areas, not artwork. User feedback: Embarrassed - 4 fingers. Correct only the indicated hands: make the anatomical construction natural, with one palm, four fingers and one opposable thumb per hand, with plausible lengths and articulation appropriate to each existing gesture. Do not force normally obscured digits to show. Preserve the original facial expression, pose, identity, proportions, costume, rendering, framing, dimensions and transparent background. Keep all other image content unchanged. Do not include annotation marks in the result.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/embarrassment.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/embarrassment.png"
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/embarrassment.png",
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/embarrassment.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-1ec299fa-0e9b-43ea-b465-2e276b874eda.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-1ec299fa-0e9b-43ea-b465-2e276b874eda.png",
       "raw": "raw/Iansan/embarrassment-v002.png",
       "candidate": "candidates/Iansan/embarrassment-v002.png",
       "sha256": "e9f1f37ffc6854ff63c4a0983c2fc81f59fb02be03a6816c60285962cc173105",
@@ -46,12 +46,12 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Iansan fear expression to correct. Image 2 is a separate transparent annotation layer aligned to image 1: magenta rectangles mark hand areas, not artwork. User feedback: Fear - weird hands. Correct only the indicated hands: make the anatomical construction natural, with one palm, four fingers and one opposable thumb per hand, with plausible lengths and articulation appropriate to each existing gesture. Do not force normally obscured digits to show. Preserve the original facial expression, pose, identity, proportions, costume, rendering, framing, dimensions and transparent background. Keep all other image content unchanged. Do not include annotation marks in the result.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/fear.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/fear.png"
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/fear.png",
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/fear.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-5bb692da-99b2-49bd-aa03-69f74913aa1f.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-5bb692da-99b2-49bd-aa03-69f74913aa1f.png",
       "raw": "raw/Iansan/fear-v002.png",
       "candidate": "candidates/Iansan/fear-v002.png",
       "sha256": "48fb05ef36b6a7197b358abdba79f1eaba6bc36698bf8e25d32434719476debd",
@@ -77,12 +77,12 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Iansan confusion expression to correct. Image 2 is a separate transparent annotation layer aligned to image 1: magenta rectangles mark hand areas, not artwork. User feedback: Confused - warped hands. Correct only the indicated hands: make the anatomical construction natural, with one palm, four fingers and one opposable thumb per hand, with plausible lengths and articulation appropriate to each existing gesture. Do not force normally obscured digits to show. Preserve the original facial expression, pose, identity, proportions, costume, rendering, framing, dimensions and transparent background. Keep all other image content unchanged. Do not include annotation marks in the result.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/confusion.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/confusion.png"
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/confusion.png",
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/confusion.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-95131dad-dfeb-49cf-b73c-9494359bf86b.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-95131dad-dfeb-49cf-b73c-9494359bf86b.png",
       "raw": "raw/Iansan/confusion-v002.png",
       "candidate": "candidates/Iansan/confusion-v002.png",
       "sha256": "115f1f6d7796f81cd81537f70714d675f97681b3fe19585a037ea43450d1adab",
@@ -108,12 +108,12 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Iansan smug expression to correct. Image 2 is a separate transparent annotation layer aligned to image 1: magenta rectangles mark hand areas, not artwork. User feedback: Smug - 6 fingers. Correct only the indicated hands: make the anatomical construction natural, with one palm, four fingers and one opposable thumb per hand, with plausible lengths and articulation appropriate to each existing gesture. Do not force normally obscured digits to show. Preserve the original facial expression, pose, identity, proportions, costume, rendering, framing, dimensions and transparent background. Keep all other image content unchanged. Do not include annotation marks in the result.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/smug.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/smug.png"
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/smug.png",
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/smug.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-060ffae3-6b1c-4d76-aa86-be274d81be65.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-060ffae3-6b1c-4d76-aa86-be274d81be65.png",
       "raw": "raw/Iansan/smug-v002.png",
       "candidate": "candidates/Iansan/smug-v002.png",
       "sha256": "0f6c562f97f9c67bb82fbbfc5d25c9e1c10d9d82f3630738c480c6265983b02a",
@@ -141,12 +141,12 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Iansan annoyance expression to correct. Image 2 is a separate transparent annotation layer aligned to image 1: magenta rectangles mark hand areas, not artwork. User feedback: Annoyance - Bad pinkie perspective. Correct only the indicated hands: make the anatomical construction natural, with one palm, four fingers and one opposable thumb per hand, with plausible lengths and articulation appropriate to each existing gesture. Do not force normally obscured digits to show. Preserve the original facial expression, pose, identity, proportions, costume, rendering, framing, dimensions and transparent background. Keep all other image content unchanged. Do not include annotation marks in the result.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/annoyance.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/annoyance.png"
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Iansan/annoyance.png",
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Iansan/annoyance.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-a063e172-55dd-4ab1-b79a-669db83141ce.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-a063e172-55dd-4ab1-b79a-669db83141ce.png",
       "raw": "raw/Iansan/annoyance-v002.png",
       "candidate": "candidates/Iansan/annoyance-v002.png",
       "sha256": "b785511fd2f9e7db38933908f681c18d4a5a8858253db829e315b171b8c15fbc",
@@ -172,12 +172,12 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Diluc fear expression to correct. Image 2 is a separate transparent annotation layer aligned to image 1: magenta rectangles mark hand areas, not artwork. User feedback: Fear - 4 fingers. Correct only the indicated hands: make the anatomical construction natural, with one palm, four fingers and one opposable thumb per hand, with plausible lengths and articulation appropriate to each existing gesture. Do not force normally obscured digits to show. Preserve the original facial expression, pose, identity, proportions, costume, rendering, framing, dimensions and transparent background. Keep all other image content unchanged. Do not include annotation marks in the result.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Diluc/fear.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Diluc/fear.png"
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/targets/Diluc/fear.png",
+          "art/sprites/2026-11-10-iansan-diluc-expression-corrections/markup/Diluc/fear.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-9d8af7fa-5eec-42b8-84d0-1ab28044635c.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-9d8af7fa-5eec-42b8-84d0-1ab28044635c.png",
       "raw": "raw/Diluc/fear-v002.png",
       "candidate": "candidates/Diluc/fear-v002.png",
       "sha256": "359a870617779586b74faab8839f22bef667ca9a49aaa7f608860dcac5c2c91b",

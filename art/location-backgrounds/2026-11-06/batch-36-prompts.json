@@ -14,7 +14,7 @@
     "asset": "expansion-ochkanatlan.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Ochkanatlan",
     "prompt": "Create a Genshin Impact location background for Ochkanatlan. A ruined ancient city of Natlan with towering broken white stone architecture and slender spiraling towers among sheer pink rock cliffs, floating fragments and fog. Stand on a walkable ruined stone bridge within the city, looking toward the central tower. Anime style background. Wide 16:9. Clear human eye-height view from a walkable surface at the location. No bosses, people, characters, NPCs, animals, text, lettering, logos, watermark, captions, UI or interface. Use the reference for the landscape and architecture only, remove any characters and game overlays.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-ochkanatlan.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-ochkanatlan.webp"
   },
   {
     "id": "location-jueyun-karst",
@@ -22,7 +22,7 @@
     "asset": "expansion-jueyun-karst.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Jueyun_Karst",
     "prompt": "Create a Genshin Impact location background for Jueyun Karst. The mountain home of Liyue's adepti, with tall sheer grey karst peaks, pale mist, golden and red autumn trees, turquoise water and a little traditional pavilion. Stand on a stone path at the edge of the lake among the peaks, not a bird's-eye overview. Anime style background. Wide 16:9. Clear human eye-height view from a walkable surface at the location. No bosses, people, characters, NPCs, animals, text, lettering, logos, watermark, captions, UI or interface. Use the reference for the landscape and architecture only, remove any characters and game overlays.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-jueyun-karst.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-jueyun-karst.webp"
   },
   {
     "id": "location-nazuchi-beach",
@@ -30,7 +30,7 @@
     "asset": "expansion-nazuchi-beach.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Nazuchi_Beach",
     "prompt": "Create a Genshin Impact location background for Nazuchi Beach. A tidal beach between Inazuma's Kannazuka and Yashiori Island, scarred by past fighting, with huge splintered wooden shipwrecks, broken masts and shallow clear blue water. Stand on wet sand beside the wreck and look along the shore. The beach is empty. Anime style background. Wide 16:9. Clear human eye-height view from a walkable surface at the location. No bosses, people, characters, NPCs, animals, text, lettering, logos, watermark, captions, UI or interface. Use the reference for the landscape and architecture only, remove any characters and game overlays.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-nazuchi-beach.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-nazuchi-beach.webp"
   },
   {
     "id": "location-rhodeia-of-loch-arena",

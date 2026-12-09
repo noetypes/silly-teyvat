@@ -53,7 +53,7 @@
       "raw": "raw/Paimon/neutral-v001.png",
       "approval": null,
       "candidate_sha256": "d3ef7b9d213122355967abfc5bace7ca1d74e5f29ab791c2cce645014268da16",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-d17c6951-0ca5-4b8e-bd95-00f59e6eb9e2.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-d17c6951-0ca5-4b8e-bd95-00f59e6eb9e2.png",
       "file_metadata": {
         "format": "PNG",
         "dimensions": [
@@ -66,11 +66,11 @@
       "visual_qa": "not_performed_user_review",
       "framing_transform": null,
       "actual_reference_paths": [
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
       ]
     },
     "Venti": {
@@ -79,7 +79,7 @@
       "references": [
         {
           "file": "references/Venti/official.png",
-          "original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Venti/Official Art/neutral.png",
+          "original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Venti/Official Art/neutral.png",
           "sha256": "0adbc5a77e31319a0b20eecebc53e93bde5e4c5ee0f16b8ba70d659c56788c9c",
           "user_attachment": null
         }
@@ -90,7 +90,7 @@
       "raw": "raw/Venti/neutral-v001.png",
       "approval": null,
       "candidate_sha256": "a53f7a14daac8d2c44bbf4006faff01f85a48ab575d3074f09ab0f563bc72403",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-bb58297a-9682-4bfe-9c9d-b3e007b7a8ba.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-bb58297a-9682-4bfe-9c9d-b3e007b7a8ba.png",
       "file_metadata": {
         "format": "PNG",
         "dimensions": [
@@ -103,7 +103,7 @@
       "visual_qa": "not_performed_user_review",
       "framing_transform": null,
       "actual_reference_paths": [
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Venti/official.png"
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Venti/official.png"
       ]
     },
     "Mika": {
@@ -112,7 +112,7 @@
       "references": [
         {
           "file": "references/Mika/official.png",
-          "original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mika/Official Art/neutral.png",
+          "original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mika/Official Art/neutral.png",
           "sha256": "ed767f4a0f2d4b80a13100f798a9364be4771af4cd29d79fd55f5b259acd7aa8",
           "user_attachment": null
         }
@@ -123,7 +123,7 @@
       "raw": "raw/Mika/neutral-v001.png",
       "approval": null,
       "candidate_sha256": "8ecaaa47bf8c87e2a22d3f8952baff5a9de717934348a2ed3dc3787ae3dc118d",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-fd87bc30-30de-4c3b-b72a-73c0955871b0.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-fd87bc30-30de-4c3b-b72a-73c0955871b0.png",
       "file_metadata": {
         "format": "PNG",
         "dimensions": [
@@ -136,7 +136,7 @@
       "visual_qa": "not_performed_user_review",
       "framing_transform": null,
       "actual_reference_paths": [
-        "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Mika/official.png"
+        "art/sprites/2026-10-27-paimon-venti-mika/references/Mika/official.png"
       ]
     }
   }

@@ -2,7 +2,7 @@
   {
     "id": "guili-plains",
     "name": "Guili Plains",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-guili-plains.webp",
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-guili-plains.webp",
     "asset": "expansion-guili-plains.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Guili_Plains",
     "scene": "Guili Plains in Liyue, once the center of the ancient Guili Assembly, according to Genshin Wiki. Preserve the reference tranquil turquoise waters, broken wooden bridge and docks, pale karst, yellow trees and scattered ruins.",
@@ -11,7 +11,7 @@
   {
     "id": "ritou",
     "name": "Ritou",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-ritou.webp",
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-ritou.webp",
     "asset": "expansion-ritou.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Ritou",
     "scene": "Ritou, the trading port on Inazuma's Narukami Island, according to Genshin Wiki. Preserve the reference wooden docks, green-tiled harbor houses, moored boats, vivid red maples and distant castle.",
@@ -30,7 +30,7 @@
   {
     "id": "windrise",
     "name": "Windrise",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-windrise.webp",
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-windrise.webp",
     "asset": "expansion-windrise.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Windrise",
     "scene": "Windrise in Mondstadt, where the massive oak is associated with the heroine Vennessa, according to Genshin Wiki. Preserve the reference great tree trunk, stream, lush grass, pale rocky shore and green rolling hills.",
@@ -39,7 +39,7 @@
   {
     "id": "seiraimaru",
     "name": "\"Seiraimaru\"",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/expansion-seiraimaru.webp",
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/expansion-seiraimaru.webp",
     "asset": "expansion-seiraimaru.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/%22Seiraimaru%22",
     "scene": "The Seiraimaru shipwreck on Inazuma's Seirai Island. Preserve the reference half-buried broken wooden ship, skeletal mast, indigo night sky, glowing blue grass and purple-leaved trees along a sandy shore.",

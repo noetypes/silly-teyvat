@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-04c1a6cc-4c73-40a2-9799-9d210baaf34e.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/love-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-04c1a6cc-4c73-40a2-9799-9d210baaf34e.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Linnea/love-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Linnea/love-1.png",
       "sha256": "d7b2ac2d975a5d9ec1030c370a9260359e252b0bdaeadb6e59d23deaef128854",
       "dimensions": [
         1131,

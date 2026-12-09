@@ -8,8 +8,8 @@
       "status": "candidate_pending_user_review",
       "tool": "OpenAI Image API",
       "endpoint": "/v1/images/edits",
-      "api_command": "uv run --no-project --with openai python '/Users/alexachan/.codex/skills/.system/imagegen/scripts/image_gen.py' edit --image '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/references/Wanderer/approved-neutral.png' --model gpt-image-2 --size 1024x1536 --quality high --background opaque --output-format png --no-augment --prompt-file '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wanderer/relief-api.txt' --out '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/relief-api-chroma.png'",
-      "api_prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wanderer/relief-api.txt",
+      "api_command": "uv run --no-project --with openai python '~/.codex/skills/.system/imagegen/scripts/image_gen.py' edit --image 'art/sprites/2026-12-03-remaining-25-character-expansion/references/Wanderer/approved-neutral.png' --model gpt-image-2 --size 1024x1536 --quality high --background opaque --output-format png --no-augment --prompt-file 'art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wanderer/relief-api.txt' --out 'art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/relief-api-chroma.png'",
+      "api_prompt": "art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wanderer/relief-api.txt",
       "api_request": {
         "model": "gpt-image-2",
         "size": "1024x1536",
@@ -18,14 +18,14 @@
         "background": "opaque",
         "output_format": "png",
         "image": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/references/Wanderer/approved-neutral.png"
+          "art/sprites/2026-12-03-remaining-25-character-expansion/references/Wanderer/approved-neutral.png"
         ],
         "prompt": "Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Wanderer, expressing a release of tension after a worry.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve wide hat and its hanging adornments. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is sharp-tongued and fiercely guarded. Let the shoulders drop and show a small exhaling smile. Stand evenly with the left palm gently open near the lower ribs and the right hand lowered. Keep the original pupil design and visible eye details from the neutral.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2–4% padding at top and bottom. The background is one perfectly flat, uniform pure chroma green (#00FF00) to every canvas edge, including between limbs, with no gradients or texture. No green spill or green reflections on the character. Keep every original character color. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks."
       },
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/relief-api-chroma.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/relief-api-chroma.png",
       "raw_sha256": "7299a80d86a9284756082a4215dbbe5dd9b517258a1c1989ff8241b732bb8349",
-      "alpha_extraction": "uv run --offline --no-project --with pillow python '/Users/alexachan/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py' --input '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/relief-api-chroma.png' --out '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/relief.png' --key-color '#00ff00' --auto-key corners --soft-matte --despill",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/relief.png",
+      "alpha_extraction": "uv run --offline --no-project --with pillow python '~/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py' --input 'art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/relief-api-chroma.png' --out 'art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/relief.png' --key-color '#00ff00' --auto-key corners --soft-matte --despill",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/relief.png",
       "sha256": "9aa615db186d2ecbd2b9228d3ced37a12a18164fa8bcf9404ef7910702b5606b",
       "dimensions": [
         1024,

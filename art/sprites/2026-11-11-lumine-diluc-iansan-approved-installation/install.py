@@ -1,9 +1,9 @@
 from pathlib import Path
 import json, hashlib, shutil, os, tempfile
 from PIL import Image
-repo=Path('/Users/alexachan/Documents/Codex/silly-teyvat'); root=Path(__file__).resolve().parent
+repo=Path(__file__).resolve().parents[3]; root=Path(__file__).resolve().parent
 base=repo/'art/sprites/2026-11-10-four-approved-22-expression-sets'; fresh=repo/'art/sprites/2026-11-10-iansan-diluc-fresh-expression-revisions'; retry=repo/'art/sprites/2026-11-11-iansan-lumine-diluc-expression-retries'; correction=repo/'art/sprites/2026-11-10-iansan-diluc-expression-corrections'
-live=Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters')
+live=Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'
 names='neutral annoyance smug confusion love excitement joy fear pride desire anger grief sadness disgust disappointment relief admiration gratitude embarrassment caring love-1 desire-1'.split()
 latest={'Iansan':{'fear','confusion','annoyance'},'Lumine':{'confusion','anger','love','desire','love-1','desire-1'},'Diluc':{'love-1'}}
 prior={'Iansan':{'embarrassment','love-1','desire-1'},'Diluc':{'fear','desire-1'},'Lumine':set()}

@@ -1,6 +1,6 @@
 import pathlib,json,hashlib,shutil,os,time
 run=pathlib.Path(__file__).resolve().parent
-inv=json.loads((run/'inventory.json').read_text()); manifest=json.loads((run/'run.json').read_text()); done=manifest['characters']; live=pathlib.Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'); settings=live.parent/'settings.json'; backup=run/'installations'/'before-original'; backup.mkdir(parents=True,exist_ok=True)
+inv=json.loads((run/'inventory.json').read_text()); manifest=json.loads((run/'run.json').read_text()); done=manifest['characters']; live=pathlib.Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'; settings=live.parent/'settings.json'; backup=run/'installations'/'before-original'; backup.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 # Validate every target before changing anything.
 for item in inv:

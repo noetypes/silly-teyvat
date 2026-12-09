@@ -9,7 +9,7 @@ import hashlib, json, os, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-CHARS = Path(os.environ.get('ST_CHARACTERS', '/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'))
+CHARS = Path(os.environ.get('ST_CHARACTERS', os.path.expanduser('~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters')))
 HERE = Path(__file__).resolve().parents[1]
 approved = json.loads((ROOT / 'art/sprites/2026-11-07-signora-crimson-witch/approved-enemies.json').read_text())
 CRIMSON = ROOT / 'art/sprites/2026-11-07-signora-crimson-witch-face-perspective/candidates/La Signora/neutral-v003.png'

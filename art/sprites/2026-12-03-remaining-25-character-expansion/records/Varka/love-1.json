@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-716d6f81-59a5-4c6a-b76a-6eec32f4b2ba.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/love-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-716d6f81-59a5-4c6a-b76a-6eec32f4b2ba.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/love-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/love-1.png",
       "sha256": "96806a1c760361747a3c9cb103a11f6cb79186f63dbd650f6655efffc49daea8",
       "dimensions": [
         1105,

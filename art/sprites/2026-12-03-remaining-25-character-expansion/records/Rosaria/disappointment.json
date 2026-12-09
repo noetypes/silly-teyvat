@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b89f6af9-16bb-417c-91e0-7063be486101.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Rosaria/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Rosaria/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b89f6af9-16bb-417c-91e0-7063be486101.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Rosaria/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Rosaria/disappointment.png",
       "sha256": "ba96b49e6451ba186bd935cc51e24e6cc20e5b3ce6ef4a7fe10be95a5b29b49c",
       "dimensions": [
         988,

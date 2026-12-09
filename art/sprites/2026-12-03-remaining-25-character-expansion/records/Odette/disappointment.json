@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-6b15df2a-0083-455c-aad5-f1ee85ccbae5.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Odette/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Odette/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-6b15df2a-0083-455c-aad5-f1ee85ccbae5.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Odette/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Odette/disappointment.png",
       "sha256": "934b0a766c19b585f7477577d2e373805818f81424fe9eccaca86b4d22c12e6c",
       "dimensions": [
         1145,

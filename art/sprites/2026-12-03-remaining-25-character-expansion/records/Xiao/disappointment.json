@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-4c687b61-c7a4-4d7a-9f05-8769be96cbed.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-4c687b61-c7a4-4d7a-9f05-8769be96cbed.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/disappointment.png",
       "sha256": "2a7e0131e5950712b33592d08c541e2e8b572a4921b5953ef01aec035090e26b",
       "dimensions": [
         1044,

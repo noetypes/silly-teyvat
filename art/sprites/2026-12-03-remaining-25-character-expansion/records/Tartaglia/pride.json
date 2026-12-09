@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-810ead00-6eaf-43e4-9e10-aa40cd806727.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-810ead00-6eaf-43e4-9e10-aa40cd806727.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/pride.png",
       "sha256": "26c269694fcb58b3d8967c663717362317b47834afa823c9c9f7c86960510db9",
       "dimensions": [
         910,

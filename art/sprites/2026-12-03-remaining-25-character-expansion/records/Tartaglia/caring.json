@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-99313839-75ba-4d29-a89a-d691505973f0.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-99313839-75ba-4d29-a89a-d691505973f0.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/caring.png",
       "sha256": "a1c86424bfe5a45653e022323621b96aa5cc6e915786185694ec8e066e3d333e",
       "dimensions": [
         898,

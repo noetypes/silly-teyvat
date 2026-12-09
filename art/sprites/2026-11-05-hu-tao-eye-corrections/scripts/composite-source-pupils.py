@@ -1,3 +1,4 @@
+import os
 """Paste tiny approved-neutral raster patches; preserve all other decoded pixels."""
 from pathlib import Path
 import hashlib
@@ -5,7 +6,7 @@ import json
 import math
 import sys
 
-sys.path.insert(0, '/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0, os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]

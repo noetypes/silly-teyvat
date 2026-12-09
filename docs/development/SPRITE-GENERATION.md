@@ -7,7 +7,7 @@ This workflow records the user's instructions from 2026-10-27, updated on 2026-1
 For a new neutral, use the character's **official transparent portrait as the sole image reference**, unless the user specifies another source. The installed sources are normally:
 
 ```text
-/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/<Character>/Official Art/neutral.png
+~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/<Character>/Official Art/neutral.png
 ```
 
 Verify the path and inspect the source before using it. Copy it without alteration into the run's `references/<Character>/official.png`, recording the original path and SHA-256. Internet research may inform the prompt, but do not replace the installed Official Art portrait with generated artwork or an arbitrary online image.

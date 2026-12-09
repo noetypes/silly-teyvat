@@ -8,7 +8,7 @@
     "Furina": {
       "body_type": "medium female",
       "reference": "references/Furina/official.png",
-      "reference_original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Furina/Official Art/neutral.png",
+      "reference_original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Furina/Official Art/neutral.png",
       "reference_sha256": "20c0169d9b83be1e642a9803dd729d6e05350eb5afd4206abc1dcc55d53679bf",
       "prompt": "prompts/Furina/neutral-v001.txt",
       "request": "prompts/Furina/neutral-v001.request.json",
@@ -171,7 +171,7 @@
       ],
       "candidate": "candidates/Furina/neutral-v001.png",
       "raw": "raw/Furina/neutral-v001.png",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-a7ed6c7e-2e9b-4989-8df7-2250b9fa6560.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-a7ed6c7e-2e9b-4989-8df7-2250b9fa6560.png",
       "candidate_sha256": "891712eb5b8756cf14d2fdee26dcdb6990794b72af125dca2e842fc9219e23d0",
       "dimensions": [
         937,
@@ -185,7 +185,7 @@
     "Raiden Shogun": {
       "body_type": "tall female",
       "reference": "references/Raiden Shogun/official.png",
-      "reference_original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Raiden Shogun/Official Art/neutral.png",
+      "reference_original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Raiden Shogun/Official Art/neutral.png",
       "reference_sha256": "5b1049c6519458772d2d5a7b1e6f2a3735de34721e7bebacb37d02773bfc3984",
       "prompt": "prompts/Raiden Shogun/neutral-v001.txt",
       "request": "prompts/Raiden Shogun/neutral-v001.request.json",
@@ -348,7 +348,7 @@
       ],
       "candidate": "candidates/Raiden Shogun/neutral-v001.png",
       "raw": "raw/Raiden Shogun/neutral-v001.png",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-9824ca84-0cd0-48fc-83c6-35336a0f4235.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-9824ca84-0cd0-48fc-83c6-35336a0f4235.png",
       "candidate_sha256": "e4b2ecef73c5c322065054d0ee3d2dc7550d0d15e86db83b4dd2498e776f8bed",
       "dimensions": [
         1093,
@@ -362,7 +362,7 @@
     "Zhongli": {
       "body_type": "tall male",
       "reference": "references/Zhongli/official.png",
-      "reference_original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Zhongli/Official Art/neutral.png",
+      "reference_original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Zhongli/Official Art/neutral.png",
       "reference_sha256": "97611cebdc01dabd73776a97feb5c31e2c2b766b8356d58063dcc6511069178c",
       "prompt": "prompts/Zhongli/neutral-v001.txt",
       "request": "prompts/Zhongli/neutral-v001.request.json",
@@ -511,7 +511,7 @@
       ],
       "candidate": "candidates/Zhongli/neutral-v001.png",
       "raw": "raw/Zhongli/neutral-v001.png",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-427f624f-e4d0-4dd7-9703-99b01c80e0cb.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-427f624f-e4d0-4dd7-9703-99b01c80e0cb.png",
       "candidate_sha256": "0509ae4516ffe6bd9c71a7968a42771b77b7bc67afdf358a16729895e3fe6a97",
       "dimensions": [
         1024,
@@ -529,7 +529,7 @@
     "Sigewinne": {
       "body_type": "small female",
       "reference": "references/Sigewinne/official.png",
-      "reference_original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Sigewinne/Official Art/neutral.png",
+      "reference_original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Sigewinne/Official Art/neutral.png",
       "reference_sha256": "1f5ebbcb71ded0360849ca9949289e473c65448474a98e36070fc1a07b69e349",
       "prompt": "prompts/Sigewinne/neutral-v001.txt",
       "request": "prompts/Sigewinne/neutral-v001.request.json",
@@ -692,7 +692,7 @@
       ],
       "candidate": "candidates/Sigewinne/neutral-v001.png",
       "raw": "raw/Sigewinne/neutral-v001.png",
-      "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-dcb45442-5b3e-4b35-8682-3eb0d3d1a995.png",
+      "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-dcb45442-5b3e-4b35-8682-3eb0d3d1a995.png",
       "candidate_sha256": "b4f12c97d669aca3d73d26dd2134c3b782640aa01966ad572d084e7906d15a7b",
       "dimensions": [
         993,

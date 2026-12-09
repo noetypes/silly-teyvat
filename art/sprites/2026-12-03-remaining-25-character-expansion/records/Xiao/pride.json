@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-9ad404ba-124a-4131-a836-4d6e69a0b459.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-9ad404ba-124a-4131-a836-4d6e69a0b459.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/pride.png",
       "sha256": "9ccd28fd7f13f1d3cf139ffc667b7ce2825520446438c943c4c3d9a4498ff3f9",
       "dimensions": [
         1050,

@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-38929151-4ef5-430e-8ec2-fda73136e5a8.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-38929151-4ef5-430e-8ec2-fda73136e5a8.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/anger.png",
       "sha256": "67cb598ccd6b45b09ef8f72d46bbbc1cb3a2c1289fc33e60cc24c9849b9af913",
       "dimensions": [
         949,

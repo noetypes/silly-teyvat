@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-6714945f-ff63-4254-8f9b-3fb11c711a05.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/love-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-6714945f-ff63-4254-8f9b-3fb11c711a05.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/love-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/love-1.png",
       "sha256": "403fdee813f089bc2231654e82f4469dbd5163154f5199bf7a7c2777f0308a0b",
       "dimensions": [
         1021,

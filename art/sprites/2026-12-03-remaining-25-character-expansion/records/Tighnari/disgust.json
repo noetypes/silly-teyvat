@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-5d1ecaa5-9be7-4f4b-a83c-b422d33e88e9.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-5d1ecaa5-9be7-4f4b-a83c-b422d33e88e9.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tighnari/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tighnari/disgust.png",
       "sha256": "1a8deb7812103dc52913ce2ccda633d0a53931ba06799e08cef6ba9b3c972b90",
       "dimensions": [
         948,

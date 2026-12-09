@@ -4,7 +4,7 @@
     {
       "name": "Mitya",
       "role": "character",
-      "source": "/Users/alexachan/Documents/Codex/silly-teyvat-data/art/sprites/2026-11-13-valeriy-mitya-full-22/sprites/Mitya/neutral.png",
+      "source": "../silly-teyvat-data/art/sprites/2026-11-13-valeriy-mitya-full-22/sprites/Mitya/neutral.png",
       "source_sha256": "8afc3dd1f90954240306f5f95e5362a59d7883d6a772629657bfe414978dd505",
       "crop_normalized": [
         0.5,
@@ -35,7 +35,7 @@
     {
       "name": "Valeriy",
       "role": "character",
-      "source": "/Users/alexachan/Documents/Codex/silly-teyvat-data/art/sprites/2026-11-13-valeriy-mitya-full-22/sprites/Valeriy/neutral.png",
+      "source": "../silly-teyvat-data/art/sprites/2026-11-13-valeriy-mitya-full-22/sprites/Valeriy/neutral.png",
       "source_sha256": "14481e6dccc092b8dfa03fd294f6dc1320d55fb1f137baa38733247c08c7ae9a",
       "crop_normalized": [
         0.5,

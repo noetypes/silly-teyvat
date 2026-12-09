@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-a80cfb80-1a04-47c1-85a4-c1f34f50ae59.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-a80cfb80-1a04-47c1-85a4-c1f34f50ae59.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/pride.png",
       "sha256": "093dcfcf3f79982d1b26b5ad379599a2d46baab4f43f33d8ce9a0186cf43ae68",
       "dimensions": [
         1145,

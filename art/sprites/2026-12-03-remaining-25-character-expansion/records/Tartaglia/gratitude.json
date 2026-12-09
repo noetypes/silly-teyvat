@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-7381a095-0b2a-4509-9d69-4c9c67be70db.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/gratitude.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/gratitude.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-7381a095-0b2a-4509-9d69-4c9c67be70db.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Tartaglia/gratitude.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Tartaglia/gratitude.png",
       "sha256": "33b71108dde8dddb0dceb39e7372e2e6bf98d7ab62498bc54214deaf31c47cbb",
       "dimensions": [
         908,

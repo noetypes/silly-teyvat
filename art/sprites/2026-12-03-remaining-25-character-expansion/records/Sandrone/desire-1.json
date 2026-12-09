@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-483463ce-e5ce-4c69-903c-2e7798f36afb.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/desire-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/desire-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-483463ce-e5ce-4c69-903c-2e7798f36afb.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/desire-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/desire-1.png",
       "sha256": "49e5be91df75950b3f24bf098e2ea442ba566c3129a09ff85825849fed6ada14",
       "dimensions": [
         1142,

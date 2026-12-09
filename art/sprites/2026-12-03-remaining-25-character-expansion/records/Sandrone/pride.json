@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-11e1d329-baa9-4af1-a0aa-bec1f2a9c715.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-11e1d329-baa9-4af1-a0aa-bec1f2a9c715.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/pride.png",
       "sha256": "ff0f0c6cf3e2d8ec93cca790b31169c41c94a9f097e2ddabb19b5f2f0888ffd3",
       "dimensions": [
         1145,

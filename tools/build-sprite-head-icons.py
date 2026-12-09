@@ -48,7 +48,10 @@ def main(run_path):
     ImageDraw.Draw(mask).ellipse((0, 0, SIZE * 4 - 1, SIZE * 4 - 1), fill=255)
     mask = mask.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
     for entry in run['entries']:
-        source = Path(entry['source'])
+        # Records use repository-relative, ../sibling or ~/ paths, never an absolute home path.
+        source = Path(entry['source']).expanduser()
+        if not source.is_absolute():
+            source = ROOT / source
         if digest(source) != entry['source_sha256']:
             raise ValueError(f'Source changed: {source}')
         with Image.open(source) as original:

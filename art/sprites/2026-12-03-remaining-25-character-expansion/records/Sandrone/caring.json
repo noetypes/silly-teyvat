@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-7899aa0f-4118-49bf-82b6-1d792dfd7c32.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-7899aa0f-4118-49bf-82b6-1d792dfd7c32.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/caring.png",
       "sha256": "82cac1be2e613b6d6941b712f8304046f424ea367301970a5352aa883ce20100",
       "dimensions": [
         1145,

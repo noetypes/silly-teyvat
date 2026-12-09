@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-4f5e3a41-25f3-45ed-8e28-3fcd8e21e48a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Mika/smug.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Mika/smug.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-4f5e3a41-25f3-45ed-8e28-3fcd8e21e48a.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Mika/smug.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Mika/smug.png",
       "sha256": "05347bc35b165a4a7b18ffc11d96ded0a12b09846bf2b5cf77d4e9dad3d28c58",
       "dimensions": [
         955,

@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-365080c4-b2ea-4940-8b0d-0ad60330e081.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-365080c4-b2ea-4940-8b0d-0ad60330e081.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/caring.png",
       "sha256": "1aff4395bab682fa7de73a2e617e413658baa70f467b9c4247dbe2e3e1417fd9",
       "dimensions": [
         1050,

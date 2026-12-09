@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b77d6f2c-59b8-48d9-a8f5-6973668be728.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Mika/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Mika/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b77d6f2c-59b8-48d9-a8f5-6973668be728.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Mika/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Mika/disgust.png",
       "sha256": "e44b73628efead4f65bbb593ab8c829137d5eb64577c91e75899c0f580bdda1c",
       "dimensions": [
         955,

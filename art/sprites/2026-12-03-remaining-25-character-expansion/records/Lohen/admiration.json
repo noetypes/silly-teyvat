@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ae5e679f-83f8-428a-afd0-d7638fc24e39.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/admiration.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/admiration.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ae5e679f-83f8-428a-afd0-d7638fc24e39.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/admiration.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/admiration.png",
       "sha256": "086d40694753db8b7fd45c17aa15abb2f77ba4156d0e05a8333e115506cc25da",
       "dimensions": [
         1145,

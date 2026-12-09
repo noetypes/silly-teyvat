@@ -10,6 +10,7 @@
 - Keep the layout described in the root `README.md`: the extension in `extension/genshin-dialogue-ui/`, SillyTavern content in `content/`, artwork runs in `art/`, scripts in `tools/` with checks in `tools/tests/`, and documentation in `docs/` (`guides/`, `development/`, `research/`, plus review and release records). Only `README.md`, `LICENSE`, `AGENTS.md`, `.gitignore` and `game-data.json` belong at the top level.
 - Every file inside `extension/genshin-dialogue-ui/` ships to players, except the CSS design layers listed in `tools/build-css.py`, which `style.css` already contains. Keep documentation in `docs/` and artwork provenance in `art/`, not in the extension folder, apart from its player `README.md`.
 - Media lives in the data pack, at the same relative path as in the repository. Moving a media file means moving it in the pack too, renaming its `game-data.json` entry and running `python3 tools/game-data.py link` and `check`.
+- Never write an absolute path from this machine (`/Users/<name>/...`) into a file in the repository: the source repository is public. Write paths inside the repository relative to its root (`art/sprites/...`), sibling folders such as the data pack as `../silly-teyvat-data/...`, and anything else under the home folder as `~/...` (`Path.home()` or `os.path.expanduser` in scripts). This covers records, provenance JSON, run logs and scripts written during artwork runs, not just code. `python3 tools/tests/test-no-home-paths.py` (part of `run-checks.mjs`) fails on any you miss; run it before committing.
 
 ## Personas
 

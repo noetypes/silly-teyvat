@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-8b841d31-dfe3-48ee-bc40-8a8acce8be2a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-8b841d31-dfe3-48ee-bc40-8a8acce8be2a.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/disgust.png",
       "sha256": "1d7dc1b1ba95a379e23e6dab0e5d416fce773283e5562dee29134143789ec286",
       "dimensions": [
         1145,

@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-421db7ed-6bf1-4e78-a3f3-bb0ea8a8fde4.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-421db7ed-6bf1-4e78-a3f3-bb0ea8a8fde4.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/caring.png",
       "sha256": "42c249aa591de119d96a5bd20537f0cd05fd02f32e33dee0815319fcae2a7876",
       "dimensions": [
         1020,

@@ -6,8 +6,8 @@
     {
       "name": "Paimon",
       "role": "character",
-      "source": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-09-paimon-face-icon/references/neutral.webp",
-      "installed_source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Paimon/neutral.webp",
+      "source": "art/sprites/2026-11-09-paimon-face-icon/references/neutral.webp",
+      "installed_source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Paimon/neutral.webp",
       "source_sha256": "d2f84bed07ee2925b0bbd8cf7bb7ccc9631e1401e1c771249acc617fb1b0398f",
       "size": [
         1024,

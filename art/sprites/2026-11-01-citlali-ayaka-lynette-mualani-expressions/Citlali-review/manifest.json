@@ -483,7 +483,7 @@
           "approval": {
             "status": "approved",
             "message": "Lynette’s desire is perfect ... Mualani fear is good too, both approved.",
-            "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-01-citlali-ayaka-lynette-mualani-expressions/candidates/Lynette/desire.png",
+            "candidate": "art/sprites/2026-11-01-citlali-ayaka-lynette-mualani-expressions/candidates/Lynette/desire.png",
             "sha256": "63a8692b61ec97f993ffff552ab13b289c4ac758417a698744b0136491d4f40a"
           }
         },
@@ -659,7 +659,7 @@
           "approval": {
             "status": "approved",
             "message": "Lynette’s desire is perfect ... Mualani fear is good too, both approved.",
-            "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-01-citlali-ayaka-lynette-mualani-expressions/candidates/Mualani/fear.png",
+            "candidate": "art/sprites/2026-11-01-citlali-ayaka-lynette-mualani-expressions/candidates/Mualani/fear.png",
             "sha256": "f2f4470c0578b996a7f6868cb48020ae5259cb52db68dc3fe51ab24598b84ee7"
           }
         },

@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import hashlib
 import json
@@ -7,7 +8,7 @@ import statistics
 import sys
 import zipfile
 
-sys.path.insert(0, '/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0, os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 ROOT=Path(__file__).resolve().parents[1]

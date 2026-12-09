@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d4f2513a-e161-436f-a987-b958c1dd2bdf.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d4f2513a-e161-436f-a987-b958c1dd2bdf.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/disappointment.png",
       "sha256": "b67fbac91bee47880ccd0007eff8a6b396829fccff2dd56fee74a5760cd3ad40",
       "dimensions": [
         1030,

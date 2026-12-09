@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-826cf676-ee7b-4a61-b683-1c8610758047.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-826cf676-ee7b-4a61-b683-1c8610758047.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/pride.png",
       "sha256": "7e94146725c0986197b0e921080913075270361ad85e0f29d1891bd320acf3c5",
       "dimensions": [
         1145,

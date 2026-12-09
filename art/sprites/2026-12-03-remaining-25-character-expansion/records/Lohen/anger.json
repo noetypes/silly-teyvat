@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d215d006-05a4-4f98-bddd-90d8363a3a50.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d215d006-05a4-4f98-bddd-90d8363a3a50.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/anger.png",
       "sha256": "74b549ba0ba2a813c76ee5a6014df7e300ca90771daa1bda1c6864c78c3fa8ce",
       "dimensions": [
         1145,

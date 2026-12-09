@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-cf39f239-f8ed-4274-82e0-77567165c73a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Yumemizuki Mizuki/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Yumemizuki Mizuki/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-cf39f239-f8ed-4274-82e0-77567165c73a.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Yumemizuki Mizuki/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Yumemizuki Mizuki/disgust.png",
       "sha256": "d91a1334c10cb9bd1f4e8ebfd85e4b68adfa16e9317630b691fe03b5e7eda375",
       "dimensions": [
         932,

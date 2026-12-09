@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b6ae4237-d2de-46de-a14e-c111cc23d167.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/disappointment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/disappointment.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b6ae4237-d2de-46de-a14e-c111cc23d167.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/disappointment.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/disappointment.png",
       "sha256": "501a33e9490831d10cbdeade2b7c21dac3c0e980253b4c5f00e6a16befe510a9",
       "dimensions": [
         1144,

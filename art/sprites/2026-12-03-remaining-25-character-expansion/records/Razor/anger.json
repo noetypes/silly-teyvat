@@ -3,15 +3,15 @@
     {
       "status": "technical_error",
       "error": "Expected a PNG with visible and transparent pixels",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d8fbe046-fa75-4778-a335-d3edaf2695f1.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Razor/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d8fbe046-fa75-4778-a335-d3edaf2695f1.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Razor/anger.png",
       "raw_sha256": "b522d4094fcfd46290624c86b8066c55b401df783e5041299e83033d77aa3f7a"
     },
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d8fbe046-fa75-4778-a335-d3edaf2695f1.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Razor/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Razor/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d8fbe046-fa75-4778-a335-d3edaf2695f1.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Razor/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Razor/anger.png",
       "sha256": "b522d4094fcfd46290624c86b8066c55b401df783e5041299e83033d77aa3f7a",
       "dimensions": [
         1024,

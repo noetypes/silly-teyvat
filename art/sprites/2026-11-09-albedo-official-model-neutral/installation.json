@@ -1,7 +1,7 @@
 {
   "user_request": "Good, replace his current sprites with these.",
-  "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Albedo",
-  "backup": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-09-albedo-official-model-neutral/installation-backup/Albedo",
+  "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Albedo",
+  "backup": "art/sprites/2026-11-09-albedo-official-model-neutral/installation-backup/Albedo",
   "previous_webp_sha256": {
     "admiration.webp": "72cd0eb9f2adca3ff015ec96a8922a886d745dc9a0abb911469f5df93e55c7ab",
     "anger.webp": "437e013a7b7da97b788e178b7278260e57d80c635197a73744a2ba2c4483dc7d",

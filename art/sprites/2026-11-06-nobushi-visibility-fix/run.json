@@ -7,9 +7,9 @@
   "records": [
     {
       "character": "Nobushi: Hitsukeban",
-      "alias": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Hitsukeban",
+      "alias": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Hitsukeban",
       "relative_alias_target": "Nobushi Hitsukeban",
-      "target": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Hitsukeban",
+      "target": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Hitsukeban",
       "existing_files_unchanged": true,
       "before_image_http_status": 404,
       "after": [
@@ -27,9 +27,9 @@
     },
     {
       "character": "Nobushi: Jintouban",
-      "alias": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Jintouban",
+      "alias": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Jintouban",
       "relative_alias_target": "Nobushi Jintouban",
-      "target": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Jintouban",
+      "target": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Jintouban",
       "existing_files_unchanged": true,
       "before_image_http_status": 404,
       "after": [
@@ -47,9 +47,9 @@
     },
     {
       "character": "Nobushi: Kikouban",
-      "alias": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Kikouban",
+      "alias": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Kikouban",
       "relative_alias_target": "Nobushi Kikouban",
-      "target": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Kikouban",
+      "target": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Kikouban",
       "existing_files_unchanged": true,
       "before_image_http_status": 404,
       "after": [

@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-876c1de4-d6e8-41c5-b466-8d162539ea79.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/smug.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/smug.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-876c1de4-d6e8-41c5-b466-8d162539ea79.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sandrone/smug.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sandrone/smug.png",
       "sha256": "1e2272480f745b7e24d1bf3da113c44a3426c9572971dd49cb4e74aeb63d420f",
       "dimensions": [
         1145,

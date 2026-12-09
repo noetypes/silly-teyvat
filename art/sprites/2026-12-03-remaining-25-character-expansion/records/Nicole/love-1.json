@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-bd30b5b6-eee4-49cf-b934-1ccd3500ccd9.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/love-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-bd30b5b6-eee4-49cf-b934-1ccd3500ccd9.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nicole/love-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nicole/love-1.png",
       "sha256": "415f877835a8ea2f95e32e2033c0cc97d4e46260852edcd86847ae77c031e46c",
       "dimensions": [
         1145,

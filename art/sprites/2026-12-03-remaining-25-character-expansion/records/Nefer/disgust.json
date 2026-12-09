@@ -3,15 +3,15 @@
     {
       "status": "technical_error",
       "error": "Expected a PNG with visible and transparent pixels",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-2ff51365-1665-47eb-9f7c-1861318f1748.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-2ff51365-1665-47eb-9f7c-1861318f1748.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/disgust.png",
       "raw_sha256": "bfa80a1fd652dcd320870a0e1898b834882c6b46b64d341c9bb5153c66faec03"
     },
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-2ff51365-1665-47eb-9f7c-1861318f1748.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/disgust.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/disgust.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-2ff51365-1665-47eb-9f7c-1861318f1748.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/disgust.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/disgust.png",
       "sha256": "bfa80a1fd652dcd320870a0e1898b834882c6b46b64d341c9bb5153c66faec03",
       "dimensions": [
         1024,

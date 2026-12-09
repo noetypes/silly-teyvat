@@ -14,7 +14,7 @@
     "asset": "boss-dvalin.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Confront_Stormterror",
     "prompt": "Create a Genshin Impact location background for Confront Stormterror. The domain entrance within Stormterror's Lair in Mondstadt: an ancient round stone chamber with broken mossy walls open to the blue sky, a wide empty circular floor and shafts of cool blue light. Stand on the chamber floor at the edge of the circle. No portal lettering or dragon. Anime style background. Wide 16:9, clear ground-level eye-height view from within the location. Empty environment: no bosses, animals, people, characters, NPCs, text, lettering, symbols that resemble writing, logos, watermark, captions, UI or interface. Use the reference for the terrain and architecture only, omit any combat effects or figures.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/boss-dvalin.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/boss-dvalin.webp"
   },
   {
     "id": "location-beneath-the-dragon-queller",
@@ -22,7 +22,7 @@
     "asset": "boss-azhdaha.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Beneath_the_Dragon-Queller",
     "prompt": "Create a Genshin Impact location background for Beneath the Dragon-Queller. At Nantianmen in Liyue, the domain entrance beneath the ancient Dragon-Queller tree where Azhdaha was sealed. Massive dark roots frame a narrow entrance in grey rock, with hanging green leaves, red cloth ribbons and a stony path. Stand on the path under the roots facing the opening; no glowing domain text. Anime style background. Wide 16:9, clear ground-level eye-height view from within the location. Empty environment: no bosses, animals, people, characters, NPCs, text, lettering, symbols that resemble writing, logos, watermark, captions, UI or interface. Use the reference for the terrain and architecture only, omit any combat effects or figures.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/boss-azhdaha.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/boss-azhdaha.webp"
   },
   {
     "id": "location-hydro-hypostasis-arena",
@@ -39,7 +39,7 @@
     "asset": "boss-thunder-manifestation.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Thunder_Manifestation",
     "prompt": "Create a Genshin Impact location background for Thunder Manifestation's Arena. An elevated ledge at Amakumo Peak on Inazuma's Seirai Island, surrounded by dark storm clouds. A round broken stone floor is ringed by jagged black rocks, sparse violet grasses, faint blue flowers and floating stones. Stand on the empty stone floor under a moody purple sky; no bird or boss. Anime style background. Wide 16:9, clear ground-level eye-height view from within the location. Empty environment: no bosses, animals, people, characters, NPCs, text, lettering, symbols that resemble writing, logos, watermark, captions, UI or interface. Use the reference for the terrain and architecture only, omit any combat effects or figures.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/boss-thunder-manifestation.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/boss-thunder-manifestation.webp"
   },
   {
     "id": "location-golden-wolflord-arena",

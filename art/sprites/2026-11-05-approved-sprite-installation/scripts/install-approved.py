@@ -7,12 +7,12 @@ import shutil
 import sys
 import zipfile
 
-sys.path.insert(0, '/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0, os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT.parent
-LIVE = Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters')
+LIVE = Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'
 MESSAGE = "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one."
 TEN = 'neutral joy annoyance confusion love desire excitement sadness fear embarrassment'.split()
 rows = []

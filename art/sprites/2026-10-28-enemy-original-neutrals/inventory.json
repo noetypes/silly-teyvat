@@ -2,7 +2,7 @@
   {
     "name": "Fatui Cryo Cicin Mage",
     "folder": "Fatui Cryo Cicin Mage",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Cryo Cicin Mage/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Cryo Cicin Mage/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2147?lang=en-us",
@@ -16,13 +16,13 @@
       "sha256": "7bf2aa505dfec2e67ad1eb2e594b6703197f50cbec3154257c80a17927e5c45f",
       "live_folder": "Fatui Cryo Cicin Mage"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Cryo Cicin Mage/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Cryo Cicin Mage/official.png",
     "sha256": "7bf2aa505dfec2e67ad1eb2e594b6703197f50cbec3154257c80a17927e5c45f"
   },
   {
     "name": "Fatui Pyro Agent",
     "folder": "Fatui Pyro Agent",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Pyro Agent/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Pyro Agent/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2148?lang=en-us",
@@ -36,13 +36,13 @@
       "sha256": "fe655886f6485a4ba0eecce9a60dda1a9ecd88ed123634eae90e1c298a4fee2d",
       "live_folder": "Fatui Pyro Agent"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Pyro Agent/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Pyro Agent/official.png",
     "sha256": "fe655886f6485a4ba0eecce9a60dda1a9ecd88ed123634eae90e1c298a4fee2d"
   },
   {
     "name": "Hilichurl Fighter",
     "folder": "Hilichurl Fighter",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Fighter/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Fighter/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source": "https://genshin-impact.fandom.com/wiki/File:Enemy_Hilichurl_Fighter_Full_Artwork.png",
@@ -53,13 +53,13 @@
       ],
       "sha256": "46a1684834f4109102d83cf73a46aa10100479a64ac5ea514549df72a3ea19d2"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Hilichurl Fighter/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Hilichurl Fighter/official.png",
     "sha256": "46a1684834f4109102d83cf73a46aa10100479a64ac5ea514549df72a3ea19d2"
   },
   {
     "name": "Hilichurl Shooter",
     "folder": "Hilichurl Shooter",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Shooter/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Shooter/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source": "https://genshin-impact.fandom.com/wiki/File:Enemy_Hilichurl_Shooter_Full_Artwork.png",
@@ -70,13 +70,13 @@
       ],
       "sha256": "e8131e78553ae8a4ce59b286bd2297da702d5c8a428cab746193cd61d77324c0"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Hilichurl Shooter/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Hilichurl Shooter/official.png",
     "sha256": "e8131e78553ae8a4ce59b286bd2297da702d5c8a428cab746193cd61d77324c0"
   },
   {
     "name": "Hydro Samachurl",
     "folder": "Hydro Samachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Samachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Samachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2166?lang=en-us",
@@ -90,13 +90,13 @@
       "sha256": "9d03c264c9657b8572e2c777851437806ad948c7fd116c6b5ad0e1f936f0e702",
       "live_folder": "Hydro Samachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Hydro Samachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Hydro Samachurl/official.png",
     "sha256": "9d03c264c9657b8572e2c777851437806ad948c7fd116c6b5ad0e1f936f0e702"
   },
   {
     "name": "Treasure Hoarders - Marksman",
     "folder": "Treasure Hoarders - Marksman",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Marksman/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Marksman/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2207?lang=en-us",
@@ -110,13 +110,13 @@
       "sha256": "e9dd037e3d2e9c6fd0cf37cb66702d62690bee68d6bf0de2b26a98c94f8917fd",
       "live_folder": "Treasure Hoarders - Marksman"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders - Marksman/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders - Marksman/official.png",
     "sha256": "e9dd037e3d2e9c6fd0cf37cb66702d62690bee68d6bf0de2b26a98c94f8917fd"
   },
   {
     "name": "Treasure Hoarders - Scout",
     "folder": "Treasure Hoarders - Scout",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Scout/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Scout/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2202?lang=en-us",
@@ -130,13 +130,13 @@
       "sha256": "7238077bddc9dda22fbebb0baa47e79dfab99ccb404b282b606790cb22fcb22b",
       "live_folder": "Treasure Hoarders - Scout"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders - Scout/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders - Scout/official.png",
     "sha256": "7238077bddc9dda22fbebb0baa47e79dfab99ccb404b282b606790cb22fcb22b"
   },
   {
     "name": "Treasure Hoarders: Gravedigger",
     "folder": "Treasure Hoarders Gravedigger",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Gravedigger/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Gravedigger/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2201?lang=en-us",
@@ -150,13 +150,13 @@
       "sha256": "223e3422b972db1d3daae2056533d1785f8c2022c57e78452eeeeb32d60a378b",
       "live_folder": "Treasure Hoarders Gravedigger"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders: Gravedigger/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders: Gravedigger/official.png",
     "sha256": "223e3422b972db1d3daae2056533d1785f8c2022c57e78452eeeeb32d60a378b"
   },
   {
     "name": "Treasure Hoarders: Pyro Potioneer",
     "folder": "Treasure Hoarders Pyro Potioneer",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Pyro Potioneer/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Pyro Potioneer/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2206?lang=en-us",
@@ -170,13 +170,13 @@
       "sha256": "437f8ba289109dd75f58e03f52664f07bac5f2ce938df261f98edbd4c727921d",
       "live_folder": "Treasure Hoarders Pyro Potioneer"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders: Pyro Potioneer/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Treasure Hoarders: Pyro Potioneer/official.png",
     "sha256": "437f8ba289109dd75f58e03f52664f07bac5f2ce938df261f98edbd4c727921d"
   },
   {
     "name": "Wooden Shieldwall Mitachurl",
     "folder": "Wooden Shieldwall Mitachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Wooden Shieldwall Mitachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Wooden Shieldwall Mitachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2165?lang=en-us",
@@ -190,13 +190,13 @@
       "sha256": "87db2a7303038197f7e1f4390efe389f1f99a41546975fc5d7ff391bd2faac19",
       "live_folder": "Wooden Shieldwall Mitachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Wooden Shieldwall Mitachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Wooden Shieldwall Mitachurl/official.png",
     "sha256": "87db2a7303038197f7e1f4390efe389f1f99a41546975fc5d7ff391bd2faac19"
   },
   {
     "name": "Cryo Whopperflower",
     "folder": "Cryo Whopperflower",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Whopperflower/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Whopperflower/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2114?lang=en-us",
@@ -210,13 +210,13 @@
       "sha256": "bbe6a6a1a667e799e2ebe7badf70ce57986aa1c4e3d8e39394f6b2c4ac9ad20a",
       "live_folder": "Cryo Whopperflower"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Whopperflower/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Whopperflower/official.png",
     "sha256": "bbe6a6a1a667e799e2ebe7badf70ce57986aa1c4e3d8e39394f6b2c4ac9ad20a"
   },
   {
     "name": "Eremite Sunfrost",
     "folder": "Eremite Sunfrost",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Sunfrost/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Sunfrost/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2719?lang=en-us",
@@ -230,13 +230,13 @@
       "sha256": "1864e4991ae55e4b220b4967b5af03c9ca95558d80cb9e1000aae6ea4dcef3d5",
       "live_folder": "Eremite Sunfrost"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Sunfrost/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Sunfrost/official.png",
     "sha256": "1864e4991ae55e4b220b4967b5af03c9ca95558d80cb9e1000aae6ea4dcef3d5"
   },
   {
     "name": "Fatui Skirmisher - Anemoboxer Vanguard",
     "folder": "Fatui Skirmisher - Anemoboxer Vanguard",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Anemoboxer Vanguard/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Anemoboxer Vanguard/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2156?lang=en-us",
@@ -250,13 +250,13 @@
       "sha256": "e0a678f0fa5b5c6f6131328836f7bdb91708c109149e4ad1e67415fa4c6c97bd",
       "live_folder": "Fatui Skirmisher - Anemoboxer Vanguard"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Anemoboxer Vanguard/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Anemoboxer Vanguard/official.png",
     "sha256": "e0a678f0fa5b5c6f6131328836f7bdb91708c109149e4ad1e67415fa4c6c97bd"
   },
   {
     "name": "Fatui Skirmisher - Pyroslinger Bracer",
     "folder": "Fatui Skirmisher - Pyroslinger Bracer",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Pyroslinger Bracer/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Pyroslinger Bracer/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2154?lang=en-us",
@@ -270,13 +270,13 @@
       "sha256": "6ee0fb51b99b9a10abd39c38f432220fe03e89ea7bfeaf636993b8952602d71b",
       "live_folder": "Fatui Skirmisher - Pyroslinger Bracer"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Pyroslinger Bracer/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Pyroslinger Bracer/official.png",
     "sha256": "6ee0fb51b99b9a10abd39c38f432220fe03e89ea7bfeaf636993b8952602d71b"
   },
   {
     "name": "Geo Slime",
     "folder": "Geo Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2137?lang=en-us",
@@ -297,13 +297,13 @@
       "sha256": "8a68c0826c609c57f111f1d0b4fba9c21cc22931aebe0c0c76aa9c0feeb12961",
       "live_folder": "Geo Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Geo Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Geo Slime/official.png",
     "sha256": "8a68c0826c609c57f111f1d0b4fba9c21cc22931aebe0c0c76aa9c0feeb12961"
   },
   {
     "name": "Hydro Slime",
     "folder": "Hydro Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2167?lang=en-us",
@@ -324,13 +324,13 @@
       "sha256": "69d8070876008d59b14b157dba4eadb1c23155e20a4bf0dacfb2472f45355173",
       "live_folder": "Hydro Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Hydro Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Hydro Slime/official.png",
     "sha256": "69d8070876008d59b14b157dba4eadb1c23155e20a4bf0dacfb2472f45355173"
   },
   {
     "name": "Large Electro Slime",
     "folder": "Large Electro Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Electro Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Electro Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2131?lang=en-us",
@@ -344,13 +344,13 @@
       "sha256": "5b8e482790d4ccd2c55a83a2c25f43811cc20180d30372a1b89e7c48c8feb548",
       "live_folder": "Large Electro Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Large Electro Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Large Electro Slime/official.png",
     "sha256": "5b8e482790d4ccd2c55a83a2c25f43811cc20180d30372a1b89e7c48c8feb548"
   },
   {
     "name": "Large Pyro Slime",
     "folder": "Large Pyro Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Pyro Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Pyro Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2129?lang=en-us",
@@ -364,13 +364,13 @@
       "sha256": "4908d4ebea71a0c3278cb7542897c9e6aa785e4bb1f149e9e78c5a7168d94f81",
       "live_folder": "Large Pyro Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Large Pyro Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Large Pyro Slime/official.png",
     "sha256": "4908d4ebea71a0c3278cb7542897c9e6aa785e4bb1f149e9e78c5a7168d94f81"
   },
   {
     "name": "Pyro Abyss Mage",
     "folder": "Pyro Abyss Mage",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Abyss Mage/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Abyss Mage/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source": "https://genshin-impact.fandom.com/wiki/File:Enemy_Pyro_Abyss_Mage_Full_Artwork.png",
@@ -381,13 +381,13 @@
       ],
       "sha256": "625e10a850fc5d843de6642c3b1771d9c4ad900ead5a9b40e33632ff071bac0e"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Pyro Abyss Mage/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Pyro Abyss Mage/official.png",
     "sha256": "625e10a850fc5d843de6642c3b1771d9c4ad900ead5a9b40e33632ff071bac0e"
   },
   {
     "name": "Ruin Guard",
     "folder": "Ruin Guard",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Guard/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Guard/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2220?lang=en-us",
@@ -401,13 +401,13 @@
       "sha256": "dc0dbd2377dfeff069437bd01b81547fe85343626891591583c269e51cdd5902",
       "live_folder": "Ruin Guard"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Ruin Guard/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Ruin Guard/official.png",
     "sha256": "dc0dbd2377dfeff069437bd01b81547fe85343626891591583c269e51cdd5902"
   },
   {
     "name": "Anemo Samachurl",
     "folder": "Anemo Samachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Anemo Samachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Anemo Samachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source": "https://genshin-impact.fandom.com/wiki/File:Enemy_Anemo_Samachurl_Full_Artwork.png",
@@ -418,13 +418,13 @@
       ],
       "sha256": "ad20f94e4d75a34f450e61f028b8bfac98128620e55538bc62a1ad4e29f10100"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Anemo Samachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Anemo Samachurl/official.png",
     "sha256": "ad20f94e4d75a34f450e61f028b8bfac98128620e55538bc62a1ad4e29f10100"
   },
   {
     "name": "Annihilation Specialist Mek - Ousia",
     "folder": "Annihilation Specialist Mek - Ousia",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Ousia/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Ousia/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4055?lang=en-us",
@@ -439,13 +439,13 @@
       "sha256": "86c48bbe33e78a5582d4712481c59c328636ddbc9a7bad88510fbad1d01f621a",
       "live_folder": "Annihilation Specialist Mek - Ousia"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Annihilation Specialist Mek - Ousia/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Annihilation Specialist Mek - Ousia/official.png",
     "sha256": "86c48bbe33e78a5582d4712481c59c328636ddbc9a7bad88510fbad1d01f621a"
   },
   {
     "name": "Annihilation Specialist Mek - Pneuma",
     "folder": "Annihilation Specialist Mek - Pneuma",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Pneuma/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Pneuma/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4055?lang=en-us",
@@ -460,13 +460,13 @@
       "sha256": "86c48bbe33e78a5582d4712481c59c328636ddbc9a7bad88510fbad1d01f621a",
       "live_folder": "Annihilation Specialist Mek - Pneuma"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Annihilation Specialist Mek - Pneuma/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Annihilation Specialist Mek - Pneuma/official.png",
     "sha256": "86c48bbe33e78a5582d4712481c59c328636ddbc9a7bad88510fbad1d01f621a"
   },
   {
     "name": "Arithmetic Enhancer Mek - Ousia",
     "folder": "Arithmetic Enhancer Mek - Ousia",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Ousia/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Ousia/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4047?lang=en-us",
@@ -481,13 +481,13 @@
       "sha256": "5a4a9f5d94682f30dd46580c39bd760a5f03d2b322b8d648d01fe4759c2741f7",
       "live_folder": "Arithmetic Enhancer Mek - Ousia"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Arithmetic Enhancer Mek - Ousia/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Arithmetic Enhancer Mek - Ousia/official.png",
     "sha256": "5a4a9f5d94682f30dd46580c39bd760a5f03d2b322b8d648d01fe4759c2741f7"
   },
   {
     "name": "Arithmetic Enhancer Mek - Pneuma",
     "folder": "Arithmetic Enhancer Mek - Pneuma",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Pneuma/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Pneuma/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4047?lang=en-us",
@@ -502,13 +502,13 @@
       "sha256": "5a4a9f5d94682f30dd46580c39bd760a5f03d2b322b8d648d01fe4759c2741f7",
       "live_folder": "Arithmetic Enhancer Mek - Pneuma"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Arithmetic Enhancer Mek - Pneuma/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Arithmetic Enhancer Mek - Pneuma/official.png",
     "sha256": "5a4a9f5d94682f30dd46580c39bd760a5f03d2b322b8d648d01fe4759c2741f7"
   },
   {
     "name": "Assault Specialist Mek - Ousia",
     "folder": "Assault Specialist Mek - Ousia",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Ousia/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Ousia/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4053?lang=en-us",
@@ -523,13 +523,13 @@
       "sha256": "385c385f9bf611a59f7966ed80622bd03fcbd5711c905080b17db63198269d9d",
       "live_folder": "Assault Specialist Mek - Ousia"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Assault Specialist Mek - Ousia/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Assault Specialist Mek - Ousia/official.png",
     "sha256": "385c385f9bf611a59f7966ed80622bd03fcbd5711c905080b17db63198269d9d"
   },
   {
     "name": "Assault Specialist Mek - Pneuma",
     "folder": "Assault Specialist Mek - Pneuma",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Pneuma/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Pneuma/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4053?lang=en-us",
@@ -544,13 +544,13 @@
       "sha256": "385c385f9bf611a59f7966ed80622bd03fcbd5711c905080b17db63198269d9d",
       "live_folder": "Assault Specialist Mek - Pneuma"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Assault Specialist Mek - Pneuma/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Assault Specialist Mek - Pneuma/official.png",
     "sha256": "385c385f9bf611a59f7966ed80622bd03fcbd5711c905080b17db63198269d9d"
   },
   {
     "name": "Blazing Axe Mitachurl",
     "folder": "Blazing Axe Mitachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Blazing Axe Mitachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Blazing Axe Mitachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source": "https://genshin-impact.fandom.com/wiki/File:Enemy_Blazing_Axe_Mitachurl_Full_Artwork.png",
@@ -561,13 +561,13 @@
       ],
       "sha256": "4065d368d3c7dda276b3f87a846987b917289ab57ae521352c98f9629542c4a3"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Blazing Axe Mitachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Blazing Axe Mitachurl/official.png",
     "sha256": "4065d368d3c7dda276b3f87a846987b917289ab57ae521352c98f9629542c4a3"
   },
   {
     "name": "Crackling Axe Mitachurl",
     "folder": "Crackling Axe Mitachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Crackling Axe Mitachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Crackling Axe Mitachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://genshin-impact.fandom.com/wiki/File:Mitachurl_Icon.png",
@@ -582,13 +582,13 @@
       "sha256": "e5deb58de2ab22384011daf55c81fd9398ca50aa19d8571b9defb791cdb30a26",
       "live_folder": "Crackling Axe Mitachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Crackling Axe Mitachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Crackling Axe Mitachurl/official.png",
     "sha256": "e5deb58de2ab22384011daf55c81fd9398ca50aa19d8571b9defb791cdb30a26"
   },
   {
     "name": "Cryo Abyss Mage",
     "folder": "Cryo Abyss Mage",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Abyss Mage/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Abyss Mage/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2109?lang=en-us",
@@ -602,13 +602,13 @@
       "sha256": "08ac3b47f4b0faea09ac778593865ebda86e9ad97d147dfcb446845beb113788",
       "live_folder": "Cryo Abyss Mage"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Abyss Mage/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Abyss Mage/official.png",
     "sha256": "08ac3b47f4b0faea09ac778593865ebda86e9ad97d147dfcb446845beb113788"
   },
   {
     "name": "Cryo Hilichurl Shooter",
     "folder": "Cryo Hilichurl Shooter",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Hilichurl Shooter/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Hilichurl Shooter/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2112?lang=en-us",
@@ -622,13 +622,13 @@
       "sha256": "6c2fe89aa46740ad74aa2df4133621d3d3791e6b7aae0c20251c93de02a3f178",
       "live_folder": "Cryo Hilichurl Shooter"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Hilichurl Shooter/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Hilichurl Shooter/official.png",
     "sha256": "6c2fe89aa46740ad74aa2df4133621d3d3791e6b7aae0c20251c93de02a3f178"
   },
   {
     "name": "Cryo Slime",
     "folder": "Cryo Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2107?lang=en-us",
@@ -649,13 +649,13 @@
       "sha256": "21b4e145960bd8f26cf0c67816e7d57f3d5ef60e64c75c25bba74df045d61500",
       "live_folder": "Cryo Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Cryo Slime/official.png",
     "sha256": "21b4e145960bd8f26cf0c67816e7d57f3d5ef60e64c75c25bba74df045d61500"
   },
   {
     "name": "Dendro Samachurl",
     "folder": "Dendro Samachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Dendro Samachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Dendro Samachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2213?lang=en-us",
@@ -669,13 +669,13 @@
       "sha256": "613b8e4c8da237904d0d5711adaeb1b7bbe336696dc68d86f6e829da58d61e17",
       "live_folder": "Dendro Samachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Dendro Samachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Dendro Samachurl/official.png",
     "sha256": "613b8e4c8da237904d0d5711adaeb1b7bbe336696dc68d86f6e829da58d61e17"
   },
   {
     "name": "Electro Abyss Mage",
     "folder": "Electro Abyss Mage",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Abyss Mage/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Abyss Mage/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2234?lang=en-us",
@@ -689,13 +689,13 @@
       "sha256": "cc2f29648cbfd0f9d049c1eed34f08179c9eb3e96427d29a6c206e3ef1fe1e3d",
       "live_folder": "Electro Abyss Mage"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Abyss Mage/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Abyss Mage/official.png",
     "sha256": "cc2f29648cbfd0f9d049c1eed34f08179c9eb3e96427d29a6c206e3ef1fe1e3d"
   },
   {
     "name": "Electro Hilichurl Shooter",
     "folder": "Electro Hilichurl Shooter",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Hilichurl Shooter/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Hilichurl Shooter/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2236?lang=en-us",
@@ -709,13 +709,13 @@
       "sha256": "5e32bb8996749222b7f74bbd12dde2b5fb1e07fffedc68f8e15e8f5a81321656",
       "live_folder": "Electro Hilichurl Shooter"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Hilichurl Shooter/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Hilichurl Shooter/official.png",
     "sha256": "5e32bb8996749222b7f74bbd12dde2b5fb1e07fffedc68f8e15e8f5a81321656"
   },
   {
     "name": "Electro Samachurl",
     "folder": "Electro Samachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Samachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Samachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2230?lang=en-us",
@@ -729,13 +729,13 @@
       "sha256": "5ba622316f7716af523191104bec5bf1fb4f3339b2bea770955d5134077a4ea1",
       "live_folder": "Electro Samachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Samachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Samachurl/official.png",
     "sha256": "5ba622316f7716af523191104bec5bf1fb4f3339b2bea770955d5134077a4ea1"
   },
   {
     "name": "Electro Slime",
     "folder": "Electro Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2231?lang=en-us",
@@ -756,13 +756,13 @@
       "sha256": "1a988f2eeac3c5ef92f8c4802c0156ed8f83899d53cb0bc1624fc0b7c7620dd1",
       "live_folder": "Electro Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Electro Slime/official.png",
     "sha256": "1a988f2eeac3c5ef92f8c4802c0156ed8f83899d53cb0bc1624fc0b7c7620dd1"
   },
   {
     "name": "Eremite Daythunder",
     "folder": "Eremite Daythunder",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Daythunder/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Daythunder/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2723?lang=en-us",
@@ -776,13 +776,13 @@
       "sha256": "619f3f2588dbfdd8b5f76f60f0d017a14a7ea82f7ce0d93ed4505b7836e28853",
       "live_folder": "Eremite Daythunder"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Daythunder/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Daythunder/official.png",
     "sha256": "619f3f2588dbfdd8b5f76f60f0d017a14a7ea82f7ce0d93ed4505b7836e28853"
   },
   {
     "name": "Eremite Desert Clearwater",
     "folder": "Eremite Desert Clearwater",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Desert Clearwater/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Desert Clearwater/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2722?lang=en-us",
@@ -796,13 +796,13 @@
       "sha256": "2e28cf809435928f3a05f69caa6e8bffb5668397ba793106577545ffef7eecea",
       "live_folder": "Eremite Desert Clearwater"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Desert Clearwater/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Desert Clearwater/official.png",
     "sha256": "2e28cf809435928f3a05f69caa6e8bffb5668397ba793106577545ffef7eecea"
   },
   {
     "name": "Eremite Stone Enchanter",
     "folder": "Eremite Stone Enchanter",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Stone Enchanter/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Stone Enchanter/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2899?lang=en-us",
@@ -816,13 +816,13 @@
       "sha256": "a1271895ec93f61c8e16fc7a00cb3d08d2c4bdd185835732092f603d761e24c4",
       "live_folder": "Eremite Stone Enchanter"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Stone Enchanter/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Eremite Stone Enchanter/official.png",
     "sha256": "a1271895ec93f61c8e16fc7a00cb3d08d2c4bdd185835732092f603d761e24c4"
   },
   {
     "name": "Fatui Skirmisher - Cryogunner Legionnaire",
     "folder": "Fatui Skirmisher - Cryogunner Legionnaire",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Cryogunner Legionnaire/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Cryogunner Legionnaire/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2151?lang=en-us",
@@ -836,13 +836,13 @@
       "sha256": "6eb4db9017e4d965413324198cf4715fb16ef936fc03543923e27d42b9728841",
       "live_folder": "Fatui Skirmisher - Cryogunner Legionnaire"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Cryogunner Legionnaire/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Cryogunner Legionnaire/official.png",
     "sha256": "6eb4db9017e4d965413324198cf4715fb16ef936fc03543923e27d42b9728841"
   },
   {
     "name": "Fatui Skirmisher - Electrohammer Vanguard",
     "folder": "Fatui Skirmisher - Electrohammer Vanguard",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Electrohammer Vanguard/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Electrohammer Vanguard/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2155?lang=en-us",
@@ -856,13 +856,13 @@
       "sha256": "40be855dadf242283941f32cbffe33d7d20c909a337811066794c69428da7cd2",
       "live_folder": "Fatui Skirmisher - Electrohammer Vanguard"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Electrohammer Vanguard/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Electrohammer Vanguard/official.png",
     "sha256": "40be855dadf242283941f32cbffe33d7d20c909a337811066794c69428da7cd2"
   },
   {
     "name": "Fatui Skirmisher - Geochanter Bracer",
     "folder": "Fatui Skirmisher - Geochanter Bracer",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Geochanter Bracer/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Geochanter Bracer/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2152?lang=en-us",
@@ -876,13 +876,13 @@
       "sha256": "bba8fc60e1ce3219e85a5f69335c3db2e78f7df7fd623a243e40f4b03188865c",
       "live_folder": "Fatui Skirmisher - Geochanter Bracer"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Geochanter Bracer/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Geochanter Bracer/official.png",
     "sha256": "bba8fc60e1ce3219e85a5f69335c3db2e78f7df7fd623a243e40f4b03188865c"
   },
   {
     "name": "Fatui Skirmisher - Hydrogunner Legionnaire",
     "folder": "Fatui Skirmisher - Hydrogunner Legionnaire",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Hydrogunner Legionnaire/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Hydrogunner Legionnaire/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2153?lang=en-us",
@@ -896,13 +896,13 @@
       "sha256": "11b5070256b5279125014ce2178954ca67a1c0977350f9ba7d72ce477d50a881",
       "live_folder": "Fatui Skirmisher - Hydrogunner Legionnaire"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Hydrogunner Legionnaire/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Fatui Skirmisher - Hydrogunner Legionnaire/official.png",
     "sha256": "11b5070256b5279125014ce2178954ca67a1c0977350f9ba7d72ce477d50a881"
   },
   {
     "name": "Geo Samachurl",
     "folder": "Geo Samachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Samachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Samachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2136?lang=en-us",
@@ -916,13 +916,13 @@
       "sha256": "82404dcb9ca8f2255c8d8ce56a997a6a6d1bd10afccf63fc39e5043170de7dee",
       "live_folder": "Geo Samachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Geo Samachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Geo Samachurl/official.png",
     "sha256": "82404dcb9ca8f2255c8d8ce56a997a6a6d1bd10afccf63fc39e5043170de7dee"
   },
   {
     "name": "Grounded Geoshroom",
     "folder": "Grounded Geoshroom",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Geoshroom/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Geoshroom/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2896?lang=en-us",
@@ -936,13 +936,13 @@
       "sha256": "8b6aa82308b570238d1fb4e9aff8afe8e1b3b2f7c1ccfa4799af5f04324ded95",
       "live_folder": "Grounded Geoshroom"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Grounded Geoshroom/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Grounded Geoshroom/official.png",
     "sha256": "8b6aa82308b570238d1fb4e9aff8afe8e1b3b2f7c1ccfa4799af5f04324ded95"
   },
   {
     "name": "Grounded Hydroshroom",
     "folder": "Grounded Hydroshroom",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Hydroshroom/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Hydroshroom/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2728?lang=en-us",
@@ -956,13 +956,13 @@
       "sha256": "7478793ae52dc144576f614a5de682b37814a8154ba1b44f5b3df6cdfee53de7",
       "live_folder": "Grounded Hydroshroom"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Grounded Hydroshroom/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Grounded Hydroshroom/official.png",
     "sha256": "7478793ae52dc144576f614a5de682b37814a8154ba1b44f5b3df6cdfee53de7"
   },
   {
     "name": "Hilichurl Berserker",
     "folder": "Hilichurl Berserker",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Berserker/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Berserker/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2116?lang=en-us",
@@ -976,13 +976,13 @@
       "sha256": "5f0229d452b8e5e3367ceb45cc3e0fb99bfb0d4910eccddd86a16692493017cf",
       "live_folder": "Hilichurl Berserker"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Hilichurl Berserker/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Hilichurl Berserker/official.png",
     "sha256": "5f0229d452b8e5e3367ceb45cc3e0fb99bfb0d4910eccddd86a16692493017cf"
   },
   {
     "name": "Hydro Abyss Mage",
     "folder": "Hydro Abyss Mage",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Abyss Mage/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Abyss Mage/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2168?lang=en-us",
@@ -996,13 +996,13 @@
       "sha256": "75f4d0c5a5916404647f396530dceb3736e4f22045a37379e224d3d718f38544",
       "live_folder": "Hydro Abyss Mage"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Hydro Abyss Mage/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Hydro Abyss Mage/official.png",
     "sha256": "75f4d0c5a5916404647f396530dceb3736e4f22045a37379e224d3d718f38544"
   },
   {
     "name": "Ice Shieldwall Mitachurl",
     "folder": "Ice Shieldwall Mitachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ice Shieldwall Mitachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ice Shieldwall Mitachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source": "https://genshin-impact.fandom.com/wiki/File:Enemy_Ice_Shieldwall_Mitachurl_Full_Artwork.png",
@@ -1013,13 +1013,13 @@
       ],
       "sha256": "0fcd827e0298a37283dbc0ec919df8dc81ec856b86f12f53b65f1a634e1b7f09"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Ice Shieldwall Mitachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Ice Shieldwall Mitachurl/official.png",
     "sha256": "0fcd827e0298a37283dbc0ec919df8dc81ec856b86f12f53b65f1a634e1b7f09"
   },
   {
     "name": "Kairagi: Dancing Thunder",
     "folder": "Kairagi Dancing Thunder",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Dancing Thunder/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Dancing Thunder/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2173?lang=en-us",
@@ -1033,13 +1033,13 @@
       "sha256": "eb0fbf0c2371eb95e1079d5d51b7b7c0df9452d57715c4afa17dffb826a30816",
       "live_folder": "Kairagi Dancing Thunder"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Kairagi: Dancing Thunder/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Kairagi: Dancing Thunder/official.png",
     "sha256": "eb0fbf0c2371eb95e1079d5d51b7b7c0df9452d57715c4afa17dffb826a30816"
   },
   {
     "name": "Kairagi: Fiery Might",
     "folder": "Kairagi Fiery Might",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Fiery Might/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Fiery Might/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2172?lang=en-us",
@@ -1053,13 +1053,13 @@
       "sha256": "aeabebc1d14c1ba4389aa21569efb8680ba3afdb5879618ea272cdcab01a3979",
       "live_folder": "Kairagi Fiery Might"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Kairagi: Fiery Might/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Kairagi: Fiery Might/official.png",
     "sha256": "aeabebc1d14c1ba4389aa21569efb8680ba3afdb5879618ea272cdcab01a3979"
   },
   {
     "name": "Large Cryo Slime",
     "folder": "Large Cryo Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Cryo Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Cryo Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2126?lang=en-us",
@@ -1073,13 +1073,13 @@
       "sha256": "750eeba075bbc3ec0ae411872ba9213a5b6e09c982ea65f81a95de87c88af591",
       "live_folder": "Large Cryo Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Large Cryo Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Large Cryo Slime/official.png",
     "sha256": "750eeba075bbc3ec0ae411872ba9213a5b6e09c982ea65f81a95de87c88af591"
   },
   {
     "name": "Large Hydro Slime",
     "folder": "Large Hydro Slime",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Hydro Slime/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Hydro Slime/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2128?lang=en-us",
@@ -1093,13 +1093,13 @@
       "sha256": "c0f64cd779a6aa915c020ef067743d0716356e21feefa9954c742ded495904ca",
       "live_folder": "Large Hydro Slime"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Large Hydro Slime/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Large Hydro Slime/official.png",
     "sha256": "c0f64cd779a6aa915c020ef067743d0716356e21feefa9954c742ded495904ca"
   },
   {
     "name": "Nobushi: Hitsukeban",
     "folder": "Nobushi Hitsukeban",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Hitsukeban/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Hitsukeban/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://genshin-impact.fandom.com/wiki/File:Nobushi_Hitsukeban_Icon.png",
@@ -1113,13 +1113,13 @@
       "sha256": "749a20beb377ee9a1bb1ddb7ade062a9e08a539eda6aaf34e9425c979b741e39",
       "live_folder": "Nobushi Hitsukeban"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Nobushi: Hitsukeban/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Nobushi: Hitsukeban/official.png",
     "sha256": "749a20beb377ee9a1bb1ddb7ade062a9e08a539eda6aaf34e9425c979b741e39"
   },
   {
     "name": "Nobushi: Jintouban",
     "folder": "Nobushi Jintouban",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Jintouban/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Jintouban/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2229?lang=en-us",
@@ -1133,13 +1133,13 @@
       "sha256": "d9ab3e1ddb76d70b3ea4528419aa9a142d5ffe19361d1b2cf3291b37f4ed9cc4",
       "live_folder": "Nobushi Jintouban"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Nobushi: Jintouban/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Nobushi: Jintouban/official.png",
     "sha256": "d9ab3e1ddb76d70b3ea4528419aa9a142d5ffe19361d1b2cf3291b37f4ed9cc4"
   },
   {
     "name": "Nobushi: Kikouban",
     "folder": "Nobushi Kikouban",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Kikouban/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi Kikouban/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2227?lang=en-us",
@@ -1153,13 +1153,13 @@
       "sha256": "cbce5c22964f7e4a799cd23e89fafad5e90e8968e78877b46fe450114f99ff4b",
       "live_folder": "Nobushi Kikouban"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Nobushi: Kikouban/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Nobushi: Kikouban/official.png",
     "sha256": "cbce5c22964f7e4a799cd23e89fafad5e90e8968e78877b46fe450114f99ff4b"
   },
   {
     "name": "Pyro Whopperflower",
     "folder": "Pyro Whopperflower",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Whopperflower/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Whopperflower/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2188?lang=en-us",
@@ -1173,13 +1173,13 @@
       "sha256": "824b55713f926d0a865ca059d012b2e02ac7cf9c2207ba34cf3d603b842fa186",
       "live_folder": "Pyro Whopperflower"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Pyro Whopperflower/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Pyro Whopperflower/official.png",
     "sha256": "824b55713f926d0a865ca059d012b2e02ac7cf9c2207ba34cf3d603b842fa186"
   },
   {
     "name": "Rock Shieldwall Mitachurl",
     "folder": "Rock Shieldwall Mitachurl",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rock Shieldwall Mitachurl/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rock Shieldwall Mitachurl/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2139?lang=en-us",
@@ -1193,13 +1193,13 @@
       "sha256": "15928261cf05b304fe2c419998327c494c28d9f05f1ad14ff225aeaec1422147",
       "live_folder": "Rock Shieldwall Mitachurl"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Rock Shieldwall Mitachurl/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Rock Shieldwall Mitachurl/official.png",
     "sha256": "15928261cf05b304fe2c419998327c494c28d9f05f1ad14ff225aeaec1422147"
   },
   {
     "name": "Rockfond Rifthound",
     "folder": "Rockfond Rifthound",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rockfond Rifthound/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rockfond Rifthound/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2123?lang=en-us",
@@ -1213,13 +1213,13 @@
       "sha256": "1b9ba990466f6e99d156581c6c752b7d258b68d5a6f3cff5253e1c7f2a1e3159",
       "live_folder": "Rockfond Rifthound"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Rockfond Rifthound/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Rockfond Rifthound/official.png",
     "sha256": "1b9ba990466f6e99d156581c6c752b7d258b68d5a6f3cff5253e1c7f2a1e3159"
   },
   {
     "name": "Ruin Drake: Earthguard",
     "folder": "Ruin Drake Earthguard",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Drake Earthguard/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Drake Earthguard/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2817?lang=en-us",
@@ -1233,13 +1233,13 @@
       "sha256": "1a153c50b702018ee50006e9da1b1eaf7f0725719db70f4e2aa2e4b025b757f7",
       "live_folder": "Ruin Drake Earthguard"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Ruin Drake: Earthguard/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Ruin Drake: Earthguard/official.png",
     "sha256": "1a153c50b702018ee50006e9da1b1eaf7f0725719db70f4e2aa2e4b025b757f7"
   },
   {
     "name": "Suppression Specialist Mek - Ousia",
     "folder": "Suppression Specialist Mek - Ousia",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Ousia/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Ousia/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4054?lang=en-us",
@@ -1254,13 +1254,13 @@
       "sha256": "725beef527c0588e1795c7328094e367721753395062e39d6134f6014ada14aa",
       "live_folder": "Suppression Specialist Mek - Ousia"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Suppression Specialist Mek - Ousia/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Suppression Specialist Mek - Ousia/official.png",
     "sha256": "725beef527c0588e1795c7328094e367721753395062e39d6134f6014ada14aa"
   },
   {
     "name": "Suppression Specialist Mek - Pneuma",
     "folder": "Suppression Specialist Mek - Pneuma",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Pneuma/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Pneuma/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4054?lang=en-us",
@@ -1275,13 +1275,13 @@
       "sha256": "725beef527c0588e1795c7328094e367721753395062e39d6134f6014ada14aa",
       "live_folder": "Suppression Specialist Mek - Pneuma"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Suppression Specialist Mek - Pneuma/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Suppression Specialist Mek - Pneuma/official.png",
     "sha256": "725beef527c0588e1795c7328094e367721753395062e39d6134f6014ada14aa"
   },
   {
     "name": "Tainted Hydro Phantasm",
     "folder": "Tainted Hydro Phantasm",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tainted Hydro Phantasm/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tainted Hydro Phantasm/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/4041?lang=en-us",
@@ -1296,13 +1296,13 @@
       "sha256": "2653f22fefb465be25b895489ba4b0d45aca6540ae72fa30b3c522c195d93535",
       "live_folder": "Tainted Hydro Phantasm"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Tainted Hydro Phantasm/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Tainted Hydro Phantasm/official.png",
     "sha256": "2653f22fefb465be25b895489ba4b0d45aca6540ae72fa30b3c522c195d93535"
   },
   {
     "name": "Thundercraven Rifthound",
     "folder": "Thundercraven Rifthound",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Thundercraven Rifthound/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Thundercraven Rifthound/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2125?lang=en-us",
@@ -1316,13 +1316,13 @@
       "sha256": "158564172df33f65cb52bc8e31b4768f9c81992d88aaa81b33aaa44e462f10c3",
       "live_folder": "Thundercraven Rifthound"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Thundercraven Rifthound/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Thundercraven Rifthound/official.png",
     "sha256": "158564172df33f65cb52bc8e31b4768f9c81992d88aaa81b33aaa44e462f10c3"
   },
   {
     "name": "Winged Cryoshroom",
     "folder": "Winged Cryoshroom",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Cryoshroom/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Cryoshroom/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://wiki.hoyolab.com/pc/genshin/entry/2735?lang=en-us",
@@ -1336,13 +1336,13 @@
       "sha256": "c8e59034573266d52b64e419fa29948b2bde89f715e418679104f9dedbe90382",
       "live_folder": "Winged Cryoshroom"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Winged Cryoshroom/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Winged Cryoshroom/official.png",
     "sha256": "c8e59034573266d52b64e419fa29948b2bde89f715e418679104f9dedbe90382"
   },
   {
     "name": "Winged Dendroshroom",
     "folder": "Winged Dendroshroom",
-    "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Dendroshroom/Official Art/neutral.png",
+    "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Dendroshroom/Official Art/neutral.png",
     "available": true,
     "reference_info": {
       "source_page": "https://genshin-impact.fandom.com/wiki/File:Winged_Dendroshroom_Icon.png",
@@ -1356,7 +1356,7 @@
       "sha256": "6ffe8e93cb81c6cb6d8928fc04c34d7b1dba090f1cb7e54670224cdd048d6082",
       "live_folder": "Winged Dendroshroom"
     },
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-28-enemy-original-neutrals/references/Winged Dendroshroom/official.png",
+    "reference": "art/sprites/2026-10-28-enemy-original-neutrals/references/Winged Dendroshroom/official.png",
     "sha256": "6ffe8e93cb81c6cb6d8928fc04c34d7b1dba090f1cb7e54670224cdd048d6082"
   }
 ]

@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-936f4ec7-500b-4f03-9d59-a72af64c9e43.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/smug.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/smug.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-936f4ec7-500b-4f03-9d59-a72af64c9e43.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Xiao/smug.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Xiao/smug.png",
       "sha256": "1aaef7c40734ae11f517ea237af524d5248e1c9b44df4ad70b5040696fcfcd5c",
       "dimensions": [
         1050,

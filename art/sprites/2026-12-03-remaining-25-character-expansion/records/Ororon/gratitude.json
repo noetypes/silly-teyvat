@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-69c178a2-1ca1-4546-8dd4-71606e75623e.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/gratitude.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/gratitude.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-69c178a2-1ca1-4546-8dd4-71606e75623e.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/gratitude.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/gratitude.png",
       "sha256": "2e03df250f6c23ac67981f10386f0fe893bca65b74ebfc6840d756c74c03c2e2",
       "dimensions": [
         1205,

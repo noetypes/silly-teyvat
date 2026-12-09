@@ -9,12 +9,12 @@
       "references": [
         {
           "role": "subject sprite",
-          "path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tonia/neutral.webp",
+          "path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tonia/neutral.webp",
           "sha256": "9dc6ac38714c21d5148617ebfb269762854df8a8dc47de78dd897585ec79dbed"
         },
         {
           "role": "genuine TCG style",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/tcg/characters/Tartaglia.webp",
+          "path": "extension/genshin-dialogue-ui/assets/tcg/characters/Tartaglia.webp",
           "sha256": "72343ecb836a0c2015dae0b4bf990c8caf5dcecd1dbc66b308d7bd88c414b3e2"
         }
       ],

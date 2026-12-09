@@ -68,7 +68,7 @@
   "user_requested_change": "Retain fuller thighs; regenerate with simpler relaxed fists.",
   "user_reported_defect": "hands have issues again",
   "candidate_sha256": "6ec3617a4182dcd5ed3f2e2e6cc386091a06c94c96bb3c89aeb74e7109f821d4",
-  "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-8de26989-c2f4-4295-843a-7c5d6337b368.png",
+  "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-8de26989-c2f4-4295-843a-7c5d6337b368.png",
   "file_metadata": {
     "format": "PNG",
     "dimensions": [
@@ -79,11 +79,11 @@
     "has_alpha": true
   },
   "actual_reference_paths": [
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
   ],
   "user_feedback": "Those fists don't look relaxed. Leave her palms open. Experiment with other hand positions. Regenerate.",
   "superseded_by": "candidates/Paimon/neutral-v005.png"

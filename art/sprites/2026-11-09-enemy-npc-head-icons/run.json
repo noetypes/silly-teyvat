@@ -4,7 +4,7 @@
     {
       "name": "Abyss Herald: Wicked Torrents",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Abyss Herald: Wicked Torrents/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Abyss Herald: Wicked Torrents/neutral.webp",
       "source_sha256": "c02fc73f7590c6427cbd046c28f7e1dc60bbbfdac3a2b9292038aeb1640f6e6d",
       "size": [
         940,
@@ -35,7 +35,7 @@
     {
       "name": "Abyss Lector: Fathomless Flames",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Abyss Lector: Fathomless Flames/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Abyss Lector: Fathomless Flames/neutral.webp",
       "source_sha256": "c4e79a477f8474e3adee82495fe1e0673f13fb7c90ebe368a4fdd285acaab70d",
       "size": [
         1024,
@@ -66,7 +66,7 @@
     {
       "name": "Abyss Lector: Violet Lightning",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Abyss Lector: Violet Lightning/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Abyss Lector: Violet Lightning/neutral.webp",
       "source_sha256": "a577ee86e355fd4896482200babed557e582d467df10715f8ab0ece7818f52a2",
       "size": [
         1086,
@@ -97,7 +97,7 @@
     {
       "name": "Adel",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Adel/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Adel/neutral.webp",
       "source_sha256": "e93cc6306bf7e047e3eb57ee1874440edcdccac580921c82394aaff8c041969a",
       "size": [
         1024,
@@ -133,7 +133,7 @@
     {
       "name": "All-Devouring Narwhal",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/All-Devouring Narwhal/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/All-Devouring Narwhal/neutral.webp",
       "source_sha256": "2495426cf14f20df040c734e07401c3ed0633384ccc0a202216a6329062cc37c",
       "size": [
         1554,
@@ -164,7 +164,7 @@
     {
       "name": "Aloha",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aloha/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aloha/neutral.webp",
       "source_sha256": "019273a64fb16379e2ce7b9276f572017aaf544ff5b961e65fb82ad8230c04f0",
       "size": [
         935,
@@ -200,7 +200,7 @@
     {
       "name": "Anemo Samachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Anemo Samachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Anemo Samachurl/neutral.webp",
       "source_sha256": "72f23e31e7b5764ff4278a57be6f9fe127d6de1fceaefc029f443691c4a2210c",
       "size": [
         1247,
@@ -231,7 +231,7 @@
     {
       "name": "Annihilation Specialist Mek - Ousia",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Ousia/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Ousia/neutral.webp",
       "source_sha256": "5f1227fee01f4cb0e584fe470b59e3d70eb8d47a77ce18e0171ceb15e791829f",
       "size": [
         1024,
@@ -262,7 +262,7 @@
     {
       "name": "Annihilation Specialist Mek - Pneuma",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Pneuma/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Annihilation Specialist Mek - Pneuma/neutral.webp",
       "source_sha256": "469abe97210202f356318a9d6500001aa0072078ff30966ed5101034d582b158",
       "size": [
         1254,
@@ -293,7 +293,7 @@
     {
       "name": "Anselm",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Anselm/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Anselm/neutral.webp",
       "source_sha256": "cb6a279ebb0e51ab51d266ef0aa82cd62d7ab997cdc645320ee0cc9537e390bb",
       "size": [
         1024,
@@ -329,7 +329,7 @@
     {
       "name": "Araja",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Araja/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Araja/neutral.webp",
       "source_sha256": "39aca2ba191c28b3b6e6ee3f9e2e0d1b5e164b4b4d5f8aee999d4e9a94d571ab",
       "size": [
         1303,
@@ -365,7 +365,7 @@
     {
       "name": "Arama",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arama/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arama/neutral.webp",
       "source_sha256": "74ad82e138bd6379a6149c8f8e3e7172211197523bb11aa5d36fbfae1ae13658",
       "size": [
         1199,
@@ -401,7 +401,7 @@
     {
       "name": "Aranakula",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aranakula/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aranakula/neutral.webp",
       "source_sha256": "44e55fb3a4b4756228a1f7d429b85367a96643156b951ad3e7d38197b2460259",
       "size": [
         1374,
@@ -437,7 +437,7 @@
     {
       "name": "Areta",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Areta/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Areta/neutral.webp",
       "source_sha256": "d531c5133d3291c34af96933bce9c546a26ec33a49af26455430a8ce6a2fd79c",
       "size": [
         1024,
@@ -473,7 +473,7 @@
     {
       "name": "Arithmetic Enhancer Mek - Ousia",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Ousia/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Ousia/neutral.webp",
       "source_sha256": "9869f4687c7e9196dbe37fa89ac15074668391e3d9b36898d77365a2b16f1c8f",
       "size": [
         1391,
@@ -504,7 +504,7 @@
     {
       "name": "Arithmetic Enhancer Mek - Pneuma",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Pneuma/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Arithmetic Enhancer Mek - Pneuma/neutral.webp",
       "source_sha256": "cd20eb4884e810e9c0349894a43b307280863a6afe53835a7e5322cf693d0d3b",
       "size": [
         1391,
@@ -535,7 +535,7 @@
     {
       "name": "Assault Specialist Mek - Ousia",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Ousia/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Ousia/neutral.webp",
       "source_sha256": "cbf65bbafd885116313b48c8742de4e5baf247973520f5ee52a841f731dce7ad",
       "size": [
         1437,
@@ -566,7 +566,7 @@
     {
       "name": "Assault Specialist Mek - Pneuma",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Pneuma/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Assault Specialist Mek - Pneuma/neutral.webp",
       "source_sha256": "1d125e0aa544ddf38ca4c3dc9f3dc1226555552abe93391cc78ca793c5c87302",
       "size": [
         1437,
@@ -597,7 +597,7 @@
     {
       "name": "Aurelius",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aurelius/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aurelius/neutral.webp",
       "source_sha256": "b4d3940655e7b7ba584bddc93c099d51251215ea40bc650df381e3339268db27",
       "size": [
         970,
@@ -633,7 +633,7 @@
     {
       "name": "Aybak",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aybak/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Aybak/neutral.webp",
       "source_sha256": "1a4b7b892c52173d0dbd25908ad40f9c33b2971e3ba1a9e021b97fbb69cd911f",
       "size": [
         1014,
@@ -669,7 +669,7 @@
     {
       "name": "Azhdaha",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Azhdaha/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Azhdaha/neutral.webp",
       "source_sha256": "bf6501def47f9ded3a3a66230de39bfe6fae9f86b02d32d6252d9b791e24ed7e",
       "size": [
         1503,
@@ -700,7 +700,7 @@
     {
       "name": "Babel",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Babel/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Babel/neutral.webp",
       "source_sha256": "4740285a3757b483ecd403b4aef746cca534d953c68d38be17190305483e5109",
       "size": [
         1024,
@@ -736,7 +736,7 @@
     {
       "name": "Black Serpent Knight: Rockbreaker Ax",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Black Serpent Knight: Rockbreaker Ax/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Black Serpent Knight: Rockbreaker Ax/neutral.webp",
       "source_sha256": "10208d87a0995b3f82194d6c7c27d7254a93018820fab8751a735307717eb8db",
       "size": [
         1199,
@@ -767,7 +767,7 @@
     {
       "name": "Black Serpent Knight: Windcutter",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Black Serpent Knight: Windcutter/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Black Serpent Knight: Windcutter/neutral.webp",
       "source_sha256": "a239c1f4a17b2da63cee91f6781d88fe318ff63d40eeb43918836b1ca61a2fe5",
       "size": [
         1086,
@@ -798,7 +798,7 @@
     {
       "name": "Blazing Axe Mitachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Blazing Axe Mitachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Blazing Axe Mitachurl/neutral.webp",
       "source_sha256": "6319171f6c81e9a7ea24e82ea52456ac89303e41469811689ee83a1d68208ba4",
       "size": [
         1197,
@@ -829,7 +829,7 @@
     {
       "name": "Consecrated Fanged Beast",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Fanged Beast/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Fanged Beast/neutral.webp",
       "source_sha256": "a71c38d2c70ade881537c1fde28c7c78d9dd72bf0172b0df195ea1c966dac26c",
       "size": [
         1536,
@@ -860,7 +860,7 @@
     {
       "name": "Consecrated Flying Serpent",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Flying Serpent/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Flying Serpent/neutral.webp",
       "source_sha256": "e03dc148b3842458a89451379ed354dc5e1e2cf16fb6966bc886111bd9319f56",
       "size": [
         1199,
@@ -891,7 +891,7 @@
     {
       "name": "Consecrated Horned Crocodile",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Horned Crocodile/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Horned Crocodile/neutral.webp",
       "source_sha256": "350568a7dd34590a963b041344bc118b8d9c3970b90c83a3c5909a7a8d9b8d05",
       "size": [
         1536,
@@ -922,7 +922,7 @@
     {
       "name": "Consecrated Scorpion",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Scorpion/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Consecrated Scorpion/neutral.webp",
       "source_sha256": "bec6bffba8447a3c7fdf31d083b3cbd3f32b7da4f4f53d699ecb9615c1064484",
       "size": [
         1536,
@@ -953,7 +953,7 @@
     {
       "name": "Crackling Axe Mitachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Crackling Axe Mitachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Crackling Axe Mitachurl/neutral.webp",
       "source_sha256": "c69beaa696cc97aff82a1f16a1b6c83e84b3635b2706a41ffddd12a84e974722",
       "size": [
         1199,
@@ -984,7 +984,7 @@
     {
       "name": "Cryo Abyss Mage",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Abyss Mage/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Abyss Mage/neutral.webp",
       "source_sha256": "1de650ef84b0bb2a4d8c01b02bc5e8f05edfd1860adff22d216eb54fb1cb12fa",
       "size": [
         1060,
@@ -1015,7 +1015,7 @@
     {
       "name": "Cryo Hilichurl Shooter",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Hilichurl Shooter/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Hilichurl Shooter/neutral.webp",
       "source_sha256": "bd8cd710e10de6a5e8b8ad8b67a0ea5312409a1056712db9414aa0fd519c91e5",
       "size": [
         1122,
@@ -1046,7 +1046,7 @@
     {
       "name": "Cryo Hypostasis",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Hypostasis/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Hypostasis/neutral.webp",
       "source_sha256": "d9f63a44bac6bf0829663d49cd01377f5c58e3c09ec7beb3a210c2d806890415",
       "size": [
         1288,
@@ -1077,7 +1077,7 @@
     {
       "name": "Cryo Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Slime/neutral.webp",
       "source_sha256": "6fdb196d2324e8807151ddaa29ffd4e6f58154d81c8c07b534835b2c118ce1ad",
       "size": [
         1330,
@@ -1108,7 +1108,7 @@
     {
       "name": "Cryo Whopperflower",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Whopperflower/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Cryo Whopperflower/neutral.webp",
       "source_sha256": "7fe746f354ee93276d95d501ecb882687fc74cecb92f0bcb17d6e718c8bdb034",
       "size": [
         1230,
@@ -1139,7 +1139,7 @@
     {
       "name": "Dendro Samachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Dendro Samachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Dendro Samachurl/neutral.webp",
       "source_sha256": "f55954c7d25aca49ee83095cc6f28f97343a20ccd939c1bf3359fc09871a2407",
       "size": [
         1024,
@@ -1170,7 +1170,7 @@
     {
       "name": "Dvalin",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Dvalin/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Dvalin/neutral.webp",
       "source_sha256": "07ebfd30025bac6f4c75628dfba2f946470a597e8a88c78d4a60b0a5339ba49b",
       "size": [
         1536,
@@ -1201,7 +1201,7 @@
     {
       "name": "Egle",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Egle/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Egle/neutral.webp",
       "source_sha256": "5808b600b6d76c9ee4cbb136acef25d3161ffb7ab4cecd0f68d37c310fbf25a1",
       "size": [
         936,
@@ -1237,7 +1237,7 @@
     {
       "name": "Electro Abyss Mage",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Abyss Mage/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Abyss Mage/neutral.webp",
       "source_sha256": "73586233921491ec1b12771d8a4fec28a433543e5e0447112c1d4b66dbb7b74f",
       "size": [
         1247,
@@ -1268,7 +1268,7 @@
     {
       "name": "Electro Hilichurl Shooter",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Hilichurl Shooter/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Hilichurl Shooter/neutral.webp",
       "source_sha256": "db7acdf37a77bbd439b093521d6d79eb5a6a0ef871eaac1eeb8a31990f19f974",
       "size": [
         1085,
@@ -1299,7 +1299,7 @@
     {
       "name": "Electro Hypostasis",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Hypostasis/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Hypostasis/neutral.webp",
       "source_sha256": "7b9900134b471f4f35b1d91fb40e425664e12bcd4a1d1069b8d123b470b713c3",
       "size": [
         1362,
@@ -1330,7 +1330,7 @@
     {
       "name": "Electro Samachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Samachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Samachurl/neutral.webp",
       "source_sha256": "a01eb79a25b487271025c2c50fd27a567e2949c182fd8f22eaf41770d871533e",
       "size": [
         1016,
@@ -1361,7 +1361,7 @@
     {
       "name": "Electro Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Electro Slime/neutral.webp",
       "source_sha256": "1232c06f9a959bdafb7fad361ab9bc493cd07b1dce9d65f85747b5f3698bf957",
       "size": [
         1154,
@@ -1392,7 +1392,7 @@
     {
       "name": "Emperor of Fire and Iron",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Emperor of Fire and Iron/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Emperor of Fire and Iron/neutral.webp",
       "source_sha256": "af6279a119e15f7eeac3b5593e0e28643c2c19b671f31c00cd10f8a58849fa89",
       "size": [
         1515,
@@ -1423,7 +1423,7 @@
     {
       "name": "Eremite Daythunder",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Daythunder/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Daythunder/neutral.webp",
       "source_sha256": "270bc41d92a78c642f09258bc0226b3a72e45b3c3bea7ddd8388614b26e32957",
       "size": [
         1254,
@@ -1454,7 +1454,7 @@
     {
       "name": "Eremite Desert Clearwater",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Desert Clearwater/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Desert Clearwater/neutral.webp",
       "source_sha256": "c167d71528c0e3f550a230290c90fc1d0cb7465d39aa64e5a6608f593cdb5a2d",
       "size": [
         1067,
@@ -1485,7 +1485,7 @@
     {
       "name": "Eremite Floral Ring-Dancer",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Floral Ring-Dancer/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Floral Ring-Dancer/neutral.webp",
       "source_sha256": "1bfa2e2bae4a5f1331e3497af7d72ba9d22a37102da6a2ed34773db9573b2319",
       "size": [
         1024,
@@ -1516,7 +1516,7 @@
     {
       "name": "Eremite Scorching Loremaster",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Scorching Loremaster/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Scorching Loremaster/neutral.webp",
       "source_sha256": "6dc921f503d63fd507d649668e7171a3a6f2674589dcf834f663f06833251640",
       "size": [
         1024,
@@ -1547,7 +1547,7 @@
     {
       "name": "Eremite Stone Enchanter",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Stone Enchanter/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Stone Enchanter/neutral.webp",
       "source_sha256": "88df941823b22d14894e6fbb9826455ad668d726b20093acb9585d2a6d6ee3ac",
       "size": [
         1349,
@@ -1578,7 +1578,7 @@
     {
       "name": "Eremite Sunfrost",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Sunfrost/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eremite Sunfrost/neutral.webp",
       "source_sha256": "a1c99003cff5b1fe6723f11f932e420b32d3e8817335938b5eba84333566e800",
       "size": [
         1018,
@@ -1609,7 +1609,7 @@
     {
       "name": "Eveliina",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eveliina/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Eveliina/neutral.webp",
       "source_sha256": "e985662d33b881a2952b4c1425a85f937e43938fc00fb12a4a984fbc449504b5",
       "size": [
         934,
@@ -1645,7 +1645,7 @@
     {
       "name": "Experimental Field Generator",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Experimental Field Generator/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Experimental Field Generator/neutral.webp",
       "source_sha256": "19c1a4e4b8e21da93d73c573b77f5287f00a58d575235d7fd76f561a308f51f2",
       "size": [
         1430,
@@ -1676,7 +1676,7 @@
     {
       "name": "Fatui Cryo Cicin Mage",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Cryo Cicin Mage/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Cryo Cicin Mage/neutral.webp",
       "source_sha256": "e55e385e4986babd4d9bd1d0e7f2444ff79301e206a225c7ad1fe2f9cb80aa0f",
       "size": [
         1185,
@@ -1707,7 +1707,7 @@
     {
       "name": "Fatui Electro Cicin Mage",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Electro Cicin Mage/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Electro Cicin Mage/neutral.webp",
       "source_sha256": "4cb15cdab1a7a1273bff07ff30eb6cab6d9d14a30571de279f19d4e4f19f3dbd",
       "size": [
         1024,
@@ -1738,7 +1738,7 @@
     {
       "name": "Fatui Pyro Agent",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Pyro Agent/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Pyro Agent/neutral.webp",
       "source_sha256": "2fddbffefcc9c3e6b66ea6a4cd218eaec614ff17013f30a9281f39b7e0fd93a6",
       "size": [
         1277,
@@ -1769,7 +1769,7 @@
     {
       "name": "Fatui Skirmisher - Anemoboxer Vanguard",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Anemoboxer Vanguard/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Anemoboxer Vanguard/neutral.webp",
       "source_sha256": "c54a5bbb93a94a7b244e869b6624a98e0a85ab45ae2efcbae14a28bc0bd42710",
       "size": [
         1239,
@@ -1800,7 +1800,7 @@
     {
       "name": "Fatui Skirmisher - Cryogunner Legionnaire",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Cryogunner Legionnaire/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Cryogunner Legionnaire/neutral.webp",
       "source_sha256": "db15ec6f8ff6f592290833c51a88d2f9b77acfb808eb430d91bb61e2679436ad",
       "size": [
         1119,
@@ -1831,7 +1831,7 @@
     {
       "name": "Fatui Skirmisher - Electrohammer Vanguard",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Electrohammer Vanguard/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Electrohammer Vanguard/neutral.webp",
       "source_sha256": "adc3ea3b8d4880bbb795734ee8d02c6bd85e5febfb560ab8a589a824d8e63d2c",
       "size": [
         1324,
@@ -1862,7 +1862,7 @@
     {
       "name": "Fatui Skirmisher - Geochanter Bracer",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Geochanter Bracer/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Geochanter Bracer/neutral.webp",
       "source_sha256": "9a6889c2259a397fe54c0964007fa0df3ff49b111b7f1d7d51e9da561824a5c9",
       "size": [
         906,
@@ -1893,7 +1893,7 @@
     {
       "name": "Fatui Skirmisher - Hydrogunner Legionnaire",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Hydrogunner Legionnaire/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Hydrogunner Legionnaire/neutral.webp",
       "source_sha256": "672c82e66aaef776725b326053ccc64cea4ff96a816373a82c73576d1cb3a0b7",
       "size": [
         1117,
@@ -1924,7 +1924,7 @@
     {
       "name": "Fatui Skirmisher - Pyroslinger Bracer",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Pyroslinger Bracer/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Fatui Skirmisher - Pyroslinger Bracer/neutral.webp",
       "source_sha256": "1fc46cf58ddc21e70bacb4b503bb1d3ae9d1e453b4045393cdab86bd18bc2dd6",
       "size": [
         1040,
@@ -1955,7 +1955,7 @@
     {
       "name": "Frost Operative",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Frost Operative/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Frost Operative/neutral.webp",
       "source_sha256": "1a916881dfa4a944321c77ac059a68e2835ae3a2055a62903a5e606c6b834dab",
       "size": [
         927,
@@ -1986,7 +1986,7 @@
     {
       "name": "Geo Samachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Samachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Samachurl/neutral.webp",
       "source_sha256": "94eb943198dbe48134c6d8b9eb211bed0ffc906f5048846a7eaec4cce24bd289",
       "size": [
         1211,
@@ -2017,7 +2017,7 @@
     {
       "name": "Geo Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Geo Slime/neutral.webp",
       "source_sha256": "408ce221cc630d32693d5f813d3be6e24adfd1f88992f9b6350d48e06eb165d5",
       "size": [
         1536,
@@ -2048,7 +2048,7 @@
     {
       "name": "Gluttonous Yumkasaur Mountain King",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Gluttonous Yumkasaur Mountain King/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Gluttonous Yumkasaur Mountain King/neutral.webp",
       "source_sha256": "f40c73b4417588bb6836ae75753fe411aeffac5f158e866efdd0f06e4301bc12",
       "size": [
         1372,
@@ -2079,7 +2079,7 @@
     {
       "name": "Golden Wolflord",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Golden Wolflord/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Golden Wolflord/neutral.webp",
       "source_sha256": "3cf4564f95aed6fef07869da81265a11a37c50ec3a698f0c463f4e32bd21744a",
       "size": [
         1312,
@@ -2110,7 +2110,7 @@
     {
       "name": "Goldflame Qucusaur Tyrant",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Goldflame Qucusaur Tyrant/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Goldflame Qucusaur Tyrant/neutral.webp",
       "source_sha256": "86d99b3064719b75fb4164f69355e73e668152878c5be54193b9ad1384360ff9",
       "size": [
         1473,
@@ -2141,7 +2141,7 @@
     {
       "name": "Granny Ruoxin",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Granny Ruoxin/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Granny Ruoxin/neutral.webp",
       "source_sha256": "d31dbd07648e00e43924a1c5d52c89cd94d20a93dbba367d0c86964b23c3b24e",
       "size": [
         914,
@@ -2177,7 +2177,7 @@
     {
       "name": "Grounded Geoshroom",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Geoshroom/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Geoshroom/neutral.webp",
       "source_sha256": "4fc65719986d76e7bab8d5acde8a5bdf9d9a8a0487b40c2d1fdfa5d6679e79a7",
       "size": [
         1240,
@@ -2208,7 +2208,7 @@
     {
       "name": "Grounded Hydroshroom",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Hydroshroom/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Grounded Hydroshroom/neutral.webp",
       "source_sha256": "176772dfdedb5b751ae7220b58a82c6ecefa7886bcdf5e64edeec506bd659518",
       "size": [
         1039,
@@ -2239,7 +2239,7 @@
     {
       "name": "Guardian of Apep's Oasis",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Guardian of Apep's Oasis/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Guardian of Apep's Oasis/neutral.webp",
       "source_sha256": "2a646ed9f818da795f5d32c2921d0e549e5f5e6bf40f87f8b79cf80c5b71aab9",
       "size": [
         1323,
@@ -2270,7 +2270,7 @@
     {
       "name": "Hilichurl Berserker",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Berserker/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Berserker/neutral.webp",
       "source_sha256": "9db77418ea96fb8eee24bdd3540fc6d69405156ce1a77ec2560cc76c5fd56c33",
       "size": [
         1206,
@@ -2301,7 +2301,7 @@
     {
       "name": "Hilichurl Fighter",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Fighter/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Fighter/neutral.webp",
       "source_sha256": "3d7cfe8c4f660c1eb849d568a73b6c22af41047c35009e0bdd2d9d3225b3bb9d",
       "size": [
         1161,
@@ -2332,7 +2332,7 @@
     {
       "name": "Hilichurl Shooter",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Shooter/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hilichurl Shooter/neutral.webp",
       "source_sha256": "69b0120d3be856d98db714b417530ac173237ad414feebf087cccb65e930f11f",
       "size": [
         1024,
@@ -2363,7 +2363,7 @@
     {
       "name": "Hydro Abyss Mage",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Abyss Mage/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Abyss Mage/neutral.webp",
       "source_sha256": "d945b8f53de33c3fe44b92c5565ebccc0af841b9b6d0e2d337250c7f066c16b8",
       "size": [
         1362,
@@ -2394,7 +2394,7 @@
     {
       "name": "Hydro Hilichurl Rogue",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Hilichurl Rogue/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Hilichurl Rogue/neutral.webp",
       "source_sha256": "98e8e73d3b6ba8ae7160f1012b927466e2d629baf6642cfe42b8f8cccb281ec1",
       "size": [
         1199,
@@ -2425,7 +2425,7 @@
     {
       "name": "Hydro Hypostasis",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Hypostasis/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Hypostasis/neutral.webp",
       "source_sha256": "210c35f97b20318d286595357fe48f48a47a569a9821f49fa4c15e51c546d8f2",
       "size": [
         1288,
@@ -2456,7 +2456,7 @@
     {
       "name": "Hydro Samachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Samachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Samachurl/neutral.webp",
       "source_sha256": "9b2a56794433536e532f09ed9f86ce43f0fb96c9d00ee1587d5c391510c58197",
       "size": [
         893,
@@ -2487,7 +2487,7 @@
     {
       "name": "Hydro Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Slime/neutral.webp",
       "source_sha256": "2392d79cbc83a2de05544195872fcf6cd790316cb07646cfd41512b89ce8df84",
       "size": [
         1536,
@@ -2518,7 +2518,7 @@
     {
       "name": "Hydro Tulpa",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Tulpa/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hydro Tulpa/neutral.webp",
       "source_sha256": "0ea44ca6519ee81d3fe2ff69b3908fd0aec4e9d8fce1fbc24d816f15a9cc30c7",
       "size": [
         1515,
@@ -2549,7 +2549,7 @@
     {
       "name": "Ice Shieldwall Mitachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ice Shieldwall Mitachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ice Shieldwall Mitachurl/neutral.webp",
       "source_sha256": "de7220545d4fb68d200bb590a8ce9b016b2ce05903b9c694aee2befaf12e2338",
       "size": [
         1207,
@@ -2580,7 +2580,7 @@
     {
       "name": "Jadeplume Terrorshroom",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Jadeplume Terrorshroom/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Jadeplume Terrorshroom/neutral.webp",
       "source_sha256": "362eb85da1e0fee654a2271ec4ddf47cbac2a907eff8751f6fd96059f6ebb4b2",
       "size": [
         1340,
@@ -2611,7 +2611,7 @@
     {
       "name": "Jakob",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Jakob/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Jakob/neutral.webp",
       "source_sha256": "523dacd78354cf82cfea507029ad93a5e4de46e38c99af02d4aa8920e3a0c09d",
       "size": [
         935,
@@ -2647,7 +2647,7 @@
     {
       "name": "Jeht",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Jeht/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Jeht/neutral.webp",
       "source_sha256": "eb2aa7a5170ab3adc20f102244fd5b014ece15d0329f3a6d4e670d3f072c40bc",
       "size": [
         887,
@@ -2683,7 +2683,7 @@
     {
       "name": "Kairagi: Dancing Thunder",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Dancing Thunder/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Dancing Thunder/neutral.webp",
       "source_sha256": "e95ea64762c630733cf1a2effcbfababa555d094f872a3b915302d682aefc5f7",
       "size": [
         1209,
@@ -2714,7 +2714,7 @@
     {
       "name": "Kairagi: Fiery Might",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Fiery Might/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kairagi Fiery Might/neutral.webp",
       "source_sha256": "ff7eaa971ed64c621ad8f4f38f6a93572d3bb3a88352f86d0448dce9db6fbe5e",
       "size": [
         1145,
@@ -2745,7 +2745,7 @@
     {
       "name": "Katheryne",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Katheryne/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Katheryne/neutral.webp",
       "source_sha256": "39ca569e3bb82d5ac2feb55c5f608289c3ca891f2f75c1b94895a8027d9fb3bb",
       "size": [
         1086,
@@ -2781,7 +2781,7 @@
     {
       "name": "Knyazev",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Knyazev/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Knyazev/neutral.webp",
       "source_sha256": "31d65e7520828a191f1496604f9c2473858807ddab550d2a4eda5740775e95fa",
       "size": [
         918,
@@ -2817,7 +2817,7 @@
     {
       "name": "Komaki",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Komaki/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Komaki/neutral.webp",
       "source_sha256": "bc6a4be1afb927d485dc5205f20f962823f7bbca0698911ce13ce19f73afbeab",
       "size": [
         1024,
@@ -2853,7 +2853,7 @@
     {
       "name": "Kujou Masahito",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kujou Masahito/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kujou Masahito/neutral.webp",
       "source_sha256": "50402d834c60b71cf7e984cc42efae10be2cad4728f47eb17fa2b54d398034e8",
       "size": [
         1024,
@@ -2889,7 +2889,7 @@
     {
       "name": "Kukkia",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kukkia/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Kukkia/neutral.webp",
       "source_sha256": "7427b00820cd85a879e36b32b03bd96f628968c030af5c3d03991f8b7a24ebbd",
       "size": [
         935,
@@ -2925,7 +2925,7 @@
     {
       "name": "La Signora",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/La Signora/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/La Signora/neutral.webp",
       "source_sha256": "6e05f470af9d4eff8a6c791dba845a9a34cafda826cc4cf54e6213188be43574",
       "size": [
         1024,
@@ -2956,7 +2956,7 @@
     {
       "name": "Large Cryo Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Cryo Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Cryo Slime/neutral.webp",
       "source_sha256": "8d5dc894249f49021417e3a9a3d8dc18a1de1b0351916b328ae5448775e8d491",
       "size": [
         1440,
@@ -2987,7 +2987,7 @@
     {
       "name": "Large Electro Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Electro Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Electro Slime/neutral.webp",
       "source_sha256": "4ebc420636cfc93e74cbcbce81ab2e3cba0087a996c37591a4ba02a4c88e5186",
       "size": [
         1337,
@@ -3018,7 +3018,7 @@
     {
       "name": "Large Hydro Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Hydro Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Hydro Slime/neutral.webp",
       "source_sha256": "eb1d6a64ae9a3c8955c72619072022532a027328dee6951379e9805fcbbd7efa",
       "size": [
         1567,
@@ -3049,7 +3049,7 @@
     {
       "name": "Large Pyro Slime",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Pyro Slime/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Large Pyro Slime/neutral.webp",
       "source_sha256": "124d6d8ce76db2a5c7e2cc5abb827daabb8ebadbbc19899d9c979fe2ed31bc30",
       "size": [
         1433,
@@ -3080,7 +3080,7 @@
     {
       "name": "Lasselin",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Lasselin/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Lasselin/neutral.webp",
       "source_sha256": "021f0128d24fb07a3351273b4c40c0cdc055559214ff25655c627115ea238258",
       "size": [
         941,
@@ -3116,7 +3116,7 @@
     {
       "name": "Lord of Eroded Primal Fire",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Lord of Eroded Primal Fire/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Lord of Eroded Primal Fire/neutral.webp",
       "source_sha256": "4096a37e6eeb19154ad102ef883ce78e2f164baafd46f2eaaad37679d3ec0664",
       "size": [
         1254,
@@ -3147,7 +3147,7 @@
     {
       "name": "Lyris",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Lyris/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Lyris/neutral.webp",
       "source_sha256": "b6f5022f3a3c0bb54013acc7d738125f32ba0e6c467b57bcd75fce33e5f55a38",
       "size": [
         992,
@@ -3183,7 +3183,7 @@
     {
       "name": "Maguu Kenki",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Maguu Kenki/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Maguu Kenki/neutral.webp",
       "source_sha256": "e09e7c1f5e748041f145a39409a17fdfda9908bdad3e27823c8457427c100834",
       "size": [
         1140,
@@ -3214,7 +3214,7 @@
     {
       "name": "Maryam",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Maryam/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Maryam/neutral.webp",
       "source_sha256": "77953c33de95cfb47f527a16109f6f051d3f0c5f98d9273ba058db5bd113a727",
       "size": [
         935,
@@ -3250,7 +3250,7 @@
     {
       "name": "Master Lu",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Master Lu/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Master Lu/neutral.webp",
       "source_sha256": "bfc6217f375ade480602779dd1901cb8c05e48be941826418f7df4eb8198dfc7",
       "size": [
         1024,
@@ -3286,7 +3286,7 @@
     {
       "name": "Mayskaya",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mayskaya/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mayskaya/neutral.webp",
       "source_sha256": "b0cddca3f5f97b37c7a80a3285e820952a00e34de3e9db18699d4c8e1359932f",
       "size": [
         935,
@@ -3322,7 +3322,7 @@
     {
       "name": "Mazatl",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mazatl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mazatl/neutral.webp",
       "source_sha256": "a6c7dce16f1e818b44d24eea37bee4a9070cb02fbff81b900b2f7043ba74a9e0",
       "size": [
         937,
@@ -3358,7 +3358,7 @@
     {
       "name": "Millennial Pearl Seahorse",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Millennial Pearl Seahorse/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Millennial Pearl Seahorse/neutral.webp",
       "source_sha256": "ee52f1d7d907363d595a759107910e932600849547433e31587ffbef7d7088c0",
       "size": [
         1443,
@@ -3389,7 +3389,7 @@
     {
       "name": "Mirror Maiden",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mirror Maiden/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mirror Maiden/neutral.webp",
       "source_sha256": "19bcb8953ce1b6c429496c5c6502d20e543c03ad814686bb4037270c125e98b5",
       "size": [
         1024,
@@ -3420,7 +3420,7 @@
     {
       "name": "Mécantre",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mécantre/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mécantre/neutral.webp",
       "source_sha256": "6c4c0d679556e375e2095dff80c6981d566ab44374d20009b7b98e3e48a58f6e",
       "size": [
         937,
@@ -3456,7 +3456,7 @@
     {
       "name": "Neko",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Neko/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Neko/neutral.webp",
       "source_sha256": "a5a9bb6515b4362a586aef9abcf153d35f6e783cafb187f91b571f0cf1869144",
       "size": [
         1024,
@@ -3492,7 +3492,7 @@
     {
       "name": "Nishikino Reirei",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nishikino Reirei/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nishikino Reirei/neutral.webp",
       "source_sha256": "600b162811ca1cc526c79d6b88baa184fe7579f9bea8b9fe1464cb5111b5108e",
       "size": [
         954,
@@ -3528,7 +3528,7 @@
     {
       "name": "Nobushi: Hitsukeban",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Hitsukeban/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Hitsukeban/neutral.webp",
       "source_sha256": "a2d5449658a3d8945b62c5d45cc0901e83e2bf8e30945e6f0951989c048cf5c5",
       "size": [
         1024,
@@ -3559,7 +3559,7 @@
     {
       "name": "Nobushi: Jintouban",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Jintouban/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Jintouban/neutral.webp",
       "source_sha256": "e4055f73e92931a5382eeb71b1501fcebc004cdf3f2900fa54c44f1dc09515f3",
       "size": [
         971,
@@ -3590,7 +3590,7 @@
     {
       "name": "Nobushi: Kikouban",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Kikouban/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nobushi: Kikouban/neutral.webp",
       "source_sha256": "084483701203feb22cbbcb02b9f3b67ab265f99553feff65fb6b0a1fef3a8dee",
       "size": [
         1127,
@@ -3621,7 +3621,7 @@
     {
       "name": "Pitot",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pitot/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pitot/neutral.webp",
       "source_sha256": "f9b98875198139d6f3468377282051335ca9e6048c9dea3ee515917115afe1e8",
       "size": [
         940,
@@ -3657,7 +3657,7 @@
     {
       "name": "Plate",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Plate/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Plate/neutral.webp",
       "source_sha256": "5590ed178afd4d772f9841996b306b046a66752d925e7fc298e93669852a080e",
       "size": [
         1254,
@@ -3693,7 +3693,7 @@
     {
       "name": "Pyro Abyss Mage",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Abyss Mage/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Abyss Mage/neutral.webp",
       "source_sha256": "a3ffad257d7100dda67de49fadc25487ac44d499e2e4b0b2e6cca03225917f39",
       "size": [
         1254,
@@ -3724,7 +3724,7 @@
     {
       "name": "Pyro Whopperflower",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Whopperflower/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Pyro Whopperflower/neutral.webp",
       "source_sha256": "08f936ba7080dddb893f2aaaa9df2b53aab6512d1b942c5c2196bcc97cad3f96",
       "size": [
         1222,
@@ -3755,7 +3755,7 @@
     {
       "name": "Rene",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rene/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rene/neutral.webp",
       "source_sha256": "0e1a254cf57137b03481764ebb2c722617eb39049e1772a42ae8a234be94db48",
       "size": [
         1024,
@@ -3791,7 +3791,7 @@
     {
       "name": "Rhodeia of Loch",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rhodeia of Loch/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rhodeia of Loch/neutral.webp",
       "source_sha256": "857226a8d545d0eca068bfda019d7270b047b31897f3092209ec16264617f1f2",
       "size": [
         1620,
@@ -3822,7 +3822,7 @@
     {
       "name": "Rock Shieldwall Mitachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rock Shieldwall Mitachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rock Shieldwall Mitachurl/neutral.webp",
       "source_sha256": "6bb97e2cac1f9bdec148653e9eec9ce108f10b8613ee54e1b90d758dc8023142",
       "size": [
         1254,
@@ -3853,7 +3853,7 @@
     {
       "name": "Rockfond Rifthound",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rockfond Rifthound/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Rockfond Rifthound/neutral.webp",
       "source_sha256": "5f1171229737a14c957951dc247c79c5aaac1a9d4eb209f1b68d8ba16b545ba2",
       "size": [
         1413,
@@ -3884,7 +3884,7 @@
     {
       "name": "Ruin Drake: Earthguard",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Drake Earthguard/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Drake Earthguard/neutral.webp",
       "source_sha256": "54518455929d2f1881f9af2ab72814261783361c549ad3bad0e31f7faae13df6",
       "size": [
         1289,
@@ -3915,7 +3915,7 @@
     {
       "name": "Ruin Guard",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Guard/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Ruin Guard/neutral.webp",
       "source_sha256": "3a2ccd54be207983aef7993a6f9690b380804a482a8e44a934a1afbc88061856",
       "size": [
         1402,
@@ -3946,7 +3946,7 @@
     {
       "name": "Sedile",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Sedile/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Sedile/neutral.webp",
       "source_sha256": "d3fe2be54d3e6ce285829b0e8aa29347c069b5011d0d0c09858e0d91eb719552",
       "size": [
         951,
@@ -3982,7 +3982,7 @@
     {
       "name": "Shajar",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Shajar/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Shajar/neutral.webp",
       "source_sha256": "82ec443dd07b56db7199116963447ef457191f3fa86128f9679f8f88230bfd73",
       "size": [
         935,
@@ -4018,7 +4018,7 @@
     {
       "name": "Stonehide Lawachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Stonehide Lawachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Stonehide Lawachurl/neutral.webp",
       "source_sha256": "44bf97b4158f66d7bf9f9a98bd3d97071145e495d3cb06e27b3c11e0a3b42f4c",
       "size": [
         1254,
@@ -4049,7 +4049,7 @@
     {
       "name": "Suppression Specialist Mek - Ousia",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Ousia/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Ousia/neutral.webp",
       "source_sha256": "93177b659bc9baf62fa9bcff65c5b6f0cb6426f1fd8c0b973dae8c0519469c1e",
       "size": [
         1254,
@@ -4080,7 +4080,7 @@
     {
       "name": "Suppression Specialist Mek - Pneuma",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Pneuma/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Suppression Specialist Mek - Pneuma/neutral.webp",
       "source_sha256": "eacc549fb3f6037a05bcffb8f125c481908057c927d615e1baaa555f46c08469",
       "size": [
         1254,
@@ -4111,7 +4111,7 @@
     {
       "name": "Tainted Hydro Phantasm",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tainted Hydro Phantasm/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tainted Hydro Phantasm/neutral.webp",
       "source_sha256": "bc18b2847cc68b7dd2e28936f40bdbbe7293045a874319eb26703d43cd16084f",
       "size": [
         1448,
@@ -4142,7 +4142,7 @@
     {
       "name": "Taroumaru",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Taroumaru/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Taroumaru/neutral.webp",
       "source_sha256": "65861783b7aaf5713780118aec6fcf32db20bb6e636d6a90152f078c36b5b966",
       "size": [
         1501,
@@ -4178,7 +4178,7 @@
     {
       "name": "Tetreaux",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tetreaux/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tetreaux/neutral.webp",
       "source_sha256": "95c855cb90eb8f1ee9fafc3fb3ff221b3ad833f5c82f62dd2d939eefc9aff0d8",
       "size": [
         935,
@@ -4214,7 +4214,7 @@
     {
       "name": "Teucer",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Teucer/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Teucer/neutral.webp",
       "source_sha256": "7993b24d97279a32dc3e9f7f79fae4b7857c2533a4061749ed916cfcefc7d8e5",
       "size": [
         934,
@@ -4250,7 +4250,7 @@
     {
       "name": "Thunder Manifestation",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Thunder Manifestation/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Thunder Manifestation/neutral.webp",
       "source_sha256": "9558057fc708edbbd00a4a5d13e2a10892ee5757bc7e6b758f937c3905f4225a",
       "size": [
         1672,
@@ -4281,7 +4281,7 @@
     {
       "name": "Thundercraven Rifthound",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Thundercraven Rifthound/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Thundercraven Rifthound/neutral.webp",
       "source_sha256": "46ea5eadc70cb25f22798645a1958fbb4f796aa610e310f92348850e78e4d351",
       "size": [
         1349,
@@ -4312,7 +4312,7 @@
     {
       "name": "Tiepolo",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tiepolo/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tiepolo/neutral.webp",
       "source_sha256": "63ecb81c78b860da9cf9ce31881241eeec1465df2daf84af2b504f488415d7cd",
       "size": [
         935,
@@ -4348,7 +4348,7 @@
     {
       "name": "Tisoc",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tisoc/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tisoc/neutral.webp",
       "source_sha256": "0aa10f816d7d6b9bed42f3fe6e35b2954f76f4da5642e9045e59479dc3f4c169",
       "size": [
         941,
@@ -4384,7 +4384,7 @@
     {
       "name": "Tlapalli",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tlapalli/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tlapalli/neutral.webp",
       "source_sha256": "0521bb4ff6b387e45fc5d55f55bbc2f63d25461b5b6310f8f6cb4330017f1892",
       "size": [
         935,
@@ -4420,7 +4420,7 @@
     {
       "name": "Tonia",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tonia/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tonia/neutral.webp",
       "source_sha256": "9dc6ac38714c21d5148617ebfb269762854df8a8dc47de78dd897585ec79dbed",
       "size": [
         935,
@@ -4456,7 +4456,7 @@
     {
       "name": "Treasure Hoarders - Marksman",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Marksman/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Marksman/neutral.webp",
       "source_sha256": "40afb47301108892a9709cf1d20923d0212c5a7210365ed75bb1aea7a236e167",
       "size": [
         937,
@@ -4487,7 +4487,7 @@
     {
       "name": "Treasure Hoarders - Scout",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Scout/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Scout/neutral.webp",
       "source_sha256": "e0648ace3bf627941c420319bd4b3bc62abb3daa003c5981e32a3da203e240f5",
       "size": [
         919,
@@ -4518,7 +4518,7 @@
     {
       "name": "Treasure Hoarders: Gravedigger",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Gravedigger/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Gravedigger/neutral.webp",
       "source_sha256": "59cde59847baeef2ee6a9806c14e224b7ed4533705e00b8bdc2cceae0d8c5cb3",
       "size": [
         1342,
@@ -4549,7 +4549,7 @@
     {
       "name": "Treasure Hoarders: Pyro Potioneer",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Pyro Potioneer/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders Pyro Potioneer/neutral.webp",
       "source_sha256": "19221e28c49e5f38e128ead6c051311e3c8e987de46e7a7dfd2be5deee56b14f",
       "size": [
         1106,
@@ -4580,7 +4580,7 @@
     {
       "name": "Tzompantli",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tzompantli/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tzompantli/neutral.webp",
       "source_sha256": "14bd30715e1d2e865860a61f1bb42b1efef06d914bf8a977c7508e52def15e69",
       "size": [
         935,
@@ -4616,7 +4616,7 @@
     {
       "name": "Valdis",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valdis/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valdis/neutral.webp",
       "source_sha256": "d5fba46265305aca1a55f35c0aea2be081545575365ca41839d0cc774dd4e270",
       "size": [
         936,
@@ -4652,7 +4652,7 @@
     {
       "name": "Virda",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Virda/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Virda/neutral.webp",
       "source_sha256": "842ba23b1788df5598a9bcd2d08ce521fafab56314ee40e513bbb4f9ca54f8b2",
       "size": [
         941,
@@ -4688,7 +4688,7 @@
     {
       "name": "Wayward Hermetic Spiritspeaker",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Wayward Hermetic Spiritspeaker/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Wayward Hermetic Spiritspeaker/neutral.webp",
       "source_sha256": "cff0cd43da02372fedeb5fd593d004a24229918839135d4124643f2be3e224c6",
       "size": [
         1140,
@@ -4719,7 +4719,7 @@
     {
       "name": "Whistle",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Whistle/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Whistle/neutral.webp",
       "source_sha256": "20ea0671372c5310e1d9e3781212d62b34bbb665ee60bfc7ecd58e9445ce728f",
       "size": [
         1199,
@@ -4755,7 +4755,7 @@
     {
       "name": "Winged Cryoshroom",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Cryoshroom/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Cryoshroom/neutral.webp",
       "source_sha256": "108c5d21a1266285a686f36013b95a50e3004670132469bc1c3a6a3d1ddf84a6",
       "size": [
         1347,
@@ -4786,7 +4786,7 @@
     {
       "name": "Winged Dendroshroom",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Dendroshroom/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Winged Dendroshroom/neutral.webp",
       "source_sha256": "5fb73f9b41a066c9671fec7a2ab75ab65507da6d0115a25678890b6c5cd67f9c",
       "size": [
         1230,
@@ -4817,7 +4817,7 @@
     {
       "name": "Wooden Shieldwall Mitachurl",
       "role": "enemy",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Wooden Shieldwall Mitachurl/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Wooden Shieldwall Mitachurl/neutral.webp",
       "source_sha256": "cd314abba2c069bbbbe2d85402fbcaee353bad4e6e5f6e0a0b80580938863263",
       "size": [
         1215,
@@ -4848,7 +4848,7 @@
     {
       "name": "Xavier",
       "role": "character",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Xavier/neutral.webp",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Xavier/neutral.webp",
       "source_sha256": "75efe4222860729146f6f310774297a64034f9d189d8bdaee15f358da4a9e49b",
       "size": [
         1024,

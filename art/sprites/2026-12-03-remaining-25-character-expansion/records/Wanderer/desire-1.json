@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-221a1b1a-24b5-4081-9338-97ae96786333.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/desire-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/desire-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-221a1b1a-24b5-4081-9338-97ae96786333.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wanderer/desire-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wanderer/desire-1.png",
       "sha256": "ab8f1e333de0907309b9835f0ac1990ccd9ac9820b5886b5576ad3a272b24acd",
       "dimensions": [
         1025,

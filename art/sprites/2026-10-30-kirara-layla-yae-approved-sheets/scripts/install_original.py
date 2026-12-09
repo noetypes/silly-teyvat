@@ -2,7 +2,7 @@ import pathlib,json,hashlib,shutil,datetime,os,tempfile
 source_root=pathlib.Path(__file__).resolve().parents[1]
 run=json.loads((source_root/'run.json').read_text())
 assert run['status']=='complete' and run['completed_count']==66
-live_root=pathlib.Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters')
+live_root=pathlib.Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'
 backup_root=live_root.parent/'backups'/'silly-teyvat-kirara-layla-yae-sheets-2026-10-30-01'
 while backup_root.exists():
  suffix=int(backup_root.name.rsplit('-',1)[-1])+1

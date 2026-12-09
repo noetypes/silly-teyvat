@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d239f3af-2fea-40e4-ba88-40ee24661636.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/admiration.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/admiration.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-d239f3af-2fea-40e4-ba88-40ee24661636.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/admiration.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/admiration.png",
       "sha256": "124a907aec4d19425cfbf4ee445d5d9e2f4a4bde4c8d2a3c3b889c09d21091ac",
       "dimensions": [
         1040,

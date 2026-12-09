@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-05ba2fe4-a9c8-48ea-87e1-44b407ef4662.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-05ba2fe4-a9c8-48ea-87e1-44b407ef4662.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vesna/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vesna/anger.png",
       "sha256": "b87285d94423cb034cb659e7829683d9517cce96405f26cca7a2a09ea5bf3011",
       "dimensions": [
         1145,

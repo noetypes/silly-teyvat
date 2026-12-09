@@ -14,7 +14,7 @@
     "asset": "boss-all-devouring-narwhal.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Shadow_of_Another_World",
     "prompt": "Create a Genshin Impact location background for Shadow of Another World. The domain entrance in Fontaine's Salacia Plain, on the underwater seafloor: a shallow depression holds an ethereal swirling blue and violet pool of starlight, surrounded by tall turquoise aquatic plants, lush seagrass and softly glowing stones. Stand at seafloor height on the rim looking toward the luminous pool. No text or creature. Anime style background. Wide 16:9. Clear ground-level human eye-height view within the location. Empty environment: no bosses, people, characters, NPCs, animals, text, letters, writing, logos, watermark, captions, UI, interface or combat effects. Use the reference only for environmental design, omit any creatures and overlays.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/boss-all-devouring-narwhal.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/boss-all-devouring-narwhal.webp"
   },
   {
     "id": "location-goldflame-qucusaur-tyrant-arena",
@@ -40,6 +40,6 @@
     "asset": "boss-lord-of-eroded-primal-fire.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/Stone_Stele_Records",
     "prompt": "Create a Genshin Impact location background for Stone Stele Records. The domain entrance in Natlan's Tezcatepetonco Range: a monumental red-orange cylindrical stone stele with angular stone reliefs, standing on a semicircular raised platform with steps and two lit braziers against towering red cliffs painted with broad turquoise bands. Stand at the foot of the steps facing the stele; no written runes or characters. Anime style background. Wide 16:9. Clear ground-level human eye-height view within the location. Empty environment: no bosses, people, characters, NPCs, animals, text, letters, writing, logos, watermark, captions, UI, interface or combat effects. Use the reference only for environmental design, omit any creatures and overlays.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/boss-lord-of-eroded-primal-fire.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/boss-lord-of-eroded-primal-fire.webp"
   }
 ]

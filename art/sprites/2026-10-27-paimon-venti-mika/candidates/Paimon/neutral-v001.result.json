@@ -40,7 +40,7 @@
   "raw": "raw/Paimon/neutral-v001.png",
   "approval": null,
   "candidate_sha256": "d3ef7b9d213122355967abfc5bace7ca1d74e5f29ab791c2cce645014268da16",
-  "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-d17c6951-0ca5-4b8e-bd95-00f59e6eb9e2.png",
+  "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-d17c6951-0ca5-4b8e-bd95-00f59e6eb9e2.png",
   "file_metadata": {
     "format": "PNG",
     "dimensions": [
@@ -53,11 +53,11 @@
   "visual_qa": "not_performed_user_review",
   "framing_transform": null,
   "actual_reference_paths": [
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-02.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-04.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-05.png",
+    "art/sprites/2026-10-27-paimon-venti-mika/references/Paimon/official-detail-06.png"
   ],
   "user_reported_defect": "messed up hands",
   "superseded_by": "candidates/Paimon/neutral-v002.png"

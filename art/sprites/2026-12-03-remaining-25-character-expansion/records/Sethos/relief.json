@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-68aa0769-ec14-4ee5-8058-540f8330460b.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/relief.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/relief.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-68aa0769-ec14-4ee5-8058-540f8330460b.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/relief.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/relief.png",
       "sha256": "0887019067213ed904df9206c0670b822fc5721f26fac37212b9985f7f8fe5fa",
       "dimensions": [
         1145,

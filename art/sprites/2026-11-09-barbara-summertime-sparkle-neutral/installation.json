@@ -1,6 +1,6 @@
 {
   "user_request": "All accepted. Make a new Summertime Splash outfit folder for Barbara that has these.",
-  "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Barbara/Summertime Splash",
+  "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Barbara/Summertime Splash",
   "files_sha256": {
     "admiration.png": "a581f9f86b83b7a9b9fc4ea96a91ae202f5e774e8a63b2f872c4409d77f8ecbe",
     "anger.png": "fd6bb20bcf5ea4b01df058cf2fb5fb4c99a3d1efea8d5ee9d6405cf1fa576641",

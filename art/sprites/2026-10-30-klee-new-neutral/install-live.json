@@ -1,11 +1,11 @@
 {
   "task": "Move previous Klee Original sprites to Chibi and install approved 23-sprite set as Original",
   "installed_at_local": "2026-10-30T06:42:16.123882-04:00",
-  "live_klee_root": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Klee",
-  "chibi_folder": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Klee/Chibi",
-  "backup_folder": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f",
-  "backup_original": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f/Klee-before",
-  "backup_settings": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f/settings-before.json",
+  "live_klee_root": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Klee",
+  "chibi_folder": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Klee/Chibi",
+  "backup_folder": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f",
+  "backup_original": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f/Klee-before",
+  "backup_settings": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f/settings-before.json",
   "old_chibi_sprites": {
     "admiration.png": "0c10b10798b1367d2e8501fb6354ddae8f29b1bbd029c47e36291f473eba06f2",
     "amusement.png": "c33ed7e770797c8ee4780c03f2d7f54ac3526d379e28349878f54c81a7cd6b0b",
@@ -137,7 +137,7 @@
       "gratitude.png",
       "relief.png"
     ],
-    "settings_backup": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f/settings-before-audio-share.json",
+    "settings_backup": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/backups/silly-teyvat-klee-chibi-original-2026-10-30-064215-f00b2a8f/settings-before-audio-share.json",
     "settings_sha256_before": "cb8087151c772cb9bf010430d09e618a9d882706c582c4c79a4c26636e60fea3",
     "settings_sha256_after": "ff9a9ff531f4508879c32915d578bdb2622365f3d98b1c08cf2ca551b7592c0c",
     "chibi_audio_preserved": true,

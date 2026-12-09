@@ -11,10 +11,10 @@
   "status": "generated_awaiting_user_review",
   "user_reported_defect": "both hands wrong",
   "supersedes_result": "candidates/Furina/smug-v001.result.json",
-  "generated_source": "/Users/alexachan/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-fe171f69-2e10-45bc-bc90-569eb6e580dc.png",
+  "generated_source": "~/.codex/generated_images/01a17cac-5902-79a3-9a41-0e54eec9dfd4/exec-fe171f69-2e10-45bc-bc90-569eb6e580dc.png",
   "reference_paths": [
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-official-reference-restart/references/Furina/official.png",
-    "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-27-official-reference-restart/candidates/Furina/neutral-v001.png"
+    "art/sprites/2026-10-27-official-reference-restart/references/Furina/official.png",
+    "art/sprites/2026-10-27-official-reference-restart/candidates/Furina/neutral-v001.png"
   ],
   "visual_qa": "not_performed_user_review",
   "framing_transform": null

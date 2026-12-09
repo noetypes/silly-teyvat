@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-3cfe090f-f340-407b-b43e-db4130ec0f1d.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ningguang/relief.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ningguang/relief.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-3cfe090f-f340-407b-b43e-db4130ec0f1d.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ningguang/relief.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ningguang/relief.png",
       "sha256": "02ba356d14cf79ca1cffdcd1b7f1cc725aab6959a7038916d0a8730aae1bd8f0",
       "dimensions": [
         1046,

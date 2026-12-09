@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-685901a4-2d31-48ac-a00b-f33ab9f86870.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/anger.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/anger.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-685901a4-2d31-48ac-a00b-f33ab9f86870.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Kaeya/anger.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Kaeya/anger.png",
       "sha256": "a9dd7e64edc46ef4dc93c6beb9a38beb60a03f4dd4ed34bcf1eb93dcb4e68e8d",
       "dimensions": [
         1020,

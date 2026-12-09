@@ -3,15 +3,15 @@
     {
       "status": "technical_error",
       "error": "Expected a PNG with visible and transparent pixels",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f66de5da-6ec7-49f8-b957-1e0fb9998815.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Skirk/desire-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f66de5da-6ec7-49f8-b957-1e0fb9998815.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Skirk/desire-1.png",
       "raw_sha256": "529284e19580e68e9dd490cf2c08153f8749bd8b22d6de3dad4dd88d0645701e"
     },
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f66de5da-6ec7-49f8-b957-1e0fb9998815.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Skirk/desire-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Skirk/desire-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f66de5da-6ec7-49f8-b957-1e0fb9998815.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Skirk/desire-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Skirk/desire-1.png",
       "sha256": "529284e19580e68e9dd490cf2c08153f8749bd8b22d6de3dad4dd88d0645701e",
       "dimensions": [
         1024,

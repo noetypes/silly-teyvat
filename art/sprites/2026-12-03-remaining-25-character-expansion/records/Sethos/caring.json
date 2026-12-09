@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f2d8ec13-aea4-44c9-8671-50e954465dc6.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f2d8ec13-aea4-44c9-8671-50e954465dc6.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Sethos/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Sethos/caring.png",
       "sha256": "14608bff39d8be40e5b7500a5042e27de5b14b4cd0d5544bb1e46f87242051ec",
       "dimensions": [
         1145,

@@ -16,7 +16,7 @@ BATTLE=ROOT/'extension/genshin-dialogue-ui/assets/tcg/characters'
 INDEX=ROOT/'extension/genshin-dialogue-ui/assets/tcg/characters.json'
 CARDS=ROOT/'content/character-cards/npc-tcg'
 PROPS=ROOT/'extension/genshin-dialogue-ui/assets/character-properties.json'
-DEFAULT_CHARS=Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters')
+DEFAULT_CHARS=Path.home()/'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'
 DATA=Path(os.environ.get('SILLY_TEYVAT_DATA',ROOT.parent/'silly-teyvat-data'))
 SIG=b'\x89PNG\r\n\x1a\n'
 

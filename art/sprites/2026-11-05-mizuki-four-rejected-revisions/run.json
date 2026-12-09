@@ -2,7 +2,7 @@
   "date": "2026-11-05",
   "status": "approved_and_installed",
   "user_request": "ill take it, use this and regen only rejected emotion sprites",
-  "parent_run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
+  "parent_run": "art/sprites/2026-11-05-mizuki-ten-sprites",
   "total_new_expressions": 4,
   "regeneration_keys": [
     "Yumemizuki Mizuki confusion",
@@ -21,8 +21,8 @@
   "model_note": "Built-in model ID and quality controls are not exposed.",
   "installation": {
     "status": "installed",
-    "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki",
-    "report": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-approved-sprite-installation/installation.json"
+    "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki",
+    "report": "art/sprites/2026-11-05-approved-sprite-installation/installation.json"
   },
   "characters": {
     "Yumemizuki Mizuki": {
@@ -30,20 +30,20 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "ill take it, use this and regen only rejected emotion sprites",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-model-supported-restart/candidates/Yumemizuki Mizuki/neutral-v004.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-model-supported-restart/candidates/Yumemizuki Mizuki/neutral-v004.png",
         "candidate_sha256": "cc57f2db28917bc9c508e764780ddef81c1e22a806218f8f46d39201fab972bf"
       },
       "reference": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
+        "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
         "sha256": "cc57f2db28917bc9c508e764780ddef81c1e22a806218f8f46d39201fab972bf"
       },
       "secondary_reference": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp",
+        "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp",
         "sha256": "127b850de554699de1c1b1b9daa7b0d64ff75426c9abbace3cbe3806fe38b2db",
         "purpose": "Identity, eye design and costume details."
       },
       "neutral": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/neutral.png",
+        "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/neutral.png",
         "sha256": "cc57f2db28917bc9c508e764780ddef81c1e22a806218f8f46d39201fab972bf",
         "status": "approved"
       },
@@ -66,12 +66,12 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "joy",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/joy.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/joy.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing joy. The supplied explicitly approved neutral is the sole image reference. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A bright, heartfelt smile with happily crinkled open eyes. Lean slightly toward the viewer with a lively head tilt, right hand lifted beside the shoulder in a small friendly greeting, left arm relaxed outward at waist height. Let a light weight shift and lifted heel express spontaneous delight rather than repeating the neutral welcoming palm-up pose. Change body language, stance and gesture for this emotion rather than changing only the face.\nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and ordinary pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
+          "art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -79,12 +79,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/joy.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/joy.png",
         "candidate_sha256": "aff08bd8e8b3d68ffdf63f9c2b9f615ed032a8969ceb835207e08e64b2881267"
       },
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-6b0cdc35-27ec-4b94-b417-d203cbf1b809.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/joy.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/joy.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-6b0cdc35-27ec-4b94-b417-d203cbf1b809.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/joy.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/joy.png",
       "sha256": "aff08bd8e8b3d68ffdf63f9c2b9f615ed032a8969ceb835207e08e64b2881267",
       "dimensions": [
         935,
@@ -92,8 +92,8 @@
       ],
       "png_color_type": 6,
       "carried_forward_from": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/joy.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/joy.png",
         "sha256": "aff08bd8e8b3d68ffdf63f9c2b9f615ed032a8969ceb835207e08e64b2881267",
         "reference_sha256": "3533743bf9a37d497a16dfcee0d7ad04567449e5da955a6c3e0d697780655288"
       }
@@ -102,12 +102,12 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "annoyance",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/annoyance.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/annoyance.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing annoyance. The supplied explicitly approved neutral is the sole image reference. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A restrained displeased pout, one brow lowered and the other raised, with open eyes giving a mildly reproachful sideways look. Shift her weight onto one leg, set the right hand loosely at her hip and lower the left arm beside her sleeve. Keep her elegant composure while making the irritation readable. Change body language, stance and gesture for this emotion rather than changing only the face.\nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and ordinary pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
+          "art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -115,12 +115,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/annoyance.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/annoyance.png",
         "candidate_sha256": "23e7b77380cc46fc394bea1ab0939e4c16acf9c378c9427ce8cc6c6bce362e81"
       },
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-824c3708-447e-4a39-8fe2-a1375e1935e0.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/annoyance.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/annoyance.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-824c3708-447e-4a39-8fe2-a1375e1935e0.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/annoyance.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/annoyance.png",
       "sha256": "23e7b77380cc46fc394bea1ab0939e4c16acf9c378c9427ce8cc6c6bce362e81",
       "dimensions": [
         935,
@@ -128,8 +128,8 @@
       ],
       "png_color_type": 6,
       "carried_forward_from": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/annoyance.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/annoyance.png",
         "sha256": "23e7b77380cc46fc394bea1ab0939e4c16acf9c378c9427ce8cc6c6bce362e81",
         "reference_sha256": "3533743bf9a37d497a16dfcee0d7ad04567449e5da955a6c3e0d697780655288"
       }
@@ -138,13 +138,13 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "confusion",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/confusion.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/confusion.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing confusion. Image 1 is the explicitly approved neutral-v004, the primary reference for proportions, rendering, identity and overall consistency. Image 2 is the user's in-game model, the secondary reference for the exact eye design, facial identity and costume details. Use only these two inputs; the model's blue screenshot scenery and lighting are not part of the sprite. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A curious, puzzled expression with uneven raised brows and small parted lips. Tilt her head to the left; bend her right elbow loosely with the right hand at waist level in a small questioning gesture, palm obliquely upward and fingers softly grouped. Let the left arm relax low beside her hip, with the left hand angled sideways and clear of the sleeve and skirt. Keep the hands separate, away from the face, and viewed without extreme foreshortening. Change body language, stance and gesture for this emotion rather than changing only the face.\nEye design: preserve two intact pink-lilac irises and coherent natural eyelids, with both eyes open and a consistent gaze suited to the emotion. The pupil in the eye on the viewer's left is a small, subtle inward-curling swirl, matching the approved neutral and model. The pupil in the eye on the viewer's right is also a small, subtle inward-curling swirl of the same design. Two swirl-shaped pupils total, one per iris; neither is a plain round dot. Keep each curl contained near the iris center, retaining the surrounding iris color and shading. Preserve the model's pupil color and keep small catchlights distinct from the pupil. These small swirls are her ordinary eye design, not a floating effect. \nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and her natural subtle swirl-shaped pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
         ],
         "transparent_background": true
       },
@@ -152,12 +152,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/confusion.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/confusion.png",
         "candidate_sha256": "858f769f0c89d08128319ddc9e5d6ae3a01841db0a9a89832fd8b6b80a53a822"
       },
       "previous_rejected_candidate": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/confusion.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/confusion.png",
         "sha256": "2d1db6558dc4fbd14643b93806e4f8ecafbdb310b312b0029132cb8412f51404",
         "approval": {
           "status": "rejected",
@@ -167,9 +167,9 @@
         }
       },
       "version": "v002",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-b6e120f7-0559-43b6-b184-b9dd87822738.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/confusion.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/confusion.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-b6e120f7-0559-43b6-b184-b9dd87822738.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/confusion.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/confusion.png",
       "sha256": "858f769f0c89d08128319ddc9e5d6ae3a01841db0a9a89832fd8b6b80a53a822",
       "dimensions": [
         932,
@@ -181,12 +181,12 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "love",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/love.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/love.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing love. The supplied explicitly approved neutral is the sole image reference. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A warm affectionate smile, open softened eyes and a gentle blush, looking fondly toward the viewer. Turn her shoulders slightly toward the viewer and lift her right hand near her heart without touching the collar; the left arm opens gently down beside her waist. Give her a tender, quietly delighted posture. Change body language, stance and gesture for this emotion rather than changing only the face.\nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and ordinary pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
+          "art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -194,12 +194,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/love.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/love.png",
         "candidate_sha256": "80621d6257816252f29f7ed31f23b404abbb94d64d59fd48d150e630f632a923"
       },
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-c1db2c60-81cf-4920-a453-16517ddd693d.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/love.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/love.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-c1db2c60-81cf-4920-a453-16517ddd693d.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/love.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/love.png",
       "sha256": "80621d6257816252f29f7ed31f23b404abbb94d64d59fd48d150e630f632a923",
       "dimensions": [
         935,
@@ -207,8 +207,8 @@
       ],
       "png_color_type": 6,
       "carried_forward_from": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/love.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/love.png",
         "sha256": "80621d6257816252f29f7ed31f23b404abbb94d64d59fd48d150e630f632a923",
         "reference_sha256": "3533743bf9a37d497a16dfcee0d7ad04567449e5da955a6c3e0d697780655288"
       }
@@ -217,13 +217,13 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "desire",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/desire.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/desire.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing desire. Image 1 is the explicitly approved neutral-v004, the primary reference for proportions, rendering, identity and overall consistency. Image 2 is the user's in-game model, the secondary reference for the exact eye design, facial identity and costume details. Use only these two inputs; the model's blue screenshot scenery and lighting are not part of the sprite. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. Gentle affectionate longing: visibly blushing cheeks, open softened eyes looking longingly toward the viewer, subtly raised inner brows and a small wistful closed-mouth smile. Turn her body slightly away while her head looks back, the right hand hovering near the upper chest and the left arm relaxed beside her hip. A modest standing posture and slight hopeful forward lean convey tender yearning. Change body language, stance and gesture for this emotion rather than changing only the face.\nEye design: preserve two intact pink-lilac irises and coherent natural eyelids, with both eyes open and a consistent gaze suited to the emotion. The pupil in the eye on the viewer's left is a small, subtle inward-curling swirl, matching the approved neutral and model. The pupil in the eye on the viewer's right is also a small, subtle inward-curling swirl of the same design. Two swirl-shaped pupils total, one per iris; neither is a plain round dot. Keep each curl contained near the iris center, retaining the surrounding iris color and shading. Preserve the model's pupil color and keep small catchlights distinct from the pupil. These small swirls are her ordinary eye design, not a floating effect. \nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and her natural subtle swirl-shaped pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
         ],
         "transparent_background": true
       },
@@ -231,12 +231,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/desire.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/desire.png",
         "candidate_sha256": "3fba78f576647306a9b78295c485bee47946468246e11fdeb5ec62598a2213b2"
       },
       "previous_rejected_candidate": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/desire.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/desire.png",
         "sha256": "f76b22684dcd8d10f6e184fe9e42d52070b3945334d1a5d15ecf5207a306c58f",
         "approval": {
           "status": "rejected",
@@ -246,9 +246,9 @@
         }
       },
       "version": "v002",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-774e06e5-337c-4880-abbf-a8e0a9196f9a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/desire.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/desire.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-774e06e5-337c-4880-abbf-a8e0a9196f9a.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/desire.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/desire.png",
       "sha256": "3fba78f576647306a9b78295c485bee47946468246e11fdeb5ec62598a2213b2",
       "dimensions": [
         932,
@@ -260,13 +260,13 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "excitement",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/excitement.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/excitement.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing excitement. Image 1 is the explicitly approved neutral-v004, the primary reference for proportions, rendering, identity and overall consistency. Image 2 is the user's in-game model, the secondary reference for the exact eye design, facial identity and costume details. Use only these two inputs; the model's blue screenshot scenery and lighting are not part of the sprite. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. An eager delighted open smile with bright open eyes and lifted brows, as if sharing wonderful news. Lean forward a little, lift the right forearm in a compact celebratory gesture near the shoulder with a softly closed hand, and extend the left arm slightly sideways with an open relaxed hand; one heel lifts in anticipation. Change body language, stance and gesture for this emotion rather than changing only the face.\nEye design: preserve two intact pink-lilac irises and coherent natural eyelids, with both eyes open and a consistent gaze suited to the emotion. The pupil in the eye on the viewer's left is a small, subtle inward-curling swirl, matching the approved neutral and model. The pupil in the eye on the viewer's right is also a small, subtle inward-curling swirl of the same design. Two swirl-shaped pupils total, one per iris; neither is a plain round dot. Keep each curl contained near the iris center, retaining the surrounding iris color and shading. Preserve the model's pupil color and keep small catchlights distinct from the pupil. These small swirls are her ordinary eye design, not a floating effect. \nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and her natural subtle swirl-shaped pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
         ],
         "transparent_background": true
       },
@@ -274,12 +274,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/excitement.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/excitement.png",
         "candidate_sha256": "e4128e5a4098c4eca26a1e30ad58335b629a9bf267bc713862d3e67a785fb6db"
       },
       "previous_rejected_candidate": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/excitement.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/excitement.png",
         "sha256": "dea330302edbe86d09054a641e2c2fb47e9ac22f72fc3bb596ee68d9db7880c2",
         "approval": {
           "status": "rejected",
@@ -289,9 +289,9 @@
         }
       },
       "version": "v002",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-bbbbab24-c71a-4cf0-8d11-bd4788d8f72a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/excitement.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/excitement.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-bbbbab24-c71a-4cf0-8d11-bd4788d8f72a.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/excitement.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/excitement.png",
       "sha256": "e4128e5a4098c4eca26a1e30ad58335b629a9bf267bc713862d3e67a785fb6db",
       "dimensions": [
         932,
@@ -303,12 +303,12 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "sadness",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/sadness.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/sadness.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing sadness. The supplied explicitly approved neutral is the sole image reference. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A vulnerable downcast expression with lowered gaze, raised inner brows and a small closed sorrowful mouth. Let her shoulders sink and her head incline downward, right hand softly resting in the air near the lower torso and left arm hanging low beside the sleeve. Keep a quiet, composed melancholy and uncrossed feet. Change body language, stance and gesture for this emotion rather than changing only the face.\nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and ordinary pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
+          "art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -316,12 +316,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/sadness.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/sadness.png",
         "candidate_sha256": "445cacf44ae8c719b85c057851fc538f2848d7728dcc001ef260aa65ce7d393d"
       },
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-210c53df-5e9e-4129-a6fd-d4b850317950.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/sadness.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/sadness.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-210c53df-5e9e-4129-a6fd-d4b850317950.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/sadness.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/sadness.png",
       "sha256": "445cacf44ae8c719b85c057851fc538f2848d7728dcc001ef260aa65ce7d393d",
       "dimensions": [
         935,
@@ -329,8 +329,8 @@
       ],
       "png_color_type": 6,
       "carried_forward_from": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/sadness.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/sadness.png",
         "sha256": "445cacf44ae8c719b85c057851fc538f2848d7728dcc001ef260aa65ce7d393d",
         "reference_sha256": "3533743bf9a37d497a16dfcee0d7ad04567449e5da955a6c3e0d697780655288"
       }
@@ -339,12 +339,12 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "fear",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/fear.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/fear.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing fear. The supplied explicitly approved neutral is the sole image reference. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A startled wide-eyed look with raised inner brows and a small parted mouth. Draw her shoulders back and shift her weight onto the back foot, right forearm rising defensively beside the upper torso with the hand gently open, left hand lower beside her waist and clear of the sleeve. Preserve controlled balance rather than wild flailing. Change body language, stance and gesture for this emotion rather than changing only the face.\nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and ordinary pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
+          "art/sprites/2026-11-05-mizuki-ten-sprites/references/Yumemizuki Mizuki/approved-neutral.png"
         ],
         "transparent_background": true
       },
@@ -352,12 +352,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/fear.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/fear.png",
         "candidate_sha256": "2d72deda03c9f2cb183b431dbce3cdc9f5399f66772be242ef578d35087d3f74"
       },
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-05a46724-9d46-4dd1-9312-9ce28b0023a2.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/fear.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/fear.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-05a46724-9d46-4dd1-9312-9ce28b0023a2.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/fear.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/fear.png",
       "sha256": "2d72deda03c9f2cb183b431dbce3cdc9f5399f66772be242ef578d35087d3f74",
       "dimensions": [
         935,
@@ -365,8 +365,8 @@
       ],
       "png_color_type": 6,
       "carried_forward_from": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/fear.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/fear.png",
         "sha256": "2d72deda03c9f2cb183b431dbce3cdc9f5399f66772be242ef578d35087d3f74",
         "reference_sha256": "3533743bf9a37d497a16dfcee0d7ad04567449e5da955a6c3e0d697780655288"
       }
@@ -375,13 +375,13 @@
       "character": "Yumemizuki Mizuki",
       "emotion": "embarrassment",
       "status": "approved",
-      "prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/embarrassment.txt",
+      "prompt": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/prompts/Yumemizuki Mizuki/embarrassment.txt",
       "tool": "image_gen.imagegen",
       "arguments": {
         "prompt": "Use case: stylized-concept. Create one full-body visual-novel sprite of Yumemizuki Mizuki from Genshin Impact expressing embarrassment. Image 1 is the explicitly approved neutral-v004, the primary reference for proportions, rendering, identity and overall consistency. Image 2 is the user's in-game model, the secondary reference for the exact eye design, facial identity and costume details. Use only these two inputs; the model's blue screenshot scenery and lighting are not part of the sprite. Preserve its exact identity, face, skin tone, mint-blue hair with curled ends and pink accents, pink-lilac eyes, pointed ears, elaborate headpiece and bows, pink kimono, white apron, purple swirl designs, gold spiral ornaments, detached long sleeves, thigh accessory, socks and platform sandals. Match its detailed polished anime illustration style. Preserve the approved neutral's petite Medium Female build, compact torso and natural limb lengths without elongation or turning her into a chibi.\nCharacter acting: retain her serene, warmly attentive demeanor while letting the emotion show clearly. A noticeable rosy blush, shy averted open eyes and a small self-conscious smile. Turn her shoulders slightly away and duck her chin, right hand lifted loosely beside her cheek with a clear gap from her face, hair and collar, left hand relaxed beside her hip. Let a slight inward shoulder curl communicate bashful warmth without changing her build. Change body language, stance and gesture for this emotion rather than changing only the face.\nEye design: preserve two intact pink-lilac irises and coherent natural eyelids, with both eyes open and a consistent gaze suited to the emotion. The pupil in the eye on the viewer's left is a small, subtle inward-curling swirl, matching the approved neutral and model. The pupil in the eye on the viewer's right is also a small, subtle inward-curling swirl of the same design. Two swirl-shaped pupils total, one per iris; neither is a plain round dot. Keep each curl contained near the iris center, retaining the surrounding iris color and shading. Preserve the model's pupil color and keep small catchlights distinct from the pupil. These small swirls are her ordinary eye design, not a floating effect. \nHand rendering: draw complete natural human hands, each with a softly shaped palm, four fingers and a separate shorter opposable thumb. Use coherent knuckles and relaxed bends appropriate to the gesture. Let naturally overlapping digits remain overlapped rather than forcing them all into view. Keep the hands spatially separate and clearly outlined, with a visible gap from nearby fabric wherever the gesture does not call for contact. Keep exactly two coherent legs and feet in a simple balanced stance. Hair and heavy hanging panels follow the pose naturally with gravity; patterns and ornaments turn with the surfaces they belong to. Preserve the complete established outfit and her natural subtle swirl-shaped pupils. No heart pupils or floating hearts. Both hands are empty; no tray, cup, food, drink, tool or prop.\nShow the complete silhouette including hair, headwear, hands, sleeves, ornaments and shoes, using roughly 2\u20134% top and bottom padding. Genuinely transparent background with clear alpha outside the character. No scenery, backdrop, floor, reflections, ground shadow, effects, text, labels, UI, watermark or additional characters.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/approved-neutral.png",
+          "art/sprites/2026-11-05-mizuki-four-rejected-revisions/references/Yumemizuki Mizuki/model.webp"
         ],
         "transparent_background": true
       },
@@ -389,12 +389,12 @@
         "status": "approved",
         "date": "2026-11-05",
         "message": "All accepted. Install all sprite sets into their respected folders including Fischl's new set, which should be as an alternate set to her already generated one.",
-        "candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/embarrassment.png",
+        "candidate": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/embarrassment.png",
         "candidate_sha256": "7916bbb4ac75d3ee1fad93f608cdcd8e31d2a1d279a75ef3918f19dc43e815d9"
       },
       "previous_rejected_candidate": {
-        "run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites",
-        "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/embarrassment.png",
+        "run": "art/sprites/2026-11-05-mizuki-ten-sprites",
+        "output": "art/sprites/2026-11-05-mizuki-ten-sprites/sprites/Yumemizuki Mizuki/embarrassment.png",
         "sha256": "dafdf2c9897b241ef37a6b2156c46b9efbf4f3a37e25d0fedc28f0557df72f18",
         "approval": {
           "status": "rejected",
@@ -404,9 +404,9 @@
         }
       },
       "version": "v002",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-773b4419-fcbf-4c90-a613-a26f1b9fa1bd.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/embarrassment.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/embarrassment.png",
+      "tool_output": "~/.codex/generated_images/01a1aa19-42b2-7e92-b08d-8ee7d133c057/exec-773b4419-fcbf-4c90-a613-a26f1b9fa1bd.png",
+      "raw": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/raw/Yumemizuki Mizuki/embarrassment.png",
+      "output": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/embarrassment.png",
       "sha256": "7916bbb4ac75d3ee1fad93f608cdcd8e31d2a1d279a75ef3918f19dc43e815d9",
       "dimensions": [
         932,
@@ -422,7 +422,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "neutral",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/neutral.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/neutral.png",
       "sha256": "cc57f2db28917bc9c508e764780ddef81c1e22a806218f8f46d39201fab972bf",
       "dimensions": [
         932,
@@ -434,7 +434,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "joy",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/joy.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/joy.png",
       "sha256": "aff08bd8e8b3d68ffdf63f9c2b9f615ed032a8969ceb835207e08e64b2881267",
       "dimensions": [
         935,
@@ -446,7 +446,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "annoyance",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/annoyance.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/annoyance.png",
       "sha256": "23e7b77380cc46fc394bea1ab0939e4c16acf9c378c9427ce8cc6c6bce362e81",
       "dimensions": [
         935,
@@ -458,7 +458,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "confusion",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/confusion.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/confusion.png",
       "sha256": "858f769f0c89d08128319ddc9e5d6ae3a01841db0a9a89832fd8b6b80a53a822",
       "dimensions": [
         932,
@@ -470,7 +470,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "love",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/love.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/love.png",
       "sha256": "80621d6257816252f29f7ed31f23b404abbb94d64d59fd48d150e630f632a923",
       "dimensions": [
         935,
@@ -482,7 +482,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "desire",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/desire.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/desire.png",
       "sha256": "3fba78f576647306a9b78295c485bee47946468246e11fdeb5ec62598a2213b2",
       "dimensions": [
         932,
@@ -494,7 +494,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "excitement",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/excitement.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/excitement.png",
       "sha256": "e4128e5a4098c4eca26a1e30ad58335b629a9bf267bc713862d3e67a785fb6db",
       "dimensions": [
         932,
@@ -506,7 +506,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "sadness",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/sadness.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/sadness.png",
       "sha256": "445cacf44ae8c719b85c057851fc538f2848d7728dcc001ef260aa65ce7d393d",
       "dimensions": [
         935,
@@ -518,7 +518,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "fear",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/fear.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/fear.png",
       "sha256": "2d72deda03c9f2cb183b431dbce3cdc9f5399f66772be242ef578d35087d3f74",
       "dimensions": [
         935,
@@ -530,7 +530,7 @@
     {
       "character": "Yumemizuki Mizuki",
       "emotion": "embarrassment",
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/embarrassment.png",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/sprites/Yumemizuki Mizuki/embarrassment.png",
       "sha256": "7916bbb4ac75d3ee1fad93f608cdcd8e31d2a1d279a75ef3918f19dc43e815d9",
       "dimensions": [
         932,
@@ -542,8 +542,8 @@
   ],
   "visual_review": "Not performed; the user reviews generated candidates.",
   "previews": {
-    "full_body": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/full-body.png",
-    "faces": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/faces.png",
+    "full_body": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/full-body.png",
+    "faces": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/faces.png",
     "columns": 5,
     "rows": 2,
     "labels": "none",
@@ -855,25 +855,25 @@
   },
   "archives": {
     "sprites": {
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/archives/sprites.zip",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/archives/sprites.zip",
       "files": 10,
       "sha256": "181f7366e7aae45a678a7878ea5703f2e9dbc6422a5e82c8d8fac17e9446d519",
       "zip_integrity": "passed"
     },
     "complete_artwork": {
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/archives/complete-artwork.zip",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/archives/complete-artwork.zip",
       "contents": "All non-archive run artifacts, including exact prompts, references, raw outputs, sources, previews, scripts and manifest."
     },
     "replacements": {
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/archives/four-replacements.zip",
+      "path": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/archives/four-replacements.zip",
       "files": 4,
       "sha256": "7172c055b87c291fae8c3b530a858760def9d144992abff55ab3a44f98f7043f",
       "zip_integrity": "passed"
     }
   },
   "replacement_previews": {
-    "full_body": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/replacements-full-body.png",
-    "faces": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/replacements-faces.png",
+    "full_body": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/replacements-full-body.png",
+    "faces": "art/sprites/2026-11-05-mizuki-four-rejected-revisions/previews/replacements-faces.png",
     "columns": 4,
     "rows": 1,
     "order": [
@@ -988,57 +988,57 @@
   "installations": [
     {
       "date": "2026-11-05",
-      "report": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-approved-sprite-installation/installation.json",
+      "report": "art/sprites/2026-11-05-approved-sprite-installation/installation.json",
       "files": [
         {
           "emotion": "neutral",
           "sha256": "cc57f2db28917bc9c508e764780ddef81c1e22a806218f8f46d39201fab972bf",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/neutral.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/neutral.png"
         },
         {
           "emotion": "joy",
           "sha256": "aff08bd8e8b3d68ffdf63f9c2b9f615ed032a8969ceb835207e08e64b2881267",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/joy.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/joy.png"
         },
         {
           "emotion": "annoyance",
           "sha256": "23e7b77380cc46fc394bea1ab0939e4c16acf9c378c9427ce8cc6c6bce362e81",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/annoyance.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/annoyance.png"
         },
         {
           "emotion": "confusion",
           "sha256": "858f769f0c89d08128319ddc9e5d6ae3a01841db0a9a89832fd8b6b80a53a822",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/confusion.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/confusion.png"
         },
         {
           "emotion": "love",
           "sha256": "80621d6257816252f29f7ed31f23b404abbb94d64d59fd48d150e630f632a923",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/love.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/love.png"
         },
         {
           "emotion": "desire",
           "sha256": "3fba78f576647306a9b78295c485bee47946468246e11fdeb5ec62598a2213b2",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/desire.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/desire.png"
         },
         {
           "emotion": "excitement",
           "sha256": "e4128e5a4098c4eca26a1e30ad58335b629a9bf267bc713862d3e67a785fb6db",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/excitement.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/excitement.png"
         },
         {
           "emotion": "sadness",
           "sha256": "445cacf44ae8c719b85c057851fc538f2848d7728dcc001ef260aa65ce7d393d",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/sadness.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/sadness.png"
         },
         {
           "emotion": "fear",
           "sha256": "2d72deda03c9f2cb183b431dbce3cdc9f5399f66772be242ef578d35087d3f74",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/fear.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/fear.png"
         },
         {
           "emotion": "embarrassment",
           "sha256": "7916bbb4ac75d3ee1fad93f608cdcd8e31d2a1d279a75ef3918f19dc43e815d9",
-          "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/embarrassment.png"
+          "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yumemizuki Mizuki/embarrassment.png"
         }
       ]
     }

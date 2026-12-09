@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-17c8873e-e23f-41de-b67f-e7ff6ac91e45.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/admiration.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/admiration.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-17c8873e-e23f-41de-b67f-e7ff6ac91e45.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/admiration.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/admiration.png",
       "sha256": "be40cf704bfd6bcc09bc4c8e492ab8a28ffc1b00bdd909198ac6c8390b5c6e82",
       "dimensions": [
         1205,

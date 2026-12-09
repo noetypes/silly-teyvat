@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-df89af62-c185-4650-9947-9a69faac9231.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/pride.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/pride.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-df89af62-c185-4650-9947-9a69faac9231.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/pride.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/pride.png",
       "sha256": "da6e8fcfbde9a916478b2897f71c56b66f4d6e63a3748583a6a9a8706c7cec6e",
       "dimensions": [
         1039,

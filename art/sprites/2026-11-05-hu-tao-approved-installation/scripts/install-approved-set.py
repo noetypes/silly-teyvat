@@ -6,12 +6,12 @@ import shutil
 import sys
 import zipfile
 
-sys.path.insert(0,'/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0,os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image,ImageOps
 
 root=Path(__file__).resolve().parents[1]
 base=root.parent
-live=Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hu Tao')
+live=Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hu Tao'
 order='neutral annoyance smug confusion love excitement joy fear pride desire anger grief sadness disgust disappointment relief admiration gratitude embarrassment caring love-1 desire-1'.split()
 approval='Ok, good, approved. Put all in Hu Tao\'s folder.'
 

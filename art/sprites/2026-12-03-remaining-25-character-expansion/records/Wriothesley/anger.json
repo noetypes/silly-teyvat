@@ -8,8 +8,8 @@
       "status": "technical_error",
       "tool": "OpenAI Image API",
       "endpoint": "/v1/images/edits",
-      "api_command": "uv run --no-project --with openai python '/Users/alexachan/.codex/skills/.system/imagegen/scripts/image_gen.py' edit --image '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png' --model gpt-image-2 --size 1024x1536 --quality high --background opaque --output-format png --no-augment --prompt-file '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt' --out '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png'",
-      "api_prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt",
+      "api_command": "uv run --no-project --with openai python '~/.codex/skills/.system/imagegen/scripts/image_gen.py' edit --image 'art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png' --model gpt-image-2 --size 1024x1536 --quality high --background opaque --output-format png --no-augment --prompt-file 'art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt' --out 'art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png'",
+      "api_prompt": "art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt",
       "api_request": {
         "model": "gpt-image-2",
         "size": "1024x1536",
@@ -18,21 +18,21 @@
         "background": "opaque",
         "output_format": "png",
         "image": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png"
+          "art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png"
         ],
         "prompt": "Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Wriothesley, expressing controlled anger at an affront.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve coattails, shoulders and accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is unflappable and dryly amused, with quiet warmth. Set the jaw with one closed mouth and draw the brows down. Plant the feet apart, with the right hand in a loose fist by the hip and the left hand open beside the thigh. Keep the original pupil design and visible eye details from the neutral.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2–4% padding at top and bottom. The background is one perfectly flat, uniform pure chroma green (#00FF00) to every canvas edge, including between limbs, with no gradients or texture. No green spill or green reflections on the character. Keep every original character color. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks."
       },
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png",
       "raw_sha256": "d9ac49c309cd2787b7766fe055bdce9ef74094a9b17c6b717388f0b9ae0ec884",
-      "alpha_extraction": "uv run --offline --no-project --with pillow python '/Users/alexachan/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py' --input '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png' --out '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/anger.png' --key-color '#00ff00' --auto-key corners --soft-matte --despill",
+      "alpha_extraction": "uv run --offline --no-project --with pillow python '~/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py' --input 'art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png' --out 'art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/anger.png' --key-color '#00ff00' --auto-key corners --soft-matte --despill",
       "error": "Chroma remained in one or more corners"
     },
     {
       "status": "candidate_pending_user_review",
       "tool": "OpenAI Image API",
       "endpoint": "/v1/images/edits",
-      "api_command": "uv run --no-project --with openai python '/Users/alexachan/.codex/skills/.system/imagegen/scripts/image_gen.py' edit --image '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png' --model gpt-image-2 --size 1024x1536 --quality high --background opaque --output-format png --no-augment --prompt-file '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt' --out '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png'",
-      "api_prompt": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt",
+      "api_command": "uv run --no-project --with openai python '~/.codex/skills/.system/imagegen/scripts/image_gen.py' edit --image 'art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png' --model gpt-image-2 --size 1024x1536 --quality high --background opaque --output-format png --no-augment --prompt-file 'art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt' --out 'art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png'",
+      "api_prompt": "art/sprites/2026-12-03-remaining-25-character-expansion/prompts/Wriothesley/anger-api.txt",
       "api_request": {
         "model": "gpt-image-2",
         "size": "1024x1536",
@@ -41,14 +41,14 @@
         "background": "opaque",
         "output_format": "png",
         "image": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png"
+          "art/sprites/2026-12-03-remaining-25-character-expansion/references/Wriothesley/approved-neutral.png"
         ],
         "prompt": "Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Wriothesley, expressing controlled anger at an affront.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve coattails, shoulders and accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is unflappable and dryly amused, with quiet warmth. Set the jaw with one closed mouth and draw the brows down. Plant the feet apart, with the right hand in a loose fist by the hip and the left hand open beside the thigh. Keep the original pupil design and visible eye details from the neutral.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2–4% padding at top and bottom. The background is one perfectly flat, uniform pure chroma green (#00FF00) to every canvas edge, including between limbs, with no gradients or texture. No green spill or green reflections on the character. Keep every original character color. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks."
       },
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png",
       "raw_sha256": "d9ac49c309cd2787b7766fe055bdce9ef74094a9b17c6b717388f0b9ae0ec884",
-      "alpha_extraction": "uv run --offline --no-project --with pillow python '/Users/alexachan/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py' --input '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png' --out '/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/anger.png' --key-color '#00ff00' --auto-key corners --soft-matte --despill --transparent-threshold 24 --force",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/anger.png",
+      "alpha_extraction": "uv run --offline --no-project --with pillow python '~/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py' --input 'art/sprites/2026-12-03-remaining-25-character-expansion/raw/Wriothesley/anger-api-chroma.png' --out 'art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/anger.png' --key-color '#00ff00' --auto-key corners --soft-matte --despill --transparent-threshold 24 --force",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Wriothesley/anger.png",
       "sha256": "d214e3fbda0b5a9eeb67d811293e2d4e386226658038334146ef186bb53dc0d5",
       "dimensions": [
         1024,

@@ -5,13 +5,13 @@ import os
 import shutil
 import sys
 
-sys.path.insert(0,'/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0,os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image
 
 root=Path(__file__).resolve().parents[1]
 source=root.parent/'2026-11-06-prune-lavender-heart-pupils'
 data=json.loads((source/'run.json').read_text())
-live=Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Prune')
+live=Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Prune'
 secondary=live/'Secondary'
 assert not secondary.exists()
 approval='Good, all approved, make this her new original set and set the current as "Secondary"'
@@ -30,7 +30,7 @@ assert len(expected)==22
 before=inventory(live)
 old={p.name:sha(p) for p in live.iterdir() if p.is_file() and p.suffix.lower()=='.png'}
 assert len(old)==22 and set(old)=={emotion+'.png' for emotion in expected}
-settings=json.loads(Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/settings.json').read_text())
+settings=json.loads((Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/settings.json').read_text())
 ext=settings['extension_settings'];prior={'outfits':ext['genshin_dialogue_ui']['outfits'].get('Prune.png',[]),'expression_override':[e for e in ext.get('expressionOverrides',[]) if e.get('name')=='Prune']}
 records=[]
 # Validate and archive both sets in full before replacing anything.

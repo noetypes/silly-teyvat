@@ -3,15 +3,15 @@
     {
       "status": "technical_error",
       "error": "Expected a PNG with visible and transparent pixels",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-8d0d8c53-0e11-41c2-88dd-eee56b9fd94f.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-8d0d8c53-0e11-41c2-88dd-eee56b9fd94f.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/love-1.png",
       "raw_sha256": "3bdf286fa94b9376bfc267118e7e26c60fb2adbea2d8f850756fdfad5e9b9c48"
     },
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-8d0d8c53-0e11-41c2-88dd-eee56b9fd94f.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/love-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-8d0d8c53-0e11-41c2-88dd-eee56b9fd94f.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/love-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/love-1.png",
       "sha256": "3bdf286fa94b9376bfc267118e7e26c60fb2adbea2d8f850756fdfad5e9b9c48",
       "dimensions": [
         1024,

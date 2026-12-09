@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-9cb8dfb7-b167-4983-981e-318eef4fe3d6.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/relief.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/relief.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-9cb8dfb7-b167-4983-981e-318eef4fe3d6.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Lohen/relief.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Lohen/relief.png",
       "sha256": "8593903bf0dfc2d5ceade5d848127267ba76ffd853f4af183d6d4894e20d9f48",
       "dimensions": [
         1145,

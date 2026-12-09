@@ -4,8 +4,8 @@
   "user_request": "Excitement is perfect - save it. Use the eyes in Excitement to patch pupils onto the eyes in Smug (not overtop the current one, but the original unpatched one) as well as Confusion and Desire",
   "authorization": "Explicit user-directed excitement pupil transfer to smug, confusion and desire. Prior Python pupil-compositing permission persists. This is a scope-specific exception to the default prohibition on expression-to-expression references.",
   "source": {
-    "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/excitement-approved.png",
-    "original_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sprites/Hu Tao/excitement.png",
+    "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/excitement-approved.png",
+    "original_path": "art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sprites/Hu Tao/excitement.png",
     "sha256": "172a15d0141772a6ec1e3f50123f70495eadbb02c29d7bdd30a66c4a5b112f05",
     "approval": {
       "status": "approved",
@@ -14,9 +14,9 @@
   },
   "installation": {
     "status": "excitement_approved_and_installed",
-    "destination": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hu Tao/excitement.png",
+    "destination": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Hu Tao/excitement.png",
     "sha256": "172a15d0141772a6ec1e3f50123f70495eadbb02c29d7bdd30a66c4a5b112f05",
-    "backup": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/installation-backup/Hu Tao/excitement.png",
+    "backup": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/installation-backup/Hu Tao/excitement.png",
     "previous_sha256": "372ce0e77baf743f5e2f09c008c36cf869ba764679083bbe9fc26ea99525ea73",
     "only_changed_live_files": [
       "excitement.png"
@@ -27,8 +27,8 @@
     "smug": {
       "emotion": "smug",
       "parent": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/smug-target.png",
-        "original_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sources/Hu Tao/smug-before-patches.png",
+        "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/smug-target.png",
+        "original_path": "art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sources/Hu Tao/smug-before-patches.png",
         "sha256": "d1e3e902974ce1ecd6b0a69b790d4d8fdf93471e46ec108991ca21d521c67ecd"
       },
       "status": "candidate",
@@ -36,7 +36,7 @@
         "status": "pending"
       },
       "target_selection": "Exact original unpatched smug, not either previous pupil-patch version.",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sprites/Hu Tao/smug.png",
+      "output": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sprites/Hu Tao/smug.png",
       "sha256": "45171e7820a46a80b1060c006159f35d91610a389f3d975942ba00b4fb7148d4",
       "patches": [
         {
@@ -53,7 +53,7 @@
             269
           ],
           "source_pupil": {
-            "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
+            "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
             "sha256": "1c5b0022a01b733913da52b941e4f9e7cdf082b283687503ef3e5c3e78e15598",
             "source_box": [
               420,
@@ -79,10 +79,10 @@
             16,
             15
           ],
-          "patch": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-0-patch.png",
+          "patch": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-0-patch.png",
           "patch_sha256": "ae7a0a55c60f656a3af0c77d09950ea4aa8af3a3b2933d571af623018a997b72",
-          "old_pupil_removal_mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-0-removal-mask.png",
-          "transformed_pupil": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-0-transformed-pupil.png"
+          "old_pupil_removal_mask": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-0-removal-mask.png",
+          "transformed_pupil": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-0-transformed-pupil.png"
         },
         {
           "box": [
@@ -98,7 +98,7 @@
             247
           ],
           "source_pupil": {
-            "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
+            "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
             "sha256": "2200e57dbefa4200e80008225b386b43295557f7396b17759eeefbdb9022502b",
             "source_box": [
               509,
@@ -124,10 +124,10 @@
             15,
             13
           ],
-          "patch": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-1-patch.png",
+          "patch": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-1-patch.png",
           "patch_sha256": "dc4da97398ce238e51141bdc170a0e8024021db21893643ad7bc98c9dec1d4d6",
-          "old_pupil_removal_mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-1-removal-mask.png",
-          "transformed_pupil": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-1-transformed-pupil.png"
+          "old_pupil_removal_mask": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-1-removal-mask.png",
+          "transformed_pupil": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-1-transformed-pupil.png"
         }
       ],
       "technical_checks": {
@@ -140,20 +140,20 @@
         "changed_pixels": 332,
         "changed_pixels_outside_pupil_rectangles": 0
       },
-      "changed_pixel_map": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-changed-pixels.png"
+      "changed_pixel_map": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/smug-changed-pixels.png"
     },
     "confusion": {
       "emotion": "confusion",
       "parent": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/confusion-target.png",
-        "original_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sprites/Hu Tao/confusion.png",
+        "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/confusion-target.png",
+        "original_path": "art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sprites/Hu Tao/confusion.png",
         "sha256": "02c13cf294d46fe345bcae8bd4dde981bf08b73b5a5ff823bbdfb42ce5f36a12"
       },
       "status": "candidate",
       "approval": {
         "status": "pending"
       },
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sprites/Hu Tao/confusion.png",
+      "output": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sprites/Hu Tao/confusion.png",
       "sha256": "482823662bfd7bfcc51a4da5b3802da60272e12dec31b2d798083f97ccc3439c",
       "patches": [
         {
@@ -170,7 +170,7 @@
             283
           ],
           "source_pupil": {
-            "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
+            "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
             "sha256": "1c5b0022a01b733913da52b941e4f9e7cdf082b283687503ef3e5c3e78e15598",
             "source_box": [
               420,
@@ -196,10 +196,10 @@
             17,
             17
           ],
-          "patch": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-0-patch.png",
+          "patch": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-0-patch.png",
           "patch_sha256": "a933fc18b3fd307c654fa6ac7438dfd9b9f56c48467e648e90458f2dec057226",
-          "old_pupil_removal_mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-0-removal-mask.png",
-          "transformed_pupil": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-0-transformed-pupil.png"
+          "old_pupil_removal_mask": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-0-removal-mask.png",
+          "transformed_pupil": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-0-transformed-pupil.png"
         },
         {
           "box": [
@@ -215,7 +215,7 @@
             257
           ],
           "source_pupil": {
-            "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
+            "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
             "sha256": "2200e57dbefa4200e80008225b386b43295557f7396b17759eeefbdb9022502b",
             "source_box": [
               509,
@@ -241,10 +241,10 @@
             14,
             17
           ],
-          "patch": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-1-patch.png",
+          "patch": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-1-patch.png",
           "patch_sha256": "165c3e18c597411b9b235132aa5d2f129e5916df72e06c1e313b07285a0b7f00",
-          "old_pupil_removal_mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-1-removal-mask.png",
-          "transformed_pupil": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-1-transformed-pupil.png"
+          "old_pupil_removal_mask": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-1-removal-mask.png",
+          "transformed_pupil": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-1-transformed-pupil.png"
         }
       ],
       "technical_checks": {
@@ -257,20 +257,20 @@
         "changed_pixels": 392,
         "changed_pixels_outside_pupil_rectangles": 0
       },
-      "changed_pixel_map": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-changed-pixels.png"
+      "changed_pixel_map": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/confusion-changed-pixels.png"
     },
     "desire": {
       "emotion": "desire",
       "parent": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/desire-target.png",
-        "original_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sprites/Hu Tao/desire.png",
+        "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sources/Hu Tao/desire-target.png",
+        "original_path": "art/sprites/2026-11-05-hu-tao-three-hands-smug-perspective/sprites/Hu Tao/desire.png",
         "sha256": "1b143d3ee244b6fd70cad86db08502e76feb76f715d4dc5544358afd7620c530"
       },
       "status": "candidate",
       "approval": {
         "status": "pending"
       },
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sprites/Hu Tao/desire.png",
+      "output": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/sprites/Hu Tao/desire.png",
       "sha256": "9c8600c6b1b668f084f227e3be754669c71782991c6ab22009fb7a792ecaec7e",
       "patches": [
         {
@@ -287,7 +287,7 @@
             284
           ],
           "source_pupil": {
-            "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
+            "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
             "sha256": "1c5b0022a01b733913da52b941e4f9e7cdf082b283687503ef3e5c3e78e15598",
             "source_box": [
               420,
@@ -313,10 +313,10 @@
             15,
             17
           ],
-          "patch": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-0-patch.png",
+          "patch": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-0-patch.png",
           "patch_sha256": "3133ed63be96edc667420ac679be08f57a8c64f6d93e4f691979f6140b1be860",
-          "old_pupil_removal_mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-0-removal-mask.png",
-          "transformed_pupil": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-0-transformed-pupil.png"
+          "old_pupil_removal_mask": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-0-removal-mask.png",
+          "transformed_pupil": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-0-transformed-pupil.png"
         },
         {
           "box": [
@@ -332,7 +332,7 @@
             262
           ],
           "source_pupil": {
-            "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
+            "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
             "sha256": "2200e57dbefa4200e80008225b386b43295557f7396b17759eeefbdb9022502b",
             "source_box": [
               509,
@@ -358,10 +358,10 @@
             15,
             17
           ],
-          "patch": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-1-patch.png",
+          "patch": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-1-patch.png",
           "patch_sha256": "bbfe936a42438857030f73d69603aaafdc964879a29003d9efd28a8125397f43",
-          "old_pupil_removal_mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-1-removal-mask.png",
-          "transformed_pupil": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-1-transformed-pupil.png"
+          "old_pupil_removal_mask": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-1-removal-mask.png",
+          "transformed_pupil": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-1-transformed-pupil.png"
         }
       ],
       "technical_checks": {
@@ -374,13 +374,13 @@
         "changed_pixels": 402,
         "changed_pixels_outside_pupil_rectangles": 0
       },
-      "changed_pixel_map": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-changed-pixels.png"
+      "changed_pixel_map": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/desire-changed-pixels.png"
     }
   },
   "method": "Python/Pillow pupil-only compositing. No new image generation.",
   "pupil_elements": [
     {
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
+      "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-0.png",
       "sha256": "1c5b0022a01b733913da52b941e4f9e7cdf082b283687503ef3e5c3e78e15598",
       "source_box": [
         420,
@@ -402,7 +402,7 @@
       "method": "Extract original excitement pupil foreground and antialiased contour, excluding iris/background."
     },
     {
-      "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
+      "path": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/patches/excitement-pupil-1.png",
       "sha256": "2200e57dbefa4200e80008225b386b43295557f7396b17759eeefbdb9022502b",
       "source_box": [
         509,
@@ -426,14 +426,14 @@
   ],
   "total_patched_candidates": 3,
   "previews": {
-    "faces": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/previews/faces-with-approved-source.png",
+    "faces": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/previews/faces-with-approved-source.png",
     "face_order": [
       "excitement-approved",
       "smug",
       "confusion",
       "desire"
     ],
-    "full_body": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/previews/full-body.png",
+    "full_body": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/previews/full-body.png",
     "full_body_order": [
       "smug",
       "confusion",
@@ -537,8 +537,8 @@
     ]
   },
   "archives": {
-    "patched_sprites": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/archives/patched-sprites.zip",
-    "complete_artwork": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/archives/complete-artwork.zip"
+    "patched_sprites": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/archives/patched-sprites.zip",
+    "complete_artwork": "art/sprites/2026-11-05-hu-tao-excitement-pupil-patches/archives/complete-artwork.zip"
   },
   "technical_summary": {
     "original_unpatched_smug_confirmed": true,

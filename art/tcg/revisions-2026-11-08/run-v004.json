@@ -8,12 +8,12 @@
       "references": [
         {
           "role": "subject sprite",
-          "path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tonia/neutral.webp",
+          "path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Tonia/neutral.webp",
           "sha256": "9dc6ac38714c21d5148617ebfb269762854df8a8dc47de78dd897585ec79dbed"
         },
         {
           "role": "genuine TCG style",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/tcg/characters/Tartaglia.webp",
+          "path": "extension/genshin-dialogue-ui/assets/tcg/characters/Tartaglia.webp",
           "sha256": "72343ecb836a0c2015dae0b4bf990c8caf5dcecd1dbc66b308d7bd88c414b3e2"
         }
       ],
@@ -31,12 +31,12 @@
       "references": [
         {
           "role": "subject sprite",
-          "path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Scout/neutral.webp",
+          "path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Treasure Hoarders - Scout/neutral.webp",
           "sha256": "e0648ace3bf627941c420319bd4b3bc62abb3daa003c5981e32a3da203e240f5"
         },
         {
           "role": "genuine TCG style",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/tcg/characters/Nobushi Jintouban.webp",
+          "path": "extension/genshin-dialogue-ui/assets/tcg/characters/Nobushi Jintouban.webp",
           "sha256": "4c751bcf2695aef77164161acedd10b5f417242d183508f0348cf7cc6ce26e26"
         }
       ],

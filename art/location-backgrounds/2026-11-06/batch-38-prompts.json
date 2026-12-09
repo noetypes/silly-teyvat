@@ -21,7 +21,7 @@
     "asset": "boss-guardian-of-apep-s-oasis.webp",
     "wiki": "https://genshin-impact.fandom.com/wiki/The_Realm_of_Beginnings",
     "prompt": "Create a Genshin Impact location background for The Realm of Beginnings. The Apep's Resort domain entrance in Sumeru's Desert of Hadramaveth: a rocky ochre cave passage with a gentle sandy floor, dry grasses and warm sunlight pouring through an opening. Stand inside the cavern on the walkable sand facing outward; omit domain markers. Anime style background. Wide 16:9. Clear ground-level human eye-height view within the location. Empty environment: no bosses, people, characters, NPCs, animals, text, letters, writing, logos, watermark, captions, UI, interface or combat effects. Use any reference only for environmental design.",
-    "ref": "/Users/alexachan/Documents/Codex/silly-teyvat/extension/genshin-dialogue-ui/assets/world-locations/boss-guardian-of-apep-s-oasis.webp"
+    "ref": "extension/genshin-dialogue-ui/assets/world-locations/boss-guardian-of-apep-s-oasis.webp"
   },
   {
     "id": "location-emperor-of-fire-and-iron-arena",

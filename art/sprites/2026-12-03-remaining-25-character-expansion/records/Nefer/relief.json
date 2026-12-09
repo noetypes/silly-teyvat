@@ -3,15 +3,15 @@
     {
       "status": "technical_error",
       "error": "Expected a PNG with visible and transparent pixels",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ed7f881e-de43-4786-b56c-afea2c06ace8.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/relief.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ed7f881e-de43-4786-b56c-afea2c06ace8.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/relief.png",
       "raw_sha256": "cd7609958b2feb393d5262f4f41b1aa5cb58aac4078f8ecb96d7851f8447df88"
     },
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ed7f881e-de43-4786-b56c-afea2c06ace8.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/relief.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/relief.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-ed7f881e-de43-4786-b56c-afea2c06ace8.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Nefer/relief.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Nefer/relief.png",
       "sha256": "cd7609958b2feb393d5262f4f41b1aa5cb58aac4078f8ecb96d7851f8447df88",
       "dimensions": [
         1024,

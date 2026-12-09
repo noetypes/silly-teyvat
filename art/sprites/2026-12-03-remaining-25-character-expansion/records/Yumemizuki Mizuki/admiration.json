@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e30ee367-18e2-4f52-a40a-7030cd7af2da.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Yumemizuki Mizuki/admiration.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Yumemizuki Mizuki/admiration.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-e30ee367-18e2-4f52-a40a-7030cd7af2da.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Yumemizuki Mizuki/admiration.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Yumemizuki Mizuki/admiration.png",
       "sha256": "446b1a211ea5df79db3cff7c8a7bbc12c10e745bb70ace39b1fe3431b86c790e",
       "dimensions": [
         932,

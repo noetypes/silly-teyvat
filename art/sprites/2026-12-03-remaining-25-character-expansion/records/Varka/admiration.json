@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b6dfae80-d7d5-4cc3-a0fa-56d3516812ad.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/admiration.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/admiration.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-b6dfae80-d7d5-4cc3-a0fa-56d3516812ad.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Varka/admiration.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Varka/admiration.png",
       "sha256": "d715c1295f1522ea22a84b3ee24d207a69887880b3b5c7656ecad7e019ca393d",
       "dimensions": [
         1105,

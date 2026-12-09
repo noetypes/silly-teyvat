@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 import sys, json, shutil, hashlib
-sys.path.insert(0, '/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0, os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image, ImageChops
 
 root = Path(__file__).resolve().parents[1]

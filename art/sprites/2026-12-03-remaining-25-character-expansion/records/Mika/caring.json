@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-de13c017-22fe-48df-b0e7-3f8323ef6c8a.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Mika/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Mika/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-de13c017-22fe-48df-b0e7-3f8323ef6c8a.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Mika/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Mika/caring.png",
       "sha256": "ae64f2650485e6db873de64a602cc45597407fdf560c748126dc7f4465313a21",
       "dimensions": [
         955,

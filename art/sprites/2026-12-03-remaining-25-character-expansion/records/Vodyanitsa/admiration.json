@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f8ada0a0-0eee-4a8c-a5ee-a6acecaf7e26.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/admiration.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/admiration.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-f8ada0a0-0eee-4a8c-a5ee-a6acecaf7e26.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Vodyanitsa/admiration.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Vodyanitsa/admiration.png",
       "sha256": "b1a007c40f67e3724707b364958085e44e4748a5eb851ecd66a49796a645d1b9",
       "dimensions": [
         1145,

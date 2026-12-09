@@ -1,9 +1,10 @@
+import os
 from pathlib import Path
 import hashlib
 import json
 import sys
 
-sys.path.insert(0,'/Users/alexachan/.codex/tmp/xilonen-review-tools')
+sys.path.insert(0,os.path.expanduser('~/.codex/tmp/xilonen-review-tools'))
 from PIL import Image, ImageDraw, ImageFilter
 
 root=Path(__file__).resolve().parents[1]

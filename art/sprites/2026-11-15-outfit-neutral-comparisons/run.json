@@ -2,46 +2,46 @@
   "request": "Regenerate Yaoyao from her references because Yuegui looks somewhat distorted; then place each outfit neutral beside its original neutral and scale match them.",
   "method": "built-in image_gen.imagegen for regeneration; deterministic uniform scaling and compositing for comparisons",
   "status": "awaiting_user_review",
-  "previous_run": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals",
+  "previous_run": "art/sprites/2026-11-15-four-outfit-neutrals",
   "assets": {
     "Nilou": {
       "outfit": "Breeze of Sabaa",
       "references": [
         {
           "role": "existing-neutral",
-          "source_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nilou/neutral.webp",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/existing-neutral.webp",
+          "source_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Nilou/neutral.webp",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/existing-neutral.webp",
           "sha256": "09222ebce3d53bb73008d7b2dead2347d192536bb69f817bff383d0dbdb71999",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Nilou/existing-neutral.webp"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Nilou/existing-neutral.webp"
         },
         {
           "role": "outfit-splash",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-66293fa8-0ba6-4a61-9fea-facbeab0594a.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/outfit-splash.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/outfit-splash.png",
           "sha256": "5cffeeda56ecc7bd193ec896713b8c6dd1eb4224f62b544522fa543e95580643",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Nilou/outfit-splash.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Nilou/outfit-splash.png"
         },
         {
           "role": "outfit-model",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-d5ef53cb-c6c2-464b-89f0-66754ac99b4a.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/outfit-model.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/outfit-model.png",
           "sha256": "84996d46e27a64944ca1fcc730d5c03cf7b999eb41eb1cc96e7e8374c8867624",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Nilou/outfit-model.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Nilou/outfit-model.png"
         }
       ],
       "approval": {
         "status": "approved",
         "message": "Nilhou and Neuvillette approved.",
-        "approved_candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
+        "approved_candidate_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
         "approved_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
         "date": "2026-11-15"
       },
       "status": "candidate_ready",
-      "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
+      "candidate_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
       "candidate_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
-      "source_candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/candidates/Nilou/neutral-v001.png",
+      "source_candidate_path": "art/sprites/2026-11-15-four-outfit-neutrals/candidates/Nilou/neutral-v001.png",
       "comparison": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Nilou-original-vs-outfit.png",
+        "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Nilou-original-vs-outfit.png",
         "sha256": "413a09ea71e9c7a659be4c404b6ab6bc2950eed0dc4ba5a721e75a47948b0877",
         "dimensions": [
           1704,
@@ -50,7 +50,7 @@
         "transforms": [
           {
             "role": "original",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/existing-neutral.webp",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Nilou/existing-neutral.webp",
             "source_sha256": "09222ebce3d53bb73008d7b2dead2347d192536bb69f817bff383d0dbdb71999",
             "source_dimensions": [
               1094,
@@ -80,7 +80,7 @@
           },
           {
             "role": "outfit",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Nilou/neutral-v001.png",
             "source_sha256": "b530bbb7ce08c18fe8ff3707754c13f02ba00a466ec8c14a28f437367542ddf4",
             "source_dimensions": [
               1094,
@@ -117,39 +117,39 @@
       "references": [
         {
           "role": "existing-neutral",
-          "source_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Neuvillette/neutral.webp",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/existing-neutral.webp",
+          "source_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Neuvillette/neutral.webp",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/existing-neutral.webp",
           "sha256": "ee27f5dd9cd10cb1d85cbb48792d961edba955fd9396db088780ed4e100d8512",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Neuvillette/existing-neutral.webp"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Neuvillette/existing-neutral.webp"
         },
         {
           "role": "outfit-splash",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-7713f936-4d21-4244-9778-3f3c01091611.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/outfit-splash.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/outfit-splash.png",
           "sha256": "a60cad1b3364a1e0f86d867c8ca096283379dd6a2adf1a745f7810143ac0f60c",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Neuvillette/outfit-splash.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Neuvillette/outfit-splash.png"
         },
         {
           "role": "outfit-model",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/TemporaryItems/NSIRD_screencaptureui_LREb10/Screenshot 2026-11-15 at 1.38.07\u202fAM.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/outfit-model.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/outfit-model.png",
           "sha256": "1fb9d6d286bbe8c4ef0491b5b695b1b6ee54a20c6eac6e1d7b2c3969a0f9ba66",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Neuvillette/outfit-model.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Neuvillette/outfit-model.png"
         }
       ],
       "approval": {
         "status": "approved",
         "message": "Nilhou and Neuvillette approved.",
-        "approved_candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
+        "approved_candidate_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
         "approved_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
         "date": "2026-11-15"
       },
       "status": "candidate_ready",
-      "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
+      "candidate_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
       "candidate_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
-      "source_candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/candidates/Neuvillette/neutral-v001.png",
+      "source_candidate_path": "art/sprites/2026-11-15-four-outfit-neutrals/candidates/Neuvillette/neutral-v001.png",
       "comparison": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Neuvillette-original-vs-outfit.png",
+        "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Neuvillette-original-vs-outfit.png",
         "sha256": "dbc01ebd79ce8d2cde2883aa8d5bbe0f63c891f12fdebe5812adbe9d269edd21",
         "dimensions": [
           1551,
@@ -158,7 +158,7 @@
         "transforms": [
           {
             "role": "original",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/existing-neutral.webp",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Neuvillette/existing-neutral.webp",
             "source_sha256": "ee27f5dd9cd10cb1d85cbb48792d961edba955fd9396db088780ed4e100d8512",
             "source_dimensions": [
               1008,
@@ -188,7 +188,7 @@
           },
           {
             "role": "outfit",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Neuvillette/neutral-v001.png",
             "source_sha256": "d350b228563e788fe4366ac49f4cbfc306a382400209846ee26be868ed6200d8",
             "source_dimensions": [
               1007,
@@ -225,24 +225,24 @@
       "references": [
         {
           "role": "existing-neutral",
-          "source_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Citlali/neutral.webp",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/existing-neutral.webp",
+          "source_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Citlali/neutral.webp",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/existing-neutral.webp",
           "sha256": "b34c50f8e635f0416827695a177c79b18636ccf5867dea3f65648fb50cada37d",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Citlali/existing-neutral.webp"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Citlali/existing-neutral.webp"
         },
         {
           "role": "outfit-splash",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-198d69da-6fe1-49cf-bea9-d6916cd2bb6b.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/outfit-splash.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/outfit-splash.png",
           "sha256": "732febd4a5fab09802dd7785cbb6bb410d9a5961ae8810744d1c96550ff9efb3",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Citlali/outfit-splash.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Citlali/outfit-splash.png"
         },
         {
           "role": "outfit-model",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-b9d78787-b04d-4740-a369-33daea3e9e34.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/outfit-model.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/outfit-model.png",
           "sha256": "37dc9e9a8da0099f2ad5fe71d454f94896384225f7d89b052ba1886cb139a8a4",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Citlali/outfit-model.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Citlali/outfit-model.png"
         }
       ],
       "approval": {
@@ -250,11 +250,11 @@
         "message": null
       },
       "status": "candidate_ready",
-      "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Citlali/neutral-v001.png",
+      "candidate_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Citlali/neutral-v001.png",
       "candidate_sha256": "ea28a023c77f022b0e277fd95131805f86bf572e7039f99e60a7ecfdfcaaa9f6",
-      "source_candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/candidates/Citlali/neutral-v001.png",
+      "source_candidate_path": "art/sprites/2026-11-15-four-outfit-neutrals/candidates/Citlali/neutral-v001.png",
       "comparison": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Citlali-original-vs-outfit.png",
+        "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Citlali-original-vs-outfit.png",
         "sha256": "e51776b4e37070e21652b9a439d4e6202fa05d49a4198e4215879feaec178799",
         "dimensions": [
           1446,
@@ -263,7 +263,7 @@
         "transforms": [
           {
             "role": "original",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/existing-neutral.webp",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Citlali/existing-neutral.webp",
             "source_sha256": "b34c50f8e635f0416827695a177c79b18636ccf5867dea3f65648fb50cada37d",
             "source_dimensions": [
               1024,
@@ -293,7 +293,7 @@
           },
           {
             "role": "outfit",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Citlali/neutral-v001.png",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Citlali/neutral-v001.png",
             "source_sha256": "ea28a023c77f022b0e277fd95131805f86bf572e7039f99e60a7ecfdfcaaa9f6",
             "source_dimensions": [
               1024,
@@ -330,24 +330,24 @@
       "references": [
         {
           "role": "existing-neutral",
-          "source_path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yaoyao/neutral.webp",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/existing-neutral.webp",
+          "source_path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Yaoyao/neutral.webp",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/existing-neutral.webp",
           "sha256": "82dacaa0a854a58d5dc883aaeaabb0b9c965915bfebd46bf4da25a02c55b4d03",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Yaoyao/existing-neutral.webp"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Yaoyao/existing-neutral.webp"
         },
         {
           "role": "outfit-splash",
           "source_path": "/var/folders/yb/h8ks0jfd6jl0jdj3npytrx2r0000gn/T/codex-clipboard-84c52b1b-ea45-4a9f-aebd-d88c43cba796.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-splash.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-splash.png",
           "sha256": "a75991b69a0a78837d520a910b9f6f3c0707b5dcc215574af7c4708d5b3abf2d",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Yaoyao/outfit-splash.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Yaoyao/outfit-splash.png"
         },
         {
           "role": "outfit-model",
-          "source_path": "/Users/alexachan/Desktop/Screenshot 2026-11-15 at 1.42.23\u202fAM.png",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-model.png",
+          "source_path": "~/Desktop/Screenshot 2026-11-15 at 1.42.23\u202fAM.png",
+          "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-model.png",
           "sha256": "88ac2940ea51ff3a2f8015a01d01a778b2b7a5b052696ed226d0fa60f01f224b",
-          "previous_run_copy": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/references/Yaoyao/outfit-model.png"
+          "previous_run_copy": "art/sprites/2026-11-15-four-outfit-neutrals/references/Yaoyao/outfit-model.png"
         }
       ],
       "approval": {
@@ -358,21 +358,21 @@
       "tool_arguments": {
         "prompt": "Use case: identity-preserve.\nAsset type: one full-body neutral visual-novel character sprite for Silly Teyvat.\nInput images, in order: Image 1 is this character's existing neutral sprite, the primary reference for identity, face, body proportions, neutral pose and polished 2D rendering. Image 2 is the user-supplied alternate-outfit splash artwork, a reference for costume, hairstyle and accessory design only. Image 3 is the user-supplied alternate-outfit in-game model, the clearest reference for the alternate outfit construction, colors, hairstyle and placement of details. Use exactly these three authorized references.\nPrimary request: redress the character from Image 1 in the alternate outfit from Images 2 and 3. This is one new neutral sprite candidate. Preserve the recognizable face, skin tone, eye design, relative head and body proportions and refined anime linework, shading and finish of Image 1; let Images 2 and 3 override the original outfit and outfit-specific hair accessories. Translate model details into Image 1's 2D illustrated style, without copying the 3D look. Keep a character-appropriate calm neutral expression, both normal eyes open, and relaxed standing pose based on Image 1.\nSubject: Yaoyao \u2014 Rainlit Bamboo Reverie. Small Female category: compact childlike roughly four-head build, rounded face, short torso and short limbs, matching Image 1; do not mature or lengthen her. Preserve her warm brown hair, amber-orange eyes and gentle neutral closed-mouth smile. Follow the new hairstyle and outfit from Images 2 and 3: brown bow-shaped top hair loops, white/light-blue fluffy side hair ornaments and small gold accents in place of the original huge gold bells, teal and pale-blue Chinese-style rain outfit, white petal-shaped front panels with pale teal ornamental edging, dark short pleated underlayer, yellow chest bow centered with a white rabbit-shaped clasp, loose teal sleeves with large white flower cuffs and yellow centers, teal-white calf gaiters with yellow knot/bow details, dark rounded shoes. Retain her worn back basket, changing it to the green bamboo basket and outfit-specific straps shown in the model; Yuegui peeks from it. Use the folded umbrella mounted horizontally behind her shoulders as in the model, not the open splash-art umbrella. Her hands remain relaxed at her sides as in the existing neutral. Do not include a separate rabbit character, landscape, log, rain effects or handheld umbrella. Entirely wholesome childlike neutral sprite.\nYuegui construction, important: draw the small yellow rabbit-shaped device in the basket faithfully from the model and splash. It has one simple rounded yellow body, with two long upright rabbit ears, a tiny simple black rabbit face on that same rounded body, and the green cap/rim and red-orange motif visible in the model. No separate head on a neck, no elongated face, no melted or fused features. Keep the two ears clearly distinct from each other and from the umbrella. Show only the upper portion peeking above the basket rim; the basket naturally occludes the lower body. This is a compact basket accessory, not a second full character. Keep its proportions and simple recognizable silhouette consistent with the supplied artwork.\nComposition: single isolated character, full body from highest head ornament through both feet, portrait canvas. Complete silhouette including all hair, hands, headwear, clothing tails and footwear. Aim for 92\u201396% visible height with 2\u20134% top and bottom padding. Preserve proportions instead of stretching legs or torso to fill the frame. Keep clothing naturally draped. Exactly two legs and two feet belonging to one pelvis. Readable relaxed hands, each a complete human hand with a palm, four naturally articulated fingers and a separate opposable thumb, distinct from sleeves; avoid foreshortened palms and tangled fingers.\nBackdrop: actual transparent alpha background, no scenery, platform, furniture, UI, text, labels, watermark, floating effects, ground shadow or color backdrop. Do not reproduce any splash-art environment. Output one PNG sprite, no collage or sheet.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/existing-neutral.webp",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-splash.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-model.png"
+          "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/existing-neutral.webp",
+          "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-splash.png",
+          "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/outfit-model.png"
         ],
         "transparent_background": true
       },
-      "prompt_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/prompts/Yaoyao/neutral-v002.txt",
+      "prompt_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/prompts/Yaoyao/neutral-v002.txt",
       "feedback": "Yuegli looks somewhat distorted, so regenerate Yaoyao from her references.",
-      "supersedes_candidate": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-four-outfit-neutrals/candidates/Yaoyao/neutral-v001.png",
+      "supersedes_candidate": "art/sprites/2026-11-15-four-outfit-neutrals/candidates/Yaoyao/neutral-v001.png",
       "supersedes_sha256": "2f7a9ae53277e7bd154914d15572c49212b0d2ba58c505a72da6e0d7937f77ed",
       "generation_mode": "fresh from authorized references, not an edit of v001",
-      "candidate_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Yaoyao/neutral-v002.png",
+      "candidate_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Yaoyao/neutral-v002.png",
       "candidate_sha256": "06d694320a21b35b30ac96a89f7cefa7a963b70a656eb2c2f5571eac45928f66",
-      "raw_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/raw/Yaoyao/neutral-v002.png",
-      "raw_result_metadata_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/raw/Yaoyao/tool-result-v002.json",
+      "raw_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/raw/Yaoyao/neutral-v002.png",
+      "raw_result_metadata_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/raw/Yaoyao/tool-result-v002.json",
       "technical_checks": {
         "format": "PNG",
         "dimensions": [
@@ -384,7 +384,7 @@
       },
       "framing_transform": null,
       "comparison": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Yaoyao-original-vs-outfit.png",
+        "path": "art/sprites/2026-11-15-outfit-neutral-comparisons/previews/Yaoyao-original-vs-outfit.png",
         "sha256": "99d759804b152b318cd5deb912684e476461a9c1b5a4ad6a01c47cc7a5da4adc",
         "dimensions": [
           1272,
@@ -393,7 +393,7 @@
         "transforms": [
           {
             "role": "original",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/existing-neutral.webp",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/references/Yaoyao/existing-neutral.webp",
             "source_sha256": "82dacaa0a854a58d5dc883aaeaabb0b9c965915bfebd46bf4da25a02c55b4d03",
             "source_dimensions": [
               1024,
@@ -423,7 +423,7 @@
           },
           {
             "role": "outfit",
-            "source_path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Yaoyao/neutral-v002.png",
+            "source_path": "art/sprites/2026-11-15-outfit-neutral-comparisons/candidates/Yaoyao/neutral-v002.png",
             "source_sha256": "06d694320a21b35b30ac96a89f7cefa7a963b70a656eb2c2f5571eac45928f66",
             "source_dimensions": [
               1024,

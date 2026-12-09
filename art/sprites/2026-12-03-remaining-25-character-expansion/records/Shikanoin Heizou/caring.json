@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-6819484e-9d5c-4a40-9ceb-bca62790d4e6.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/caring.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/caring.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-6819484e-9d5c-4a40-9ceb-bca62790d4e6.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Shikanoin Heizou/caring.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Shikanoin Heizou/caring.png",
       "sha256": "0dd30ceae6ad28a60ebd9c4208b34559512ca81f0b506b513f79af2726a04d19",
       "dimensions": [
         1039,

@@ -4,7 +4,7 @@ import json
 import shutil
 
 root = Path(__file__).resolve().parent
-live = Path("/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters")
+live = Path.home() / "Documents/ChatGPT/Test/SillyTavern/data/default-user/characters"
 backup = root / "installation-backup"
 records = []
 for character in ("Dori", "Aino"):

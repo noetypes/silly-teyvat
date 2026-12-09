@@ -11,7 +11,7 @@
     ],
     "hex": "#FAE5C9",
     "description": "Warm pale ivory sampled from the approved v008 flower-pupil cores.",
-    "reference": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/references/Hu Tao/approved-neutral.png",
+    "reference": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/references/Hu Tao/approved-neutral.png",
     "reference_sha256": "2896b5601f7bd9bac64992c7dcf90796a071f268c6496613e1d62718fb9203d5",
     "sample_boxes": [
       [
@@ -35,13 +35,13 @@
     {
       "emotion": "love-1",
       "parent": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-white-hearts-fresh/sprites/Hu Tao/love-1.png",
+        "path": "art/sprites/2026-11-05-hu-tao-white-hearts-fresh/sprites/Hu Tao/love-1.png",
         "sha256": "51b947ef6d96c84d1fb53ddade8b1be7e8c5d10a6eb60ee072a032a5d0ded149",
-        "archived": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sources/Hu Tao/love-1.png"
+        "archived": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sources/Hu Tao/love-1.png"
       },
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sprites/Hu Tao/love-1.png",
+      "output": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sprites/Hu Tao/love-1.png",
       "sha256": "9ceb25349d6d63a3c6ccba4fb8f3caea03042e9588b9afd12982c48daa568366",
-      "mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/masks/Hu Tao/love-1.png",
+      "mask": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/masks/Hu Tao/love-1.png",
       "mask_sha256": "66badb8aeaf14fcef73a6498c05c943703a79e623f8050409d516c196c835ab2",
       "heart_patch_bounds": [
         [
@@ -116,13 +116,13 @@
     {
       "emotion": "desire-1",
       "parent": {
-        "path": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-white-hearts-fresh/sprites/Hu Tao/desire-1.png",
+        "path": "art/sprites/2026-11-05-hu-tao-white-hearts-fresh/sprites/Hu Tao/desire-1.png",
         "sha256": "7b004310fb9d3cc83f79b9c0153e7308762f25fb9d832223734028ea2097b811",
-        "archived": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sources/Hu Tao/desire-1.png"
+        "archived": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sources/Hu Tao/desire-1.png"
       },
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sprites/Hu Tao/desire-1.png",
+      "output": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/sprites/Hu Tao/desire-1.png",
       "sha256": "7c2831875b8dc94f2b48cbe7272ae78c8f83073e237d7724d6192b8b71b731fb",
-      "mask": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/masks/Hu Tao/desire-1.png",
+      "mask": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/masks/Hu Tao/desire-1.png",
       "mask_sha256": "3a869235623b4aeec8e6fc651bd8de2922b4e4a3e14a7b942f8e6f7856f7cc5c",
       "heart_patch_bounds": [
         [
@@ -196,9 +196,9 @@
     }
   ],
   "previews": {
-    "faces": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/previews/faces.png",
-    "full_body": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/previews/full-body.png",
-    "before_after": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-05-hu-tao-heart-pupil-tint/previews/before-after-faces.png",
+    "faces": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/previews/faces.png",
+    "full_body": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/previews/full-body.png",
+    "before_after": "art/sprites/2026-11-05-hu-tao-heart-pupil-tint/previews/before-after-faces.png",
     "order": [
       "love-1",
       "desire-1"

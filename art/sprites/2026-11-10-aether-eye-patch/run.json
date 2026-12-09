@@ -30,13 +30,13 @@
       "tool_arguments": {
         "prompt": "Use case: precise-object-edit. Image 1 is the exact Aether neutral sprite to edit. Image 2 is the user-supplied eye reference: copy the appearance of both eyes from this Aether, matching their shapes, irises, pupils and calm forward gaze, adapting placement naturally to the target face. Image 3 is a transparent markup layer aligned to image 1; its magenta outlines indicate the two eye areas to correct, and are guidance only, never part of the artwork. Change only the target eyes as needed to match image 2. Preserve the target\u2019s head, face shape, hair, expression, body proportions, pose, costume, hands, shoes, full silhouette, illustration style, pixel dimensions, framing and transparent background. Do not add marks, text, scenery, effects or shadows.",
         "referenced_image_paths": [
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-aether-eye-patch/references/Aether/target.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-aether-eye-patch/references/Aether/eye-source.png",
-          "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-11-10-aether-eye-patch/references/Aether/eye-markup.png"
+          "art/sprites/2026-11-10-aether-eye-patch/references/Aether/target.png",
+          "art/sprites/2026-11-10-aether-eye-patch/references/Aether/eye-source.png",
+          "art/sprites/2026-11-10-aether-eye-patch/references/Aether/eye-markup.png"
         ],
         "transparent_background": true
       },
-      "returned_original": "/Users/alexachan/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-946ad0f4-73c5-41f7-b837-4c7ed4ff9b77.png",
+      "returned_original": "~/.codex/generated_images/01a1c7c8-1e02-7d01-aae2-3bd5084bd899/exec-946ad0f4-73c5-41f7-b837-4c7ed4ff9b77.png",
       "raw": "raw/Aether/neutral-v001.png",
       "candidate": "candidates/Aether/neutral-v001.png",
       "sha256": "333351c483a201a93b5d5a9fbf32142b2f1d280a8ea6c03d8f51a15e9dfdd1df",

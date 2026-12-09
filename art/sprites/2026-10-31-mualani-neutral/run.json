@@ -3,7 +3,7 @@
   "references": [
     {
       "path": "references/Mualani/official.png",
-      "source": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mualani/Official Art/neutral.png",
+      "source": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mualani/Official Art/neutral.png",
       "sha256": "5b0eb68c737feba00723c08ae8d5776db40036ac9665be7f2e61c0aedbfdba81",
       "purpose": "identity, costume, colors and illustration detail"
     },
@@ -30,11 +30,11 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v001.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game.jpg"
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game.jpg"
     ],
     "transparent_background": true,
-    "original_result": "/Users/alexachan/.codex/generated_images/01a1919b-35e7-7473-89f3-f4c2a6a9c64a/exec-c5c9cdc0-8632-4bd4-a621-44171da5321b.png",
+    "original_result": "~/.codex/generated_images/01a1919b-35e7-7473-89f3-f4c2a6a9c64a/exec-c5c9cdc0-8632-4bd4-a621-44171da5321b.png",
     "raw": "raw/Mualani/neutral-v001.png",
     "candidate": "candidates/Mualani/neutral-v001.png",
     "sha256": "aae8d91b4b5bc0b2976e61a054116f2b00358a965ad0fea8febfb97bafc610c8",
@@ -51,12 +51,12 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v002.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
     ],
     "transparent_background": true,
-    "original_result": "/Users/alexachan/.codex/generated_images/01a1919b-35e7-7473-89f3-f4c2a6a9c64a/exec-d1ebdf84-1df4-40e6-9ab7-842c310b4bf4.png",
+    "original_result": "~/.codex/generated_images/01a1919b-35e7-7473-89f3-f4c2a6a9c64a/exec-d1ebdf84-1df4-40e6-9ab7-842c310b4bf4.png",
     "raw": "raw/Mualani/neutral-v002.png",
     "candidate": "candidates/Mualani/neutral-v002.png",
     "sha256": "9d5deb08799dbf3780a5965a03b7cc600262c41d2e1517ffb162a31edec8bdec",
@@ -73,9 +73,9 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v003.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
     ],
     "transparent_background": true,
     "status": "failed",
@@ -87,9 +87,9 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v004.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
     ],
     "transparent_background": true,
     "status": "failed",
@@ -101,9 +101,9 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v005.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/user-artwork.jpg"
     ],
     "transparent_background": true,
     "status": "failed",
@@ -115,8 +115,8 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v006.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg"
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/official.png",
+      "art/sprites/2026-10-31-mualani-neutral/references/Mualani/in-game-high-res.jpg"
     ],
     "transparent_background": true,
     "status": "failed",
@@ -129,11 +129,11 @@
     "tool": "image_gen.imagegen",
     "prompt": "prompts/Mualani/neutral-v007.txt",
     "referenced_image_paths": [
-      "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-10-31-mualani-neutral/candidates/Mualani/neutral-v002.png"
+      "art/sprites/2026-10-31-mualani-neutral/candidates/Mualani/neutral-v002.png"
     ],
     "reference_sha256": "9d5deb08799dbf3780a5965a03b7cc600262c41d2e1517ffb162a31edec8bdec",
     "transparent_background": true,
-    "original_result": "/Users/alexachan/.codex/generated_images/01a1919b-35e7-7473-89f3-f4c2a6a9c64a/exec-1de0caa6-41b8-400c-92e3-2d06a43b32fd.png",
+    "original_result": "~/.codex/generated_images/01a1919b-35e7-7473-89f3-f4c2a6a9c64a/exec-1de0caa6-41b8-400c-92e3-2d06a43b32fd.png",
     "raw": "raw/Mualani/neutral-v007.png",
     "candidate": "candidates/Mualani/neutral-v007.png",
     "sha256": "30993005943ce429c5841372ef6bd927a06ead6cd6b1af20958eb18400d3afbf",

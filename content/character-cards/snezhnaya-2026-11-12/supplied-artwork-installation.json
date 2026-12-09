@@ -2,13 +2,13 @@
   "date": "2026-11-13",
   "source": "Six images supplied by the user in this chat: Icon for circular portraits, Item for Character List/display cards, Wish for Burst splash art. No external source URL supplied.",
   "method": "Icon and Wish WebP bytes copied exactly. Display card: PNG conversion and fixed [24,4,232,252] crop to the existing 208×248 card format; preserved all original character metadata text chunks. No generation or repainting.",
-  "backup": "/Users/alexachan/Documents/Codex/silly-teyvat-data/backups/mitya-valeriy-supplied-art-20261113-230302",
+  "backup": "../silly-teyvat-data/backups/mitya-valeriy-supplied-art-20261113-230302",
   "characters": [
     {
       "name": "Valeriy",
       "sources": {
         "Icon": {
-          "supplied_path": "/Users/alexachan/Downloads/Valeriy_Icon.webp",
+          "supplied_path": "~/Downloads/Valeriy_Icon.webp",
           "preserved_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Valeriy_Icon.webp",
           "sha256": "aec1f92760e95e7ccdbc21228e7303f1362880de2ecd27ff7ebdf429d6bb94a9",
           "dimensions": [
@@ -17,7 +17,7 @@
           ]
         },
         "Item": {
-          "supplied_path": "/Users/alexachan/Downloads/Valeriy_Item.webp",
+          "supplied_path": "~/Downloads/Valeriy_Item.webp",
           "preserved_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Valeriy_Item.webp",
           "sha256": "35c3a0fb4a37e4f4143c14b224be8d9848205d37ee0700329f45b7ec4d806325",
           "dimensions": [
@@ -26,7 +26,7 @@
           ]
         },
         "Wish": {
-          "supplied_path": "/Users/alexachan/Downloads/Valeriy_Wish.webp",
+          "supplied_path": "~/Downloads/Valeriy_Wish.webp",
           "preserved_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Valeriy_Wish.webp",
           "sha256": "23f0be5c8c77088720782639570a416649290ed5185e5639aed1abeff822e130",
           "dimensions": [
@@ -51,14 +51,14 @@
       "cards": [
         {
           "kind": "packaged",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/content/character-cards/snezhnaya-2026-11-12/Valeriy.png",
+          "path": "content/character-cards/snezhnaya-2026-11-12/Valeriy.png",
           "before_sha256": "9e79221a12eab3b79a2b355750fa59ea7c9b064ab37ff4b39e2ba9e2fb18b176",
           "after_sha256": "819bc2c567f4a54110230394d09afe0447b49f26e97fbea7ed1f1522aa917783",
           "metadata_text_chunks_unchanged": true
         },
         {
           "kind": "native",
-          "path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy.png",
+          "path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Valeriy.png",
           "before_sha256": "a42213917681b98a31a02c12455bae1eec07d721843ce5ca5a2c4d009c3b3cf7",
           "after_sha256": "8f6b935acfbe76d957b06114ecc8c61a843f35d033def1d1bec5f3438ff3b3bb",
           "metadata_text_chunks_unchanged": true
@@ -94,7 +94,7 @@
       "name": "Mitya",
       "sources": {
         "Icon": {
-          "supplied_path": "/Users/alexachan/Downloads/Mitya_Icon.webp",
+          "supplied_path": "~/Downloads/Mitya_Icon.webp",
           "preserved_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Mitya_Icon.webp",
           "sha256": "fe5a5d08ab1b1c59e9775770b27f9c31442e8c5601d3bc5c5a54af6f4baa365d",
           "dimensions": [
@@ -103,7 +103,7 @@
           ]
         },
         "Item": {
-          "supplied_path": "/Users/alexachan/Downloads/Mitya_Item.webp",
+          "supplied_path": "~/Downloads/Mitya_Item.webp",
           "preserved_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Mitya_Item.webp",
           "sha256": "89fd8bee080b28568ae906f8dee835e8e1af3ef80e385bd1d92ffaaefed3fd3f",
           "dimensions": [
@@ -112,7 +112,7 @@
           ]
         },
         "Wish": {
-          "supplied_path": "/Users/alexachan/Downloads/Mitya_Wish.webp",
+          "supplied_path": "~/Downloads/Mitya_Wish.webp",
           "preserved_source": "content/character-cards/snezhnaya-2026-11-12/supplied-artwork/Mitya_Wish.webp",
           "sha256": "9232549a8f7db77916443e9a992cf0e69b56da435051bc0ef57a72e1b675d2f5",
           "dimensions": [
@@ -137,14 +137,14 @@
       "cards": [
         {
           "kind": "packaged",
-          "path": "/Users/alexachan/Documents/Codex/silly-teyvat/content/character-cards/snezhnaya-2026-11-12/Mitya.png",
+          "path": "content/character-cards/snezhnaya-2026-11-12/Mitya.png",
           "before_sha256": "d903215ef644194e643f716204f9139e9f8f3a7249f6cfd4aa77032168433faf",
           "after_sha256": "836c8075c2e98aa56832f27be5c19614975f62e74d69eab6324bd7dc70b59f06",
           "metadata_text_chunks_unchanged": true
         },
         {
           "kind": "native",
-          "path": "/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya.png",
+          "path": "~/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters/Mitya.png",
           "before_sha256": "0a2fc026427a31a438fc3b1a95f0bb366a2902f98ccde127097d4ad1040ccdf6",
           "after_sha256": "6ee28c5036a84d4552292c546b6bd42f9693b9388005b0fa22b0de923bca50d8",
           "metadata_text_chunks_unchanged": true

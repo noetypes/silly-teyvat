@@ -2,9 +2,9 @@
   "attempts": [
     {
       "status": "candidate_pending_user_review",
-      "tool_output": "/Users/alexachan/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-5d96d7e9-2427-424f-977c-12a02cc0e882.png",
-      "raw": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/love-1.png",
-      "output": "/Users/alexachan/Documents/Codex/silly-teyvat/art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/love-1.png",
+      "tool_output": "~/.codex/generated_images/01a23b42-7d77-7d31-a477-e0cbfef0ba84/exec-5d96d7e9-2427-424f-977c-12a02cc0e882.png",
+      "raw": "art/sprites/2026-12-03-remaining-25-character-expansion/raw/Ororon/love-1.png",
+      "output": "art/sprites/2026-12-03-remaining-25-character-expansion/sprites/Ororon/love-1.png",
       "sha256": "e9fd215022a1146af02c6eab30a0ad58ba1f20c604c6dc965b1193c093260d19",
       "dimensions": [
         1205,

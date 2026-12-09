@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-LIVE = Path('/Users/alexachan/Documents/ChatGPT/Test/SillyTavern/data/default-user/characters')
+LIVE = Path.home() / 'Documents/ChatGPT/Test/SillyTavern/data/default-user/characters'
 BACKUPS = LIVE.parent / 'backups'
 CHARACTERS = ('Amber', 'Barbara', 'Columbina')
 APPROVAL = 'All approved, put the in.'
