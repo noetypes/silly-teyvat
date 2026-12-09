@@ -61,6 +61,6 @@ export function locationMusicCue(ctx,viewed=null,forms=new Set()){
     const formId=base?Object.entries(music.formTracks || {}).find(([form,id])=>forms.has(form)&&library.has(id))?.[1]:null;
     const combatId=formId || base;
     const tracks=[...new Set(music?.tracks || [])].filter(id=>id!==base&&id!==formId).map(id=>library.get(id)).filter(Boolean);
-    return {location,tracks,combatTrack:library.get(combatId) || null,key:JSON.stringify([ctx.groupId ?? ctx.characterId,ctx.getCurrentChatId?.() || ctx.chatId || '',viewed?.id?'':state?.regionId || '',location?.id || ''])};
+    return {location,tracks,combatTrack:library.get(combatId) || null,key:JSON.stringify([ctx.groupId ?? null,ctx.characterId ?? null,ctx.getCurrentChatId?.() || ctx.chatId || '',location?.id || ''])};
 }
 export function musicSummary(location){const count=new Set(location?.music?.tracks || []).size;return `${count?`${count} exploration track${count===1?'':'s'}${count>1?' · shuffled':''}`:'No exploration music'}${location?.music?.combatTrack?' · battle track set':''}`;}

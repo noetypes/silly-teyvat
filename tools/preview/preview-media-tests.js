@@ -61,6 +61,8 @@ export async function runMediaTests() {
                 check('the frame title bar and × take their own clicks',document.elementFromPoint(close.x+close.width/2,close.y+close.height/2)===placed.querySelector('header button')&&placed.querySelector('header').contains(document.elementFromPoint(title.x+4,title.y+title.height/2)));
             }finally{bar.style.cssText=barStyle;}
         }finally{keepCurrent.disconnect();delete prefs.cgFrame;chat.style.cssText=chatStyle;box.remove();others.forEach(node=>node.style.removeProperty('display'));if(!hadScene)document.body.classList.remove('gi-scene');}}
+        // Subsequent checks reuse the same artwork in adjacent messages.
+        prefs.cgCooldown=0;
         Object.values(prefs.characterCGs).flat().forEach(c=>c.display='scene');sync(1);check('replacement CG ends after its message',!document.body.classList.contains('gi-cg-replace'));
         ctx.chat.push({name:'Klee',original_avatar:'Klee.png',mes:'“Hello!”'});sync(2);await pause(40);sync(2);check('no matching scene is cached',ctx.chat[2].extra.silly_teyvat.cgs[0].cg===null&&cgCalls.length===2);
         ctx.chat[2].mes='“A picnic again!”';sync(2);await pause(40);check('edited messages reclassify their CG',cgCalls.length===3&&ctx.chat[2].extra.silly_teyvat.cgs[0].cg.id==='picnic');{const grown=ctx.chat[2].mes;ctx.chat[2].mes=grown+' And more words still streaming';sync(2);await pause(40);check('a latest reply still growing is not classified yet',cgCalls.length===3);await pause(1000);check('it is classified once its text has settled, as a whole',cgCalls.length===4&&cgCalls[3].text.endsWith('still streaming'));ctx.chat[2].mes=grown;sync(2);await pause(60);cgCalls.length=3;}
@@ -208,6 +210,18 @@ export async function runMediaTests() {
         media=mountSceneMedia({host,getContext:()=>party,sound,adapter:{classifyCG:()=>new Promise(resolve=>{finishClassification=resolve;})}});
         media.sync({on:true,id:1,page:0,generating:false});birthday.requiredTrust=5;finishClassification(birthday.id);await pause(40);
         check('a pending classification cannot select a CG whose Trust requirement is no longer met',party.chat[1].extra.silly_teyvat.cgs[0].cg===null);
+
+        media.dispose();
+        const requests=[];
+        media=mountSceneMedia({host,getContext:()=>party,sound,adapter:{classifyCG:(_ctx,message,options,signal)=>new Promise(resolve=>requests.push({text:message.mes,options,signal,resolve}))}});
+        party.chat[1].mes='First reply';
+        sync(1);
+        party.chat[1].mes='Edited reply';
+        sync(1);
+        check('editing during classification immediately requests a new result',requests.length===2&&requests[0].signal.aborted&&requests[1].text==='Edited reply');
+        requests[1].resolve(null);await pause(20);
+        requests[0].resolve(requests[0].options[0].id);await pause(20);
+        check('a stale result cannot replace the edited reply’s saved scene',party.chat[1].extra.silly_teyvat.cgs[0].cg===null);
     } catch(error) {results.push(`ERROR ${error.message}`);}
     finally{sprites?.dispose();media?.dispose();host.remove();}
     return results.join('; ');

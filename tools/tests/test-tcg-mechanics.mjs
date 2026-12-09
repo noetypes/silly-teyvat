@@ -15,6 +15,16 @@ const board=(party,o={})=>startRound({units:[...party,...(o.foes || [foe()])],ac
 const hp=(r,id)=>r.state.units.find(u=>u.id===id).hp,u=(r,id)=>r.state.units.find(x=>x.id===id);
 const again=r=>{r.turn='party';r.ended={party:false,enemy:false};r.dice=omni(12);};
 
+// Ororon's Spirit Orb deals damage at the start of the next round.
+{
+    const setup=board([unit('Ororon','party','Electro')]);
+    useSkill(setup,1);
+    check('Spirit Orb is scheduled for the next round',setup.state.team.party.listen.some(s=>s.label==='Spirit Orb'));
+    u(setup,'foe').hp=1;
+    const next=startRound(setup.state);
+    check('a lethal round-start effect wins before either side acts',hp(next,'foe')===0&&next.over==='victory'&&!useSkill(next,0).ok);
+}
+
 // Mavuika: Nightsoul, a choice of Flamestrider cards, Fighting Spirit from Normal Attacks, and a Burst that spends it.
 {const r=board([unit('Mavuika','party','Pyro'),unit('Bennett','party','Pyro')]);r.chooser=true;
 useSkill(r,1);check('The Named Moment enters Nightsoul\'s Blessing with 2 points',nightsoulOf(u(r,'Mavuika'))===2);
@@ -111,6 +121,9 @@ check('a saved moveset cannot add a mechanic its bundled kit lacks',!mergeKit(ba
 check('Ororon registers both Nightshade Synesthesia passives',u(r,'Ororon').statuses.filter(s=>s.passive&&s.label==='Nightshade Synesthesia').length===2);
 useSkill(r,1);check('Ororon gains Nightsoul from his second passive when an ally acts',nightsoulOf(u(r,'Ororon'))>=1);}
 // Aino: unless cheaperInHand prevents firing both Skill branches when a discounted card is in hand.
+{const r=board([unit('Aino','party','Hydro'),unit('Lauma','party','Dendro')],{hand:['strategize'],foes:[foe({aura:'Dendro'})]});
+useSkill(r,1);
+check('Lunar-Bloom discounts a card without retriggering Aino’s skill',r.state.team.party.cheaper.strategize===1&&r.timeline.filter(e=>e.type==='hit'&&e.actor==='Aino').length===1);}
 {const r=board([unit('Aino','party','Hydro')],{hand:['strategize'],team:{party:{agile:0,efficient:0,cheaper:{strategize:1},listen:[]},enemy:{agile:0,efficient:0,cheaper:{},listen:[]}}});
 const before=hp(r,'foe');useSkill(r,1);check('Aino Skill with cheaper card in hand deals 6 (not 4+6)',before-hp(r,'foe')===6);}
 // Tuning away a discounted card clears team.cheaper so cheaperInHand becomes false.

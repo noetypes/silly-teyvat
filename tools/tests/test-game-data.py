@@ -139,6 +139,16 @@ class ExternalDataTests(unittest.TestCase):
         self.assertIn('index.js', inventory)
         self.assertNotIn('paimon-menu.css', inventory)
         subprocess.run(command + ['--check'], check=True, capture_output=True)
+        new_pack = self.base / 'new-pack'
+        data.shutil.copytree(self.pack, new_pack)
+        relocated = [*command[:3], str(new_pack), *command[4:]]
+        check = subprocess.run(relocated + ['--check'], capture_output=True, text=True)
+        self.assertNotEqual(check.returncode, 0)
+        self.assertIn('Media points outside the selected data pack: assets/test.png', check.stderr)
+        subprocess.run(relocated, check=True, capture_output=True)
+        self.assertEqual((live / 'assets/test.png').resolve(), (new_pack / self.name).resolve())
+        subprocess.run(relocated + ['--check'], check=True, capture_output=True)
+        command = relocated
         obsolete.unlink()
         (live / 'local.js').write_text('// independent work\n')
         check = subprocess.run(command + ['--check'], capture_output=True, text=True)

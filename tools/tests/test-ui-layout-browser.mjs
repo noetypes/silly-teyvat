@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const output='work/ui-review-2026-10-28/layout';fs.mkdirSync(output,{recursive:true});
-const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8000/scripts/extensions/third-party/genshin-dialogue-ui';
+const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const results=[];
 try{
     for(const crowd of [false,true])for(const [width,height] of [[1920,1080],[1440,900],[1280,720],[1024,768],[393,852],[375,667],[375,568],[812,375],[667,375]]){

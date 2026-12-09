@@ -304,6 +304,20 @@ export async function runBattleTests(){
         const shown=ui.result(screen,result,{loot:['sweet-madame']});
         check('the summary credits damage and shows loot',!q('.tb-result').hidden&&q('.tb-result-party b')&&q('.tb-loot img'));
         q('.tb-continue').click();await shown;check('Continue closes the board',!dialog.open);
+        // When only one member is left, the board still needs to let the player confirm them.
+        const knockout=structuredClone(screen);
+        const lead=knockout.units.find(u=>u.id==='k'),foe=knockout.units.find(u=>u.id==='h');
+        lead.hp=1;lead.shield=0;lead.evasion=0;lead.statuses=[];
+        foe.kit.moves=[{kind:'basic',name:'Strike',effects:[{type:'damage',target:'one',power:12}]}];foe.intent=null;
+        const forced=ui.run(knockout,{roll:async()=>[],enemyFirst:true,instant:true,volume:0});
+        await until(()=>/Choose your next character/.test(q('.tb-intro').textContent));
+        const confirmSurvivor=q('.tb-intro .tb-intro-go');
+        check('the only survivor can take over when the active character falls',card('x').classList.contains('tb-choosable')&&confirmSurvivor&&!confirmSurvivor.disabled);
+        confirmSurvivor?.click();
+        await until(()=>dialog.dataset.mode==='turn'&&dialog.dataset.turn==='party');
+        check('confirming the survivor resumes the round',dialog.dataset.turn==='party'&&card('x').classList.contains('tb-front'));
+        ui.cancel();await forced;
+
         // A new fight opens with VS, the coin toss, the starting hand and a choice of character.
         const fresh=structuredClone(screen);fresh.fresh=true;fresh.hand=[];fresh.active={party:null,enemy:null};fresh.bag={'sweet-madame':3,'hash-brown':2,'lotus-crisp':1,'toss-up':1,'fried-egg':1};
         const opening=ui.run(fresh,{roll:async()=>null,instant:true,volume:0});

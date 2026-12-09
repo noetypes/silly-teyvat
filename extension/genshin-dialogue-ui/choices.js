@@ -92,9 +92,10 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
             if (identity(getContext()) === origin) error = cause.message || 'Could not send this reply.';
         } finally {
             sending = false;
-            if (disposed) return;
-            if (lastSync) sync(lastSync);
-            else render();
+            if (!disposed) {
+                if (lastSync) sync(lastSync);
+                else render();
+            }
         }
     }
     function sync({ on, generating, suggested:showSuggestions=true }) {

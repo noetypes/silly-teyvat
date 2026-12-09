@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const enemyPersona=process.argv.includes('--enemy');
-const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8000/scripts/extensions/third-party/genshin-dialogue-ui';
+const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const page=await browser.newPage();
 page.on('pageerror',error=>console.error(error.message));

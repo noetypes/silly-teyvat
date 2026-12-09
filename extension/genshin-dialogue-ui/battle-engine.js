@@ -264,6 +264,7 @@ export function startRound(snapshot,{dice=null,first='party',hand=[],deck=[],ite
         for(const entry of state.supports)if(entry.banked?.length){c.addDice(entry.banked,null,entry.name);entry.banked=[];}
         c.supportFire('start',null,0);
     }
+    settle(round);
     return round;
 }
 const rngOf=round=>round.rng || Math.random;
@@ -338,7 +339,7 @@ function core(round){
                 // Lunar-Charged: a Thundercloud (End Phase 2 Electro per stack, no stack limit) and Electric Shock on the enemy side.
                 case 'Lunar-Charged':result.after.push(()=>{
                     const id='party:Thundercloud',old=state.summons.find(x=>x.id===id),power=2*R+(team.thunder || 0);
-                    if(old){old.rounds++;old.power=Math.max(old.power,power);}else state.summons.push({id,owner:attacker.id,side:'party',name:'Thundercloud',element:'Electro',power,heal:0,rounds:1,target:'one',targetId:target.id,decoy:false});
+                    if(old){old.rounds++;old.power=Math.max(old.power,power);}else state.summons.push({id,owner:attacker.id,side:'party',name:'Thundercloud',element:'Electro',power,heal:0,rounds:1,target:'one',decoy:false});
                     push({type:'summon',actor:attacker.id,summon:structuredClone(state.summons.find(x=>x.id===id)),step:ctx.step});
                     shock(1+(team.shockMore || 0),ctx.step);
                 });break;
@@ -378,8 +379,8 @@ function core(round){
             // Burning: +1, and a Burning Flame summon that deals 1 Pyro damage at the End Phase (stacks to 2 uses).
             case 'Burning':result.flat+=R;result.after.push(()=>{
                 const id=`${attacker.side}:Burning Flame`,old=state.summons.find(x=>x.id===id);
-                if(old){old.rounds=Math.min(2,old.rounds+1);old.targetId=target.id;}
-                else state.summons.push({id,owner:attacker.id,side:attacker.side,name:'Burning Flame',element:'Pyro',power:R,heal:0,rounds:1,target:'one',targetId:target.id,decoy:false});
+                if(old)old.rounds=Math.min(2,old.rounds+1);
+                else state.summons.push({id,owner:attacker.id,side:attacker.side,name:'Burning Flame',element:'Pyro',power:R,heal:0,rounds:1,target:'one',decoy:false});
                 push({type:'summon',actor:attacker.id,summon:structuredClone(state.summons.find(x=>x.id===id)),step:ctx.step});
             });break;
         }
@@ -620,6 +621,7 @@ function core(round){
         if(actor.side==='party')stats.healed[actor.id]=(stats.healed[actor.id] || 0)+target.hp-before;
         push({type:'heal',actor:actor.id,target:target.id,amount:target.hp-before,hpAfter:target.hp,source:ctx.source || '',step:ctx.step});
     }
+    const hasCheaperInHand=()=>round.hand.some(id=>(state.team.party.cheaper[id] || 0)>0);
     function apply(actor,move,effect,chosen,step,extra={}){
         const element=effect.element || moveElement(actor,move);
         const targets=()=>effect.target==='standby'?foesOf(state,actor).filter(u=>!isActive(state,u)):effect.target==='subject'?[extra.subject].filter(alive):effect.target==='highest'?[foesOf(state,actor).sort((a,b)=>b.hp-a.hp)[0]].filter(Boolean):effect.target==='activeAlly'?[activeOf(state,actor.side)].filter(Boolean):pickTarget(actor,effect.target,chosen);
@@ -628,7 +630,7 @@ function core(round){
         if(effect.when==='charged'&&!flags.charged)return;if(effect.when==='notCharged'&&flags.charged)return;
         if(effect.when==='plunge'&&!flags.plunge)return;
         if(effect.when==='nightsoul'&&!nightsoulOf(actor))return;if(effect.when==='noNightsoul'&&nightsoulOf(actor))return;
-        const hasCheaper=()=>(round.hand || []).some(id=>(state.team.party.cheaper[id] || 0)>0);
+        const hasCheaper=()=>extra.cheaperInHand ?? hasCheaperInHand();
         if(effect.when==='cheaperInHand'&&!hasCheaper())return;
         if(effect.when==='summonPresent'&&!state.summons.some(x=>x.side===actor.side&&x.name===effect.summon))return;
         if(effect.when==='spentAtLeast'&&(extra.spent || 0)<effect.min)return;if(effect.when==='spentBelow'&&(extra.spent || 0)>=effect.min)return;
@@ -724,9 +726,8 @@ function core(round){
             }break;
             case 'summon':{
                 if(actor.side==='party'){summonParty(actor.id,{...effect,name:effect.name || move.name,element,move:move.name},step);break;}
-                const first=pickTarget(actor,effect.target==='one'?'one':'random',chosen)[0];
                 state.summons=state.summons.filter(s=>!(s.owner===actor.id&&s.name===effect.name));
-                const summon={id:`${actor.id}:${effect.name}`,owner:actor.id,side:actor.side,name:effect.name || move.name,element,power:effect.power || 0,heal:effect.heal || 0,rounds:effect.rounds || 1,target:effect.target,targetId:first?.id || null,decoy:Boolean(effect.decoy),move:move.name};
+                const summon={id:`${actor.id}:${effect.name}`,owner:actor.id,side:actor.side,name:effect.name || move.name,element,power:effect.power || 0,heal:effect.heal || 0,rounds:effect.rounds || 1,target:effect.target,decoy:Boolean(effect.decoy),move:move.name};
                 state.summons.push(summon);push({type:'summon',actor:actor.id,summon:structuredClone(summon),step});break;
             }
             case 'energy':for(const t of targets()){if(resourceOf(t))continue;t.energy=Math.max(0,Math.min(t.maxEnergy || 2,(t.energy || 0)+effect.amount));push({type:'energy',actor:actor.id,target:t.id,energy:t.energy,step});}break;
@@ -737,8 +738,10 @@ function core(round){
     function act(actor,moveIndex,chosen,step,given=null){
         const move=given || (actor.side==='party'?movesOf(actor):actor.kit.moves)[moveIndex];if(!move)return;
         const element=moveElement(actor,move);
-        push({type:'act',actor:actor.id,side:actor.side,kind:move.kind==='technique'?'technique':move.kind,name:move.name,element,target:pickTarget(actor,'one')[0]?.id || null,prepared:Boolean(given),step});
-        const res=resourceOf(actor),extra={};
+        push({type:'act',actor:actor.id,side:actor.side,kind:move.kind,name:move.name,element,target:pickTarget(actor,'one')[0]?.id || null,prepared:Boolean(given),step});
+        // One hit can discount a card through Lunar-Bloom. Select the move's conditional
+        // effects using the hand it started with, so that hit cannot unlock a second branch.
+        const res=resourceOf(actor),extra={cheaperInHand:hasCheaperInHand()};
         // A Burst spends all Energy, or all of its own resource (Fighting Spirit, Serpent's Subtlety): damage can scale with what it spent.
         if(move.kind==='burst'&&!move.swapped&&!given){extra.spent=actor.energy || 0;actor.energy=0;}
         if((move.kind==='normal'||move.kind==='skill')&&!res&&!move.noEnergy&&!given)actor.energy=Math.min(actor.maxEnergy || 2,(actor.energy || 0)+1);
@@ -813,7 +816,7 @@ function core(round){
             if(old.power>=3*REACTION_UNIT){const t=activeOf(state,'enemy');if(t){push({type:'summon-act',summon:old.id,name:old.name,side:'party',element:old.element});damage(cards,t,old.power,old.element,{source:old.name,noCrit:true,step});}old.power=REACTION_UNIT;push({type:'summon',actor:owner,summon:structuredClone(old),step});}
             return old;
         }
-        const summon={id,owner,side:'party',name,element,power,heal:mend,rounds:Math.max(old?.rounds || 0,rounds)+bonus,target,targetId:activeOf(state,'enemy')?.id || null,decoy:Boolean(decoy),...(move?{move}:{})};
+        const summon={id,owner,side:'party',name,element,power,heal:mend,rounds:Math.max(old?.rounds || 0,rounds)+bonus,target,decoy:Boolean(decoy),...(move?{move}:{})};
         state.summons=state.summons.filter(x=>x.id!==id);state.summons.push(summon);
         push({type:'summon',actor:owner,summon:structuredClone(summon),step});
         return summon;
@@ -932,8 +935,7 @@ function settle(round){
         round.timeline.push({type:'switch',side:'enemy',from:foe?.id || null,to:next.id,forced:true,defeated:true});
         if(!next.intent)planIntent(state,next,rngOf(round));
     }
-    const lead=unitById(state,state.active.party);
-    if(!alive(lead))round.needsActive='party';
+    round.needsActive=alive(unitById(state,state.active.party))?null:'party';
 }
 function passTurn(round,sideName){
     if(round.over)return;
@@ -1022,7 +1024,7 @@ export function switchTo(round,id,{dice}={}){
     c.supportFire('switch',u,round.step);
     c.emit('switchIn',{actor:u,step:round.step});
     settle(round);
-    if(forced){round.needsActive=null;return {ok:true,events:slice(round,start)};}
+    if(forced)return {ok:true,events:slice(round,start)};
     if(fast){if(round.fastSwitch)round.fastSwitch=false;else if(agile)team.agile--;else{fastSupport.n=(fastSupport.n || 0)+1;c.spendSupport(fastSupport);}return {ok:true,events:slice(round,start)};}
     passTurn(round,'party');
     return {ok:true,events:slice(round,start)};

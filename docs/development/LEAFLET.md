@@ -1,6 +1,6 @@
 # Local Leaflet changes
 
-The bundled Leaflet 1.9.4 ES module retains its BSD-2-Clause license in `LICENSE`.
+The bundled Leaflet 1.9.4 ES module retains its BSD-2-Clause license in [LICENSE](../../extension/genshin-dialogue-ui/vendor/leaflet/LICENSE).
 
 Silly Teyvat adds an optional `easing(t)` camera option, where `t` runs from 0 to 1:
 

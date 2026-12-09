@@ -48,6 +48,20 @@ player.preview(track('preview'));await flush();player.configure({...scene,key:'o
 check('disabling the extension stops all channels including previews',()=>assert(audio.every(item=>item.paused)));
 player.dispose();check('disposal removes media sources and listeners',()=>assert(audio.every(item=>item.src===''&&[...item.listeners.values()].every(list=>!list.length))));
 
+{
+    const channels=[];
+    const phased=createLocationMusicPlayer({makeAudio:()=>{const item=new FakeAudio();channels.push(item);return item;},random:()=>0});
+    phased.configure(scene);await flush();
+    const played=[phased.status.track.id];
+    phased.configure({...scene,inCombat:true});await flush();
+    const nextForm={...scene,combatTrack:track('phase-two')};
+    phased.configure({...nextForm,inCombat:true});await flush();
+    phased.configure(nextForm);await flush();
+    for(let i=0;i<2;i++){channels[0].fire('ended');await flush();played.push(phased.status.track.id);}
+    check('a boss switching battle tracks preserves the exploration shuffle cycle',()=>assert.equal(new Set(played).size,3));
+    phased.dispose();
+}
+
 const blockedAudio=[],blockedErrors=[];
 const blocked=createLocationMusicPlayer({makeAudio:()=>{const item=new FakeAudio();blockedAudio.push(item);return item;},onError:text=>blockedErrors.push(text)});
 blockedAudio[0].fail=Object.assign(new Error('Permission denied'),{name:'NotAllowedError'});
@@ -71,7 +85,11 @@ check('a town accepts a battle track too, because a fight can start anywhere',()
 renameMusicTrack(ctx,a.id,'<img src=x onerror=alert(1)>');
 check('renaming music preserves its stable assignment and uploaded path',()=>{assert.equal(wild.music.tracks[0],a.id);assert.equal(a.path,'/user/files/a.mp3');});
 saveLocationMusic(ctx,'town',{tracks:[a.id]});ctx.chatMetadata.silly_teyvat_world.location={id:'town'};
-check('music follows the live travel location, not a saved historical scene',()=>{const cue=locationMusicCue(ctx);assert.equal(cue.location.id,'town');assert.equal(cue.combatTrack,null);assert.equal(cue.tracks[0].id,a.id);});
+check('without a viewed scene, music follows the active waypoint',()=>{const cue=locationMusicCue(ctx);assert.equal(cue.location.id,'town');assert.equal(cue.combatTrack,null);assert.equal(cue.tracks[0].id,a.id);});
+check('entering or leaving Dialogue Review keeps the same playlist when the waypoint is unchanged',()=>{
+    assert.equal(locationMusicCue(ctx,town).key,locationMusicCue(ctx).key);
+    assert.notEqual(locationMusicCue(ctx,wild).key,locationMusicCue(ctx,town).key);
+});
 removeMusicTrack(ctx,a.id);
 check('removing a library entry cleans assignments in every location',()=>{assert.deepEqual(wild.music.tracks,[]);assert.deepEqual(town.music.tracks,[]);assert.equal(ctx.extensionSettings.genshin_dialogue_ui.musicLibrary.length,1);assert(saves>0);});
 check('remote and invalid uploaded paths are rejected',()=>assert.throws(()=>addMusicTrack(ctx,{path:'https://untrusted.example/a.mp3',name:'a.mp3'}),/local/));

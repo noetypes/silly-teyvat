@@ -1,7 +1,7 @@
 # Battle sound clips
 
 Recorded clips that stand in for some of the synthesised battle sounds (`battle-sound.js`).
-`index.json` maps each sound to its file; anything not listed stays synthesised (turn chimes, end of
+The [battle sound index](../../extension/genshin-dialogue-ui/assets/battle-sound/index.json) maps each sound to its file; anything not listed stays synthesised (turn chimes, end of
 round, card flash, switching, tuning, element hits and reactions, the Burst splash, Victory). Play
 Card layers its clip over the synthesised card sound.
 
@@ -41,4 +41,4 @@ files live in the separate data pack; clips that are no longer used were moved t
 | summon | summon.mp3 | Epic Stock Media · ESM_EMWI_FX_whoosh_magic_mystic_conjure_shimmer_spell_cast_metal_07 (60f5c9fe-cc4f-4624-9b1d-dc4ed2eff297) |
 | wipe | wipe.mp3 | Epic Stock Media · ESM_Ambient_Game_Power_Down_Fairy_Dust_1 (77f9c937-60d6-4580-bdf3-6e9cb8301b82) |
 
-`preview-sound-audition.html` plays each sound synthesised and as its clip.
+[The sound audition preview](../../tools/preview/preview-sound-audition.html) plays each sound synthesised and as its clip.

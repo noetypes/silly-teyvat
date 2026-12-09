@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8877/extension/genshin-dialogue-ui';
+const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const output=process.env.HEAD_ICONS_OUTPUT || '/private/tmp/silly-teyvat-head-icons';
 const run=JSON.parse(fs.readFileSync(new URL('../../art/sprites/2026-11-09-enemy-npc-head-icons/run.json',import.meta.url)));
 const properties=JSON.parse(fs.readFileSync(new URL('../../extension/genshin-dialogue-ui/assets/character-properties.json',import.meta.url)));

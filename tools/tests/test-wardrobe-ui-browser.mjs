@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8877/extension/genshin-dialogue-ui';
+const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const output=process.env.WARDROBE_UI_OUTPUT || '/private/tmp/silly-teyvat-wardrobe-review';
 fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});

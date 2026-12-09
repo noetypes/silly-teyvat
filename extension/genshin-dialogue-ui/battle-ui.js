@@ -360,7 +360,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     function flashNote(text){const n=$('.tb-drawer-note');if(!$('.tb-drawer').hidden){n.textContent=text;n.classList.remove('tb-bad');void n.offsetWidth;n.classList.add('tb-bad');}else banner(text,'',null,'tb-banner-note');}
     function clickUnit(id){
         const u=unitById(state,id);if(!u)return;
-        if(choose){if(u.side==='party'&&alive(u)&&!(choose.notActive&&isActive(state,u))){choose.id=id;sound.select();paintChoose();}else deny(cards.get(id));return;}
+        if(choose){if(u.side==='party'&&alive(u)){choose.id=id;sound.select();paintChoose();}else deny(cards.get(id));return;}
         if(!myTurn())return;
         // A held card is played on the character or enemy you tap next.
         if(pick?.type==='card'){playCardOn(id);return;}
@@ -657,12 +657,12 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     }
     // Choosing a character: at the start of a fight, and when your active character falls.
     function paintChoose(){
-        for(const [id,card] of cards){const u=unitById(state,id);card.classList.toggle('tb-choosable',u.side==='party'&&alive(u)&&!(choose.notActive&&isActive(state,u)));card.classList.toggle('tb-aim',choose.id===id);}
+        for(const [id,card] of cards){const u=unitById(state,id);card.classList.toggle('tb-choosable',u.side==='party'&&alive(u));card.classList.toggle('tb-aim',choose.id===id);}
         const go=$('.tb-intro .tb-intro-go');if(go)go.disabled=!choose.id;
     }
-    function chooseCharacter({title,notActive=false}){
-        const list=party().filter(alive),first=list.find(u=>u.isUser&&!(notActive&&isActive(state,u))) || list.find(u=>!(notActive&&isActive(state,u)));
-        choose={id:first?.id || null,notActive};
+    function chooseCharacter({title}){
+        const list=party().filter(alive),first=list.find(u=>u.isUser) || list[0];
+        choose={id:first?.id || null};
         const box=$('.tb-intro');box.hidden=false;box.className='tb-intro tb-intro-choose';
         box.innerHTML=`<div class="tb-intro-head"><h3></h3><p>Tap a character, then confirm.</p></div><button type="button" class="tb-intro-go">${ICON.check}<span>Confirm</span></button>`;
         box.querySelector('h3').textContent=title;
@@ -1042,7 +1042,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         let guard=400;
         while(live(at)&&!round.over&&round.phase==='action'&&guard-->0){
             if(round.needsActive){
-                go('choose');refresh();const id=autoPlay?bestAction(round).id:await chooseCharacter({title:'Choose your next character',notActive:true});if(!live(at)||!id)return null;
+                go('choose');refresh();const id=autoPlay?bestAction(round).id:await chooseCharacter({title:'Choose your next character'});if(!live(at)||!id)return null;
                 const r=switchTo(round,id);go('turn');await playEvents(r.events);continue;
             }
             if(round.turn!==lastTurn){lastTurn=round.turn;await phaseBanner(round.turn==='party'?'Your Turn':'Your Opponent\'s Turn…',round.turn==='party'?'you':'foe');if(!live(at))return null;}

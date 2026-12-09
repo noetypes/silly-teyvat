@@ -7,11 +7,11 @@ export async function runBackgroundTests(){
     const path=new URL('preview-landscape.svg',location.href).pathname;
     const entry=(id,label)=>({id,label,path,classifications:[],description:''});
     const ctx={characterId:0,characters:[],chatId:'background-test',chatMetadata:{},chat:[{name:'Klee',mes:'We are at Windrise.'}],extensionSettings:{genshin_dialogue_ui:{backgroundRegions:[{id:'mond',name:'Mondstadt',locations:[entry('gate','City Gate'),entry('tree','Windrise')]},{id:'liyue',name:'Liyue',locations:[entry('harbor','Harbor')]}]},expressions:{custom:[]}},saveChat(){},saveMetadataDebounced(){},saveSettingsDebounced(){}};
-    const prefs=ctx.extensionSettings.genshin_dialogue_ui,calls=[];let answer='tree',defer;
-    const adapter={classifyBackground:async(_ctx,message,categories,signal)=>{calls.push({message,categories,signal});if(defer)return defer;return answer;},upload:async file=>({name:file.name,path}),listBackgrounds:async()=>[{name:'Native lake.jpg',path}]};
+    const prefs=ctx.extensionSettings.genshin_dialogue_ui;
+    const adapter={upload:async file=>({name:file.name,path}),listBackgrounds:async()=>[{name:'Native lake.jpg',path}]};
     const show=(id,generating=false)=>runtime.sync({on:true,id,generating});
     try{
-        runtime=mountBackgrounds({host,getContext:()=>ctx,adapter});show(0,true);check('no selected region leaves the native background visible',host.querySelector('#gi-background-stage').hidden);
+        runtime=mountBackgrounds({host,getContext:()=>ctx});show(0,true);check('no selected region leaves the native background visible',host.querySelector('#gi-background-stage').hidden);
         selectRegion(ctx,'mond');show(0,true);await pause();
         check('streaming keeps the entry background',host.querySelector('#gi-background-stage').dataset.location==='City Gate');
         show(0);await pause();check('a completed reply never changes the location and records the current one',travelState(ctx).location.id==='gate'&&ctx.chat[0].extra.silly_teyvat.backgrounds[0].location.id==='gate');
@@ -23,7 +23,7 @@ export async function runBackgroundTests(){
         selectRegion(ctx,'liyue');show(3);await pause();check('manual region selection moves to its own artwork',travelState(ctx).regionId==='liyue');
         show(0);await pause();check('earlier region artwork replays without changing the current region',host.querySelector('#gi-background-stage').dataset.location==='Windrise'&&travelState(ctx).regionId==='liyue');
         ctx.chat[3].swipe_id=1;ctx.chat[3].mes='New swipe at Harbor.';show(3);await pause();check('background results have separate swipe records',ctx.chat[3].extra.silly_teyvat.backgrounds[0]&&ctx.chat[3].extra.silly_teyvat.backgrounds[1]);
-        runtime.dispose();runtime=mountBackgrounds({host,getContext:()=>ctx,adapter});show(3);await pause();check('background records survive remount',ctx.chat[3].extra.silly_teyvat.backgrounds[1].location.id===travelState(ctx).location.id);
+        runtime.dispose();runtime=mountBackgrounds({host,getContext:()=>ctx});show(3);await pause();check('background records survive remount',ctx.chat[3].extra.silly_teyvat.backgrounds[1].location.id===travelState(ctx).location.id);
         prefs.backgroundsEnabled=false;show(3);check('background toggle restores the underlying native background',host.querySelector('#gi-background-stage').hidden);prefs.backgroundsEnabled=true;
         runtime.dispose();runtime=undefined;
 

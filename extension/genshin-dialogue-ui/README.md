@@ -56,7 +56,7 @@ Expressions use SillyTavern's **Character Expressions** classifier settings. Cha
 ### The world map
 
 - A full interactive map of Teyvat with **270 waypoints in eight regions**: Mondstadt, Liyue, Inazuma, Sumeru, Fontaine, Natlan, Nod-Krai and Snezhnaya. Each has its own background and music.
-- **Teleport** to any waypoint, from the map or from the **Teyvat** tab of SillyTavern's Backgrounds menu, which shows every location picture. Travel is recorded in the chat with real distances, and a classifier follows the party when the story moves somewhere within the current region.
+- **Teleport** to any waypoint, from the map or from the **Teyvat** tab of SillyTavern's Backgrounds menu, which shows every location picture. Travel is recorded in the chat with real distances.
 - With no chat open, opening the map starts nothing on its own: continue a journey from **Saved journeys**, or choose **Start journey here** on any waypoint to begin a solo journey there.
 - Characters live at the places they belong to, and you meet some of them when you arrive. Meet one alone at a place their card has a greeting for, and they greet you with it. When you leave, you choose who travels with you. Favourites are always there, and anyone left behind waits for you.
 - Wilderness waypoints have regional enemy pools, and **20 boss arenas** each hold one boss with its own music.
@@ -91,7 +91,7 @@ Expressions use SillyTavern's **Character Expressions** classifier settings. Cha
 - **Graphics quality** (Settings → Display) is High, Balanced or Low, or **Auto**, which chooses from what the browser reports about your device and says why. Balanced drops the blur behind panels; Low also drops looping glows, Burst splash art and particles and draws at most 30 frames a second.
 - **CG & Audio** has a Main volume and separate volumes for music, voices, CG audio, sound effects and interface sounds.
 - Every prompt the extension sends, including its roleplay writing guides, is editable under **Settings → Prompts**.
-- Scene, location and choice requests can use the main API, a saved Connection Manager profile or WebLLM.
+- Scene classification and Teyvat Choices can use the main API or a saved Connection Manager profile. Scene classification also supports WebLLM.
 - **Share** exports the extension or the game data as ZIP files for other players. API keys and connection profiles are never exported.
 - The interface works on phones in portrait and landscape, with the HYWenHei font bundled.
 

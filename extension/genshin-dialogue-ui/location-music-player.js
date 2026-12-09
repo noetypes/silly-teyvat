@@ -76,8 +76,10 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
             if(scene.key!==key){key=scene.key;for(const channel of channels)clear(channel);bag=[];last='';failed.clear();previewTrack=null;signature='';}
             const valid=track=>track?.id&&localMediaPath(track.path);
             const incoming=(scene.tracks || []).filter(valid),combat=valid(scene.combatTrack)?scene.combatTrack:null;
-            const nextSignature=JSON.stringify([incoming.map(track=>[track.id,track.path]),combat&&[combat.id,combat.path]]);
-            if(nextSignature!==signature){signature=nextSignature;bag=[];failed.clear();if(!incoming.some(track=>same(track,normal.track)))clear(normal);if(!same(combat,battle.track))clear(battle);}
+            const nextSignature=JSON.stringify(incoming.map(track=>[track.id,track.path]));
+            if(nextSignature!==signature){signature=nextSignature;bag=[];failed.clear();if(!incoming.some(track=>same(track,normal.track)))clear(normal);}
+            // A boss changing form changes its own music while the exploration playlist is paused.
+            if(!same(combat,combatTrack)){if(combat)failed.delete(combat.id);clear(battle);}
             tracks=incoming;combatTrack=combat;inCombat=Boolean(scene.inCombat);enabled=Boolean(scene.enabled);volume=Math.max(0,Math.min(1,Number(scene.volume)||0));
             for(const channel of channels)channel.audio.volume=volume;
             if(scene.active===false){previewTrack=null;enabled=false;}

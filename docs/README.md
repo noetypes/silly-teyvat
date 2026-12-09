@@ -16,6 +16,7 @@
 - [Game data](development/GAME-DATA.md): the external data pack, sharing and publishing
 - [Sprite generation](development/SPRITE-GENERATION.md): rules for character sprite artwork
 - [Asset guidelines](development/ASSET-GUIDELINES.md): provenance and review rules for bundled art
+- [Battle sound clips](development/BATTLE-SOUND.md) and [local Leaflet changes](development/LEAFLET.md)
 - [Classifier models](development/CLASSIFIER-MODELS.md)
 
 ## Research

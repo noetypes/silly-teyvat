@@ -17,7 +17,7 @@ export async function showBattleLayout({crowd=false,intro=false,weapons=false,ac
     // party: [[name, element], …] to try particular characters (the Genius Invokation mechanics among them).
     const party=names?names:weapons?[['Xingqiu','Hydro'],['Noelle','Geo'],['Xiao','Anemo'],['Fischl','Electro'],['Klee','Pyro']]:[['Klee','Pyro'],['Nahida','Dendro'],['Xingqiu','Hydro'],['Noelle','Geo'],...(crowd?[['Fischl','Electro'],['Ganyu','Cryo'],['Venti','Anemo']]:[])];
     const units=[...party.map(([name,element])=>make(name,'party',element)).map(u=>weapons?{...u,energy:u.maxEnergy}:u),make('Hilichurl Fighter','enemy','Physical'),make('Pyro Abyss Mage','enemy','Pyro'),make('Hydro Slime','enemy','Hydro')];
-    const summon=(owner,side,name,element,o={})=>({id:`${owner}:${name}`,owner,side,name,element,power:2,heal:0,rounds:2,target:'one',targetId:null,decoy:false,...o});
+    const summon=(owner,side,name,element,o={})=>({id:`${owner}:${name}`,owner,side,name,element,power:2,heal:0,rounds:2,target:'one',decoy:false,...o});
     const summons=crowd?[summon('Fischl','party','Oz','Electro'),summon('Xingqiu','party','Rain Swords','Hydro',{power:0}),summon('Venti','party','Stormeye','Anemo'),summon('Nahida','party','Seed of Skandha','Dendro'),summon('Klee','party','Burning Flame','Pyro',{rounds:1}),
         summon('Pyro Abyss Mage','enemy','Flame Orb','Pyro'),summon('Hydro Slime','enemy','Bubble','Hydro'),summon('Hilichurl Fighter','enemy','Totem','Physical',{power:1})]:[];
     const state={key:'layout-demo',round:1,summons,units,resonance:resonanceOf(units),bag:{'sweet-madame':3,'hash-brown':2,'lotus-crisp':1,'toss-up':1,'fried-egg':1,'starsigns':1,'woven-flames':1},

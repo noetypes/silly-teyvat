@@ -134,6 +134,8 @@ def main():
             path = targets[name]
             if not path.is_file() or data.digest(path) != info['sha256']:
                 differences.append(f'Missing or different: {name}')
+            elif 'link' in info and (not path.is_symlink() or path.resolve() != Path(info['link']).resolve()):
+                differences.append(f'Media points outside the selected data pack: {name}')
         for path in destination.rglob('*'):
             name = path.relative_to(destination).as_posix()
             if ((path.is_file() or path.is_symlink()) and path.name != '.DS_Store'

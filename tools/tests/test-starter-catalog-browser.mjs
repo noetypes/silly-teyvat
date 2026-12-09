@@ -5,7 +5,7 @@ const chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const browser=await chromium.launch({headless:true,executablePath:chrome});
 try{
   const page=await browser.newPage();
-  await page.goto('http://127.0.0.1:8765/preview-music.html');
+  await page.goto((process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765')+'/preview-music.html');
   const result=await page.evaluate(async()=>{
     const catalog=await (await fetch('./assets/world-locations/catalog.json')).json();
     const version8=catalog.locations.filter(r=>r.introducedVersion===8);

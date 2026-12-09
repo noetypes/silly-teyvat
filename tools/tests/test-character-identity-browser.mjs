@@ -5,7 +5,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,channel:'chrome'});
 const output=process.env.IDENTITY_VERIFY_OUTPUT || 'work/identity-upgrade';
 fs.mkdirSync(output,{recursive:true});
-const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8000/scripts/extensions/third-party/genshin-dialogue-ui';
+const base=process.env.IDENTITY_PREVIEW_URL || 'http://127.0.0.1:8765';
 const names=process.argv.slice(2);
 const suites=names.length?names:['identity','persona','persona-link','media','travel','cast','arrival','encounter-fix','combat','battle','send-attack','staging','world','wardrobe','music'];
 const results=[];
@@ -33,9 +33,9 @@ try{
             },suite);
             const output=Array.isArray(result)?result.join('\n'):result;
             const count=(output.match(/\bPASS /g)||[]).length;
-            const ok=count>0&&!/\b(?:FAIL|ERROR)\b/.test(output);
+            const ok=count>0&&!/\b(?:FAIL|ERROR)\b/.test(output)&&!errors.length;
             results.push({suite,ok,count,output,errors});
-            console.log(suite,ok?'PASS':'FAIL',count,ok?'':output);
+            console.log(suite,ok?'PASS':'FAIL',count,ok?'':[output,...errors].join('\n'));
         }catch(error){
             results.push({suite,ok:false,error:error.message,errors});
             console.log(suite,'ERROR',error.message.slice(0,1500));

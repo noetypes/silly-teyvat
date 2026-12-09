@@ -182,7 +182,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
     gallery.innerHTML = '<header><h2 id="gi-cg-gallery-title">Scene Gallery</h2><button type="button" aria-label="Close gallery">×</button></header><div class="gi-cg-gallery-bar"><label>Character <select></select></label><p role="status"></p></div><div class="gi-cg-gallery-grid" role="list"></div>';
     host.append(stage,frame,preview,gallery);
     const stageMedia=createCGMedia(fullImage),frameMedia=createCGMedia(frame.querySelector('img')),previewMedia=createCGMedia(preview.querySelector('img'));
-    const abort = new AbortController(); let request, revision = 0, chatKey = '', selection = '', pageKey = '', dismissed = '', frameKey = '', frameCG, activeCG, on = false;
+    const abort = new AbortController(); let request, chatKey = '', selection = '', pageKey = '', dismissed = '', frameKey = '', frameCG, activeCG, on = false;
     const failures = new Set();
     // Paging, expression changes and presentation refreshes all share a message.
     // Keep the ledger outside reset(): revisiting its pages must not repeat a line.
@@ -232,22 +232,23 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
     // A latest reply must keep the same text this long before it is classified (see sync).
     const SETTLE_MS = 900;
     let settled = {key:''}, settleTimer = 0, lastSync = null;
+    function cancelClassification(){request?.controller.abort();request=null;}
     const api = {
         sync({on:enabled,id,page,generating}) {
             lastSync = {on:enabled,id,page,generating};
             const ctx = getContext(), prefs = mediaSettings(ctx), nextChat = identity(ctx);
             if (nextChat !== chatKey) { api.reset(); chatKey = nextChat; }
             on = enabled;
-            if (!on) { request?.abort();request=null;revision++;clearFull(); closeFrame(); if(audioKind&&audioKind!=='preview')stopSound(); return; }
-            const message = ctx.chat[id]; if (!message) return;
+            if (!on) { cancelClassification();clearFull(); closeFrame(); if(audioKind&&audioKind!=='preview')stopSound(); return; }
+            const message = ctx.chat[id]; if (!message) { api.reset();return; }
             const nextPage = `${id}:${message.swipe_id || 0}:${page}`;
             if (nextPage !== pageKey) { if(audioKind==='sprite' || id < ctx.chat.length-1)stopSound(); pageKey = nextPage; }
             if ((!prefs.spriteAudio && audioKind==='sprite') || (prefs.cgAudio === false && audioKind==='cg'))stopSound();
             const key = `${id}:${message.swipe_id || 0}`;
-            if (key !== selection) { request?.abort(); request = null; revision++; dismissed = ''; selection = key; activeCG = undefined; clearFull(); }
-            if (!prefs.cgEnabled) { paint(null,key); return; }
-            if (message.is_user || message.is_system || message.extra?.type==='narrator') { paint(null,key); return; }
+            if (key !== selection) { cancelClassification();dismissed = ''; selection = key; activeCG = undefined; clearFull(); }
+            if (!prefs.cgEnabled || message.is_user || message.is_system || message.extra?.type==='narrator') { cancelClassification();paint(null,key); return; }
             const signature = pageSignature(message.mes || '');
+            if (request && (request.message !== message || request.signature !== signature)) cancelClassification();
             const cached = message.extra?.silly_teyvat?.cgs?.[String(message.swipe_id ?? 0)];
             if (cached?.signature === signature) { activeCG = cached.cg; paint(activeCG,key); return; }
             paint(null,key);
@@ -272,9 +273,10 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             if (!entries.length) return;
             const categories = cgCategories(entries,owners), failureKey = `${chatKey}:${key}:${signature}:${pageSignature(JSON.stringify(entries))}`;
             if (request || failures.has(failureKey)) return;
-            const controller = new AbortController(), token = revision; request = controller;
+            const controller = new AbortController(), pending = {controller,message,signature};
+            request = pending;
             adapter.classifyCG(ctx,message,categories.map(({id,label,description,character})=>({id,label,description,character})),controller.signal).then(result => {
-                if (controller.signal.aborted || token !== revision || !on || !ctx.chat.includes(message) || pageSignature(message.mes || '') !== signature) return;
+                if (controller.signal.aborted || !on || getContext().chat[id] !== message || pageSignature(message.mes || '') !== signature) return;
                 const category = categories.find(c => c.id === result);
                 const eligible = new Set(sceneCGs(getContext(),message).entries.filter(entry=>!cgResting(getContext(),entry,id)).map(entry=>entry.id));
                 const choices = category?.entries.filter(entry=>eligible.has(entry.id)) || [];
@@ -283,7 +285,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
                 if(cg?.audio?.length && prefs.cgAudio !== false && message===ctx.chat.at(-1))playSound(cg.audio,'cg',key,cgVolume(prefs,cg.audioVolume)).catch(()=>announce('CG audio was blocked. Use Enable audio on this device in Silly Teyvat settings.'));
             }).catch(error => {
                 if (!controller.signal.aborted) { failures.add(failureKey); console.warn('[Silly Teyvat] CG classification',error); announce(error.message || 'CG classification unavailable.'); }
-            }).finally(()=>{if(request === controller)request=null;});
+            }).finally(()=>{if(request === pending)request=null;});
         },
         appearance({scene,previous,message}) {
             const ctx = getContext(), prefs = mediaSettings(ctx);
@@ -346,13 +348,13 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             if(!gallery.open)gallery.showModal();
             return found.length;
         },
-        refresh() { failures.clear(); request?.abort(); request=null; revision++; },
+        refresh() { failures.clear(); cancelClassification(); },
         reclassifyCurrent() {
             const ctx=getContext(),id=Number(selection.split(':')[0]),message=ctx.chat[id];
             if(message?.extra?.silly_teyvat?.cgs)delete message.extra.silly_teyvat.cgs[String(message.swipe_id ?? 0)];
             api.refresh();
         },
-        reset() { clearTimeout(settleTimer); settled = {key:''}; request?.abort(); request=null; revision++; selection=pageKey=frameKey=dismissed=''; frameCG=activeCG=undefined; failures.clear(); stopSound(); clearFull(); closeFrame(); if(gallery.open)gallery.close(); },
+        reset() { clearTimeout(settleTimer); settled = {key:''}; cancelClassification(); selection=pageKey=frameKey=dismissed=''; frameCG=activeCG=undefined; failures.clear(); stopSound(); clearFull(); closeFrame(); if(gallery.open)gallery.close(); },
         dispose() { api.reset(); previewMedia.stop(); abort.abort(); sound.dispose(); if(preview.open)preview.close(); if(gallery.open)gallery.close(); stage.remove(); frame.remove(); preview.remove(); gallery.remove(); },
     };
     frame.querySelector('header button').addEventListener('click',()=>{const closing=frameCG || activeCG;if(closing)restCG(getContext(),closing,Math.max(Number(frameKey.split(':')[0]) || 0,Number(selection.split(':')[0]) || 0));dismissed=frameKey;closeFrame();},{signal:abort.signal});
