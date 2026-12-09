@@ -1262,7 +1262,7 @@ body.gi-scene:not(.gi-history) #chat .mes .mes_text {
 }
 #gi-settings :is(select, input[type="text"]) { width: 100%; min-height: 38px; border: 1px solid #cdb98c60; border-radius: 8px; padding: 7px; color: inherit; background: #243242; }
 
-:is(#gi-toolbar, #gi-settings) button[hidden], #gi-narration-keyword-row[hidden] { display: none !important; }
+:is(#gi-toolbar, #gi-settings) button[hidden] { display: none !important; }
 /* Keep scene layers on one bounded canvas. Internal transcript, drawers and
    wardrobe panels still scroll. Browser pinch zoom remains enabled. */
 html:has(> body.gi-scene) { overflow: hidden !important; overscroll-behavior: none !important; perspective: none !important; transform: none !important; }
