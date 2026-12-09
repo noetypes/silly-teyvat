@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from tempfile import TemporaryDirectory
 
 REPO = Path(__file__).resolve().parent.parent
 MANIFEST = REPO / 'game-data.json'
@@ -57,6 +58,13 @@ def validate(root, files):
         raise ValueError('\n'.join(errors))
 
 
+def replace_link(target, asset):
+    with TemporaryDirectory(dir=target.parent) as temporary:
+        link = Path(temporary) / target.name
+        link.symlink_to(asset)
+        link.replace(target)
+
+
 def link(root, files, destination=REPO, prefix='', *, previous_links=None):
     # Validate the entire pack before changing any existing installation.
     validate(root, files)
@@ -76,9 +84,7 @@ def link(root, files, destination=REPO, prefix='', *, previous_links=None):
         plan.append((target, asset))
     for target, asset in plan:
         target.parent.mkdir(parents=True, exist_ok=True)
-        if target.exists() or target.is_symlink():
-            target.unlink()
-        target.symlink_to(asset)
+        replace_link(target, asset)
     return len(plan)
 
 
@@ -124,11 +130,15 @@ def migrate(root, only=(), dry_run=False):
         for path, target, name, info in plan:
             target.parent.mkdir(parents=True, exist_ok=True)
             if not target.exists():
-                shutil.copy2(path, target)
-            if digest(target) != info['sha256']:
+                with TemporaryDirectory(dir=target.parent) as temporary:
+                    copy = Path(temporary) / target.name
+                    shutil.copy2(path, copy)
+                    if digest(copy) != info['sha256']:
+                        raise ValueError(f'Copy verification failed: {target}')
+                    copy.replace(target)
+            elif digest(target) != info['sha256']:
                 raise ValueError(f'Copy verification failed: {target}')
-            path.unlink()
-            path.symlink_to(target)
+            replace_link(path, target)
             files[name] = info
     finally:
         if files != before:

@@ -42,17 +42,20 @@ export function createCombatAdapter({loadScript=()=>import('/script.js')}={}){
         // A party member beaten in a duel who is not revived leaves the group and is untied from this place in this chat.
         async removeAlly(ctx,avatar,isCurrent=()=>true){
             const group=activeGroup(ctx);if(!group?.members?.includes(avatar))return false;
+            const members=group.members.filter(a=>a!==avatar);
+            // A typed send is already inside native generation, waiting for this round.
+            if(!await createLocationCastAdapter(()=>ctx,{loadScript}).updateGroup(ctx,members,isCurrent))return false;
             const state=locationCastState(ctx);
             state.placements ??= {};state.placements[avatar]='';
-            state.core=(state.core || group.members.filter(a=>!state.managed?.includes(a))).filter(a=>a!==avatar);
+            state.core=(state.core || members.filter(a=>!state.managed?.includes(a))).filter(a=>a!==avatar);
             state.managed=(state.managed || []).filter(a=>a!==avatar);
             saveTravel(ctx);
-            return Boolean(await createLocationCastAdapter(()=>ctx,{loadScript}).apply(ctx,{members:group.members.filter(a=>a!==avatar)},isCurrent));
+            return true;
         },async finishSend(ctx,event,isCurrent){
-        const fallen=event.defeatedAvatars || (event.defeated?[event.avatar]:[]);
-        if(!fallen.length||!isCurrent())return;
-        // A group may already have drafted this enemy before the user-send hook.
-        // Prevent both a fresh queue and an in-flight queue from reviving it.
+        const fallen=event.defeatedAvatars?.filter(avatar=>!event.duelFoes?.includes(avatar)) || (event.defeated?[event.avatar]:[]);
+        if(!isCurrent()||!(fallen.length||event.removed?.length||event.wiped))return;
+        // The native group may already have drafted a departing opponent. A
+        // wipe also ends the old scene, even when all opponents survived.
         const group=activeGroup(ctx);
         if(group)group.disabled_members=[...new Set([...(group.disabled_members || []),...fallen])];
         const script=await loadScript();if(isCurrent()&&script.isGenerating())script.stopGeneration?.();
@@ -222,7 +225,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             const quest=completeCardSearch(getContext(),loot);
             const target=result.state.units.find(u=>u.id===avatar),before=snapshot.units.find(u=>u.id===avatar);
             const gone=[...saved.defeated,...saved.fled];
-            const event={...saved,avatar,key:visitKey,damage:before.hp-target.hp,hpBefore:before.hp,hpAfter:target.hp,maxHp:before.maxHp,defeated:target.hp<=0,fled:saved.fled,defeatedAvatars:gone};
+            const event={...saved,avatar,key:visitKey,damage:before.hp-target.hp,hpBefore:before.hp,hpAfter:target.hp,maxHp:before.maxHp,defeated:target.hp<=0,fled:saved.fled,defeatedAvatars:gone,duelFoes:duel,removed:[],wiped:result.wiped};
             for(const u of result.state.units.filter(u=>u.side==='enemy'))hits.set(u.id,result.timeline.filter(e=>e.type==='hit'&&e.target===u.id).map(e=>({face:e.element,damage:e.amount+e.shieldHit})));
             await adapter.append(ctx,{text:roundNarration(snapshot,result),event:{...event,kind:'round'}},active);
             if(!active())return event;
@@ -243,7 +246,7 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             for(const u of result.state.units.filter(u=>u.side==='party')){const was=snapshot.units.find(x=>x.id===u.id);if(!was)continue;if(u.hp<was.hp)onChange({hurt:u.id});else if(u.hp>was.hp)onChange({healed:u.id});}
             for(const fallen of saved.defeated){
                 if(snapshot.units.find(u=>u.id===fallen)?.duel){
-                    await settleAlly(ctx,snapshot,fallen,id,active);
+                    if(await settleAlly(ctx,snapshot,fallen,id,active))event.removed.push(fallen);
                     if(!active())return event;
                 }
                 else{announce(`${snapshot.units.find(u=>u.id===fallen)?.name || 'Enemy'} defeated.`);onChange({defeated:fallen,slain:true});}
@@ -282,13 +285,13 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
         const name=snapshot.units.find(u=>u.id===fallen)?.name || 'Your friend',user=ctx.name1 || 'You',bag=partyBag(ctx);
         const guildStaff=defeatGuildStaff(ctx,fallen),slain=!guildStaff&&playingEnemy(ctx)&&!isEnemy(ctx,fallen);
         if(guildStaff||slain){
-            await adapter.removeAlly?.(ctx,fallen,isCurrent);
+            const removed=await adapter.removeAlly?.(ctx,fallen,isCurrent);
             if(!isCurrent())return;
             const text=`${user} defeated ${name}.${guildStaff?' The receptionist falls silent behind the counter.':''}`;
             const event=slain?{id,kind:'death',avatar:fallen}:{id,kind:'ally',avatar:fallen,revived:false};
             await adapter.append(ctx,{text,event},isCurrent);
             if(!isCurrent())return;
-            saveTravel(ctx);syncCombatPrompt(ctx,enabled);onChange({defeated:fallen,removed:[fallen],...(slain?{slain:true}:{})});return;
+            saveTravel(ctx);syncCombatPrompt(ctx,enabled);onChange({defeated:fallen,...(removed?{removed:[fallen]}:{}),...(slain?{slain:true}:{})});return removed;
         }
         const [itemId,item]=Object.entries(ITEMS).find(([key,value])=>value.target==='downed'&&bag[key]>0) || [];
         let revive=false;
@@ -297,20 +300,21 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
             if(!isCurrent())return;
             revive=answer?.value==='revive';
         }
-        let text;
+        let text,removed=false;
         if(revive){
             const hp=Math.max(1,item.effects.find(e=>e.type==='revive')?.amount || 1),entry=partyStore(ctx)[fallen];
             entry.hp=Math.min(entry.maxHp,hp);bag[itemId]--;if(bag[itemId]<=0)delete bag[itemId];
             text=`${user} defeated ${name} in the duel, then used ${item.name} to bring ${name} back on their feet. ${name} is still with the party.`;
             announce(`${name} was revived.`);
         }else{
-            const gone=await adapter.removeAlly?.(ctx,fallen,isCurrent);
+            removed=Boolean(await adapter.removeAlly?.(ctx,fallen,isCurrent));
             if(!isCurrent())return;
-            text=gone?`${user} defeated ${name} in the duel and ${name} left the party. They no longer belong to this place in this story.`:`${user} defeated ${name} in the duel. ${name} is down and cannot go on until healed.`;
-            announce(gone?`${name} left the party.`:`${name} is down.`);
+            text=removed?`${user} defeated ${name} in the duel and ${name} left the party. They no longer belong to this place in this story.`:`${user} defeated ${name} in the duel. ${name} is down and cannot go on until healed.`;
+            announce(removed?`${name} left the party.`:`${name} is down.`);
         }
         await adapter.append(ctx,{text,event:{id,kind:'ally',avatar:fallen,revived:revive}},isCurrent);
-        if(isCurrent()){syncCombatPrompt(ctx,enabled);onChange(revive?{healed:fallen}:{defeated:fallen,removed:[fallen]});}
+        if(isCurrent()){syncCombatPrompt(ctx,enabled);onChange(revive?{healed:fallen}:{defeated:fallen,...(removed?{removed:[fallen]}:{})});}
+        return removed;
     }
     // Any AI participant can write the trigger: after the reply is read, its side strikes first.
     const hashOf=text=>{let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return (h>>>0).toString(36);};
@@ -387,13 +391,12 @@ export function mountCombat({host,getContext,onChange=()=>{},announce=()=>{},ada
                 if(!foes.length){record.status='declined';await ctx.saveChat?.();return null;}
                 Object.assign(record,{avatar:foes[0],status:'rolling',duel:true});duelMusic=true;
                 event=await attack(foes[0],{duringSend:true,react:false,attackId:record.id,duel:foes});
-                if(!sameChat())return null;
-                // A friend beaten in a duel was revived or has left already; the conversation carries on.
-                Object.assign(record,{status:event?'resolved':'cancelled',defeated:false});
-                await ctx.saveChat?.();return event;
             }
             if(!sameChat())return null;
-            Object.assign(record,{status:event?'resolved':'cancelled',defeated:Boolean(event?.defeated)});
+            // Suggested replies can start a fresh generation with the updated
+            // roster after a friendly duel. A wipe belongs to defeat recovery.
+            const friendlyDuel=record.duel&&!automatic.length;
+            Object.assign(record,{status:event?'resolved':'cancelled',defeated:Boolean(!friendlyDuel&&event?.defeated),wiped:Boolean(event?.wiped)});
             await ctx.saveChat?.();
             if(event&&same())await adapter.finishSend?.(getContext(),event,same);
             return event;

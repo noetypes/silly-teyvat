@@ -46,8 +46,9 @@ export async function giveGift(getContext,{id,avatar,onGiven=()=>{}},{loadScript
     bag[id]-=1;if(bag[id]<=0)delete bag[id];
     const message={name:'Narrator',is_user:false,is_system:false,send_date:new Date().toISOString(),mes:giftNarration(ctx,card,item),extra:{type:'narrator',silly_teyvat_gift:{avatar,item:id,verdict,change}}};
     ctx.chat.push(message);ctx.addOneMessage?.(message);ctx.saveMetadataDebounced?.();await ctx.saveChat?.();
-    const result={card,item,verdict,change};onGiven(result);
+    const result={card,item,verdict,change};
     if(!isCurrent())return result;
+    onGiven(result);
     ctx=getContext();
     if(ctx.onlineStatus==='no_connection')throw new Error(`Your gift was given. Connect your main API to hear what ${card.name} says.`);
     const index=cardPosition(ctx,avatar);

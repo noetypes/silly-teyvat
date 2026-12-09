@@ -1,5 +1,5 @@
 import {noteLocationArrival} from './arrival-policy.js';
-import {mountLocationCast,locationCastState,residentsAt,defaultCharacterLocation,placeResident} from './location-cast.js';
+import {createLocationCastAdapter,mountLocationCast,locationCastState,residentsAt,defaultCharacterLocation,placeResident} from './location-cast.js';
 import {backgroundRegions,travelState} from './backgrounds.js';
 import {mediaSettings} from './media-store.js';
 import {mountWorldMap} from './world-map.js';
@@ -15,6 +15,13 @@ export async function runLocationCastTests(){
     const adapter={async apply(c,plan,current){calls++;if(release)await new Promise(r=>{release=r;});if(!current())return false;c.groups[0].members=plan.members;return true;}};
     const click=value=>host.querySelector(`[data-party="${value}"]`).click();
     try{
+        let current=true;
+        const native=createLocationCastAdapter(()=>ctx,{loadScript:async()=>{
+            current=false;
+            return {isGenerating:()=>false,isChatSaving:false};
+        }});
+        const stale=await native.apply(ctx,{members:['Qiqi.png']},()=>current);
+        check('switching chats while loading native helpers prevents a stale roster write',stale===false&&ctx.groups[0].members.join()==='Klee.png');
         cast=mountLocationCast({host,getContext:()=>ctx,adapter});sync();await pause();
         for(const avatar of ['Qiqi.png','Baizhu.png'])placeResident(ctx,avatar,'bubu');sync(true);await pause();
         check('arrivals defer roster changes while text or a group batch is generating',calls===0&&ctx.groups[0].members.length===1);

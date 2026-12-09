@@ -3,7 +3,7 @@
 import {tastesOf} from './character-tastes.js';
 import {ITEMS} from './battle-items.js';
 import {characterProperties,ELEMENTS} from './character-properties.js';
-import {defaultKit,hasBundledKit,WEAPONS} from './combat-kits.js';
+import {defaultKit,hasBundledKit,kitOverrideFor,WEAPONS} from './combat-kits.js';
 import {mediaSettings} from './media-store.js';
 import {baseName} from './card-name.js';
 import {bundledCharacterName} from './game-character-ownership.js';
@@ -84,7 +84,7 @@ function baseTastes(ctx,card){
     const known=card.avatar?bundledCharacterName(ctx,card):baseName(card);
     const base=tastesOf(known),likes=new Set(base?.likes),dislikes=new Set(base?.dislikes);
     const element=ctx?characterProperties(ctx,card).element:'None';
-    const saved=ctx&&card.avatar?mediaSettings(ctx).combatKits?.[card.avatar]:null;
+    const saved=ctx&&card.avatar?kitOverrideFor(ctx,card.avatar,known,element):null;
     // Unknown characters do not inherit the generic fallback's sword preference.
     const weapon=WEAPONS.includes(saved?.weapon)?saved.weapon:hasBundledKit(known)?defaultKit(known,{element}).weapon:null;
     for(const [id,item] of Object.entries(ITEMS)){

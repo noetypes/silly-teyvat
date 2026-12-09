@@ -3,7 +3,7 @@ import {battleSnapshot,commitRound,partyBag,unpaidEnemies} from '../../extension
 import {battleDeck,startRound,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,flee} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
 import {activeEnemies,combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
-import {cleanDeck} from '../../extension/genshin-dialogue-ui/starter-decks.js';
+import {characterDeck,cleanDeck,journeyCharacter} from '../../extension/genshin-dialogue-ui/starter-decks.js';
 
 assert.deepEqual(cleanDeck({toString:4,constructor:4,'sweet-madame':2}),{'sweet-madame':2},'only real cards count toward a starter deck');
 
@@ -77,6 +77,13 @@ assert.deepEqual(snapshot().summons,[],'a legacy completed duel is cleared befor
 const groupCtx={...ctx,characterId:undefined,groupId:'journey',chatMetadata:{},
     characters:[{name:'Klee',avatar:'Klee.png'},{name:'Nahida',avatar:'Nahida.png'}],
     groups:[{id:'journey',members:['Klee.png','Nahida.png']}]};
+assert.equal(journeyCharacter({...groupCtx,characterId:1}),'Klee.png','a drafted group speaker does not decide the starter deck');
+assert.equal(journeyCharacter({...groupCtx,characterId:1,chatMetadata:{silly_teyvat_cast:{source:{avatar:'Klee.png'}}}}),'Klee.png');
+{
+    const traveler={name:'Aether',avatar:'Aether.png',data:{extensions:{silly_teyvat:{role:'character',element:'Geo'}}}};
+    const travelerCtx={...ctx,characters:[traveler],extensionSettings:{genshin_dialogue_ui:{combatKits:{'Aether.png#Geo':{weapon:'bow'}}}}};
+    assert.ok(characterDeck(travelerCtx,traveler.avatar)['raven-bow'],'the starter deck uses the Traveler’s weapon for the current element');
+}
 const duel=battleSnapshot(groupCtx,{duel:['Klee.png','Nahida.png']});
 const board=structuredClone(duel),klee=board.units.find(unit=>unit.id==='Klee.png'),nahida=board.units.find(unit=>unit.id==='Nahida.png');
 const priorStatus=[{stat:'frozen',rounds:1}],priorAura={element:'Hydro',elements:['Hydro']},priorIntent={move:0,target:USER_KEY};

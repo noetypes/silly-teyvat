@@ -7,6 +7,7 @@ import {shouldGenerateAfterSend} from './choices-api.js';
 import {combatTrigger,hasCombatTrigger,combatTriggerPrompt} from './enemy-actions.js';
 import {leaveDefeatedGuildStaff} from './guild.js';
 import {locationResidents,rollLocationEncounter} from './location-encounters.js';
+import {locationCastState} from './location-cast.js';
 
 // The Attack circle, fighting party members on your own, and enemies that start the fight themselves.
 export async function runDuelTests(){
@@ -109,6 +110,26 @@ export async function runDuelTests(){
         const adapter=createCombatAdapter({loadScript:async()=>({isGenerating:()=>false,isChatSaving:false})});
         adapter.react=adapter.react.bind(adapter);await adapter.react(()=>ctx,{avatar:'Klee.png',id:'a',damage:4,hpAfter:6,maxHp:10,duel:true},()=>true);
         check('a friend sparring in a duel is never described to the model as an enemy',prompts.length===1&&prompts[0].includes('Klee just took 4 damage')&&!/enemy/i.test(prompts[0]));}
+        {
+            const {ctx,ui}=fixture(),avatar='Klee.png',requests=[],nativeFetch=globalThis.fetch;
+            let stopped=0;
+            const native=createCombatAdapter({loadScript:async()=>({isGenerating:()=>true,stopGeneration(){stopped++;}})});
+            ctx.getRequestHeaders=()=>({'content-type':'application/json'});
+            globalThis.fetch=async(input,options)=>{
+                if(input!=='/api/groups/edit')return nativeFetch(input,options);
+                requests.push(JSON.parse(options.body));return Response.json({});
+            };
+            try{
+                await native.finishSend(ctx,{duelFoes:[avatar],defeatedAvatars:[avatar],removed:[]},()=>true);
+                check('a revived friend does not stop the drafted reply',stopped===0);
+                const removed=await Promise.race([native.removeAlly(ctx,avatar),pause(500).then(()=>false)]);
+                check('a typed-send duel can remove a companion while native generation waits for combat',removed&&requests.length===1&&!ctx.groups[0].members.includes(avatar)&&locationCastState(ctx).placements[avatar]==='');
+                await native.finishSend(ctx,{duelFoes:[avatar],defeatedAvatars:[avatar],removed:[avatar]},()=>true);
+                check('a departed friend cannot send a reply from the old group queue',stopped===1&&!ctx.groups[0].disabled_members.includes(avatar));
+                await native.finishSend(ctx,{defeatedAvatars:[],wiped:true},()=>true);
+                check('a wipe stops the old group queue when every opponent survives',stopped===2);
+            }finally{globalThis.fetch=nativeFetch;ui.dispose();}
+        }
 
         // Ordinary NPC duels use their own weak moves and award location cards.
         {const {ctx,ui,log}=fixture();const avatar='Adel.png';

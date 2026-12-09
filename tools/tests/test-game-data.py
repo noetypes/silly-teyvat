@@ -112,6 +112,12 @@ class ExternalDataTests(unittest.TestCase):
         self.assertEqual(sorted(recorded), sorted(moved), 'every link is in the manifest, and nothing else is')
         self.assertEqual(len(moved), 1)
         self.assertFalse(list(self.repo.glob('*.tmp')), 'no temporary manifest is left behind')
+        failed = calls[-1]
+        self.assertFalse((self.pack / failed.relative_to(self.repo)).exists())
+        self.assertTrue(failed.is_file() and not failed.is_symlink())
+        data.migrate(self.pack)
+        data.validate(self.pack, data.entries())
+        self.assertTrue(second.is_symlink(), 'a retry can migrate the file after a failed copy')
 
     def test_live_install_uses_external_links(self):
         data.migrate(self.pack)
@@ -120,6 +126,7 @@ class ExternalDataTests(unittest.TestCase):
         for name in ['game-data.py', 'build-css.py', 'sync-live.py']:
             (tools / name).write_bytes((self.old_repo / 'tools' / name).read_bytes())
         extension = self.repo / 'extension/genshin-dialogue-ui'
+        (self.repo / 'LICENSE').write_bytes((self.old_repo / 'LICENSE').read_bytes())
         (extension / 'index.js').write_text('export const test = true;\n')
         (extension / 'paimon-menu.css').write_text('.gi-test {}\n')
         obsolete = extension / 'old-runtime.js'
@@ -144,8 +151,16 @@ class ExternalDataTests(unittest.TestCase):
         self.assertTrue((live / 'paimon-menu.css').is_file())
         inventory = json.loads((live / 'package-files.json').read_text())['files']
         self.assertIn('index.js', inventory)
+        self.assertIn('LICENSE', inventory)
+        self.assertEqual((live / 'LICENSE').read_bytes(), (self.repo / 'LICENSE').read_bytes())
         self.assertNotIn('paimon-menu.css', inventory)
         subprocess.run(command + ['--check'], check=True, capture_output=True)
+        index.unlink()
+        index.symlink_to(extension / 'index.js')
+        check = subprocess.run(command + ['--check'], capture_output=True, text=True)
+        self.assertIn('Expected a regular source file: index.js', check.stderr)
+        index.unlink()
+        subprocess.run(command, check=True, capture_output=True)
         new_pack = self.base / 'new-pack'
         data.shutil.copytree(self.pack, new_pack)
         relocated = [*command[:3], str(new_pack), *command[4:]]

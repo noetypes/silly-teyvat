@@ -7,6 +7,7 @@ import {nearestGuild,resolveDefeat,findKatheryne,isGuildLocation} from './defeat
 import {travelState} from './backgrounds.js';
 import {combatTrigger} from './enemy-actions.js';
 import {locationCastState,commitTeleportParty} from './location-cast.js';
+import {shouldGenerateAfterSend} from './choices-api.js';
 
 // Party health, enemy moves in the battle round and the Guild rescue after a defeat.
 export async function runEnemyAttackTests(){
@@ -118,13 +119,15 @@ export async function runEnemyAttackTests(){
 
         // Running out of HP.
         ctx=fixture({solo:true});combatState(ctx).party={[USER_KEY]:{hp:2,maxHp:34}};const defeats=[];c=mount(ctx,{defeats});c.ui.setArmed(true);
-        ctx.chat.push({name:'Traveler',is_user:true,is_system:false,mes:'“Take this!”'});c.ui.sync({on:true,id:ctx.chat.length-1,generating:true});await c.ui.onUserMessage(ctx.chat.length-1);
+        const doomed={name:'Traveler',is_user:true,is_system:false,mes:'“Take this!”'};
+        ctx.chat.push(doomed);c.ui.sync({on:true,id:ctx.chat.length-1,generating:true});await c.ui.onUserMessage(ctx.chat.length-1);
         const cast=locationCastState(ctx),result=defeats[0];
         check('running out of HP sends you to the nearest Adventurers’ Guild',Boolean(result)&&travelState(ctx).location.id==='guild-near'&&result.from.label==='Wilds');
         check('Katheryne is placed at that Guild and in the scene',cast.placements['Katheryne.png']==='guild-near'&&cast.encounter.present.includes('Katheryne.png')&&cast.encounter.enemies.length===0);
         check('the arrival is a defeat arrival so she can explain how you were found',cast.arrival.kind==='defeat'&&cast.arrival.defeat.from==='Wilds'&&!cast.arrival.handled);
         check('everyone is healed',partyStatus(ctx).every(m=>m.hp===m.maxHp));
         check('the rescue is saved as a narrator message',/ran out of HP/.test(c.messages.at(-1).text)&&c.messages.at(-1).event.kind==='defeat');
+        check('a wipe leaves the rescue as the next scene without a suggested-reply generation',doomed.extra.silly_teyvat_send_attack.wiped&&!shouldGenerateAfterSend(doomed));
         c.ui.dispose();ui=null;
 
         ctx=fixture({solo:true});combatState(ctx).party={[USER_KEY]:{hp:2,maxHp:34}};

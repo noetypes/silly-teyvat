@@ -14,7 +14,7 @@ export async function runSendAttackTests(){
  }
  try{
   let f=fixture(),button=host.querySelector('#gi-attack-toggle');check('sword is an accessible toggle and starts off',button.querySelector('svg')&&button.getAttribute('aria-pressed')==='false'&&!host.querySelector('#gi-attack-controls').hidden);
-  choices=mountChoices({host,getContext:()=>f.ctx,adapter:{generate:async()=>['Speak','Wait','Listen'],send:async()=>{}},announce:()=>{}});choices.sync({on:true,generating:false,suggested:false});check('combat creates no attack reply option',!host.querySelector('.gi-attack-choice'));check('sword works independently of suggested replies',!host.querySelector('#gi-attack-controls').hidden);choices.dispose();choices=null;
+  choices=mountChoices({host,getContext:()=>f.ctx,adapter:{generate:async()=>['Speak','Wait','Listen'],send:async()=>{}},announce:()=>{}});choices.sync({on:false,generating:false});check('combat creates no attack reply option',!host.querySelector('.gi-attack-choice'));check('sword works independently of suggested replies',!host.querySelector('#gi-attack-controls').hidden);choices.dispose();choices=null;
   button.click();check('arming sword never sends or attacks by itself',f.ui.armed&&f.rolls===0&&f.ctx.chat.length===1);
   const first=f.send('“Put the club down.”');f.sync({generating:true});const hit=await f.ui.onUserMessage(first.id);check('send-time attack runs before the native model response',Boolean(hit)&&f.rolls===1&&f.reactions===0);
   check('sent words are preserved exactly',first.message.mes==='“Put the club down.”'&&f.ctx.chat[first.id]===first.message);

@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 def load_module(name):
     spec = importlib.util.spec_from_file_location(name.replace('-', '_'), Path(__file__).with_name(f'{name}.py'))
@@ -43,6 +43,10 @@ def source_files(prefix):
     if loose_media:
         raise ValueError('Link or migrate these media files before building:\n' + '\n'.join(sorted(loose_media)))
     return files
+
+
+def extension_files():
+    return {**source_files(PREFIX), 'LICENSE': data.REPO / 'LICENSE'}
 
 
 def live_target(destination, name):
@@ -120,7 +124,7 @@ def main():
         raise ValueError(f'Live extension not found: {destination}')
     files = data.entries()
     data.validate(root, files)
-    code = source_files(PREFIX)
+    code = extension_files()
     runtime_media = {name: info for name, info in files.items() if name.startswith(PREFIX)}
     shipped_code = [name for name in code if name not in BUILD_ONLY]
     inventory = file_list([*shipped_code, *(name[len(PREFIX):] for name in runtime_media)])
@@ -146,6 +150,8 @@ def main():
                 differences.append(f'Missing or different: {name}')
             elif 'link' in info and (not path.is_symlink() or path.resolve() != Path(info['link']).resolve()):
                 differences.append(f'Media points outside the selected data pack: {name}')
+            elif 'link' not in info and path.is_symlink():
+                differences.append(f'Expected a regular source file: {name}')
         for path in destination.rglob('*'):
             name = path.relative_to(destination).as_posix()
             if ((path.is_file() or path.is_symlink()) and path.name != '.DS_Store'
@@ -171,9 +177,10 @@ def main():
         if unchanged(target, expected[name]):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        if target.is_symlink():
-            target.unlink()
-        shutil.copy2(path, target)
+        with TemporaryDirectory(dir=target.parent) as temporary:
+            copy = Path(temporary) / target.name
+            shutil.copy2(path, copy)
+            copy.replace(target)
     write_inventory(destination / FILE_LIST, inventory)
     for name in obsolete:
         targets[name].unlink(missing_ok=True)

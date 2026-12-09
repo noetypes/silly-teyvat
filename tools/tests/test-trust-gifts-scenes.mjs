@@ -4,7 +4,7 @@ import {tastesOf,CHARACTER_TASTES} from '../../extension/genshin-dialogue-ui/cha
 import {startingTrust,startingTrustList,setStartingTrust} from '../../extension/genshin-dialogue-ui/relationship-trust.js';
 import {giftVerdict,giveGift,giftReplyPrompt} from '../../extension/genshin-dialogue-ui/gifts.js';
 import {ITEMS} from '../../extension/genshin-dialogue-ui/battle-items.js';
-import {trustOf,trustPrompt} from '../../extension/genshin-dialogue-ui/trust.js';
+import {askThoughts,trustOf,trustPrompt} from '../../extension/genshin-dialogue-ui/trust.js';
 import {requiredCGTrust,sceneTrustLevels,cgTrustAllowed} from '../../extension/genshin-dialogue-ui/scene-trust.js';
 import {sceneCGs} from '../../extension/genshin-dialogue-ui/scene-media.js';
 
@@ -48,6 +48,12 @@ assert.equal(verdict('favonius-sword'),'liked');
 prefs.combatKits[klee.avatar].weapon='none';
 assert.equal(verdict('favonius-sword'),'disliked','unarmed characters cannot use weapons');
 delete prefs.combatKits[klee.avatar];
+{
+    const traveler=character('Lumine','Geo');
+    const travelerCtx={...ctx,characters:[traveler],extensionSettings:{genshin_dialogue_ui:{combatKits:{'Lumine.png#Geo':{weapon:'bow'}}}}};
+    assert.equal(giftVerdict(traveler,'raven-bow',travelerCtx),'liked','weapon gifts use the Traveler’s moveset for the current element');
+    assert.equal(giftVerdict(traveler,'favonius-sword',travelerCtx),'disliked');
+}
 prefs.characterProperties={[klee.avatar]:{element:'Cryo'}};
 assert.equal(verdict('blizzard-strayer'),'liked','saved character elements control gifts');
 assert.equal(verdict('crimson-witch'),'disliked');
@@ -85,15 +91,30 @@ for(const [id,expected,level] of [['magic-guide','liked',.3],['raven-bow','disli
 // Chat titles can match across characters and groups. An async gift must still use its original chat.
 for(const switchAt of ['save','unshallow','generation']){
     const giftChat={...ctx,onlineStatus:'connected',chat:[],chatMetadata:{silly_teyvat_combat:{version:2,visits:{},events:[],bag:{'magic-guide':1}}}};
-    let current=giftChat,prompts=0;
+    let current=giftChat,prompts=0,notices=0;
     const other={...giftChat,characterId:1,chat:[],generateQuietPrompt:async()=>assert.fail('gift prompted the new chat')};
     const switchChat=()=>{current=other;};
     giftChat.saveChat=async()=>{if(switchAt==='save')switchChat();};
     giftChat.generateQuietPrompt=async()=>{prompts++;if(switchAt==='generation')switchChat();return 'Thank you!';};
-    await giveGift(()=>current,{id:'magic-guide',avatar:klee.avatar},{loadScript:async()=>({...script,unshallowCharacter:async()=>{if(switchAt==='unshallow')switchChat();}})});
+    await giveGift(()=>current,{id:'magic-guide',avatar:klee.avatar,onGiven:()=>notices++},{loadScript:async()=>({...script,unshallowCharacter:async()=>{if(switchAt==='unshallow')switchChat();}})});
     assert.equal(prompts,Number(switchAt==='generation'));
+    assert.equal(notices,Number(switchAt!=='save'),'a saved gift does not show a notification in the new chat');
     assert.equal(giftChat.chat.length,1,'only the gift narration was saved');
     assert.deepEqual(other.chat,[]);
+}
+
+for(const switchAt of ['load','unshallow','generation']){
+    const original={...ctx,onlineStatus:'connected',chatMetadata:{}};
+    let current=original,prompts=0;
+    const other={...original,characterId:1,chatMetadata:{},generateQuietPrompt:async()=>assert.fail('read the new chat')};
+    original.generateQuietPrompt=async()=>{prompts++;current=other;return 'Hello!';};
+    const result=await askThoughts(()=>current,klee.avatar,{loadScript:async()=>{
+        if(switchAt==='load')current=other;
+        return {...script,unshallowCharacter:async()=>{if(switchAt==='unshallow')current=other;}};
+    }});
+    assert.equal(result,null);
+    assert.equal(prompts,Number(switchAt==='generation'));
+    assert.deepEqual(other.chatMetadata,{});
 }
 
 for(const [value,expected] of [[undefined,0],['',0],['2.5',2.5],[2.56,2.6],[-2,0],[9,5],['bad',0],[Infinity,0]]){

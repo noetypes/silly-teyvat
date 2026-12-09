@@ -23,7 +23,6 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
     let revision = 0;
     let lastSync;
     let rendered = '';
-    let suggested=true;
     let disposed = false;
     const identity = ctx => JSON.stringify([ctx.getCurrentChatId?.() ?? ctx.chatId ?? '', ctx.characterId ?? null, ctx.groupId ?? null]);
     function render() {
@@ -32,7 +31,6 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
         rendered = signature;
         panel.hidden = !enabled || !eligible;
         panel.setAttribute('aria-busy', String(busy));
-        refresh.hidden=!suggested;
         refresh.disabled = busy || sending || !eligible;
         status.textContent = error || (busy ? 'Finding replies…' : sending ? 'Sending…' : '');
         status.classList.toggle('gi-choice-error', Boolean(error));
@@ -55,7 +53,7 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
         busy = false;
     }
     async function generate() {
-        if (disposed || !enabled || !eligible || !suggested || busy || sending) return;
+        if (disposed || !enabled || !eligible || busy || sending) return;
         clearTimeout(timer);
         const version = ++revision;
         const request = new AbortController();
@@ -67,7 +65,8 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
         render();
         try {
             const result = await adapter.generate(getContext(), signal);
-            if (version !== revision || signal.aborted) return;
+            if (version !== revision) return;
+            signal.throwIfAborted();
             choices = result;
             announce('Three suggested replies ready. Selecting one sends it.');
         } catch (cause) {
@@ -98,15 +97,14 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
             }
         }
     }
-    function sync({ on, generating, suggested:showSuggestions=true }) {
+    function sync({ on, generating }) {
         if (disposed) return;
-        lastSync = { on, generating, suggested:showSuggestions };
-        suggested=showSuggestions;
+        lastSync = { on, generating };
         const ctx = getContext();
         const latest = ctx.chat?.at(-1);
         const nextChatKey = identity(ctx);
         const nextKey = JSON.stringify([nextChatKey, ctx.chat?.length, latest?.name, latest?.mes, latest?.swipe_id]);
-        const nextEligible = Boolean(on && !generating && latest && !latest.is_user && !latest.is_system && (suggested && latest.mes?.trim()));
+        const nextEligible = Boolean(on && !generating && latest && !latest.is_user && !latest.is_system && latest.mes?.trim());
         if (key !== nextKey || enabled !== on || eligible && !nextEligible) {
             cancel();
             choices = [];
@@ -117,7 +115,7 @@ export function mountChoices({ host, getContext, adapter = mainApiAdapter, annou
         enabled = on;
         const becameEligible = !eligible && nextEligible;
         eligible = nextEligible;
-        if (suggested && eligible && !busy && !sending && (becameEligible || !panel.dataset.attempted || panel.dataset.attempted !== key)) {
+        if (eligible && !busy && !sending && (becameEligible || panel.dataset.attempted !== key)) {
             panel.dataset.attempted = key;
             clearTimeout(timer);
             timer = setTimeout(generate, 450);

@@ -415,7 +415,7 @@ export function mergeKit(base,saved){
     kit.moves=base.moves.map((move,i)=>saved.moves?.[i]?{...move,...priced(cleanMove(saved.moves[i],move)),kind:move.kind}:move);
     kit.custom=true;return kit;
 }
-export const kitOverrides=ctx=>mediaSettings(ctx).combatKits ??= {};
+const kitOverrides=ctx=>mediaSettings(ctx).combatKits ??= {};
 export function saveKitOverride(ctx,avatar,kit){kitOverrides(ctx)[avatar]=clone(kit);ctx.saveSettingsDebounced?.();}
 export function resetKitOverride(ctx,avatar){delete kitOverrides(ctx)[avatar];ctx.saveSettingsDebounced?.();}
 

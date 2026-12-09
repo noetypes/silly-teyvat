@@ -30,7 +30,7 @@ BUILD_ONLY = set(load('build-css').LAYERS)
 
 
 def planned(root):
-    code = {name: path for name, path in sync.source_files(sync.PREFIX).items() if name not in BUILD_ONLY}
+    code = {name: path for name, path in sync.extension_files().items() if name not in BUILD_ONLY}
     media = {name[len(sync.PREFIX):]: info for name, info in data.entries().items() if name.startswith(sync.PREFIX)}
     data.validate(root, {sync.PREFIX + name: info for name, info in media.items()})
     files = {name: path for name, path in code.items()}

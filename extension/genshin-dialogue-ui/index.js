@@ -501,7 +501,7 @@ function refresh({passive=false}={}) {
     combatUI?.sync({on:Boolean(feature.battles&&!openingHome),id:selectedId,generating:generating||groupGenerating||locationCastUI?.busy||personaSession?.busy,show:Boolean(feature.battles&&live&&!history&&!hidden),idle:!(morePages||active&&index<list.length-1||generating||reveal.revealing)});
     locationMusicUI?.sync({on:Boolean(placed&&!openingHome),manage:prefs.worldEnabled,viewed:placeNow?.location || null,combat:Boolean(placed&&feature.battles&&!openingHome&&(combatUI?.busy||combatUI?.engaged||activeEnemies(ctx).some(enemy=>!activeGroup(ctx)?.disabled_members?.includes(enemy.avatar))))});
     soloChatUI?.sync({on:placed});
-    choiceUI?.sync({ on: Boolean(feature.choices && !soloChatUI?.solo), suggested:prefs.choices, generating:generating||groupGenerating||Boolean(combatUI?.busy)||Boolean(locationCastUI?.busy) });
+    choiceUI?.sync({ on: Boolean(feature.choices && !soloChatUI?.solo), generating:generating||groupGenerating||Boolean(combatUI?.busy)||Boolean(locationCastUI?.busy) });
     if(!feature.any)clearPromptOrder(ctx);
     if (active && !history) {
         const height = document.querySelector('#chat').getBoundingClientRect().height;

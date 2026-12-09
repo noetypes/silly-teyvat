@@ -13,6 +13,7 @@ import {trustChange,stripTrustTags} from './trust-tags.js';
 import {TRUST_MAX,startingTrust} from './relationship-trust.js';
 import {defaultPrompt,promptText,renderPrompt} from './prompt-templates.js';
 import {cardByAvatar,cardByName,cardPosition} from './card-index.js';
+import {castIdentity} from './location-cast.js';
 
 export {TRUST_MAX};
 export const TRUST_BANDS=[
@@ -99,18 +100,24 @@ export function cleanThoughts(text,name){
 }
 // Quiet generation with the character's full card and the chat as context. It never touches the chat.
 export async function askThoughts(getContext,avatar,{loadScript=()=>import('/script.js')}={}){
-    const script=await loadScript();let ctx=getContext();
-    if(script.isGenerating()||script.isChatSaving)throw new Error('Wait for the current reply to finish, then ask again.');
+    let ctx=getContext();
+    const chat=castIdentity(ctx),isCurrent=()=>castIdentity(ctx)===chat;
+    const script=await loadScript();ctx=getContext();
+    if(!isCurrent())return null;
+    const requireIdle=()=>{if(script.isGenerating()||script.isChatSaving)throw new Error('Wait for the current reply to finish, then ask again.');};
+    requireIdle();
     if(ctx.onlineStatus==='no_connection')throw new Error('Connect your main API to hear what they think.');
     let card=cardByAvatar(ctx,avatar);if(!card)throw new Error('This character card is no longer installed.');
-    let index=cardPosition(ctx,avatar);const chat=ctx.getCurrentChatId?.();
+    let index=cardPosition(ctx,avatar);
     await script.unshallowCharacter?.(index);
-    ctx=getContext();card=cardByAvatar(ctx,avatar) || card;index=cardPosition(ctx,avatar);
+    ctx=getContext();if(!isCurrent())return null;
+    requireIdle();
+    card=cardByAvatar(ctx,avatar);index=cardPosition(ctx,avatar);
     if(index<0)throw new Error('This character card is no longer installed.');
     const level=trustOf(ctx,avatar);
     const text=cleanThoughts(await ctx.generateQuietPrompt({quietPrompt:thoughtsPrompt(ctx,card,level),quietToLoud:false,forceChId:index,responseLength:260,removeReasoning:true}),card.name);
     ctx=getContext();
-    if(ctx.getCurrentChatId?.()!==chat)return null;
+    if(!isCurrent())return null;
     if(!text)throw new Error(`${card.name} isn't saying. Try again in a moment.`);
     const entry={text,level,player:ctx.name1 || ''};thoughtStore(ctx)[avatar]=entry;ctx.saveMetadataDebounced?.();
     return entry;

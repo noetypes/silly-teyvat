@@ -145,13 +145,27 @@ export function makeGroupSnapshot(ctx,members,cast){
 }
 export function createLocationCastAdapter(getContext,{loadScript=()=>import('/script.js'),loadGroups=()=>import('/scripts/group-chats.js')}={}){
     const post=async(path,data)=>{const response=await fetch(path,{method:'POST',headers:getContext().getRequestHeaders(),body:JSON.stringify(data)});if(!response.ok)throw new Error(`Could not update the travel party (${response.status}).`);return response.json();};
+    async function updateGroup(ctx,members,isCurrent){
+        const existing=activeGroup(ctx);
+        if(!existing||!isCurrent())return false;
+        const next={...existing,members,disabled_members:(existing.disabled_members || []).filter(a=>members.includes(a))};
+        await post('/api/groups/edit',next);Object.assign(existing,next);
+        if(!isCurrent())return false;
+        await ctx.eventSource?.emit?.(ctx.eventTypes.GROUP_UPDATED,existing.id);
+        return isCurrent();
+    }
     // One updating group per chat: reopen this chat's journey group if it exists,
     // otherwise copy the chat into a single new one. Later swaps edit it in place.
     async function enterJourneyGroup(ctx,plan,isCurrent,script){
         await ctx.saveChat?.();if(!isCurrent())return false;
         const sourceAvatar=ctx.characters?.[ctx.characterId]?.avatar,sourceChat=ctx.getCurrentChatId?.() || ctx.chatId || '';
         const native=await loadGroups();
-        const waitSaved=async()=>{for(let attempt=0;attempt<100&&script.isChatSaving;attempt++){await new Promise(resolve=>setTimeout(resolve,100));if(!isCurrent())return false;}return isCurrent();};
+        if(!isCurrent())return false;
+        const waitSaved=async()=>{
+            for(let attempt=0;attempt<100&&script.isChatSaving;attempt++){await new Promise(resolve=>setTimeout(resolve,100));if(!isCurrent())return false;}
+            if(script.isChatSaving)throw new Error('The chat is still saving. Retry location guests from the map.');
+            return isCurrent();
+        };
         const reusable=(ctx.groups || []).find(g=>g.silly_teyvat_journey?.managed===true&&g.silly_teyvat_journey.source?.avatar===sourceAvatar&&g.silly_teyvat_journey.source?.chatId===sourceChat);
         if(reusable){
             const next={...reusable,members:plan.members,disabled_members:(reusable.disabled_members || []).filter(a=>plan.members.includes(a))};
@@ -176,22 +190,17 @@ export function createLocationCastAdapter(getContext,{loadScript=()=>import('/sc
     }
     return {
         greet:(entry,isCurrent)=>deliverLocationGreeting(getContext,entry,isCurrent,{loadScript}),
+        updateGroup,
         async apply(ctx,plan,isCurrent){
             if(!isCurrent())return false;
             const script=await loadScript();
+            if(!isCurrent())return false;
             // A group batch can span several replies. Leave its roster alone.
             for(let attempt=0;attempt<100&&(script.isGenerating()||script.isChatSaving);attempt++){
                 await new Promise(resolve=>setTimeout(resolve,100));if(!isCurrent())return false;
             }
             if(script.isGenerating()||script.isChatSaving)throw new Error('The chat is busy. Retry location guests from the map after generation finishes.');
-            if(ctx.groupId){
-                const existing=activeGroup(ctx);
-                const next={...existing,members:plan.members,disabled_members:(existing.disabled_members || []).filter(a=>plan.members.includes(a))};
-                await post('/api/groups/edit',next);Object.assign(existing,next);
-                if(!isCurrent())return false;
-                await ctx.eventSource?.emit?.(ctx.eventTypes.GROUP_UPDATED,existing.id);
-                return true;
-            }
+            if(ctx.groupId)return updateGroup(ctx,plan.members,isCurrent);
             return enterJourneyGroup(ctx,plan,isCurrent,script);
         },
     };

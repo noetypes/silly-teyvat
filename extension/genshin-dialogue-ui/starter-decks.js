@@ -7,7 +7,7 @@
 import {ITEMS,STARTER_BAG,bagCount,KIND_LABELS,itemArt} from './battle-items.js';
 import {mediaSettings} from './media-store.js';
 import {activeGroup} from './party.js';
-import {escapeHtml,defaultKit,kitOverrides} from './combat-kits.js';
+import {escapeHtml,defaultKit,kitOverrideFor,WEAPONS} from './combat-kits.js';
 import {characterProperties,isEnemy} from './character-properties.js';
 import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar,hasCard} from './card-index.js';
@@ -60,9 +60,8 @@ export function characterDeck(ctx,avatar){
     const deck={...STARTER_BAG},card=avatar?cardByAvatar(ctx,avatar):null;
     if(!card)return deck;
     const props=characterProperties(ctx,card),element=props.element,known=bundledCharacterName(ctx,card);
-    let weapon;
-    try{weapon=kitOverrides(ctx)[avatar]?.weapon || defaultKit(known,{element}).weapon;}
-    catch{weapon='';}
+    const saved=kitOverrideFor(ctx,avatar,known,element)?.weapon;
+    const weapon=WEAPONS.includes(saved)?saved:defaultKit(known,{element}).weapon;
     const [woven,artifact,resonance]=ELEMENT_CARDS[element] || [];
     swap(deck,'treasure-seelie',woven);swap(deck,'capricious-visage',artifact);swap(deck,'heavy-strike',resonance);
     swap(deck,'thundering-poise',WEAPON_CARD[weapon]);
@@ -98,7 +97,9 @@ export function saveStarterDeck(ctx,avatar,{cards,random=false}){
 // or the first companion in the scene.
 export function journeyCharacter(ctx){
     const cast=ctx.chatMetadata?.silly_teyvat_cast,members=activeGroup(ctx)?.members || [];
-    const candidates=[ctx.characters?.[ctx.characterId]?.avatar,cast?.source?.avatar,...(cast?.core || []),...members];
+    // Native generation sets characterId to the drafted speaker even in group chats.
+    const individual=ctx.groupId?null:ctx.characters?.[ctx.characterId]?.avatar;
+    const candidates=[individual,cast?.source?.avatar,...(cast?.core || []),...members];
     return candidates.find(a=>a&&hasCard(ctx,a)&&!isEnemy(ctx,a)) || '';
 }
 // The bag a new journey starts with: its character's deck, or twenty random cards.

@@ -91,7 +91,8 @@ with TemporaryDirectory(prefix='teyvat-dist-') as work:
 # Development sync keeps CSS layers on disk for local editing, but leaves them out of package-files.json.
 assert dist.sync.BUILD_ONLY == dist.BUILD_ONLY
 assert 'paimon-menu.css' in dist.sync.source_files(dist.sync.PREFIX)
-shipped = [name for name in dist.sync.source_files(dist.sync.PREFIX) if name not in dist.sync.BUILD_ONLY]
+shipped = {name: path for name, path in dist.sync.extension_files().items() if name not in dist.sync.BUILD_ONLY}
 assert 'paimon-menu.css' not in shipped and 'style.css' in shipped
+assert shipped['LICENSE'] == dist.data.REPO / 'LICENSE'
 
 print('Distribution ownership, interrupted builds, stale-file cleanup and scoped commits passed.')
