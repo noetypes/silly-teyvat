@@ -72,10 +72,12 @@ assert.deepEqual(same.have,['cards/Klee.png']);
 assert.ok(same.paths.includes('silly-teyvat-game-data.json'));
 const nothing=await localPlan({...two,parts:{}},{...plan,parts:[],manifestChanged:false},{present:new Set(['cards/Klee.png','cards/Hu Tao.png']),fetcher:served({'/characters/Klee.png':changedKlee,'/characters/Hu%20Tao.png':'new'})});
 assert.deepEqual([nothing.need,nothing.paths,nothing.bytes],[[],[],0],'an update the player already has downloads nothing');
-const fischlRelease=JSON.parse(fs.readFileSync(new URL('../../extension/genshin-dialogue-ui/game-data-release.json',import.meta.url)));
-const settingsUpdate=await localPlan(fischlRelease,updatePlan(fischlRelease,'1.87.0'),{present:new Set()});
+const liveRelease=JSON.parse(fs.readFileSync(new URL('../../extension/genshin-dialogue-ui/game-data-release.json',import.meta.url)));
+assert.ok(validRelease(liveRelease),'the shipped game-data-release.json is valid');
+const settingsOnlyRelease={...one,version:'1.87.1',files:{...one.files,[one.manifest]:{...one.files[one.manifest],since:'1.87.1'}}};
+const settingsUpdate=await localPlan(settingsOnlyRelease,updatePlan(settingsOnlyRelease,'1.87.0'),{present:new Set()});
 assert.deepEqual(settingsUpdate.need,[]);
-assert.deepEqual(settingsUpdate.paths,[fischlRelease.manifest],'the settings-only 1.87.1 release must still download the export manifest');
+assert.deepEqual(settingsUpdate.paths,[settingsOnlyRelease.manifest],'a settings-only release must still download the export manifest');
 const oldGift={'sweet-madame':2,'fried-egg':1},changedGift={'sweet-madame':1.3};
 const migrated={gameData:{version:'1.87.1'},giftTrust:{'Fischl.png':{...oldGift},'Klee.png':{...oldGift}}};
 assert.ok(repairPublishedSettings(migrated,'1.87.1'),'also repairs an install that had recorded the missed update');
@@ -145,7 +147,7 @@ const hash=data=>createHash('sha256').update(data).digest('hex');
 const firstPart=Buffer.from('manifest and first file'),secondPart=Buffer.from('second file and third file');
 const entry=(data,offset)=>({offset,size:data.length,sha256:hash(data).slice(0,16)});
 const mixed={url:'https://data.example/first',bytes:firstPart.length+secondPart.length,files:{
-    [fischlRelease.manifest]:entry(firstPart.subarray(0,8),0),
+    [liveRelease.manifest]:entry(firstPart.subarray(0,8),0),
     'cards/first.png':entry(firstPart.subarray(13),13),
     'cards/second.png':entry(secondPart.subarray(0,11),firstPart.length),
     'cards/third.png':entry(secondPart.subarray(16),firstPart.length+16),
