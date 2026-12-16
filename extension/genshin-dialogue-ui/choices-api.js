@@ -31,73 +31,174 @@ export function choicePrompt(ctx) {
     ];
 }
 
-// ST's Custom backend forwards extra provider parameters through YAML. JSON is
-// valid YAML too. Preserve connection fields but prevent preset extras from
-// overriding the small, non-streaming choice request or re-enabling thinking.
-export function finalizeChoiceRequest(data, yaml) {
-    data.stream = false;
-    data.n = 1;
-    data.max_tokens = 240;
-    data.include_reasoning = false;
-    data.reasoning_effort = 'none';
-    data.enable_web_search = false;
-    data.tools = [];
-    delete data.tool_choice;
-    data.stop = [];
+// Keep SillyTavern's provider/model choice, including future models. Custom
+// gateways may explicitly select a different field in their YAML.
+function setTokenLimit(data, yaml, maxTokens, prepareCustom) {
+    let completion = data.max_completion_tokens != null;
     if (data.chat_completion_source === 'custom') {
         const parsed = data.custom_include_body ? yaml.parse(data.custom_include_body) : {};
-        const extra = parsed && !Array.isArray(parsed) && typeof parsed === 'object' ? { ...parsed } : {};
-        for (const key of ['messages', 'prompt', 'model', 'stream', 'n', 'max_tokens', 'max_completion_tokens', 'tools', 'tool_choice', 'stop', 'thinking', 'reasoning', 'reasoning_effort', 'include_reasoning', 'enable_thinking']) delete extra[key];
-        if (/deepseek/i.test(data.model)) extra.thinking = { type: 'disabled' };
-        else { extra.reasoning_effort = 'none'; extra.enable_thinking = false; }
-        // OpenRouter-compatible custom gateways also honor this switch.
-        extra.reasoning = { enabled: false, exclude: true };
-        data.custom_include_body = JSON.stringify(extra);
+        const entries = Array.isArray(parsed) ? parsed : [parsed];
+        const extra = Object.assign(Object.create(null), ...entries.filter(item => item && typeof item === 'object' && !Array.isArray(item)));
         const excluded = data.custom_exclude_body ? yaml.parse(data.custom_exclude_body) : [];
         const keys = Array.isArray(excluded) ? excluded : typeof excluded === 'string' ? [excluded] : Object.keys(excluded || {});
-        const required = new Set(['messages', 'model', 'stream', 'max_tokens', 'thinking', 'reasoning', 'reasoning_effort', 'enable_thinking']);
+        if (keys.includes('max_tokens') !== keys.includes('max_completion_tokens')) completion = keys.includes('max_tokens');
+        else if (extra.max_completion_tokens != null) completion = true;
+        else if (extra.max_tokens != null) completion = false;
+        delete extra.max_tokens;
+        delete extra.max_completion_tokens;
+        // Neither limit can be removed by the backend, including on a retry.
+        const required = new Set(['max_tokens', 'max_completion_tokens']);
+        prepareCustom?.(extra, required);
         data.custom_exclude_body = JSON.stringify(keys.filter(key => !required.has(key)));
-        if (/deepseek/i.test(data.model)) delete data.reasoning_effort;
+        data.custom_include_body = JSON.stringify(extra);
     }
+    delete data.max_tokens;
+    delete data.max_completion_tokens;
+    data[completion ? 'max_completion_tokens' : 'max_tokens'] = maxTokens;
+}
+
+export function finalizeChoiceRequest(data, yaml, maxTokens = 240) {
+    return finalizeReasoningRequest(data, yaml, maxTokens, true);
+}
+
+// Preserve the player's reasoning preferences unless explicitly bypassing them.
+export function finalizeReasoningRequest(data, yaml, maxTokens, bypass = false) {
+    Object.assign(data, { stream: false, n: 1, tools: [], enable_web_search: false });
+    delete data.tool_choice;
+    if (bypass) Object.assign(data, { include_reasoning: false, reasoning_effort: 'none', stop: [] });
+    setTokenLimit(data, yaml, maxTokens, (extra, required) => {
+        for (const key of ['messages', 'prompt', 'model', 'stream', 'n', 'tools', 'tool_choice', 'enable_web_search']) delete extra[key];
+        if (!bypass) return;
+        for (const key of ['messages', 'model', 'stream', 'thinking', 'reasoning', 'reasoning_effort', 'enable_thinking']) required.add(key);
+        for (const key of ['stop', 'thinking', 'reasoning', 'reasoning_effort', 'include_reasoning', 'enable_thinking']) delete extra[key];
+        if (/deepseek/i.test(data.model)) {
+            extra.thinking = { type: 'disabled' };
+            delete data.reasoning_effort;
+        } else {
+            extra.reasoning_effort = 'none';
+            extra.enable_thinking = false;
+        }
+        extra.reasoning = { enabled: false, exclude: true };
+    });
     return data;
 }
 
-// With reasoning allowed, the player's reasoning preferences stay as they are; only the request
-// itself is kept small and non-streaming, including Custom backend YAML extras.
-export function finalizeReasoningRequest(data, yaml, maxTokens) {
-    Object.assign(data, { stream: false, n: 1, max_tokens: maxTokens, tools: [], enable_web_search: false }); delete data.tool_choice;
-    if (data.chat_completion_source === 'custom') {
-        const parsed = data.custom_include_body ? yaml.parse(data.custom_include_body) : {};
-        const extra = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? { ...parsed } : {};
-        for (const key of ['messages', 'prompt', 'model', 'stream', 'n', 'max_tokens', 'max_completion_tokens', 'tools', 'tool_choice', 'enable_web_search']) delete extra[key];
-        data.custom_include_body = JSON.stringify(extra);
-    }
-    return data;
+// Connection Manager wraps provider messages in Error.cause. A field name in
+// an invalid-value error is insufficient evidence to change the parameter.
+function rejectsTokenField(error, field, alternate) {
+    const detail = error?.cause ?? error;
+    const message = String(detail?.message ?? detail).toLowerCase().replace(/['"`]/g, '');
+    const code = detail?.code || detail?.type || '';
+    if (/quota|rate.limit|timed? ?out|invalid.value|out.of.range|context.length|must be (an? |at least |between |less |greater )/i.test(code + ' ' + message)) return false;
+    if (detail?.param && detail.param !== field) return false;
+    if (detail?.param === field && /^(unsupported|unknown|unrecognized)_(parameter|field|argument)$/.test(code)) return true;
+    const unsupported = new RegExp('\\b(unsupported|unknown|unrecognized|unexpected) (request )?(parameter|field|argument|key)( supplied)?[: ]+\\b' + field + '\\b');
+    const rejected = new RegExp('\\b' + field + '\\b (is )?(not supported|unsupported|unrecognized|not allowed)\\b');
+    const requested = new RegExp('\\b(use ' + alternate + '( instead)?[.!]?$|' + alternate + ' is required\\b)');
+    return unsupported.test(message) || rejected.test(message) || requested.test(message);
 }
+
+async function sendWithTokenFallback(body, signal, send, canRetry = true) {
+    signal.throwIfAborted();
+    try { return await send(body); }
+    catch (error) {
+        signal.throwIfAborted();
+        const completion = body.max_completion_tokens != null;
+        const field = completion ? 'max_completion_tokens' : 'max_tokens';
+        const alternate = completion ? 'max_tokens' : 'max_completion_tokens';
+        if (!canRetry || !rejectsTokenField(error, field, alternate)) throw error;
+        const retry = { ...body, [alternate]: body[field] };
+        delete retry[field];
+        return send(retry);
+    }
+}
+
+export function sendMainRequest(ctx, body, signal, bypass, canRetry, describeError) {
+    return sendWithTokenFallback(body, signal, async payload => {
+        const response = await fetch('/api/backends/chat-completions/generate', {
+            method: 'POST', headers: ctx.getRequestHeaders(), body: JSON.stringify(payload), signal,
+        });
+        const result = await response.json().catch(() => null);
+        if (response.ok && result && !result.error) return result;
+        const error = new Error(describeError(response.status));
+        if (!result?.error || result.quota_error || !(response.ok || [400, 422, 500].includes(response.status))) throw error;
+        const detail = result.error === true ? result : result.error;
+        const message = detail.message ?? (typeof detail === 'string' ? detail : '');
+        // ST can redact a provider refusal to these two responses. Retain the
+        // original reasoning retry for them, but never infer a token key from them.
+        const opaque = (result.error === true && !message && !detail.code && !detail.param && !detail.type)
+            || (response.ok && result.quota_error === false && message === 'Bad Request');
+        const reasoning = /^(reasoning(_effort)?|thinking|enable_thinking)$/i.test(detail.param)
+            || (!/max_(completion_)?tokens|quota|timed? ?out|rate.limit/i.test(message)
+                && /reasoning|thinking/i.test(message) && /required|not supported|unsupported|cannot|disabled|must/i.test(message));
+        if (bypass && payload === body && (opaque || reasoning)) return { error };
+        error.cause = detail;
+        throw error;
+    }, canRetry);
+}
+
 // Models that refused a request with reasoning off, remembered until the page reloads. The
-// provider's reason does not reach the browser, so any failure with reasoning off is retried once
-// with it on, and the model is remembered only when that retry succeeds.
+// reasoning retry shares its single retry slot with token-field correction.
 export const reasoningRequired = new Set();
 export async function preferReasoningOff(model, prefer, ask, signal) {
     const off = prefer && !reasoningRequired.has(model);
-    const first = await ask(off);
+    const first = await ask(off, true);
     if (!first?.error || !off) return first;
     signal?.throwIfAborted();
-    const retry = await ask(false);
+    const retry = await ask(false, false);
     if (!retry?.error) reasoningRequired.add(model);
     return retry;
 }
 
+// Connection Manager always supplies max_tokens, even when the preset builder
+// selected max_completion_tokens. Build the preset once for the profile's own
+// source, then pass the budget through the service's final payload overrides.
+export async function sendProfileRequest(ctx, service, profileId, messages, maxTokens, signal) {
+    const prompt = service.constructPrompt(messages, profileId);
+    const options = { stream: false, signal };
+    const profile = service.getProfile(profileId);
+    const { selected, source } = service.validateProfile(profile);
+    signal.throwIfAborted();
+    if (selected !== 'openai') return service.sendRequest(profileId, prompt, maxTokens, options);
+
+    const preset = profile.preset && ctx.getPresetManager('openai')?.getCompletionPresetByName(profile.preset);
+    const settings = { chat_completion_source: source, openai_max_tokens: maxTokens };
+    let overrides;
+    if (preset) {
+        overrides = await ctx.ChatCompletionService.presetToGeneratePayload(preset, settings, {
+            model: profile.model, messages: prompt, stream: false,
+        });
+        // Keep Connection Manager's URL, proxy and prompt processing precedence.
+        if (profile['api-url']) {
+            for (const key of ['custom_url', 'vertexai_region', 'zai_endpoint', 'siliconflow_endpoint', 'minimax_endpoint', 'pollinations_endpoint']) delete overrides[key];
+        }
+        if (profile.proxy) {
+            delete overrides.reverse_proxy;
+            delete overrides.proxy_password;
+        }
+        if (profile['prompt-post-processing'] !== undefined) delete overrides.custom_prompt_post_processing;
+        const { yaml } = await import('../../../../lib.js');
+        setTokenLimit(overrides, yaml, maxTokens);
+    } else {
+        // A bare profile must not inherit main connection credentials or settings.
+        const { createGenerationParameters } = await import('../../../openai.js');
+        const { generate_data } = await createGenerationParameters(settings, profile.model, 'quiet', []);
+        overrides = generate_data.max_completion_tokens != null ? { max_completion_tokens: maxTokens } : { max_tokens: maxTokens };
+    }
+    return sendWithTokenFallback(overrides, signal, body => service.sendRequest(
+        profileId, prompt, maxTokens, { ...options, includePreset: false },
+        { ...body, max_tokens: body.max_tokens }, // undefined clears Connection Manager's default
+    ));
+}
+
 // A saved profile keeps Choices off the roleplay connection. Reasoning models spend part of the
 // budget thinking, so this allows more tokens than the main path; the reply is still three lines.
-async function generateWithProfile(ctx, profileId, signal, { service } = {}) {
-    service ??= (await import('../../shared.js')).ConnectionManagerRequestService;
+async function generateWithProfile(ctx, profileId, signal) {
+    const { ConnectionManagerRequestService: service } = await import('../../shared.js');
     const profile = ctx.extensionSettings.connectionManager?.profiles?.find(p => p.id === profileId);
     if (!profile) throw new Error('The Teyvat Choices connection profile no longer exists. Choose another in Silly Teyvat settings.');
-    const prompt = service.constructPrompt(choicePrompt(ctx), profileId);
-    signal.throwIfAborted();
     let result;
-    try { result = await service.sendRequest(profileId, prompt, 600, { stream: false, signal, includePreset: true }); }
+    try { result = await sendProfileRequest(ctx, service, profileId, choicePrompt(ctx), 600, signal); }
     catch (cause) { if (signal.aborted) throw cause; throw new Error(`Choices could not be generated with ${profile.name || 'the selected profile'}. ${cause?.message || ''}`.trim()); }
     signal.throwIfAborted();
     return parseChoices(typeof result === 'string' ? result : result?.content);
@@ -114,24 +215,14 @@ export const mainApiAdapter = {
         const prompt = choicePrompt(ctx), model = getChatCompletionModel(oai_settings);
         // Reasoning off is cheaper and faster; a model that refuses it is asked again with it on,
         // with room for the thinking it then does.
-        const ask = async off => {
+        const ask = async (off, canRetry) => {
             const settings = structuredClone(oai_settings);
             Object.assign(settings, { stream_openai: false, openai_max_tokens: off ? 240 : 600, n: 1, function_calling: false, enable_web_search: false });
             if (off) Object.assign(settings, { show_thoughts: false, reasoning_effort: 'none' });
             const { generate_data } = await createGenerationParameters(settings, getChatCompletionModel(settings), 'quiet', prompt);
             const body = off ? finalizeChoiceRequest(generate_data, yaml) : finalizeReasoningRequest(generate_data, yaml, 600);
-            signal.throwIfAborted();
-            const response = await fetch('/api/backends/chat-completions/generate', {
-                method: 'POST', headers: ctx.getRequestHeaders(), body: JSON.stringify(body), signal,
-            });
-            if (!response.ok) {
-                const error = new Error(`Choices could not be generated (HTTP ${response.status}). Check your main API connection and refresh.`);
-                // SillyTavern can forward a provider rejection as a JSON 4xx or 500 response.
-                if (off && [400, 422, 500].includes(response.status) && (await response.json().catch(() => null))?.error) return { error };
-                signal.throwIfAborted();
-                throw error;
-            }
-            return response.json();
+            return sendMainRequest(ctx, body, signal, off, canRetry,
+                status => `Choices could not be generated (HTTP ${status}). Check your main API connection and refresh.`);
         };
         const data = await preferReasoningOff(model, ctx.extensionSettings?.genshin_dialogue_ui?.choicesBypassReasoning !== false, ask, signal);
         if (data.error) throw new Error('The main API could not generate choices. Check its connection and refresh.');

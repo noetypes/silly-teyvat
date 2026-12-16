@@ -1,7 +1,7 @@
 import {newLocalId} from './local-id.js';
 // Files live in SillyTavern's authenticated user-file store. Settings contain
 // assignments only, so audio and CGs work on other devices using this server.
-import { finalizeChoiceRequest, finalizeReasoningRequest, preferReasoningOff } from './choices-api.js';
+import { finalizeChoiceRequest, finalizeReasoningRequest, preferReasoningOff, sendMainRequest, sendProfileRequest } from './choices-api.js';
 import { defaultPrompt } from './prompt-templates.js';
 import { spriteAudioKey, spriteVoiceLines } from './sprite-files.js';
 import {volumeLevel} from './audio-levels.js';
@@ -93,7 +93,7 @@ export function parseCGResponse(response, categories) {
 // Keep reasoning preferences intact when bypass is off, including Custom
 // backend YAML. Only isolate the non-streaming classification request itself.
 export function finalizeCGRequest(data,yaml,bypass=true){
-    if(bypass){const body=finalizeChoiceRequest(data,yaml);body.max_tokens=100;return body;}
+    if(bypass)return finalizeChoiceRequest(data,yaml,100);
     return finalizeReasoningRequest(data,yaml,512);
 }
 export function createMediaAdapter(getContext) {
@@ -125,27 +125,19 @@ export function createMediaAdapter(getContext) {
             } else if (prefs.cgClassifier === 'profile') {
                 if(!prefs.cgProfile)throw new Error('Select a CG Connection Manager profile in Silly Teyvat settings.');
                 const {ConnectionManagerRequestService:service} = await import('../../shared.js');
-                const prompt = service.constructPrompt(messages,prefs.cgProfile);
-                const result = await service.sendRequest(prefs.cgProfile,prompt,256,{stream:false,signal});
+                const result = await sendProfileRequest(ctx,service,prefs.cgProfile,messages,256,signal);
                 output = result.content;
             } else {
                 if (ctx.mainApi !== 'openai') throw new Error('CG Main API classification needs a connected Chat Completion API, or choose a saved profile.');
                 const [{oai_settings,getChatCompletionModel,createGenerationParameters},{yaml}] = await Promise.all([import('../../../openai.js'),import('../../../../lib.js')]);
                 const model = getChatCompletionModel(oai_settings);
-                const ask = async bypass => {
+                const ask = async (bypass, canRetry) => {
                     const settings = structuredClone(oai_settings);
                     Object.assign(settings,{stream_openai:false,openai_max_tokens:bypass?100:512,n:1,function_calling:false,enable_web_search:false});
                     if(bypass)Object.assign(settings,{show_thoughts:false,reasoning_effort:'none'});
                     const {generate_data} = await createGenerationParameters(settings,getChatCompletionModel(settings),'quiet',messages);
                     const body = finalizeCGRequest(generate_data,yaml,bypass);
-                    const response = await fetch('/api/backends/chat-completions/generate',{method:'POST',headers:ctx.getRequestHeaders(),body:JSON.stringify(body),signal});
-                    if (!response.ok) {
-                        const error = new Error(`CG classification failed (${response.status}).`);
-                        if (bypass && [400, 422, 500].includes(response.status) && (await response.json().catch(() => null))?.error) return { error };
-                        signal.throwIfAborted();
-                        throw error;
-                    }
-                    return response.json();
+                    return sendMainRequest(ctx,body,signal,bypass,canRetry,status=>`CG classification failed (${status}).`);
                 };
                 // Some models refuse a request with reasoning off; they are asked again with it on.
                 const result = await preferReasoningOff(model, prefs.cgBypassReasoning !== false, ask, signal);
