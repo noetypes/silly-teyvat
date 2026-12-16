@@ -8732,7 +8732,19 @@
    "Vesna/desire": [],
    "Vesna/love": [],
    "Vesna/excitement": [],
-   "Vesna/annoyance": []
+   "Vesna/annoyance": [],
+   "Alhaitham/love-1": [],
+   "Alhaitham/desire-1": [],
+   "Aloy/desire-1": [],
+   "Aloy/love-1": [],
+   "Alyosha/love-1": [],
+   "Alyosha/confusion": [],
+   "Alyosha/desire-1": [],
+   "Amber/love-1": [],
+   "Arataki Itto/desire-1": [],
+   "Arataki Itto/love-1": [],
+   "Arlecchino/desire-1": [],
+   "Arlecchino/love": []
   },
   "characterCGs": {
    "Klee.png": [
@@ -15037,6 +15049,10 @@
     {
      "label": "Official Art",
      "folder": "Citlali/Official Art"
+    },
+    {
+     "label": "Whispers of Stars and Smoke",
+     "folder": "Citlali/Whispers of Stars and Smoke"
     }
    ],
    "Clorinde.png": [
@@ -15385,6 +15401,10 @@
     {
      "label": "Official Art",
      "folder": "Neuvillette/Official Art"
+    },
+    {
+     "label": "Melusent Gift",
+     "folder": "Neuvillette/Melusent Gift"
     }
    ],
    "Nicole.png": [
@@ -15397,6 +15417,10 @@
     {
      "label": "Official Art",
      "folder": "Nilou/Official Art"
+    },
+    {
+     "label": "Breeze of Sabaa",
+     "folder": "Nilou/Breeze of Sabaa"
     }
    ],
    "Ningguang.png": [
@@ -15623,6 +15647,10 @@
     {
      "label": "Official Art",
      "folder": "Yaoyao/Official Art"
+    },
+    {
+     "label": "Rainlit Bamboo Reverie",
+     "folder": "Yaoyao/Rainlit Bamboo Reverie"
     }
    ],
    "Yelan.png": [
@@ -34299,10 +34327,10 @@
    "Wayward Hermetic Spiritspeaker"
   ],
   "cgFrame": {
-   "left": 234.890625,
-   "top": 104.46875,
-   "width": 555.0078125,
-   "height": 429.4921875
+   "left": 209.9140625,
+   "top": 91.140625,
+   "width": 467.2578125,
+   "height": 503.2578125
   },
   "nameTagFilter": true,
   "nameTagScope": "all",
@@ -34343,6 +34371,7 @@
   "shell": true,
   "worldEnabled": true,
   "battles": true,
-  "groupReplies": true
+  "groupReplies": true,
+  "personaPortraitVersions": {}
  }
 }
