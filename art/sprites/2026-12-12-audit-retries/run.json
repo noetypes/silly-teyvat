@@ -1,0 +1,862 @@
+{
+  "audit": "art/sprites/2026-12-12-sprite-audit-regenerations/run.json",
+  "feedback": "User rejected the listed expressions in art/sprites/2026-12-12-audit-continuation. Use only original art and/or base sprites. Never reference rejected sprites.",
+  "jobs": {
+    "Alhaitham/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Alhaitham from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Alhaitham from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Male build. Character acting: portray Alhaitham as a reserved and self-assured scholar; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\nNo rings on any fingers. Keep his teal-green iris richly saturated with a deeper teal/dark ring right around each solid pure white heart pupil so both white hearts read unmistakably clearly.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Alhaitham/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        992,
+        1586
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Alhaitham/neutral-v002.png",
+        "candidate_sha256": "34dd6fc22b5a4b6e107d468f4c92bf2a3a99f2c8a16da4fed1cd182e58784ae0",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-f9e0dc4d-0217-4af5-aced-81935b8897b8.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Alhaitham/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Alhaitham/love-1-v002.png",
+      "sha256": "f59159bcafd495c810c59318b3886caab7375fdb80c09192ae4b38135b4b3f0d"
+    },
+    "Chasca/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Chasca from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Chasca from Genshin Impact expressing desire-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Female build. Character acting: portray Chasca as a confident and level-headed mediator; show tasteful yearning affection, flushed cheeks, parted lips and a hopeful gaze; lean slightly forward, right hand near the heart, left hand relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Chasca/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Chasca/neutral-v001.png",
+        "candidate_sha256": "61752792e854680d36a6bbf3562efd757bf5b11e5bdd71c1799be9998b69000f",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-eca5fd67-9992-4d0c-baca-ffe0459387f9.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Chasca/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Chasca/desire-1-v002.png",
+      "sha256": "8beb320eb44d43fcc74370bf1d71de6240fe764ca6f7b534329429ef28dd0bc5"
+    },
+    "Clorinde/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Clorinde from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Clorinde from Genshin Impact expressing desire-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Female build. Character acting: portray Clorinde as a restrained and steadfast duelist; show tasteful yearning affection, flushed cheeks, parted lips and a hopeful gaze; lean slightly forward, right hand near the heart, left hand relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Clorinde/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Clorinde/neutral-v001.png",
+        "candidate_sha256": "3b58dec293abdcc6694c97ce03c5dff4a7bc134ad6bb824023491c91119dba8f",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-b709994e-2f47-4931-81aa-7c9b671fd18f.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Clorinde/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Clorinde/desire-1-v002.png",
+      "sha256": "840edf8ea280fad3acc84abcc9dcbd564a31a8417d2f0b39bb7971ac055ab0f2"
+    },
+    "Cyno/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Cyno from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Cyno from Genshin Impact expressing desire-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Medium Male build. Character acting: portray Cyno as a serious and loyal general with a dry wit; show tasteful yearning affection, flushed cheeks, parted lips and a hopeful gaze; lean slightly forward, right hand near the heart, left hand relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Cyno/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Cyno/neutral-v002.png",
+        "candidate_sha256": "56c57a72bd2fcf280e9c334df5cd9f601a31214f08683ce01f681763da5b4fd3",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-e23799b8-79f4-44b4-bfab-9a50c4de0f50.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Cyno/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Cyno/desire-1-v002.png",
+      "sha256": "0b9053d1e09676a4aaa531ba243ceb50a75ee98323dc1b62b5a490fffe57744a"
+    },
+    "Dehya/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Dehya from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Dehya from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Female build. Character acting: portray Dehya as a forthright, brave and caring mercenary; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\nCRITICAL ASYMMETRIC GLOVES: Her right hand (viewer left) MUST wear the full-fingered black-and-gold armored gauntlet glove completely covering all right-hand fingers (NO bare skin fingers on her right hand), while only her left hand wears the fingerless black glove with bare fingers, exactly matching the reference.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Dehya/neutral-v001.png",
+        "candidate_sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-ec14a8aa-eb65-4105-9e32-3c4300828ea7.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Dehya/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Dehya/love-1-v002.png",
+      "sha256": "597c77c3dba3cde29a4802535f4462b9f123b0881039d066c526d37e0c1c9bca"
+    },
+    "Durin/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Durin from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Durin from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Medium Male build. Character acting: portray Durin as a gentle, earnest dragon with violet hair, horns, wings and tail; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. Purely wholesome friendship and delight.",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Durin/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Durin/neutral-v002.png",
+        "candidate_sha256": "ef4a731b1126f5e66ccdb522415dc9a5079a68b07aecf58f3a68f2bba3cd133d",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-5498a04d-31e7-422b-b7ff-c478627d26dd.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Durin/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Durin/love-1-v002.png",
+      "sha256": "d7c8f61b024955a1c3fa599be0b868108bd04804f55330d0b148e0a9d92f69f0"
+    },
+    "Emilie/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Emilie from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Emilie from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Female build. Character acting: portray Emilie as a observant, composed and elegant perfumer; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Emilie/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Emilie/neutral-v001.png",
+        "candidate_sha256": "ad9fde9a5479a1e2d581ab05eaca7d496cc16e9555b81d32a6028d7f9a1cc49c",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-341875e9-bc4d-4f14-a2dc-d2e43444156c.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Emilie/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Emilie/love-1-v002.png",
+      "sha256": "6c6c85201f06dd1c2b86d0f5e2d3e71e71a22ebd4b96664b711559575accf8b4"
+    },
+    "Flins/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Flins from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Flins from Genshin Impact expressing desire-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Male build. Character acting: portray Flins as a composed, dignified character with blue hair and matching yellow irises; show tasteful yearning affection, flushed cheeks, parted lips and a hopeful gaze; lean slightly forward, right hand near the heart, left hand relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Flins/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Flins/neutral-v005.png",
+        "candidate_sha256": "fd0d46fba81aa6eb15bf6f3f18b9a5dc2ceafcb85dd6a25ef821b156f1314cf6",
+        "date": "2026-10-30",
+        "message": "GOOD! Set all neutrals as each character's neutral sprite under the original set, and set Original as default for all characters!",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-160fe11a-3c59-4d8d-857f-f41771b49a64.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Flins/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Flins/desire-1-v002.png",
+      "sha256": "7789eebe898397514d58e988f7304d109ac4c0ec5c1667ce9c3c9180742f4b37"
+    },
+    "Flins/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Flins from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Flins from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Male build. Character acting: portray Flins as a composed, dignified character with blue hair and matching yellow irises; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Flins/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Flins/neutral-v005.png",
+        "candidate_sha256": "fd0d46fba81aa6eb15bf6f3f18b9a5dc2ceafcb85dd6a25ef821b156f1314cf6",
+        "date": "2026-10-30",
+        "message": "GOOD! Set all neutrals as each character's neutral sprite under the original set, and set Original as default for all characters!",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-ec356a4e-481c-427d-bddc-08dce0b8cf2f.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Flins/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Flins/love-1-v002.png",
+      "sha256": "21a74fba96cc3517f286fce544b4b6ea0c4358a125933af27e6abfa470fe4b74"
+    },
+    "Ifa/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Ifa from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Ifa from Genshin Impact expressing desire-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Male build. Character acting: portray Ifa as a easygoing, warm veterinarian with white hair and a hat; show tasteful yearning affection, flushed cheeks, parted lips and a hopeful gaze; lean slightly forward, right hand near the heart, left hand relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ifa/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Ifa/neutral-v002.png",
+        "candidate_sha256": "fcad0c7f6d2fa49ccaa615d83af96a400a697481988d228db4c186378f34b1dd",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-d5ad52fa-9ce2-4847-9915-750571765bf6.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Ifa/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Ifa/desire-1-v002.png",
+      "sha256": "df0009540ad03e4ab133d2ca0dee85426a0e1bf8e79344a987301d040d3b8b5a"
+    },
+    "Illuga/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Illuga from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Illuga from Genshin Impact expressing desire-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Medium Male build. Character acting: portray Illuga as a composed and thoughtful young man with silver hair and fur-trimmed coat; show tasteful yearning affection, flushed cheeks, parted lips and a hopeful gaze; lean slightly forward, right hand near the heart, left hand relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Illuga/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Illuga/neutral-v001.png",
+        "candidate_sha256": "9d1c902f98172411dbd8f11c76129cc8d2d0da53d67f3cf936b358161e1b7ff8",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-aa4edf8f-f5f7-4adb-83b1-bbf5fb1f43a4.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Illuga/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Illuga/desire-1-v002.png",
+      "sha256": "9933f98686071d308f9470426b837d7de854c6eb6879a2e9f2ac78455d10d255"
+    },
+    "Kaeya/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Keep right eyepatch intact. Only the visible left iris must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Kaeya from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Kaeya, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve eyepatch and asymmetrical costume. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is wry and socially poised cavalry captain. Use a quiet game of wit as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep the eyepatch in its original position. Keep the visible eye clearly open and place one solid white heart-shaped pupil inside its original iris with a visible colored border.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nKeep his black eyepatch over his right eye exactly as in the reference. In his SINGLE visible open left eye (viewer right), replace his normal star/diamond pupil with ONE large, crisp, solid pure white heart-shaped pupil clearly centered inside the deep blue iris.\n\nCRITICAL HEART EYE REQUIREMENT: His single visible left eye (viewer right) is WIDE OPEN and facing mostly toward the viewer. Inside its richly saturated deep-blue iris, replace his normal pupil with ONE LARGE, BOLD, OPAQUE PURE WHITE HEART-SHAPED PUPIL (plump classic heart with two distinct rounded top lobes, clear center dip, and sharp pointed bottom tip, ~55% of iris diameter) surrounded by the intact blue iris border. NO floating hearts outside the eye.\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaeya/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Kaeya/neutral-v001.png",
+        "candidate_sha256": "7efaf3537463789688e903f99c3b4c6488a4be681b502d44b1a523f7bbb4811c",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-5869c643-c547-46c8-9576-db9e4bef69a6.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Kaeya/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Kaeya/desire-1-v002.png",
+      "sha256": "193598c22dbae355f3200058eb2408d244bfe30373f257e8a4ff6d1fc60f2d5e"
+    },
+    "Kaeya/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Keep right eyepatch intact. Only the visible left iris must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Kaeya from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Kaeya, expressing bright affection.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve eyepatch and asymmetrical costume. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is wry and socially poised cavalry captain. Use a quiet game of wit as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Face the viewer with a freely joyful smile and raised brows, standing upright. Lift the left hand near the collarbone in a small delighted gesture and leave the right arm loosely lowered. Keep the eyepatch in its original position. Keep the visible eye clearly open and place one solid white heart-shaped pupil inside its original iris with a visible colored border.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nKeep his black eyepatch over his right eye exactly as in the reference. In his SINGLE visible open left eye (viewer right), replace his normal star/diamond pupil with ONE large, crisp, solid pure white heart-shaped pupil clearly centered inside the deep blue iris.\n\nCRITICAL HEART EYE REQUIREMENT: His single visible left eye (viewer right) is WIDE OPEN and facing mostly toward the viewer. Inside its richly saturated deep-blue iris, replace his normal pupil with ONE LARGE, BOLD, OPAQUE PURE WHITE HEART-SHAPED PUPIL (plump classic heart with two distinct rounded top lobes, clear center dip, and sharp pointed bottom tip, ~55% of iris diameter) surrounded by the intact blue iris border. NO floating hearts outside the eye.\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaeya/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Kaeya/neutral-v001.png",
+        "candidate_sha256": "7efaf3537463789688e903f99c3b4c6488a4be681b502d44b1a523f7bbb4811c",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-90963d7a-38e6-4ef2-8c08-6ea882a3c158.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Kaeya/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Kaeya/love-1-v002.png",
+      "sha256": "041c7415a953637c456ac368ee32cfbf8d63ba92ff4bbdfdc09c62b60d8b7763"
+    },
+    "Kinich/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Kinich from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Kinich from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Medium Male build. Character acting: portray Kinich as a reserved, practical and observant hunter with dark hair; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kinich/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Kinich/neutral-v001.png",
+        "candidate_sha256": "45fcdd3e3c59eba880fe1c06e224b6a1c9266f0c64f7d6e7c751239da5de862d",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-2e0a594f-58a8-4998-a8bc-cc647f8ef21d.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Kinich/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Kinich/love-1-v002.png",
+      "sha256": "18c438c3714c7e5a2a773881814b46a8143be658937d66c4911f2decb5a839b5"
+    },
+    "Nefer/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Nefer from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Nefer, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve distinctive eye design and layered costume. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is cool and calculating, with a dry sense of humor. Use a confidant whose company she privately values as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nefer/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Nefer/neutral-v001.png",
+        "candidate_sha256": "932d546bdcb1eb2f9aa8aadc5d8de90355c574bbdea7d9d64ca2bfe34e9bb9a4",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-47d69562-dc54-4860-a8b7-443a0dc7cbed.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Nefer/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Nefer/desire-1-v002.png",
+      "sha256": "6050b5cff7a80a4aa5c4d55a2d26532528fe40fcf962bcecdc7215c7205500d1"
+    },
+    "Neuvillette/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Neuvillette from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Neuvillette from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference: preserve the exact identity, skin tone, hair, eyes, costume, accessories, rendering and Tall Male build. Character acting: portray Neuvillette as a reserved, dignified and compassionate judge; show open affectionate warmth with a joyful smile and raised brows; right hand near the heart, left arm relaxed. Both eyes visibly open, each with one solid white heart-shaped pupil centered inside its intact original coloured iris, retaining iris border and detail; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character, varying the pose and body language while maintaining the neutral\u2019s proportions without lengthening the torso or legs. Hands preserve the neutral\u2019s human or mechanical design, with a palm, four fingers and a separate opposable thumb, naturally articulated and separate from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet belonging to one pelvis, in an uncomplicated balanced stance. One coherent mouth.  Complete silhouette including hair, headwear, hands, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding. Genuine transparent background. No scenery, ground shadow, floating effects, floating hearts, text, labels, watermark, weapons or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Neuvillette/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        992,
+        1586
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Neuvillette/neutral-v003.png",
+        "candidate_sha256": "ef0811d3de345db5b16e2bdb77ce12714897909ea2df765ea2867e6f8b1817cd",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-c638ca7e-1213-4300-a295-c6809fe9afbb.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Neuvillette/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Neuvillette/love-1-v002.png",
+      "sha256": "54425a3a60f7de989b547242c321880920305be2ce5ff9f1cf4581cf8b2047a6"
+    },
+    "Nicole/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Nicole from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Nicole, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve hair, ornaments and drape. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is calm and enigmatic, with a storyteller\u2019s warmth. Use a long-awaited conversation with someone she trusts as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nicole/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Nicole/neutral-v001.png",
+        "candidate_sha256": "e49495533680f4c165a37c6dd7a2ae0067752b60a9550b37656a849041b6edcf",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-c1b71bc8-8afa-497d-b385-fcb58c0ff895.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Nicole/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Nicole/desire-1-v002.png",
+      "sha256": "49391b9a5aa91f79a08087a59681ed69c986b833493b91760946578d5083c6cf"
+    },
+    "Ningguang/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Ningguang from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Ningguang, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve nail guards and ornate hair accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is composed and formidable stateswoman. Use a rare unguarded moment with a confidant as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ningguang/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Ningguang/neutral-v002.png",
+        "candidate_sha256": "df8b63e71689d4a7936daafad5235d95219bfdd6f46a53419ab6cf8b7b06b43f",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-03b386f2-0d57-4a43-a955-fc1ea60b595b.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Ningguang/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Ningguang/desire-1-v002.png",
+      "sha256": "8a3432d045b5b41eb5850c2160c2dc62c880f0409d923e23550bc95298684c7a"
+    },
+    "Ororon/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Ororon from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Ororon, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve ears, cape and asymmetric accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is quiet, candid and a little awkward. Use friends asking him to join their outing as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Express entirely platonic warmth and anticipation about friendship and adventure. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nPreserve his heterochromia (magenta/pink right eye, cyan left eye) and keep his silver wrist chain on his right wrist. Place one bold crisp pure white heart-shaped pupil inside EACH eye.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ororon/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Ororon/neutral-v001.png",
+        "candidate_sha256": "7206a6d006a94e70ff66a72db633523949e1a054039ec7a85d61d7cd9459dc60",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-d98ea257-c6ec-409a-83e5-e04261f8d3af.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Ororon/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Ororon/desire-1-v002.png",
+      "sha256": "937e17d3cdb2abfeb9920cb9a38595e1c83a7b1a11397856ab45c38792a626c7"
+    },
+    "Ororon/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Ororon from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Ororon, expressing bright affection.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve ears, cape and asymmetric accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is quiet, candid and a little awkward. Use friends asking him to join their outing as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Express entirely platonic warmth and anticipation about friendship and adventure. Face the viewer with a freely joyful smile and raised brows, standing upright. Lift the left hand near the collarbone in a small delighted gesture and leave the right arm loosely lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nPreserve his heterochromia (magenta/pink right eye, cyan left eye) and keep his silver wrist chain on his right wrist (not on his lapel). Place one bold crisp pure white heart-shaped pupil inside EACH eye.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ororon/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        992,
+        1586
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Ororon/neutral-v001.png",
+        "candidate_sha256": "7206a6d006a94e70ff66a72db633523949e1a054039ec7a85d61d7cd9459dc60",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-2d350f1a-709f-4f9a-a240-6f0933d851bb.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Ororon/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Ororon/love-1-v002.png",
+      "sha256": "5ee9352f1e4dbb7bc6be3ce20ed46b09c05a17d0bcfed408b3eaf27d72b3da31"
+    },
+    "Shikanoin Heizou/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Shikanoin Heizou from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Shikanoin Heizou, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve face markings and layered detective outfit. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is perceptive and playfully assured detective. Use a sharp companion staying to solve a case together as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nCRITICAL OUTFIT: Preserve the prominent patterned beige/tan waist flap sticking out behind his left hip (viewer right) exactly as in the reference, and keep the red braided knot/armband ONLY on his left upper arm (NO red armband on his right upper arm). Keep bold crisp white heart pupils in both green eyes.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Shikanoin Heizou/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Shikanoin Heizou/neutral-v001.png",
+        "candidate_sha256": "ef39c8253865145e25c47cd2a6706142fb864250d5a58fcff5ea6591d091b2ca",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-3a4518c8-1d2f-42c8-b0c2-02b0e85138c1.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Shikanoin Heizou/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Shikanoin Heizou/desire-1-v002.png",
+      "sha256": "b3ec65c84cb5276b8d0e38ad8ab475d8b12c6cba019749667335174bcd2e0e7d"
+    },
+    "Tartaglia/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Tartaglia from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Tartaglia, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve mask accessory, scarf and coat silhouette. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is cheerful, competitive and intensely loyal. Use finally seeing someone dear again as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tartaglia/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Tartaglia/neutral-v001.png",
+        "candidate_sha256": "1ebc7d9f3d27068c043a94782e7cc9d03bb976d4a609a146fdfd5182a76c355c",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-64810597-f734-43af-b070-1adcb65ad4d3.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Tartaglia/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Tartaglia/desire-1-v002.png",
+      "sha256": "4d7f68f6be35e39d599cbe496d0a7e27f17dd907d313edf9f40111286a89cf02"
+    },
+    "Thoma/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Thoma from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Thoma, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve headband and layered outfit. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is welcoming and even-tempered caretaker. Use a close friend coming home as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Thoma/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Thoma/neutral-v002.png",
+        "candidate_sha256": "ad0fb914f79a0fece602e40efac476669b8871df1d149f32bb1368f21850172d",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-0038c6ff-89f7-4b70-a47a-afe1293470df.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Thoma/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Thoma/desire-1-v002.png",
+      "sha256": "32eb61d525d0dfa4d831bf15fa147becbf813c4f7600c53dfb0365ab62a2e7e9"
+    },
+    "Thoma/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Thoma from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Thoma, expressing bright affection.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve headband and layered outfit. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is welcoming and even-tempered caretaker. Use a close friend coming home as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Face the viewer with a freely joyful smile and raised brows, standing upright. Lift the left hand near the collarbone in a small delighted gesture and leave the right arm loosely lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Thoma/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Thoma/neutral-v002.png",
+        "candidate_sha256": "ad0fb914f79a0fece602e40efac476669b8871df1d149f32bb1368f21850172d",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-c761533b-a730-4005-b96f-faf8bb0c8e8c.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Thoma/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Thoma/love-1-v002.png",
+      "sha256": "80e432891141eef42c09af41f60a28c75a52389a25572f2fa97dbad8d36f942e"
+    },
+    "Tighnari/anger": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Furrowed brows, firm closed mouth, elbows bent with hands low near waist. Full-body vertical 9:16 anime visual-novel character sprite of Tighnari from Genshin Impact expressing `anger`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Tighnari, expressing controlled anger at an affront.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve large ears, tail and outfit. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is dry-witted, keenly attentive forest watcher. Set the jaw with one closed mouth and draw the brows down. Plant the feet apart, with the right hand in a loose fist by the hip and the left hand open beside the thigh. Keep the original pupil design and visible eye details from the neutral.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nCRITICAL ASYMMETRIC SLEEVES: Match his canonical asymmetric sleeves \u2014 tight dark-navy long sleeve on his right arm (viewer left), and SHORT hoodie sleeve with a BARE SKIN FOREARM down to the black wrist cuff on his left arm (viewer right). Do NOT put a dark-navy long undersleeve on his left forearm.\n\nKeep the character's exact canonical normal pupils from the approved neutral reference .\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        948,
+        1659
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Tighnari/neutral-v001.png",
+        "candidate_sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-81c74060-1624-44f8-b2ea-e4aff12fc49b.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Tighnari/anger.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Tighnari/anger-v002.png",
+      "sha256": "ff4bf22f698eb181898533b81a08b31a30501ec18feae0e0846c868f44df6818"
+    },
+    "Tighnari/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Tighnari from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Tighnari, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve large ears, tail and outfit. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is dry-witted, keenly attentive forest watcher. Use a companion sharing a quiet walk as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nCRITICAL ASYMMETRIC SLEEVES: Tight dark-navy long sleeve on his right arm (viewer left), and SHORT hoodie sleeve with a BARE SKIN FOREARM on his left arm (viewer right). Preserve his rich upper-brown to lower-green iris gradient around bold crisp pure white heart-shaped pupils in BOTH eyes.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Tighnari/neutral-v001.png",
+        "candidate_sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-03197a12-b54d-41e5-8c97-bc218f592af2.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Tighnari/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Tighnari/desire-1-v002.png",
+      "sha256": "ce613c8d0c3ebd0b69bb2d9cb602742b5241d8c650ccc92dbd1bf3ec0b8cd5ab"
+    },
+    "Varka/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Varka from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Varka, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve sturdy build and costume layers. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is boisterous, assured and paternal knight. Use his companions returning to camp after a long journey as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Varka/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Varka/neutral-v001.png",
+        "candidate_sha256": "14e242b5c802807c7d9dbe7e3352ef05f3452af49aac5b6f48f9b9d6fc46426f",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-dbd6d56b-98b7-4597-b9e6-ebdff05ca70e.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Varka/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Varka/desire-1-v002.png",
+      "sha256": "ce88cbe15c8f7d26dd318b5be300ebcbee0359556d5e8cbdf4195bc1db2bd5ef"
+    },
+    "Varka/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Varka from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Varka, expressing bright affection.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve sturdy build and costume layers. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is boisterous, assured and paternal knight. Use his companions returning to camp after a long journey as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Face the viewer with a freely joyful smile and raised brows, standing upright. Lift the left hand near the collarbone in a small delighted gesture and leave the right arm loosely lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Varka/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Varka/neutral-v001.png",
+        "candidate_sha256": "14e242b5c802807c7d9dbe7e3352ef05f3452af49aac5b6f48f9b9d6fc46426f",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-22d928f5-d09c-41e8-a59b-37a0d7873be5.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Varka/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Varka/love-1-v002.png",
+      "sha256": "344b384d1469984c15400ba153db2db266684f36d4ad81b19b02e1fcb8711f00"
+    },
+    "Vodyanitsa/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Vodyanitsa from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Vodyanitsa, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve the approved outfit and accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is observant and understated, with a warm side. Use a friend offering to stay a little longer as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vodyanitsa/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Vodyanitsa/neutral-v001.png",
+        "candidate_sha256": "a6859b8dd44820ea3df112d9600c4df6c482bc7f297d394c48dc8574c553ee4a",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-6543c5bc-f97f-4edd-b526-43664f369bb5.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Vodyanitsa/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Vodyanitsa/desire-1-v002.png",
+      "sha256": "db5fbdb17981f409b1a27c49a0b9c5e4340606168f056238dbb7106d1324edd1"
+    },
+    "Wriothesley/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Wriothesley from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Wriothesley, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve coattails, shoulders and accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is unflappable and dryly amused, with quiet warmth. Use an invitation to share a peaceful tea break as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wriothesley/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Wriothesley/neutral-v001.png",
+        "candidate_sha256": "8e8db0c2e058aa1db7a656a2675b3816e1be04eedbfd4d39f8d86e8345e83c84",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-b5fc0ff8-9cd2-4bd8-afc9-048451f0db35.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Wriothesley/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Wriothesley/desire-1-v002.png",
+      "sha256": "df1dbc176fb0f33ca615657e6e83c98aba84e509e91090ae18492c84de027b51"
+    },
+    "Wriothesley/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Wriothesley from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Wriothesley, expressing bright affection.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve coattails, shoulders and accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is unflappable and dryly amused, with quiet warmth. Use an invitation to share a peaceful tea break as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Face the viewer with a freely joyful smile and raised brows, standing upright. Lift the left hand near the collarbone in a small delighted gesture and leave the right arm loosely lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wriothesley/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Wriothesley/neutral-v001.png",
+        "candidate_sha256": "8e8db0c2e058aa1db7a656a2675b3816e1be04eedbfd4d39f8d86e8345e83c84",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-995cecbd-6e05-4409-9311-cb1beac12913.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Wriothesley/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Wriothesley/love-1-v002.png",
+      "sha256": "6bf97ddc66d1124511be8f769e266b79f2e4f19b9e18a0bb0342a88f35ceebc4"
+    },
+    "Xiao/desire-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Xiao from Genshin Impact expressing `desire-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Xiao, expressing quiet, hopeful longing.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve markings, hair and fitted costume. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is stoic and vigilant, with emotion held close. Use a trusted friend returning unharmed as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Turn the torso gently to three-quarter and shift weight forward. Let a faint flush, softly parted lips and a sideways hopeful glance carry the emotion. Keep the right hand relaxed near the ribs and the left lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xiao/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Xiao/neutral-v002.png",
+        "candidate_sha256": "cac9f02ac93cfa411f20a2729b2427adc177aa6f00f6b6befdb2cebcc48d1104",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-de2892ae-a2e8-42eb-a881-c81078f14ea8.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Xiao/desire-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Xiao/desire-1-v002.png",
+      "sha256": "3fcb12ef4f1c26b245faa75d64b58f8e087f87055af3363bb3fd95e34a47841a"
+    },
+    "Xiao/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Xiao from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Xiao, expressing bright affection.\nImage 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve markings, hair and fitted costume. Keep the same skin tone, hair, facial structure, scale and body proportions.\nPlay the emotion in the manner of a character who is stoic and vigilant, with emotion held close. Use a trusted friend returning unharmed as the emotional context. The acting should be fully clothed, gentle and appropriate for the character. Face the viewer with a freely joyful smile and raised brows, standing upright. Lift the left hand near the collarbone in a small delighted gesture and leave the right arm loosely lowered. Keep both eyes clearly open, with one solid white heart-shaped pupil centered in each intact iris. Preserve the original iris color, outline and shading around the shape. The white shapes belong inside the eyes as pupils.\nUse one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.\nShow the complete silhouette including all original clothing, ornaments and shoes. Use 2\u20134% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.\n\nCRITICAL ASYMMETRIC ARM TATTOO: Match the reference strictly \u2014 his green yaksha arm tattoo is ONLY on his bare right arm (viewer left); his LEFT shoulder and upper arm (viewer right) MUST remain fully covered by his white/pale-blue sleeve with NO duplicated green tattoo on his left arm. Keep bold crisp white heart pupils in both golden irises.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xiao/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-10-29-missing-neutrals/candidates/Xiao/neutral-v002.png",
+        "candidate_sha256": "cac9f02ac93cfa411f20a2729b2427adc177aa6f00f6b6befdb2cebcc48d1104",
+        "date": "2026-10-30",
+        "message": "All others are ACCEPTED.",
+        "status": "approved"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-49e94073-eab7-4b9f-ad96-66dc10833655.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Xiao/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Xiao/love-1-v002.png",
+      "sha256": "e076cebe8d0f606f262b9255fd0f94f6bb2d830fc5fa09efbd5b9e7d014901ee"
+    },
+    "Zibai/love-1": {
+      "arguments": {
+        "prompt": "Draw a fresh, expressive full-length sprite with a clean graphic silhouette and precise anime linework. Keep generous clear space above hair and below soles. Eye design is essential. Both wide open irises individually must contain a sharply defined flat white \u2665 as the actual pupil, filling two thirds of the iris width, with a deep central notch, curved lobes and pointed tip. Keep a dark colored rim all around each white shape. Omit specular dots. Full-body vertical 9:16 anime visual-novel character sprite of Zibai from Genshin Impact expressing `love-1`.\n\nThe supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.\n\nBase acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Zibai from Genshin Impact expressing love-1. The supplied explicitly approved neutral is the sole image reference; preserve the exact character identity, skin tone, hair, eye design, costume, accessories, proportions and polished anime illustration style. Portray Zibai as a composed, quietly dignified adeptal character; show open affectionate warmth, a joyful smile and raised brows, right hand near the heart and left hand relaxed. Both eyes visibly open, with one solid white heart-shaped pupil in each intact original coloured iris, retaining the iris border and details; hearts are pupils, not highlights or floating symbols. Adapt the acting to the character while varying the pose and body language, keeping the same petite or tall proportions as the neutral without elongating torso or legs. Hands have a palm, four fingers and a separate opposable thumb, naturally articulated and separated from nearby clothing; avoid extreme foreshortening. Exactly two legs and two feet, a balanced stance, and one coherent mouth.  Complete silhouette including hair, hands, headwear, costume and shoes, 92\u201396% visible height with 2\u20134% top and bottom padding, genuine transparent background. No scenery, ground shadows, floating effects, floating hearts, text, labels, weapons, or additional characters.\n\n\n\nAnatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.\n\nTrue transparent alpha background. No shadows, text, effects or extra props. ",
+        "referenced_image_paths": [
+          "art/sprites/2026-12-12-sprite-audit-regenerations/references/Zibai/approved-neutral.png"
+        ],
+        "transparent_background": true
+      },
+      "dimensions": [
+        941,
+        1672
+      ],
+      "format": "RGBA PNG",
+      "neutral_approval": {
+        "candidate": "art/sprites/2026-11-05-zibai-official-pose-priority/candidates/Zibai/neutral-v006.png",
+        "candidate_sha256": "8e5aac53a8009ac3bb80193e5df0f3c026766964a84fbeac1a7b976f2268ddad",
+        "date": "2026-11-05",
+        "message": "I like the previous candidate more than this regeneration - approve that neutral, then generate the 9 emotion sprites for every candidate I just approved",
+        "status": "approved",
+        "version": "neutral-v006"
+      },
+      "original": "~/.codex/generated_images/01a26c51-0d36-7e62-ba84-0109f444749b/exec-c0eda45d-23ad-4d6f-9202-54c30ec14974.png",
+      "output": "art/sprites/2026-12-12-audit-retries/sprites/Zibai/love-1.png",
+      "raw": "art/sprites/2026-12-12-audit-retries/raw/Zibai/love-1-v002.png",
+      "sha256": "cbf0a9a80851556b0248c4b0385511e6efaedda6bf1950cf3fbcf6d29859e0bf"
+    }
+  },
+  "paths": "Relative to repository root",
+  "reference_sha_policy": "See each neutral_approval.candidate_sha256",
+  "status": "Candidates pending user review",
+  "target": 34,
+  "tool": "image_gen"
+}

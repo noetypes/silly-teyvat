@@ -1,0 +1,17 @@
+Full-body vertical 9:16 anime visual-novel character sprite of Tighnari from Genshin Impact expressing `anger`.
+
+The supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.
+
+Base acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Tighnari, expressing controlled anger at an affront.
+Image 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve large ears, tail and outfit. Keep the same skin tone, hair, facial structure, scale and body proportions.
+Play the emotion in the manner of a character who is dry-witted, keenly attentive forest watcher. Set the jaw with one closed mouth and draw the brows down. Plant the feet apart, with the right hand in a loose fist by the hip and the left hand open beside the thigh. Keep the original pupil design and visible eye details from the neutral.
+Use one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.
+Show the complete silhouette including all original clothing, ornaments and shoes. Use 2–4% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.
+
+CRITICAL ASYMMETRIC SLEEVES: Match his canonical asymmetric sleeves — tight dark-navy long sleeve on his right arm (viewer left), and SHORT hoodie sleeve with a BARE SKIN FOREARM down to the black wrist cuff on his left arm (viewer right). Do NOT put a dark-navy long undersleeve on his left forearm.
+
+Keep the character's exact canonical normal pupils from the approved neutral reference (NO heart pupils).
+
+Anatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.
+
+MANDATORY BACKGROUND: Completely flat, uniform solid bright neon chroma-key magenta (#FF00FF) background with ZERO shadows, ZERO gradients, ZERO glow/haze, ZERO light spill onto the character, ZERO scenery, ZERO floating effects/hearts/doodles, ZERO text/labels/watermarks, and ZERO extra props or weapons.

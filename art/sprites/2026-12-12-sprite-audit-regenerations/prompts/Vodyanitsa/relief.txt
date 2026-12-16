@@ -1,0 +1,17 @@
+Full-body vertical 9:16 anime visual-novel character sprite of Vodyanitsa from Genshin Impact expressing `relief`.
+
+The supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.
+
+Base acting and character guidance from original prompt: Use case: stylized-concept. Create one new full-body visual-novel sprite of the supplied character design Vodyanitsa, expressing a release of tension after a worry.
+Image 1 is the exact approved neutral and sole image reference for identity, proportions, costume, accessories and rendering. In particular preserve the approved outfit and accessories. Keep the same skin tone, hair, facial structure, scale and body proportions.
+Play the emotion in the manner of a character who is observant and understated, with a warm side. Let the shoulders drop and show a small exhaling smile. Stand evenly with the left palm gently open near the lower ribs and the right hand lowered. Keep the original pupil design and visible eye details from the neutral.
+Use one coherent mouth and naturally articulated hands with a palm, four fingers and a separate opposable thumb on each hand. Keep hands close to the image plane and clear of clothing. Show exactly two legs and two feet in an uncrossed stance.
+Show the complete silhouette including all original clothing, ornaments and shoes. Use 2–4% padding at top and bottom with true alpha transparency. One isolated figure. No scenery, shadows, effects, props, text, UI, labels or watermarks.
+
+CRITICAL OUTFIT: Keep the rigid silver-grey metallic cuff ring encircling BOTH wrists (including her left wrist on viewer-right), matching the reference.
+
+Keep the character's exact canonical normal pupils from the approved neutral reference (NO heart pupils).
+
+Anatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.
+
+MANDATORY BACKGROUND: Completely flat, uniform solid bright neon chroma-key green (#00FF00) background with ZERO shadows, ZERO gradients, ZERO glow/haze, ZERO light spill onto the character, ZERO scenery, ZERO floating effects/hearts/doodles, ZERO text/labels/watermarks, and ZERO extra props or weapons.

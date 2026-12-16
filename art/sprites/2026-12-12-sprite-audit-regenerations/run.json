@@ -1,0 +1,2136 @@
+{
+  "date": "2026-12-12",
+  "status": "audit_complete_partial_regeneration_blocked_by_quota",
+  "audit_scope": {
+    "total_sprites_audited": 805,
+    "total_characters": 68,
+    "total_character_outfit_sets": 69,
+    "source_runs": [
+      "art/sprites/2026-11-15-four-approved-outfit-expression-sets",
+      "art/sprites/2026-11-15-ten-character-expansion",
+      "art/sprites/2026-11-17-fifteen-character-expansion",
+      "art/sprites/2026-11-18-fifteen-character-expansion",
+      "art/sprites/2026-12-03-remaining-25-character-expansion"
+    ]
+  },
+  "reference_policy": "Every regeneration uses ONLY the character's clean approved-neutral.png as its sole image reference; defective sprites and rejected candidates are never used as references.",
+  "generator": {
+    "model": "gemini-nano-banana-3",
+    "method": "built-in image-generator subagent + local chroma-key RGBA alpha extraction",
+    "quota_status": "QUOTA_EXHAUSTED on gemini-nano-banana-3; resets at 2026-12-13T02:59:40Z"
+  },
+  "counts": {
+    "defective_sprites_found": 95,
+    "regenerated_and_verified": 21,
+    "rejected_awaiting_retry": 2,
+    "pending_quota_reset": 72
+  },
+  "jobs": {
+    "Rosaria/desire-1": {
+      "character": "Rosaria",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Viewer-right eye angled/veiled so heart pupil reads only as tiny indistinct white sliver; viewer-left heart is small/muted.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Rosaria/approved-neutral.png",
+      "reference_sha256": "5ccb70fb828797a6329c903178199c84c704605691dbedeb6c55e8259a5a380a",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Rosaria/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Vesna/love-1": {
+      "character": "Vesna",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES",
+        "OTHER"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Missing heart-shaped pupils in both eyes; also visible semi-transparent whitish-grey cloudy haze/aura around head, wings, and upper body.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vesna/approved-neutral.png",
+      "reference_sha256": "34f2da3beb9802a3a787a0905b2401120a8797a61f56d4502f212503f9c72cb5",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Vesna/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Vesna/love-1-v001.jpg",
+      "raw_sha256": "523f5457ccd7a1dfdb899178e28c181e8578287d0cd731e6aff3a6fe6df1592d",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Vesna/love-1.png",
+      "output_sha256": "bd11a2a2107843fed68e4fb432b7dd2030046ee6c1e15aea568991381285f4e5",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Vesna/desire-1": {
+      "character": "Vesna",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Missing heart-shaped pupils in both eyes (standard round dark pupils with tiny specular dots).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vesna/approved-neutral.png",
+      "reference_sha256": "34f2da3beb9802a3a787a0905b2401120a8797a61f56d4502f212503f9c72cb5",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Vesna/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Vesna/desire-1-v001.jpg",
+      "raw_sha256": "733199a3bd12a3773bef8cb0257400bef4f99943c3abfe41556db87fd112650f",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Vesna/desire-1.png",
+      "output_sha256": "f246bb22c3906e66669d28e75194e5a55dd8141f4ff87bb9b2e6b43837a5f97e",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Vesna/disgust": {
+      "character": "Vesna",
+      "emotion": "disgust",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "High ponytail base and large teal hair bow flipped to viewer-left side with extra blonde hair trunk while curly blonde ponytail tail still billows to viewer-right.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vesna/approved-neutral.png",
+      "reference_sha256": "34f2da3beb9802a3a787a0905b2401120a8797a61f56d4502f212503f9c72cb5",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Vesna/disgust.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Vesna/disgust-v001.jpg",
+      "raw_sha256": "a9a3dcb785bccdcf92b760d86fd1963d288f3362f0f107102d9c6734a04e0dd0",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Vesna/disgust.png",
+      "output_sha256": "dbc118af971cd0345039ed33a0ea6ea182ce46b76fabc6a55b7628aa1bb42a16",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Clorinde/love-1": {
+      "character": "Clorinde",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Left eye (viewer right) only has a tiny blurry white dot/smudge; right eye (viewer left) has only a very faint low-contrast heart outline.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Clorinde/approved-neutral.png",
+      "reference_sha256": "3b58dec293abdcc6694c97ce03c5dff4a7bc134ad6bb824023491c91119dba8f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Clorinde/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "retry_pending_quota_reset",
+      "rejected_raw_v001": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Clorinde/love-1-v001.jpg",
+      "rejected_raw_v001_sha256": "19828f0ddb83eb6383c92742e552484bb598698aa54ffaab7cf428a7aec48c23",
+      "rejected_reason": "Heart pupils read clearly, but black thigh garter strap was duplicated onto left thigh (must only be on right thigh per approved neutral). Preserved in raw/ for provenance; queued for fresh retry from approved-neutral.png.",
+      "error": "gemini-nano-banana-3 quota exhausted before retry (resets 2026-12-13T02:59:40Z)"
+    },
+    "Clorinde/desire-1": {
+      "character": "Clorinde",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Missing heart-shaped pupils in both eyes (plain round/oval pale centers with standard specular dots).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Clorinde/approved-neutral.png",
+      "reference_sha256": "3b58dec293abdcc6694c97ce03c5dff4a7bc134ad6bb824023491c91119dba8f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Clorinde/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Lohen/desire-1": {
+      "character": "Lohen",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Missing heart-shaped pupils in both eyes (standard dark round pupils with small specular highlights).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Lohen/approved-neutral.png",
+      "reference_sha256": "a139092e0e87fdaac90db63089e547442e082ffbf381543763dfbf412ab2b97a",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Lohen/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Lohen/desire-1-v001.jpg",
+      "raw_sha256": "247610c4497620abd41fe7ca7a4ecdf4b26cd81a22fdaa19d4860f10e464639d",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Lohen/desire-1.png",
+      "output_sha256": "2ae20dac633b0b1076dd0c5cf62cce65ede3b1ce32fbe1645247d3c0c11b3938",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Sandrone/desire-1": {
+      "character": "Sandrone",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Missing heart-shaped pupils in both eyes (standard dark pupils and small round white specular dots).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Sandrone/approved-neutral.png",
+      "reference_sha256": "a92d1ef447655e89ef8e41c1d1e16b49a35007333fbd6d92e4c31b334cbcde66",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Sandrone/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Sandrone/desire-1-v001.jpg",
+      "raw_sha256": "d1b02f7b0cf3918dc07981e7c575ea4858d66a0e87bd8b8fb18e5bfb08645d55",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Sandrone/desire-1.png",
+      "output_sha256": "f06cf84e04251878b109700eee8723805f9072afc10ec01f159c75a988308c59",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Vodyanitsa/love-1": {
+      "character": "Vodyanitsa",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Missing heart-shaped pupils in both eyes (default concentric pale-cyan circular pupils from REF: neutral).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vodyanitsa/approved-neutral.png",
+      "reference_sha256": "a6859b8dd44820ea3df112d9600c4df6c482bc7f297d394c48dc8574c553ee4a",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Vodyanitsa/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Vodyanitsa/desire-1": {
+      "character": "Vodyanitsa",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Heart pupil only readable in right eye (viewer left); left eye (viewer right) only has a faint pale ring/unclear speck.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vodyanitsa/approved-neutral.png",
+      "reference_sha256": "a6859b8dd44820ea3df112d9600c4df6c482bc7f297d394c48dc8574c553ee4a",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Vodyanitsa/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Vodyanitsa/relief": {
+      "character": "Vodyanitsa",
+      "emotion": "relief",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Left wrist (viewer right) missing rigid silver-grey metallic cuff ring present on both wrists in REF: neutral and all other 11 sprites.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vodyanitsa/approved-neutral.png",
+      "reference_sha256": "a6859b8dd44820ea3df112d9600c4df6c482bc7f297d394c48dc8574c553ee4a",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Vodyanitsa/relief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Cyno/love-1": {
+      "character": "Cyno",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes show tiny plain pale-yellow/white round dots/ovals with no readable heart shape.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Cyno/approved-neutral.png",
+      "reference_sha256": "56c57a72bd2fcf280e9c334df5cd9f601a31214f08683ce01f681763da5b4fd3",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Cyno/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Cyno/love-1-v001.jpg",
+      "raw_sha256": "6884f513a7d6a6424d79661f07b3b1c972ab8d99417e4b499c9ad7fed528d31e",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Cyno/love-1.png",
+      "output_sha256": "fd70b1300072f9f78c54348082d04bef810ca0130577d6e6afe0e6927090ea6c",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Cyno/desire-1": {
+      "character": "Cyno",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes show tiny plain pale-yellow/white round dots/ovals with no readable heart shape.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Cyno/approved-neutral.png",
+      "reference_sha256": "56c57a72bd2fcf280e9c334df5cd9f601a31214f08683ce01f681763da5b4fd3",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Cyno/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaveh/smug": {
+      "character": "Kaveh",
+      "emotion": "smug",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Briefcase (Mehrak) from REF: neutral remains floating/clipped behind right shoulder with empty handle sticking into mid-air while right hand is on hip.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png",
+      "reference_sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaveh/smug.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaveh/anger": {
+      "character": "Kaveh",
+      "emotion": "anger",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Briefcase (Mehrak) remains floating/clipped behind right shoulder with empty handle sticking into mid-air while right hand is clenched at waist.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png",
+      "reference_sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaveh/anger.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaveh/disgust": {
+      "character": "Kaveh",
+      "emotion": "disgust",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Briefcase (Mehrak) remains floating/clipped behind right shoulder with empty handle sticking into mid-air while right hand is raised across torso.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png",
+      "reference_sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaveh/disgust.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Kaveh/disgust-v001.jpg",
+      "raw_sha256": "afbc9e7e8fdf5145f0c56a37975c532b905054028f4648da3a676d08603aec2d",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Kaveh/disgust.png",
+      "output_sha256": "21f5f3da8008f40f047fed7dbc97dfb203f0937bf05706b1e5b60fcc95e0dd3a",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Kaveh/relief": {
+      "character": "Kaveh",
+      "emotion": "relief",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Briefcase (Mehrak) remains floating/clipped behind right shoulder with empty handle sticking into mid-air while right hand is on chest.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png",
+      "reference_sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaveh/relief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaveh/caring": {
+      "character": "Kaveh",
+      "emotion": "caring",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Briefcase (Mehrak) remains floating/clipped behind right shoulder with empty handle sticking into mid-air while right hand is on chest.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png",
+      "reference_sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaveh/caring.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaveh/desire-1": {
+      "character": "Kaveh",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Briefcase (Mehrak) remains floating/clipped behind right shoulder with empty handle sticking into mid-air while right hand is on chest.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png",
+      "reference_sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaveh/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Sethos/love-1": {
+      "character": "Sethos",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Swapped asymmetric sleeve/armband vs REF: neutral: gold braided armband moved onto bare right upper arm (missing shawl shoulder cap) while left arm is missing the gold armband.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Sethos/approved-neutral.png",
+      "reference_sha256": "21032ae87ede6147b7427b2718ca96d17e44a4c629ec7c9e7aa12088d2e88fa0",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Sethos/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Sethos/grief": {
+      "character": "Sethos",
+      "emotion": "grief",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Duplicated gold braided upper-arm armband + bare bicep strip on right upper arm (REF: neutral has no gold armband/bare bicep on right arm).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Sethos/approved-neutral.png",
+      "reference_sha256": "21032ae87ede6147b7427b2718ca96d17e44a4c629ec7c9e7aa12088d2e88fa0",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Sethos/grief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Sethos/disgust": {
+      "character": "Sethos",
+      "emotion": "disgust",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Draped yellow/purple shawl shoulder cap on right shoulder missing/retracted, exposing bare right shoulder and bicep above detached dark-purple sleeve.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Sethos/approved-neutral.png",
+      "reference_sha256": "21032ae87ede6147b7427b2718ca96d17e44a4c629ec7c9e7aa12088d2e88fa0",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Sethos/disgust.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Wanderer/desire-1": {
+      "character": "Wanderer",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both purple irises have 4-pointed white star/cross-sparkle pupils instead of heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wanderer/approved-neutral.png",
+      "reference_sha256": "e61a5bd3eb1bcc24c74c036cae6005e0a95cb4d088148b5febf85a29d7082b9e",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Wanderer/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Wanderer/relief": {
+      "character": "Wanderer",
+      "emotion": "relief",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Stray floating anime sigh-puff / breath-cloud doodle drawn in empty air next to his right cheek.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wanderer/approved-neutral.png",
+      "reference_sha256": "e61a5bd3eb1bcc24c74c036cae6005e0a95cb4d088148b5febf85a29d7082b9e",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Wanderer/relief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Dehya/disappointment": {
+      "character": "Dehya",
+      "emotion": "disappointment",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Right hand wears fingerless glove exposing bare skin fingers instead of full-fingered armored black-and-gold gauntlet glove in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png",
+      "reference_sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Dehya/disappointment.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Dehya/relief": {
+      "character": "Dehya",
+      "emotion": "relief",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Right hand wears fingerless glove exposing bare skin fingers instead of full-fingered armored black-and-gold gauntlet glove in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png",
+      "reference_sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Dehya/relief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Dehya/caring": {
+      "character": "Dehya",
+      "emotion": "caring",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Right hand wears fingerless glove exposing bare skin fingers instead of full-fingered armored black-and-gold gauntlet glove in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png",
+      "reference_sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Dehya/caring.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Dehya/love-1": {
+      "character": "Dehya",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Right hand wears fingerless glove exposing bare skin fingers instead of full-fingered armored black-and-gold gauntlet glove in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png",
+      "reference_sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Dehya/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Dehya/desire-1": {
+      "character": "Dehya",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Right hand wears fingerless glove exposing bare skin fingers instead of full-fingered armored black-and-gold gauntlet glove in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png",
+      "reference_sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Dehya/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Dahlia/admiration": {
+      "character": "Dahlia",
+      "emotion": "admiration",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Unheld floating blue book awkwardly stuck against his left upper arm/sleeve while left arm hangs straight down.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dahlia/approved-neutral.png",
+      "reference_sha256": "060e97d7ba0abddca72d6ac0747edf38b53406a888687ac3017da95c4dfb03d8",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Dahlia/admiration.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Dahlia/admiration-v001.jpg",
+      "raw_sha256": "e6e9a7b1a56487d66f6676e98a584f7001d95cffb516c8ca7c5326db412e1522",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Dahlia/admiration.png",
+      "output_sha256": "2c2e6c3156925df0cdc3879ff0bdce5d7ae04842d936e364b476b6ccb4c4d67c",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Kinich/smug": {
+      "character": "Kinich",
+      "emotion": "smug",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Duplicated teal pixel-art tattoo added onto bare right upper arm (only belongs on left upper arm per REF: neutral).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kinich/approved-neutral.png",
+      "reference_sha256": "45fcdd3e3c59eba880fe1c06e224b6a1c9266f0c64f7d6e7c751239da5de862d",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kinich/smug.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kinich/love-1": {
+      "character": "Kinich",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Pupils in both yellow-green eyes are tiny faint white specks/blurs that do not read as distinct heart shapes.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kinich/approved-neutral.png",
+      "reference_sha256": "45fcdd3e3c59eba880fe1c06e224b6a1c9266f0c64f7d6e7c751239da5de862d",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kinich/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kinich/desire-1": {
+      "character": "Kinich",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both yellow-green eyes contain only tiny faint pale vertical slits/dots with no readable heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kinich/approved-neutral.png",
+      "reference_sha256": "45fcdd3e3c59eba880fe1c06e224b6a1c9266f0c64f7d6e7c751239da5de862d",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kinich/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Nefer/caring": {
+      "character": "Nefer",
+      "emotion": "caring",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Extended palm-up left hand missing black glove over palm and thumb (sleeve ends at wrist leaving whole palm bare).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nefer/approved-neutral.png",
+      "reference_sha256": "932d546bdcb1eb2f9aa8aadc5d8de90355c574bbdea7d9d64ca2bfe34e9bb9a4",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Nefer/caring.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Nefer/love-1": {
+      "character": "Nefer",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both bright green eyes only show plain bright white oval/round highlights with no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nefer/approved-neutral.png",
+      "reference_sha256": "932d546bdcb1eb2f9aa8aadc5d8de90355c574bbdea7d9d64ca2bfe34e9bb9a4",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Nefer/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Nefer/desire-1": {
+      "character": "Nefer",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both bright green eyes have normal pupils with tiny plain white dots and no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nefer/approved-neutral.png",
+      "reference_sha256": "932d546bdcb1eb2f9aa8aadc5d8de90355c574bbdea7d9d64ca2bfe34e9bb9a4",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Nefer/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Shikanoin Heizou/desire-1": {
+      "character": "Shikanoin Heizou",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Prominent patterned beige/tan waist flap behind left hip is completely missing, and asymmetric red braided armband from left arm is duplicated onto right arm.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Shikanoin Heizou/approved-neutral.png",
+      "reference_sha256": "ef39c8253865145e25c47cd2a6706142fb864250d5a58fcff5ea6591d091b2ca",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Shikanoin Heizou/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Wriothesley/love-1": {
+      "character": "Wriothesley",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both lilac-grey eyes have completely normal round dark pupils with tiny plain highlights and no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wriothesley/approved-neutral.png",
+      "reference_sha256": "8e8db0c2e058aa1db7a656a2675b3816e1be04eedbfd4d39f8d86e8345e83c84",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Wriothesley/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Wriothesley/desire-1": {
+      "character": "Wriothesley",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both lilac-grey eyes have completely normal round dark pupils with tiny plain highlights and no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wriothesley/approved-neutral.png",
+      "reference_sha256": "8e8db0c2e058aa1db7a656a2675b3816e1be04eedbfd4d39f8d86e8345e83c84",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Wriothesley/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Aloy/anger": {
+      "character": "Aloy",
+      "emotion": "anger",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "OTHER"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Large opaque white unremoved background patches trapped inside enclosed gaps between both arms/elbows and waist/torso.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Aloy/approved-neutral.png",
+      "reference_sha256": "e52ff434c92cf5f2813306a3a55a0f637b20d9b3bb9ffb41f38287ebb6f74c0e",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Aloy/anger.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Aloy/anger-v001.jpg",
+      "raw_sha256": "f9d59f1c4dcce1412b7ae0f512376e3d0e9ab58e265537310012af66b9ddf452",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Aloy/anger.png",
+      "output_sha256": "c551dee2bb6c097bfae0c083c98a4e2152961df380219e7436c46d58e3a57601",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Zibai/love-1": {
+      "character": "Zibai",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes have regular golden irises with tiny round/oval highlights and NO heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Zibai/approved-neutral.png",
+      "reference_sha256": "8e5aac53a8009ac3bb80193e5df0f3c026766964a84fbeac1a7b976f2268ddad",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Zibai/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Zibai/desire-1": {
+      "character": "Zibai",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes have regular golden irises with tiny oval/round sparkles and NO readable heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Zibai/approved-neutral.png",
+      "reference_sha256": "8e5aac53a8009ac3bb80193e5df0f3c026766964a84fbeac1a7b976f2268ddad",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Zibai/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Zibai/pride": {
+      "character": "Zibai",
+      "emotion": "pride",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Faint semi-transparent white alpha haze / rectangular glow artifact around top of head and hairpiece/horns.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Zibai/approved-neutral.png",
+      "reference_sha256": "8e5aac53a8009ac3bb80193e5df0f3c026766964a84fbeac1a7b976f2268ddad",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Zibai/pride.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Emilie/love-1": {
+      "character": "Emilie",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes have plain pink irises with small round white dot highlights and NO heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Emilie/approved-neutral.png",
+      "reference_sha256": "ad9fde9a5479a1e2d581ab05eaca7d496cc16e9555b81d32a6028d7f9a1cc49c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Emilie/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Durin/love-1": {
+      "character": "Durin",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes have plain pink irises with tiny round white dots and NO heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Durin/approved-neutral.png",
+      "reference_sha256": "ef4a731b1126f5e66ccdb522415dc9a5079a68b07aecf58f3a68f2bba3cd133d",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Durin/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Nicole/love-1": {
+      "character": "Nicole",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes have plain light blue irises with normal pupils and NO heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nicole/approved-neutral.png",
+      "reference_sha256": "e49495533680f4c165a37c6dd7a2ae0067752b60a9550b37656a849041b6edcf",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Nicole/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Nicole/love-1-v001.jpg",
+      "raw_sha256": "05c1ed1dedd69cfd2f2bf839f9cf44fdf98bd674502da81bf5a1bf3ebf3fa47d",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Nicole/love-1.png",
+      "output_sha256": "feb5ac2998aa5bd375759d50ce458d7364985112497c2d85f34a524509fb8ece",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and heart-eye zoom"
+    },
+    "Nicole/desire-1": {
+      "character": "Nicole",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both eyes have plain pale blue irises with NO heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nicole/approved-neutral.png",
+      "reference_sha256": "e49495533680f4c165a37c6dd7a2ae0067752b60a9550b37656a849041b6edcf",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Nicole/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Nicole/caring": {
+      "character": "Nicole",
+      "emotion": "caring",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OTHER"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Faint semi-transparent white alpha halo/glow artifact above top of her white hat.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nicole/approved-neutral.png",
+      "reference_sha256": "e49495533680f4c165a37c6dd7a2ae0067752b60a9550b37656a849041b6edcf",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Nicole/caring.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Xiao/desire-1": {
+      "character": "Xiao",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both golden eyes have regular pupils with NO heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xiao/approved-neutral.png",
+      "reference_sha256": "cac9f02ac93cfa411f20a2729b2427adc177aa6f00f6b6befdb2cebcc48d1104",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Xiao/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Xiao/love-1": {
+      "character": "Xiao",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Left shoulder/upper arm exposed with duplicated green yaksha tattoo (asymmetric tattoo belongs only on bare right arm per REF: neutral).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xiao/approved-neutral.png",
+      "reference_sha256": "cac9f02ac93cfa411f20a2729b2427adc177aa6f00f6b6befdb2cebcc48d1104",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Xiao/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Alhaitham/love-1": {
+      "character": "Alhaitham",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both open teal eyes only have plain white dot/oval highlights inside irises with no readable heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Alhaitham/approved-neutral.png",
+      "reference_sha256": "34dd6fc22b5a4b6e107d468f4c92bf2a3a99f2c8a16da4fed1cd182e58784ae0",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Alhaitham/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "retry_pending_quota_reset",
+      "rejected_raw_v001": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Alhaitham/love-1-v001.jpg",
+      "rejected_raw_v001_sha256": "a0a60f43999cc4498b80d7a3db8a02d887508e0be67dc2c4a33153666bd6c5fe",
+      "rejected_reason": "White heart pupils still too faint against narrow pale-teal/red-ringed irises, and small extra gold ring appeared on right ring finger. Preserved in raw/ for provenance; queued for fresh retry from approved-neutral.png.",
+      "error": "gemini-nano-banana-3 quota exhausted before retry (resets 2026-12-13T02:59:40Z)"
+    },
+    "Alhaitham/desire-1": {
+      "character": "Alhaitham",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both open teal eyes only have plain round white/pale dot pupils with no heart shape at all.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Alhaitham/approved-neutral.png",
+      "reference_sha256": "34dd6fc22b5a4b6e107d468f4c92bf2a3a99f2c8a16da4fed1cd182e58784ae0",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Alhaitham/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Flins/love-1": {
+      "character": "Flins",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both open golden eyes have plain round dark/white dot pupils with no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Flins/approved-neutral.png",
+      "reference_sha256": "fd0d46fba81aa6eb15bf6f3f18b9a5dc2ceafcb85dd6a25ef821b156f1314cf6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Flins/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Flins/desire-1": {
+      "character": "Flins",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both open golden eyes only have tiny round white highlight dots in center with no readable heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Flins/approved-neutral.png",
+      "reference_sha256": "fd0d46fba81aa6eb15bf6f3f18b9a5dc2ceafcb85dd6a25ef821b156f1314cf6",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Flins/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kuki Shinobu/desire-1": {
+      "character": "Kuki Shinobu",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "OTHER",
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Open pink mouth/lips hole drawn straight through her solid black ninja face mask; also weak/tiny heart pupil in viewer-right eye.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kuki Shinobu/approved-neutral.png",
+      "reference_sha256": "be128c9b3e026a988baf331524b219341fd46733b019ef31c5c8c9bd74244bb1",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kuki Shinobu/desire-1.txt",
+      "chroma_key": {
+        "color": "blue",
+        "hex": "#0000FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Kuki Shinobu/desire-1-v001.jpg",
+      "raw_sha256": "f27f7c7f4e801950d7a92744cb1554d3e15095a13155e95f24df524ff08dca7a",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Kuki Shinobu/desire-1.png",
+      "output_sha256": "be34a9b4aa2ca228fc7079a358732e8527c1ed2ac30788c14999955db3cdbc1e",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Ningguang/desire-1": {
+      "character": "Ningguang",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both open red-amber eyes only have plain round/oval white dot pupils with no readable heart shape.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ningguang/approved-neutral.png",
+      "reference_sha256": "df8b63e71689d4a7936daafad5235d95219bfdd6f46a53419ab6cf8b7b06b43f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Ningguang/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Tartaglia/desire-1": {
+      "character": "Tartaglia",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both open blue eyes only have plain round white/light-blue center highlights with no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tartaglia/approved-neutral.png",
+      "reference_sha256": "1ebc7d9f3d27068c043a94782e7cc9d03bb976d4a609a146fdfd5182a76c355c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Tartaglia/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Mavuika/desire-1": {
+      "character": "Mavuika",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both amber/gold eyes have completely circular sun-ring pupils identical to REF: neutral; heart-shaped pupils completely missing.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Mavuika/approved-neutral.png",
+      "reference_sha256": "8c72d12bfaae1cd3d49dd5d1b0701e976bf0b1e84e1b7be22bf10712ce464291",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Mavuika/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Ifa/love-1": {
+      "character": "Ifa",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both cyan irises contain only tiny unreadable pinkish/coral specks/smudges that do not read as distinct heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ifa/approved-neutral.png",
+      "reference_sha256": "fcad0c7f6d2fa49ccaa615d83af96a400a697481988d228db4c186378f34b1dd",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Ifa/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Ifa/desire-1": {
+      "character": "Ifa",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils completely missing from both eyes (plain normal cyan irises with tiny round highlights).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ifa/approved-neutral.png",
+      "reference_sha256": "fcad0c7f6d2fa49ccaa615d83af96a400a697481988d228db4c186378f34b1dd",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Ifa/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Odette/pride": {
+      "character": "Odette",
+      "emotion": "pride",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Right hand wears dark blue glove on white filigree sleeve instead of white glove; left hand bare skin instead of dark blue glove.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/pride.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Odette/anger": {
+      "character": "Odette",
+      "emotion": "anger",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Right hand and wrist wear dark blue glove emerging from white filigree sleeve instead of full white glove.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/anger.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/anger-v001.jpg",
+      "raw_sha256": "2670e834eda96e538bce2ae7d8c2d9ec6a567dea7127ae0ef6dfade8281c3dde",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/anger.png",
+      "output_sha256": "443ed71a93e3590348923fea82d9fb3de4822389d9a17b0b39569efd255baf15",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Odette/grief": {
+      "character": "Odette",
+      "emotion": "grief",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Right hand has bare skin fingers emerging from partial white glove instead of full white glove matching REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/grief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Odette/disgust": {
+      "character": "Odette",
+      "emotion": "disgust",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Raised right hand is bare skin emerging from incorrect dark blue wrist cuff attached to white filigree sleeve.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/disgust.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/disgust-v001.jpg",
+      "raw_sha256": "f05aeeeebff38e5536915e38f6b9f19f47be97c5c6f725a70de22de6676ed1ed",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/disgust.png",
+      "output_sha256": "4b4ee9c9d81002af87a3adbed0a89034cf3dc3393c04cb987659958effe48bf5",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Odette/disappointment": {
+      "character": "Odette",
+      "emotion": "disappointment",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Hanging right hand wears dark blue glove attached to white filigree forearm sleeve instead of white glove.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/disappointment.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/disappointment-v001.jpg",
+      "raw_sha256": "da89969f1b8e0c9968fcbb9518d5a605c8daef4a2c65c9ae50221c2c9cd13821",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/disappointment.png",
+      "output_sha256": "f2c87e89735ceefc0ed0ab95ec3b2d074bef6a2f6cf7f4e1bb63709dd23ec90a",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Odette/relief": {
+      "character": "Odette",
+      "emotion": "relief",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Asymmetric sleeves/gloves broken: right arm wears dark blue laced sleeve (white filigree sleeve missing) with bare hand; left hand also bare.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/relief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Odette/admiration": {
+      "character": "Odette",
+      "emotion": "admiration",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Right arm wears dark blue crisscross-laced glove duplicating left arm instead of white filigree sleeve and white glove.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/admiration.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/admiration-v001.jpg",
+      "raw_sha256": "aafdb337b72e7bf321741d4b196b23c2247aaab7d1e0f8ac94aa2cbafbcbc909",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/admiration.png",
+      "output_sha256": "6458bedb557187f530e564e143180df5e18568a62a35a525656aef1c5fc28fb8",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Odette/gratitude": {
+      "character": "Odette",
+      "emotion": "gratitude",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Right arm wears dark blue crisscross-laced glove duplicating left arm instead of white filigree sleeve and white glove.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/gratitude.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/gratitude-v001.jpg",
+      "raw_sha256": "e46f384969e985555ea37aacb97f5b040ef4b9ca984263a5a93a049a550a5e48",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/gratitude.png",
+      "output_sha256": "9130a31a1602af7027ddad991e77c1d7f4cd0583fce9854b3cdf7d17b98228f7",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Odette/caring": {
+      "character": "Odette",
+      "emotion": "caring",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Hanging right hand wears dark blue glove attached to white filigree forearm sleeve instead of white glove.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/caring.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/caring-v001.jpg",
+      "raw_sha256": "a501a339ec3e36f4ed04e49fb780af2fedee823ae1e55d77a57d0ad7c82f4dc9",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/caring.png",
+      "output_sha256": "7dc834727c25174c7cfa0298dfb1544693e763e2cae43940c9e21a4405749f4d",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Odette/love-1": {
+      "character": "Odette",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both purple irises have plain round white highlights/pupils identical to REF: neutral; heart-shaped pupils completely missing.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Odette/desire-1": {
+      "character": "Odette",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Right hand wears dark blue glove instead of white glove; also heart-shaped pupils completely missing from both purple eyes.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png",
+      "reference_sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Odette/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/desire-1-v001.jpg",
+      "raw_sha256": "6ac601955a37c078d49c7a5254ee7bc92ae6a1e0ff3bc0b2121ee13cb31e2697",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/desire-1.png",
+      "output_sha256": "0a25fd85fa93072fe4f2646866391f450c3b6d7d76321ad9444168f3278b55ff",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Thoma/love-1": {
+      "character": "Thoma",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both green irises have plain round dark-green pupils identical to REF: neutral; heart-shaped pupils completely missing.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Thoma/approved-neutral.png",
+      "reference_sha256": "ad0fb914f79a0fece602e40efac476669b8871df1d149f32bb1368f21850172d",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Thoma/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Thoma/desire-1": {
+      "character": "Thoma",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both green irises have plain round dark-green pupils identical to REF: neutral; heart-shaped pupils completely missing.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Thoma/approved-neutral.png",
+      "reference_sha256": "ad0fb914f79a0fece602e40efac476669b8871df1d149f32bb1368f21850172d",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Thoma/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Navia/desire-1": {
+      "character": "Navia",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Two separate black thigh-stocking bows merged into single oversized black bow straddling center gap between both thighs; bodice neckline sits lower.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Navia/approved-neutral.png",
+      "reference_sha256": "05347c1d1ae1cd8fc6fe1e3ee9d1b2816ed02291f765d3603a3313d28fca534a",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Navia/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Candace/admiration": {
+      "character": "Candace",
+      "emotion": "admiration",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OTHER"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Large stray opaque white unremoved background patch trapped between flowing purple waist ribbon and dark brown-and-gold sash loop.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Candace/approved-neutral.png",
+      "reference_sha256": "0130233f06109fe39476c313f0ad47b8b1562086ed2bfb7ce1c66af1d08ee626",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Candace/admiration.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Candace/admiration-v001.jpg",
+      "raw_sha256": "d083314736125c1903f8ddb234463c61eea9263434c0e1eb37b49c0f978ba271",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Candace/admiration.png",
+      "output_sha256": "3163ca954f73cc2a8779a96b64d6273131c4987f29119f508fa1bfbeec13734d",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Candace/disappointment": {
+      "character": "Candace",
+      "emotion": "disappointment",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Lost heterochromia: both eyes are gold/amber instead of canonical right violet/purple and left gold/amber in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Candace/approved-neutral.png",
+      "reference_sha256": "0130233f06109fe39476c313f0ad47b8b1562086ed2bfb7ce1c66af1d08ee626",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Candace/disappointment.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Candace/disappointment-v001.jpg",
+      "raw_sha256": "9ebac3db882a2ee5560fccaf34388218cee7592d57fc36d7cc9ca2c45ee70e92",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Candace/disappointment.png",
+      "output_sha256": "4e63174ffdc73be3027c8bc4d7f698598f806bdc864ffa5265ec0708de33f4b8",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Candace/relief": {
+      "character": "Candace",
+      "emotion": "relief",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Lost heterochromia: both eyes are gold/amber instead of canonical right violet/purple and left gold/amber in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Candace/approved-neutral.png",
+      "reference_sha256": "0130233f06109fe39476c313f0ad47b8b1562086ed2bfb7ce1c66af1d08ee626",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Candace/relief.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "candidate_pending_user_review",
+      "raw": "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Candace/relief-v001.jpg",
+      "raw_sha256": "9174ad18cd8b7420bef934747099a2cec430a3f7091b78786123ab89d82aa51c",
+      "output": "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Candace/relief.png",
+      "output_sha256": "6f8bf30c77ddd66057abd033857d534e1dde76bf7d39b3160e6975e0e2923abb",
+      "dimensions": [
+        756,
+        1344
+      ],
+      "alpha_extraction": "chroma-key flood-fill + interior hole removal + edge despill (RGBA PNG)",
+      "qa_check": "Verified clean on full-body, hands, outfit, alpha transparency, and face/eye zoom"
+    },
+    "Illuga/love-1": {
+      "character": "Illuga",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils missing/unreadable in both eyes (tiny plain round pale/pinkish dots).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Illuga/approved-neutral.png",
+      "reference_sha256": "9d1c902f98172411dbd8f11c76129cc8d2d0da53d67f3cf936b358161e1b7ff8",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Illuga/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Illuga/desire-1": {
+      "character": "Illuga",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils missing/unreadable in both eyes (tiny soft round pinkish/white blobs).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Illuga/approved-neutral.png",
+      "reference_sha256": "9d1c902f98172411dbd8f11c76129cc8d2d0da53d67f3cf936b358161e1b7ff8",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Illuga/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Neuvillette/love-1": {
+      "character": "Neuvillette",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils completely missing in both open violet eyes.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Neuvillette/approved-neutral.png",
+      "reference_sha256": "ef0811d3de345db5b16e2bdb77ce12714897909ea2df765ea2867e6f8b1817cd",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Neuvillette/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Neuvillette/desire-1": {
+      "character": "Neuvillette",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-18-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils completely missing in both open violet eyes.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Neuvillette/approved-neutral.png",
+      "reference_sha256": "ef0811d3de345db5b16e2bdb77ce12714897909ea2df765ea2867e6f8b1817cd",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Neuvillette/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Ororon/love-1": {
+      "character": "Ororon",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils completely missing in both eyes (plain round white dots; also right-wrist silver chain shifted onto right lapel).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ororon/approved-neutral.png",
+      "reference_sha256": "7206a6d006a94e70ff66a72db633523949e1a054039ec7a85d61d7cd9459dc60",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Ororon/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Ororon/desire-1": {
+      "character": "Ororon",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Heart-shaped pupils completely missing in both eyes (plain round white circular pupils).",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ororon/approved-neutral.png",
+      "reference_sha256": "7206a6d006a94e70ff66a72db633523949e1a054039ec7a85d61d7cd9459dc60",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Ororon/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Tighnari/anger": {
+      "character": "Tighnari",
+      "emotion": "anger",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Duplicated asymmetric single sleeve: left arm covered by tight dark-navy long undersleeve instead of bare left forearm below short sleeve.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png",
+      "reference_sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Tighnari/anger.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Tighnari/grief": {
+      "character": "Tighnari",
+      "emotion": "grief",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Duplicated asymmetric single sleeve: left arm covered by tight dark-navy long undersleeve instead of bare left forearm below short sleeve.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png",
+      "reference_sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Tighnari/grief.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Tighnari/love-1": {
+      "character": "Tighnari",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Duplicated asymmetric single sleeve: left arm covered by tight dark-navy long undersleeve instead of bare left forearm below short sleeve.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png",
+      "reference_sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Tighnari/love-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Tighnari/desire-1": {
+      "character": "Tighnari",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "OUTFIT",
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Duplicated dark-navy long undersleeve on left arm; also washed-out pale green eyes with tiny blurry dots instead of readable heart pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png",
+      "reference_sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Tighnari/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Xilonen/desire-1": {
+      "character": "Xilonen",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-15-ten-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both green irises contain only tiny round pinkish-white circular dots inside dark pupil rings instead of distinct readable heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xilonen/approved-neutral.png",
+      "reference_sha256": "be1677f773c39105e0b3d7818fe9f4a7cf5e42bc2b42fc8ee8a02e63ac0294fe",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Xilonen/desire-1.txt",
+      "chroma_key": {
+        "color": "magenta",
+        "hex": "#FF00FF"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Chasca/love-1": {
+      "character": "Chasca",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both blue irises contain only faint tiny pale white/blue dot highlights that do not read as distinct heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Chasca/approved-neutral.png",
+      "reference_sha256": "61752792e854680d36a6bbf3562efd757bf5b11e5bdd71c1799be9998b69000f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Chasca/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Chasca/desire-1": {
+      "character": "Chasca",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both blue irises have normal dark blue pupils with tiny round white highlights and no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Chasca/approved-neutral.png",
+      "reference_sha256": "61752792e854680d36a6bbf3562efd757bf5b11e5bdd71c1799be9998b69000f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Chasca/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Chasca/disgust": {
+      "character": "Chasca",
+      "emotion": "disgust",
+      "source_run": "art/sprites/2026-11-17-fifteen-character-expansion",
+      "audit_categories": [
+        "OUTFIT"
+      ],
+      "audit_severity": "MEDIUM",
+      "audit_defect": "Left hand wears solid full-fingered black glove covering all fingers instead of fingerless glove with bare exposed fingers in REF: neutral.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Chasca/approved-neutral.png",
+      "reference_sha256": "61752792e854680d36a6bbf3562efd757bf5b11e5bdd71c1799be9998b69000f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Chasca/disgust.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaeya/love-1": {
+      "character": "Kaeya",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Single visible left eye shows bright whitish-lavender circular/4-point-star glow instead of distinct readable heart-shaped pupil.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaeya/approved-neutral.png",
+      "reference_sha256": "7efaf3537463789688e903f99c3b4c6488a4be681b502d44b1a523f7bbb4811c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaeya/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Kaeya/desire-1": {
+      "character": "Kaeya",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Single visible left eye retains standard Khaenriah diamond/star pupil with no heart-shaped pupil.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaeya/approved-neutral.png",
+      "reference_sha256": "7efaf3537463789688e903f99c3b4c6488a4be681b502d44b1a523f7bbb4811c",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Kaeya/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Varka/love-1": {
+      "character": "Varka",
+      "emotion": "love-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both blue irises contain only tiny blurred pale-white dot/oval highlights that do not read as distinct heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Varka/approved-neutral.png",
+      "reference_sha256": "14e242b5c802807c7d9dbe7e3352ef05f3452af49aac5b6f48f9b9d6fc46426f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Varka/love-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    },
+    "Varka/desire-1": {
+      "character": "Varka",
+      "emotion": "desire-1",
+      "source_run": "art/sprites/2026-12-03-remaining-25-character-expansion",
+      "audit_categories": [
+        "HEART_EYES"
+      ],
+      "audit_severity": "HIGH",
+      "audit_defect": "Both blue irises have completely normal dark-blue pupils with tiny white specular highlights and no heart-shaped pupils.",
+      "reference": "art/sprites/2026-12-12-sprite-audit-regenerations/references/Varka/approved-neutral.png",
+      "reference_sha256": "14e242b5c802807c7d9dbe7e3352ef05f3452af49aac5b6f48f9b9d6fc46426f",
+      "prompt": "art/sprites/2026-12-12-sprite-audit-regenerations/prompts/Varka/desire-1.txt",
+      "chroma_key": {
+        "color": "green",
+        "hex": "#00FF00"
+      },
+      "model": "gemini-nano-banana-3",
+      "status": "pending_quota_reset",
+      "error": "429 RESOURCE_EXHAUSTED / QUOTA_EXHAUSTED on gemini-nano-banana-3 (resets 2026-12-13T02:59:40Z)"
+    }
+  }
+}

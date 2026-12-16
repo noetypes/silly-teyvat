@@ -1,0 +1,13 @@
+Full-body vertical 9:16 anime visual-novel character sprite of Aloy from Genshin Impact expressing `anger`.
+
+The supplied approved neutral image is the SOLE image reference: strictly preserve the exact character identity, skin tone, hair, eyes, costume, accessories, asymmetric details, body proportions, and crisp cel-shaded anime rendering style without elongating the torso or legs.
+
+Base acting and character guidance from original prompt: Use case: stylized-concept. Create one full-body visual-novel sprite of Aloy from Genshin Impact expressing anger. The supplied explicitly approved neutral is the sole image reference; preserve her identity, freckles, hair, eyes, costume, accessories, compact Medium Female proportions and polished anime illustration style. Show controlled anger, brows lowered and a firm closed mouth, standing tall with her right hand in a loose fist near her waist and her left hand relaxed, in keeping with her grounded, direct hunter's character. Vary her pose without elongating her torso or legs. Natural hands have a palm, four fingers and a separate opposable thumb, naturally articulated, no extreme foreshortening. Exactly two legs and two feet, a balanced stance, one coherent mouth. Use normal pupils. Complete silhouette including hair and shoes, 92–96% visible height and 2–4% top and bottom padding, genuine transparent background. No scenery, shadows, effects, floating hearts, text, labels, weapons, or additional characters.
+
+Ensure clean separation between arms, elbows, and waist so the solid chroma-key background cleanly fills every enclosed gap between arms and torso with zero trapped white patches.
+
+Keep the character's exact canonical normal pupils from the approved neutral reference (NO heart pupils).
+
+Anatomy & framing: Complete full-body head-to-toe silhouette including hair, headwear, wings/tails, hands, and shoes with ~3% padding at top and bottom. Both hands clearly articulated with a palm, four fingers, and a separate opposable thumb (5 digits per hand), cleanly separated from clothing; avoid extreme foreshortening. Exactly two legs and two feet in an uncomplicated balanced stance. One coherent mouth.
+
+MANDATORY BACKGROUND: Completely flat, uniform solid bright neon chroma-key green (#00FF00) background with ZERO shadows, ZERO gradients, ZERO glow/haze, ZERO light spill onto the character, ZERO scenery, ZERO floating effects/hearts/doodles, ZERO text/labels/watermarks, and ZERO extra props or weapons.

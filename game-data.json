@@ -15297,6 +15297,1606 @@
       "bytes": 1193446,
       "sha256": "d91a1334c10cb9bd1f4e8ebfd85e4b68adfa16e9317630b691fe03b5e7eda375"
     },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Alhaitham.webp": {
+      "bytes": 824194,
+      "sha256": "33b2d56d83940c04bf38bd467acf9f69620c4a3152484d099550ddd519a58243"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Aloy.webp": {
+      "bytes": 662066,
+      "sha256": "7c57afcc6ea3f46a21f09314fb5f7cc49d1a167e06aaa0829432a00719bc3146"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Alyosha.webp": {
+      "bytes": 751402,
+      "sha256": "eae76e7bb5fbc8dd87da526b625766c51dd712158729cdeb5c10af61a68ab2ab"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Arataki Itto.webp": {
+      "bytes": 968178,
+      "sha256": "1e358ecffb161b0b95e13f02b0abbd86ccccc27b7e218f5d79c8d91aa625ab08"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Candace.webp": {
+      "bytes": 851198,
+      "sha256": "20e6a194f1f767631606cbba2606e09219c7b9a8e6caf1c7231a23849089a6d8"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Chasca.webp": {
+      "bytes": 992614,
+      "sha256": "a71206d4ac6557628f8d0a5cb7f99d222f1b126c20423c6fa67f4d0e0a314233"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Chongyun.webp": {
+      "bytes": 615998,
+      "sha256": "4c9ec0ef1c34e7dfd0f6f630102493759e893e8de1b18dbb3356392ed66b26f8"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Citlali.webp": {
+      "bytes": 788134,
+      "sha256": "e930745851e79beebe11cb9d6ce278677415b9c72812428367ff98fedea8be73"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Clorinde.webp": {
+      "bytes": 733160,
+      "sha256": "709e11c02a286f17fd438a8df93ee44cda4a37cc223bacacc717816da40912bd"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Cyno.webp": {
+      "bytes": 972996,
+      "sha256": "9486a6bc079f69fc916b24ee098cd45946d5d7c4572faae6194f98cf576d6312"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Dahlia.webp": {
+      "bytes": 759812,
+      "sha256": "0c49a2c342ae68168b3b4bb67b32aa1315d40659107cb6fea6264a81c6b00606"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Dehya.webp": {
+      "bytes": 978752,
+      "sha256": "c454954d99b86749e6d8e0a5783b880e96e33214d67de0df4017a96f9120297d"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Durin.webp": {
+      "bytes": 1016704,
+      "sha256": "f51289e33b55235a39a082cb874c64ebeaaf6f2d16773f094ab0a87cb030f3c2"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Emilie.webp": {
+      "bytes": 778634,
+      "sha256": "740dd0f5480aa84c9b1222d411b9697edf0c7d161aceacf011d0a426934fe8d2"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Escoffier.webp": {
+      "bytes": 915556,
+      "sha256": "30999ac6402108c205ec2a248e3b18149e76e90ac6daa697ab5266b3b26c9c19"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Eula.webp": {
+      "bytes": 692560,
+      "sha256": "faeb20bcfa75ecbfe3d5e74f39bd281b27a50dc1fee3918956dc1dc5f9fb285e"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Flins.webp": {
+      "bytes": 927938,
+      "sha256": "d61ab7ac9c0d8a480eb3220718c61fce8823c3d779403e76f1db4f2d9c429a15"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Freminet.webp": {
+      "bytes": 645606,
+      "sha256": "d39cc5265724888b05c7f10068641c1e9b3e0db5c208114abec3ec5bd42a97c1"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Gaming.webp": {
+      "bytes": 742992,
+      "sha256": "af2fca082b2d7be330e0e2fc52e245220e53dd4f5130a268cba869b5d5644d6e"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Gorou.webp": {
+      "bytes": 793580,
+      "sha256": "ccb73c9b9ab033ada66d69d809c8924ed370c77879c2727ae4ea113fc557ed13"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Ifa.webp": {
+      "bytes": 787324,
+      "sha256": "3d4cb28fb7cc5020a4dc552d9e82e25b6c6046a9a5158adeb2a0fe9cfa474368"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Illuga.webp": {
+      "bytes": 791976,
+      "sha256": "5cf1fdd846a7a2d9ebf3cbc1790e8fce93de79dbe6bda5838501b8a3bf280489"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Ineffa.webp": {
+      "bytes": 805438,
+      "sha256": "aa5236fd5ed9b9dca1fa96c6863f2332432606f961c555d6ebfb68e3c19e1bcb"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Jean.webp": {
+      "bytes": 601670,
+      "sha256": "3aaeef05e82fe83bf72da32cb4ea202fcd6ac45fb2a49e3a7e409548f176f514"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kaedehara Kazuha.webp": {
+      "bytes": 968368,
+      "sha256": "a9df43237dcc9a2147337d4fba63b3a451beda7a7972838341f20a7c5071bb96"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kaeya.webp": {
+      "bytes": 766180,
+      "sha256": "04ae4540945a0bd1f2b4be618ddc57bb2834874d105df687cd2212d493b5b61b"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kamisato Ayato.webp": {
+      "bytes": 929228,
+      "sha256": "dbb4670d8ca5de50cedd76889b273510b0d669815f0902f64faba1d19e034fac"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kaveh.webp": {
+      "bytes": 825656,
+      "sha256": "a55234d97abe82144160fa082fbdc17f6127a0527f34498d6e5b73bbfd7a3443"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kinich.webp": {
+      "bytes": 971878,
+      "sha256": "5b711d8ff45272c25a65165a70971b91f2ac5028e9fa7e496f4e00edc10c04a4"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kujou Sara.webp": {
+      "bytes": 891556,
+      "sha256": "f919d173a18c7f21315ae063876aaad0b4d7edddce274d8e8cbf66047386d739"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Kuki Shinobu.webp": {
+      "bytes": 618632,
+      "sha256": "530dbe643b09332e2d96e3f383f020ccf91db40b1b7782abfe30b16e2debfa3c"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Lan Yan.webp": {
+      "bytes": 972010,
+      "sha256": "fe0f494f436ff9bf609828c7b04fe2a31151680a328d64a6cb2153e6da2c60a6"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Lauma.webp": {
+      "bytes": 1063222,
+      "sha256": "aca2c6647fd2574b16a93f832c9ce35600013d07f3e2acf6edfaf7b459e0926b"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Linnea.webp": {
+      "bytes": 1055944,
+      "sha256": "18f4e9f8ab98a3734d35d16d5b64d42647da6dd9eeb34066d5fc5fc7257ac0c4"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Lohen.webp": {
+      "bytes": 881614,
+      "sha256": "b508fd1d2feb35d21bed4039c39949c2ebfcee226eb3a3a395994f3544f16e35"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Mavuika.webp": {
+      "bytes": 854080,
+      "sha256": "c750f5f25ccd33efaa899b71affb9e61463fd9332b0a935e27c52e522cdfc5cd"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Mika.webp": {
+      "bytes": 727354,
+      "sha256": "5a91f0d84edbd9c0d669f2f637599fa2a0819b98e2dbd9ca8ef9aba58f738428"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Navia.webp": {
+      "bytes": 896080,
+      "sha256": "f9e230fbacf0d35b63c560b016beee9806031278999cba843198f6ade116136e"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Nefer.webp": {
+      "bytes": 946494,
+      "sha256": "196f59ecba0786e878e4631515eb9c311224dee90584778c5df8ea5aee2484a8"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Neuvillette.webp": {
+      "bytes": 1710842,
+      "sha256": "aae156db21dc341c088de8b2b5d1ca8e8c123547793f9bac9be70d696c1ce9f5"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Nicole.webp": {
+      "bytes": 1392694,
+      "sha256": "463df1c18d080f079392839814f654cf2b422b5aefa5df4c384a32038c3bbb7f"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Nilou.webp": {
+      "bytes": 811752,
+      "sha256": "2e28486448293b0694233242b650dc89b20fb3d07a5d900d20b1ad3ffa7d03e0"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Ningguang.webp": {
+      "bytes": 1032778,
+      "sha256": "9509c80c26f0e173e0549401e9cbf237ac06c76f28d221b8e90d6f5a96974a63"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Odette.webp": {
+      "bytes": 771716,
+      "sha256": "98ca83b7560a13355a92fcc21edba496938ac2589557b34fd80449294a79691f"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Ororon.webp": {
+      "bytes": 883232,
+      "sha256": "167260570aeaaad8e52ffbebfcae958e87a2252c277f13250ef54bd201af531a"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Razor.webp": {
+      "bytes": 985678,
+      "sha256": "06775d4a5c47ca0506f0b82ecc5eb90aa7caf6f5ad2023f6381878a6e58532fd"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Rosaria.webp": {
+      "bytes": 815206,
+      "sha256": "f7362e7d6ac7be76e2600e24442b1130ee8099a7d0cd0654358977cfe4d1dd2f"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Sandrone.webp": {
+      "bytes": 1049780,
+      "sha256": "a295cd9bd349e3123ce44e835d67e83a6cc4d9029375e2e8661f1c13771f3332"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Sethos.webp": {
+      "bytes": 853096,
+      "sha256": "ab234f24ad0315bf63543874dbaf3d7b838cff7984a1a4b9ecd77ae7df46c12e"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Shikanoin Heizou.webp": {
+      "bytes": 723952,
+      "sha256": "5e8bb990d8e5143f9e253891ccafc5c94ff636a0f3e62d352cd5dca318b94dd3"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Skirk.webp": {
+      "bytes": 1024364,
+      "sha256": "0af20aeda9b8c85b68d7171e5aa787b414be45014ae1ce214082762fc109eab4"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Tartaglia.webp": {
+      "bytes": 593800,
+      "sha256": "1fa605ce7527df2143a6511f44586eb565924ad483b364d00848967d291e390d"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Thoma.webp": {
+      "bytes": 692298,
+      "sha256": "46e8697b04981c1362a81b64c3922123e5617395f17a5fa4ee138659f803fbba"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Tighnari.webp": {
+      "bytes": 862232,
+      "sha256": "4650e285197d47bad5069bc51b8b9dbc4935b6942ccb3fc832ec6e44b15bf7f7"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Varka.webp": {
+      "bytes": 1100936,
+      "sha256": "7e1e100c6f235c4a599f62e75f9804f7ec9d84d03ecee1ab3dfe51ded9386eaf"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Vesna.webp": {
+      "bytes": 1093694,
+      "sha256": "4b5f8c92ed6c0d3b681c5777e618719d9c45e1d67deff20c8dca1eea9999f48b"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Vodyanitsa.webp": {
+      "bytes": 1388370,
+      "sha256": "51b8cb55d5a2321706912d5473de496cc74c1c4e0fb025c2e3b142420abe0448"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Wanderer.webp": {
+      "bytes": 971620,
+      "sha256": "f2e8007b0f74ba1935e5758eb476798a6abdb69572ea18b209654231e497ddc5"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Wriothesley.webp": {
+      "bytes": 763720,
+      "sha256": "46b7efb5107b07eeabea7420ee3c1ba4995ffb09f3e41f6c3990ca9ffda716e2"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Xiao.webp": {
+      "bytes": 558618,
+      "sha256": "1bbce54a38ba2f80a11e06e42b4a75e14c008fb1745363f83f65258576ebfa7c"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Xilonen.webp": {
+      "bytes": 1017962,
+      "sha256": "73301feed9d2f2039e8623892cb0e333426e670251677939b89e5b67787e7ec6"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Xingqiu.webp": {
+      "bytes": 580840,
+      "sha256": "a8b4d6def26a0d2b674540a514ed662e76f11193233d75f9a4f2c0f0ae02c6a9"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Xinyan.webp": {
+      "bytes": 606818,
+      "sha256": "6f1d3f22c21faab7302d2a1f3499a95eadf8ebc4e754d37ca088943cbdd8ec32"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Yaoyao.webp": {
+      "bytes": 721050,
+      "sha256": "08fd9a8c2217311e08243af90b3e51b966f23a97da5d50e24f681f7d11479fcc"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Yoimiya.webp": {
+      "bytes": 683422,
+      "sha256": "65f90d3d529f81dbf61cebec52696091236ac5d5ddd6c8e612c8ed2c44c8e0c3"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Yumemizuki Mizuki.webp": {
+      "bytes": 128314,
+      "sha256": "75f2875302816fe2100a0dc92857f1a5af4ac7a9b861019be60c821d7240c83a"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Yun Jin.webp": {
+      "bytes": 722554,
+      "sha256": "90484a3fa5cfc1611ab076a8561a077f27540600c5cdca39ae96de2616865d76"
+    },
+    "art/sprites/2026-12-10-unpublished-sprite-review/Zibai.webp": {
+      "bytes": 943522,
+      "sha256": "d80ad1e2f1f8029bc31578d4a94228ec1c3350301c70434715f05edfd8aab6a0"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Alhaitham/desire-1-v001.png": {
+      "bytes": 1270582,
+      "sha256": "21a69f37637ca0b14b8f3da8365862e658bb2916189133ba791d4faf3b182f5c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Alhaitham/love-1-v001.png": {
+      "bytes": 1228053,
+      "sha256": "912d108cc23f74293c42005eec3e512bf01644fc76aa78d308b357da0e6a478e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Chasca/desire-1-v001.png": {
+      "bytes": 1653220,
+      "sha256": "dab49f8cdb06a36108f2a69556fd7dd1d8cb4cf8dcd079dfce913718fc7a8eff"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Chasca/disgust-v001.png": {
+      "bytes": 2070161,
+      "sha256": "404564fce17bbb8a2b87ad54f30b8fae85002c15ea5579f9b1590cf2c92c8e0a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Chasca/love-1-v001.png": {
+      "bytes": 2118871,
+      "sha256": "8167447d90d14099cbb00f52a96ddd79684ccebed960958b83e6728d3339d9e9"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Clorinde/desire-1-v001.png": {
+      "bytes": 1950378,
+      "sha256": "ab5cfa878c09d5c2063564589936d23b3ae0248859141cdb0b3dc9eb97265097"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Clorinde/love-1-v001.png": {
+      "bytes": 2022360,
+      "sha256": "b77aeb865bc71a35540cdf5ef6174c302b2fd3218ecf47dc7f1db33690286c53"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Cyno/desire-1-v001.png": {
+      "bytes": 2069737,
+      "sha256": "292496ba0a63184df4efb27a452adaebc469cf975a267951d6035c0e1443f8a6"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Dehya/caring-v001.png": {
+      "bytes": 1477020,
+      "sha256": "acf0fecc987f050afeccfbb8c2a1dcf03e1e17dec4aaed7803d8ca07140ab43a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Dehya/desire-1-v001.png": {
+      "bytes": 1630265,
+      "sha256": "96ce2728f5cd657e76da7c9db5d7500985e97e261c11dede23a2a525cd481099"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Dehya/disappointment-v001.png": {
+      "bytes": 1477267,
+      "sha256": "2158a74aa25bf5b1b389b51a854becbd7b26c36b407209b74ce8ab557926efe9"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Dehya/love-1-v001.png": {
+      "bytes": 1532062,
+      "sha256": "453dac25a442a3937280cae7ab3346a2abf0ccb6d411ed46a2d735e3a48d5a7b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Dehya/relief-v001.png": {
+      "bytes": 1506364,
+      "sha256": "dd204b5942c6129f7963659b05a8b53145bd2feed92ee1cf78c63f8f554057e1"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Durin/love-1-v001.png": {
+      "bytes": 1642860,
+      "sha256": "73e5c7f7aceb2782265c8ef6a1b3af27bd80fbee44362a3aa1dbb293f4c0987a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Emilie/love-1-v001.png": {
+      "bytes": 1377216,
+      "sha256": "7058322e4ce84a8581e602dfa32a338355c8542956d3516d18e6b5056b6fbb8a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Flins/desire-1-v001.png": {
+      "bytes": 1764562,
+      "sha256": "848d9c20ae32368a849e28c604642d66966f9f8a9d01cdc4909449ac186367d0"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Flins/love-1-v001.png": {
+      "bytes": 1678483,
+      "sha256": "c7f97dd682e6ae034f8d03653a0e755958c444e309c3f0e2e0642013f29524bc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Ifa/desire-1-v001.png": {
+      "bytes": 1846817,
+      "sha256": "af41396f7c20a90957e3a48d3c190a8907232731cbc6564b0c612f14b31bc37a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Ifa/love-1-v001.png": {
+      "bytes": 1299945,
+      "sha256": "822ac6a3f659747cf1c402d1f38577ee2a70a1bf2183002ba2f36a8cb9c1836f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Illuga/desire-1-v001.png": {
+      "bytes": 1634827,
+      "sha256": "6224bd103025b6f8a8b3017094f820ac3249c737371cd2a1f3060905b3693640"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Illuga/love-1-v001.png": {
+      "bytes": 1633030,
+      "sha256": "98472e76e5c5f19574df1cf56af16758ce8ecdf3613b48e0c65c1fb0aa88c0a8"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaeya/desire-1-v001.png": {
+      "bytes": 1113086,
+      "sha256": "6a4b4e3a146be4fe988107ee87f04359dc9188adb067b99f919d1136a8501eb3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaeya/love-1-v001.png": {
+      "bytes": 1131989,
+      "sha256": "7e9871b362e59f9381b8efafbe8f37c2abdbfa0bb63a1c35cf9b89026f8f30b7"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaveh/anger-v001.png": {
+      "bytes": 1370909,
+      "sha256": "1fb7eb8c4053725f53a54eac03fc06cc8a7e878727ec0b33a7270ff5464bf6dc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaveh/caring-v001.png": {
+      "bytes": 1387920,
+      "sha256": "6b2db9a9070cd10a2b2507f7660533a81560a68a51b98a906a1909b57c12bc9c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaveh/desire-1-v001.png": {
+      "bytes": 1478110,
+      "sha256": "82e7a3745069e98ba77a016228a27c64a9c9fa8e66862d8224788e53a996d16f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaveh/relief-v001.png": {
+      "bytes": 1294345,
+      "sha256": "67d7157f5d0da076e214ee96271f1893de32af9d4faf2b93433311f341e8d284"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kaveh/smug-v001.png": {
+      "bytes": 1341710,
+      "sha256": "57bc1561a9a25bc90ca4b259e96f8153e2c7a311be789fbf8e05e24ff346cc6b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kinich/desire-1-v001.png": {
+      "bytes": 1620392,
+      "sha256": "30119b461ac0d24ba7214aa523544e6d1fad9ec72f933cd2700fe39a25cd7a9b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kinich/love-1-v001.png": {
+      "bytes": 1561873,
+      "sha256": "7e5a1fc226201eb7b5714b01a53988a4bbf4a6812d58ddadde12ec25bec3c211"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Kinich/smug-v001.png": {
+      "bytes": 1580674,
+      "sha256": "dccf6c79a4823c51112a0d6fe55932461e994ee670b6c7d24cb39c663d68351e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Mavuika/desire-1-v001.png": {
+      "bytes": 1935456,
+      "sha256": "3f20efb328e778bf30c240c7dc54d3df6098ba82b363a97d89812432de785d99"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Navia/desire-1-v001.png": {
+      "bytes": 1712402,
+      "sha256": "f1a767ba834d6440efb479cf087ee8eb1448d6769f3418da8dcf06896ccd72fc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Nefer/caring-v001.png": {
+      "bytes": 1877595,
+      "sha256": "ac76a9664fd0d6195f5c2de89e76628966f12d70c777cdd260d221c81da08bb3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Nefer/desire-1-v001.png": {
+      "bytes": 1887041,
+      "sha256": "ab1bb955ffdc8d4de4c362f8dcd742d2d3063dad18918952af0c8806f956eafd"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Nefer/love-1-v001.png": {
+      "bytes": 1973964,
+      "sha256": "cd5b04b9577f53b7cfb06904f034ee667754082f26e1afea8e4a10368ceda7f4"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Neuvillette/desire-1-v001.png": {
+      "bytes": 1562072,
+      "sha256": "2b8ca12f9c94df0c55e3d5d093ed814c9a93619b084ed293605f2b1761c91f99"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Neuvillette/love-1-v001.png": {
+      "bytes": 1459813,
+      "sha256": "2ea40cbda87277891e1ef7ef6711b4211aed62fb8c70c38d4e24c4c048d5cc81"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Nicole/caring-v001.png": {
+      "bytes": 2036921,
+      "sha256": "f02b78ac9e9d9813a81c6e9c334561e90243c41d41385df3a2a5dc3ae3cb524b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Nicole/desire-1-v001.png": {
+      "bytes": 2041193,
+      "sha256": "392ea597fb5535e2549180f2a0af80f06db3fef4807302117d9dfbe578557f49"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Ningguang/desire-1-v001.png": {
+      "bytes": 1749149,
+      "sha256": "02fb536ac2830b73c5689b46ed8d394fe424c579da2bbb57e8afb109c3667f39"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Odette/grief-v001.png": {
+      "bytes": 1350245,
+      "sha256": "82e463f0a5da2f298cb887d24308538439d4ef22b18efd355a1497da4c20be2a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Odette/love-1-v001.png": {
+      "bytes": 1725693,
+      "sha256": "14ea0bff3de5195f446e1e64f22c383df17eced74061c501e7753ed56ee1777f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Odette/pride-v001.png": {
+      "bytes": 1406989,
+      "sha256": "7970ed4b289f3c8abcbff4896b95e70af5613a9cbf54995f109b118d845db5a8"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Odette/relief-v001.png": {
+      "bytes": 1232941,
+      "sha256": "b7c0e85c40ea88e2a4d3d4b3d954df89a07900cf3429f0144533e7b43e1247b8"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Ororon/desire-1-v001.png": {
+      "bytes": 1442381,
+      "sha256": "172b8e55242e68b31ab56f10fa0f2cb3aa53b4f724e1ebe8fba6de4a5f2916f7"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Ororon/love-1-v001.png": {
+      "bytes": 1416436,
+      "sha256": "72dd38d6f23997fdbc3b360df43b087b78b4cff21abc38048739ba591fd2af92"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Rosaria/desire-1-v001.png": {
+      "bytes": 1323612,
+      "sha256": "32c7bae8aae66b9f0d23ba67d38140f952f7e4f99322f15e72f5efabfa2dc215"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Sethos/disgust-v001.png": {
+      "bytes": 1389214,
+      "sha256": "b09586af7b3c2a1e0db89dec3f57293d06ec5cc8922abec32345ac7f6f98e329"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Sethos/grief-v001.png": {
+      "bytes": 1359029,
+      "sha256": "21eea6a25b01d698721677b7142e3d6e5ca684aaf354f7595fc8117b2bfc876e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Sethos/love-1-v001.png": {
+      "bytes": 1441397,
+      "sha256": "31c5c2fc7dbaf3d056467d40b353798aced1dc0ace81c1e163408e5223975e61"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Shikanoin Heizou/desire-1-v001.png": {
+      "bytes": 1215116,
+      "sha256": "609af03f27e1b103ae1fb373d6742c5be1bc5ff8c174875051c0030a1fdc9dd3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Tartaglia/desire-1-v001.png": {
+      "bytes": 1068737,
+      "sha256": "3bd653c5ce25f0eac7a53e8ca4408c6df1a18fc4bee1430f649b1c78db2aecfe"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Thoma/desire-1-v001.png": {
+      "bytes": 1768289,
+      "sha256": "6c1f7ed1a946e420ca18beae1c121c8a4e441a01ae62e9a7065f357e35790cb3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Thoma/love-1-v001.png": {
+      "bytes": 1697332,
+      "sha256": "1742ec3a53e899bb7523a877a0466f2ffebaf1be47de918d42991b60b2e45c9c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Tighnari/anger-v001.png": {
+      "bytes": 1381335,
+      "sha256": "c4191b66a83519a744a02b7e003f66dcc12f37d0621b32024653da96a4c9f61e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Tighnari/desire-1-v001.png": {
+      "bytes": 1354549,
+      "sha256": "f9ef18d50b4d969fefc2178b86566110f0e5285185ca334c879787ececf2b3ea"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Tighnari/grief-v001.png": {
+      "bytes": 1378133,
+      "sha256": "804d1e5980263f51d5b151ece361a176a3131d45ad7b370986e73dd24faed7f4"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Tighnari/love-1-v001.png": {
+      "bytes": 1317559,
+      "sha256": "c7861ae6abc216326ee6bfb407d94771887ca318d73b7cd9cb22baaefb3dab0c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Varka/desire-1-v001.png": {
+      "bytes": 1508900,
+      "sha256": "200f19a93aca99cc08b85a0955a74010a1b56d8b0cbd60ca7291ade5aed43f8f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Varka/love-1-v001.png": {
+      "bytes": 1545029,
+      "sha256": "767e553debfa79980cfe9acd60b4113011a6533408a70cdb6800372a9e6bbbe5"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Vodyanitsa/desire-1-v001.png": {
+      "bytes": 2105965,
+      "sha256": "f13e36de3166add0c0e2de8b159d07661ae993d589c146d9f888e28bd7e04fdd"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Vodyanitsa/love-1-v001.png": {
+      "bytes": 2156437,
+      "sha256": "bf4fb0c01a389681ad45d9c25dd937a45498b06205c6165ab6ecd6fa1592b947"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Vodyanitsa/relief-v001.png": {
+      "bytes": 1853864,
+      "sha256": "4c8d6d399428a624f2a67ef849aa15633e661ac87569ca517b09b4efa834241e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Wanderer/desire-1-v001.png": {
+      "bytes": 1752732,
+      "sha256": "5e824ed29e266d31f00bac30be17cc4de4f6e6a835c545ad7c2d94a3e012fbb2"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Wanderer/relief-v001.png": {
+      "bytes": 1835699,
+      "sha256": "0649b504e799d51fc28cd1a4b300d99202951b7aefdc51af2db9acf947eb0d3a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Wriothesley/desire-1-v001.png": {
+      "bytes": 1356375,
+      "sha256": "0e1f7ea22d68190bffa72a6a456758605f12566612b149b75a78e98a340d3170"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Wriothesley/love-1-v001.png": {
+      "bytes": 1388156,
+      "sha256": "90be4cc4eafd6be88d162f4e03346eff46be1f38c087132f7ffbf989f11f3e42"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Xiao/desire-1-v001.png": {
+      "bytes": 1214180,
+      "sha256": "edd62131e8cee2f6a16ba03d00917bdf82b5923bf620a957076386178452a950"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Xiao/love-1-v001.png": {
+      "bytes": 1128796,
+      "sha256": "75411fbe51fbae0cc540d7fe7c10942ba4a0ec1d5a021585ec49712c379cd63d"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Xilonen/desire-1-v001.png": {
+      "bytes": 1621183,
+      "sha256": "37099c40f29435efaf0d7731e35483505eb6fb25dd1944c204b8804989cd2a0e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Zibai/desire-1-v001.png": {
+      "bytes": 1668777,
+      "sha256": "567a0ec72024c606984a7b4cd4210e7e8db922878e6a690762427862b3cdea06"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Zibai/love-1-v001.png": {
+      "bytes": 1713089,
+      "sha256": "315f4d3c462797195e41d1de0e51cb755ec892f384a4193e11ea4ac585e2062d"
+    },
+    "art/sprites/2026-12-12-audit-continuation/raw/Zibai/pride-v001.png": {
+      "bytes": 1747943,
+      "sha256": "1a35ecc6dd66dd8fd608ef21aed57ca85fb455e27f5bfa3eaec7f8501f3edfbc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Alhaitham/desire-1.png": {
+      "bytes": 1270582,
+      "sha256": "21a69f37637ca0b14b8f3da8365862e658bb2916189133ba791d4faf3b182f5c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Alhaitham/love-1.png": {
+      "bytes": 1228053,
+      "sha256": "912d108cc23f74293c42005eec3e512bf01644fc76aa78d308b357da0e6a478e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Chasca/desire-1.png": {
+      "bytes": 1653220,
+      "sha256": "dab49f8cdb06a36108f2a69556fd7dd1d8cb4cf8dcd079dfce913718fc7a8eff"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Chasca/disgust.png": {
+      "bytes": 2070161,
+      "sha256": "404564fce17bbb8a2b87ad54f30b8fae85002c15ea5579f9b1590cf2c92c8e0a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Chasca/love-1.png": {
+      "bytes": 2118871,
+      "sha256": "8167447d90d14099cbb00f52a96ddd79684ccebed960958b83e6728d3339d9e9"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Clorinde/desire-1.png": {
+      "bytes": 1950378,
+      "sha256": "ab5cfa878c09d5c2063564589936d23b3ae0248859141cdb0b3dc9eb97265097"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Clorinde/love-1.png": {
+      "bytes": 2022360,
+      "sha256": "b77aeb865bc71a35540cdf5ef6174c302b2fd3218ecf47dc7f1db33690286c53"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Cyno/desire-1.png": {
+      "bytes": 2069737,
+      "sha256": "292496ba0a63184df4efb27a452adaebc469cf975a267951d6035c0e1443f8a6"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Dehya/caring.png": {
+      "bytes": 1477020,
+      "sha256": "acf0fecc987f050afeccfbb8c2a1dcf03e1e17dec4aaed7803d8ca07140ab43a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Dehya/desire-1.png": {
+      "bytes": 1630265,
+      "sha256": "96ce2728f5cd657e76da7c9db5d7500985e97e261c11dede23a2a525cd481099"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Dehya/disappointment.png": {
+      "bytes": 1477267,
+      "sha256": "2158a74aa25bf5b1b389b51a854becbd7b26c36b407209b74ce8ab557926efe9"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Dehya/love-1.png": {
+      "bytes": 1532062,
+      "sha256": "453dac25a442a3937280cae7ab3346a2abf0ccb6d411ed46a2d735e3a48d5a7b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Dehya/relief.png": {
+      "bytes": 1506364,
+      "sha256": "dd204b5942c6129f7963659b05a8b53145bd2feed92ee1cf78c63f8f554057e1"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Durin/love-1.png": {
+      "bytes": 1642860,
+      "sha256": "73e5c7f7aceb2782265c8ef6a1b3af27bd80fbee44362a3aa1dbb293f4c0987a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Emilie/love-1.png": {
+      "bytes": 1377216,
+      "sha256": "7058322e4ce84a8581e602dfa32a338355c8542956d3516d18e6b5056b6fbb8a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Flins/desire-1.png": {
+      "bytes": 1764562,
+      "sha256": "848d9c20ae32368a849e28c604642d66966f9f8a9d01cdc4909449ac186367d0"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Flins/love-1.png": {
+      "bytes": 1678483,
+      "sha256": "c7f97dd682e6ae034f8d03653a0e755958c444e309c3f0e2e0642013f29524bc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Ifa/desire-1.png": {
+      "bytes": 1846817,
+      "sha256": "af41396f7c20a90957e3a48d3c190a8907232731cbc6564b0c612f14b31bc37a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Ifa/love-1.png": {
+      "bytes": 1299945,
+      "sha256": "822ac6a3f659747cf1c402d1f38577ee2a70a1bf2183002ba2f36a8cb9c1836f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Illuga/desire-1.png": {
+      "bytes": 1634827,
+      "sha256": "6224bd103025b6f8a8b3017094f820ac3249c737371cd2a1f3060905b3693640"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Illuga/love-1.png": {
+      "bytes": 1633030,
+      "sha256": "98472e76e5c5f19574df1cf56af16758ce8ecdf3613b48e0c65c1fb0aa88c0a8"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaeya/desire-1.png": {
+      "bytes": 1113086,
+      "sha256": "6a4b4e3a146be4fe988107ee87f04359dc9188adb067b99f919d1136a8501eb3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaeya/love-1.png": {
+      "bytes": 1131989,
+      "sha256": "7e9871b362e59f9381b8efafbe8f37c2abdbfa0bb63a1c35cf9b89026f8f30b7"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaveh/anger.png": {
+      "bytes": 1370909,
+      "sha256": "1fb7eb8c4053725f53a54eac03fc06cc8a7e878727ec0b33a7270ff5464bf6dc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaveh/caring.png": {
+      "bytes": 1387920,
+      "sha256": "6b2db9a9070cd10a2b2507f7660533a81560a68a51b98a906a1909b57c12bc9c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaveh/desire-1.png": {
+      "bytes": 1478110,
+      "sha256": "82e7a3745069e98ba77a016228a27c64a9c9fa8e66862d8224788e53a996d16f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaveh/relief.png": {
+      "bytes": 1294345,
+      "sha256": "67d7157f5d0da076e214ee96271f1893de32af9d4faf2b93433311f341e8d284"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kaveh/smug.png": {
+      "bytes": 1341710,
+      "sha256": "57bc1561a9a25bc90ca4b259e96f8153e2c7a311be789fbf8e05e24ff346cc6b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kinich/desire-1.png": {
+      "bytes": 1620392,
+      "sha256": "30119b461ac0d24ba7214aa523544e6d1fad9ec72f933cd2700fe39a25cd7a9b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kinich/love-1.png": {
+      "bytes": 1561873,
+      "sha256": "7e5a1fc226201eb7b5714b01a53988a4bbf4a6812d58ddadde12ec25bec3c211"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Kinich/smug.png": {
+      "bytes": 1580674,
+      "sha256": "dccf6c79a4823c51112a0d6fe55932461e994ee670b6c7d24cb39c663d68351e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Mavuika/desire-1.png": {
+      "bytes": 1935456,
+      "sha256": "3f20efb328e778bf30c240c7dc54d3df6098ba82b363a97d89812432de785d99"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Navia/desire-1.png": {
+      "bytes": 1712402,
+      "sha256": "f1a767ba834d6440efb479cf087ee8eb1448d6769f3418da8dcf06896ccd72fc"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Nefer/caring.png": {
+      "bytes": 1877595,
+      "sha256": "ac76a9664fd0d6195f5c2de89e76628966f12d70c777cdd260d221c81da08bb3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Nefer/desire-1.png": {
+      "bytes": 1887041,
+      "sha256": "ab1bb955ffdc8d4de4c362f8dcd742d2d3063dad18918952af0c8806f956eafd"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Nefer/love-1.png": {
+      "bytes": 1973964,
+      "sha256": "cd5b04b9577f53b7cfb06904f034ee667754082f26e1afea8e4a10368ceda7f4"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Neuvillette/desire-1.png": {
+      "bytes": 1562072,
+      "sha256": "2b8ca12f9c94df0c55e3d5d093ed814c9a93619b084ed293605f2b1761c91f99"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Neuvillette/love-1.png": {
+      "bytes": 1459813,
+      "sha256": "2ea40cbda87277891e1ef7ef6711b4211aed62fb8c70c38d4e24c4c048d5cc81"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Nicole/caring.png": {
+      "bytes": 2036921,
+      "sha256": "f02b78ac9e9d9813a81c6e9c334561e90243c41d41385df3a2a5dc3ae3cb524b"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Nicole/desire-1.png": {
+      "bytes": 2041193,
+      "sha256": "392ea597fb5535e2549180f2a0af80f06db3fef4807302117d9dfbe578557f49"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Ningguang/desire-1.png": {
+      "bytes": 1749149,
+      "sha256": "02fb536ac2830b73c5689b46ed8d394fe424c579da2bbb57e8afb109c3667f39"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Odette/grief.png": {
+      "bytes": 1350245,
+      "sha256": "82e463f0a5da2f298cb887d24308538439d4ef22b18efd355a1497da4c20be2a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Odette/love-1.png": {
+      "bytes": 1725693,
+      "sha256": "14ea0bff3de5195f446e1e64f22c383df17eced74061c501e7753ed56ee1777f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Odette/pride.png": {
+      "bytes": 1406989,
+      "sha256": "7970ed4b289f3c8abcbff4896b95e70af5613a9cbf54995f109b118d845db5a8"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Odette/relief.png": {
+      "bytes": 1232941,
+      "sha256": "b7c0e85c40ea88e2a4d3d4b3d954df89a07900cf3429f0144533e7b43e1247b8"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Ororon/desire-1.png": {
+      "bytes": 1442381,
+      "sha256": "172b8e55242e68b31ab56f10fa0f2cb3aa53b4f724e1ebe8fba6de4a5f2916f7"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Ororon/love-1.png": {
+      "bytes": 1416436,
+      "sha256": "72dd38d6f23997fdbc3b360df43b087b78b4cff21abc38048739ba591fd2af92"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Rosaria/desire-1.png": {
+      "bytes": 1323612,
+      "sha256": "32c7bae8aae66b9f0d23ba67d38140f952f7e4f99322f15e72f5efabfa2dc215"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Sethos/disgust.png": {
+      "bytes": 1389214,
+      "sha256": "b09586af7b3c2a1e0db89dec3f57293d06ec5cc8922abec32345ac7f6f98e329"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Sethos/grief.png": {
+      "bytes": 1359029,
+      "sha256": "21eea6a25b01d698721677b7142e3d6e5ca684aaf354f7595fc8117b2bfc876e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Sethos/love-1.png": {
+      "bytes": 1441397,
+      "sha256": "31c5c2fc7dbaf3d056467d40b353798aced1dc0ace81c1e163408e5223975e61"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Shikanoin Heizou/desire-1.png": {
+      "bytes": 1215116,
+      "sha256": "609af03f27e1b103ae1fb373d6742c5be1bc5ff8c174875051c0030a1fdc9dd3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Tartaglia/desire-1.png": {
+      "bytes": 1068737,
+      "sha256": "3bd653c5ce25f0eac7a53e8ca4408c6df1a18fc4bee1430f649b1c78db2aecfe"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Thoma/desire-1.png": {
+      "bytes": 1768289,
+      "sha256": "6c1f7ed1a946e420ca18beae1c121c8a4e441a01ae62e9a7065f357e35790cb3"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Thoma/love-1.png": {
+      "bytes": 1697332,
+      "sha256": "1742ec3a53e899bb7523a877a0466f2ffebaf1be47de918d42991b60b2e45c9c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Tighnari/anger.png": {
+      "bytes": 1381335,
+      "sha256": "c4191b66a83519a744a02b7e003f66dcc12f37d0621b32024653da96a4c9f61e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Tighnari/desire-1.png": {
+      "bytes": 1354549,
+      "sha256": "f9ef18d50b4d969fefc2178b86566110f0e5285185ca334c879787ececf2b3ea"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Tighnari/grief.png": {
+      "bytes": 1378133,
+      "sha256": "804d1e5980263f51d5b151ece361a176a3131d45ad7b370986e73dd24faed7f4"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Tighnari/love-1.png": {
+      "bytes": 1317559,
+      "sha256": "c7861ae6abc216326ee6bfb407d94771887ca318d73b7cd9cb22baaefb3dab0c"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Varka/desire-1.png": {
+      "bytes": 1508900,
+      "sha256": "200f19a93aca99cc08b85a0955a74010a1b56d8b0cbd60ca7291ade5aed43f8f"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Varka/love-1.png": {
+      "bytes": 1545029,
+      "sha256": "767e553debfa79980cfe9acd60b4113011a6533408a70cdb6800372a9e6bbbe5"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Vodyanitsa/desire-1.png": {
+      "bytes": 2105965,
+      "sha256": "f13e36de3166add0c0e2de8b159d07661ae993d589c146d9f888e28bd7e04fdd"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Vodyanitsa/love-1.png": {
+      "bytes": 2156437,
+      "sha256": "bf4fb0c01a389681ad45d9c25dd937a45498b06205c6165ab6ecd6fa1592b947"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Vodyanitsa/relief.png": {
+      "bytes": 1853864,
+      "sha256": "4c8d6d399428a624f2a67ef849aa15633e661ac87569ca517b09b4efa834241e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Wanderer/desire-1.png": {
+      "bytes": 1752732,
+      "sha256": "5e824ed29e266d31f00bac30be17cc4de4f6e6a835c545ad7c2d94a3e012fbb2"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Wanderer/relief.png": {
+      "bytes": 1835699,
+      "sha256": "0649b504e799d51fc28cd1a4b300d99202951b7aefdc51af2db9acf947eb0d3a"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Wriothesley/desire-1.png": {
+      "bytes": 1356375,
+      "sha256": "0e1f7ea22d68190bffa72a6a456758605f12566612b149b75a78e98a340d3170"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Wriothesley/love-1.png": {
+      "bytes": 1388156,
+      "sha256": "90be4cc4eafd6be88d162f4e03346eff46be1f38c087132f7ffbf989f11f3e42"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Xiao/desire-1.png": {
+      "bytes": 1214180,
+      "sha256": "edd62131e8cee2f6a16ba03d00917bdf82b5923bf620a957076386178452a950"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Xiao/love-1.png": {
+      "bytes": 1128796,
+      "sha256": "75411fbe51fbae0cc540d7fe7c10942ba4a0ec1d5a021585ec49712c379cd63d"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Xilonen/desire-1.png": {
+      "bytes": 1621183,
+      "sha256": "37099c40f29435efaf0d7731e35483505eb6fb25dd1944c204b8804989cd2a0e"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Zibai/desire-1.png": {
+      "bytes": 1668777,
+      "sha256": "567a0ec72024c606984a7b4cd4210e7e8db922878e6a690762427862b3cdea06"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Zibai/love-1.png": {
+      "bytes": 1713089,
+      "sha256": "315f4d3c462797195e41d1de0e51cb755ec892f384a4193e11ea4ac585e2062d"
+    },
+    "art/sprites/2026-12-12-audit-continuation/sprites/Zibai/pride.png": {
+      "bytes": 1747943,
+      "sha256": "1a35ecc6dd66dd8fd608ef21aed57ca85fb455e27f5bfa3eaec7f8501f3edfbc"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Alhaitham/love-1-v002.png": {
+      "bytes": 1268212,
+      "sha256": "f59159bcafd495c810c59318b3886caab7375fdb80c09192ae4b38135b4b3f0d"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Chasca/desire-1-v002.png": {
+      "bytes": 1996026,
+      "sha256": "8beb320eb44d43fcc74370bf1d71de6240fe764ca6f7b534329429ef28dd0bc5"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Clorinde/desire-1-v002.png": {
+      "bytes": 1969201,
+      "sha256": "840edf8ea280fad3acc84abcc9dcbd564a31a8417d2f0b39bb7971ac055ab0f2"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Cyno/desire-1-v002.png": {
+      "bytes": 2067337,
+      "sha256": "0b9053d1e09676a4aaa531ba243ceb50a75ee98323dc1b62b5a490fffe57744a"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Dehya/love-1-v002.png": {
+      "bytes": 1480987,
+      "sha256": "597c77c3dba3cde29a4802535f4462b9f123b0881039d066c526d37e0c1c9bca"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Durin/love-1-v002.png": {
+      "bytes": 1486219,
+      "sha256": "d7c8f61b024955a1c3fa599be0b868108bd04804f55330d0b148e0a9d92f69f0"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Emilie/love-1-v002.png": {
+      "bytes": 1366221,
+      "sha256": "6c6c85201f06dd1c2b86d0f5e2d3e71e71a22ebd4b96664b711559575accf8b4"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Flins/desire-1-v002.png": {
+      "bytes": 1637018,
+      "sha256": "7789eebe898397514d58e988f7304d109ac4c0ec5c1667ce9c3c9180742f4b37"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Flins/love-1-v002.png": {
+      "bytes": 1770337,
+      "sha256": "21a74fba96cc3517f286fce544b4b6ea0c4358a125933af27e6abfa470fe4b74"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Ifa/desire-1-v002.png": {
+      "bytes": 1803432,
+      "sha256": "df0009540ad03e4ab133d2ca0dee85426a0e1bf8e79344a987301d040d3b8b5a"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Illuga/desire-1-v002.png": {
+      "bytes": 1563607,
+      "sha256": "9933f98686071d308f9470426b837d7de854c6eb6879a2e9f2ac78455d10d255"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Kaeya/desire-1-v002.png": {
+      "bytes": 1294388,
+      "sha256": "193598c22dbae355f3200058eb2408d244bfe30373f257e8a4ff6d1fc60f2d5e"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Kaeya/love-1-v002.png": {
+      "bytes": 1253979,
+      "sha256": "041c7415a953637c456ac368ee32cfbf8d63ba92ff4bbdfdc09c62b60d8b7763"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Kinich/love-1-v002.png": {
+      "bytes": 1434129,
+      "sha256": "18c438c3714c7e5a2a773881814b46a8143be658937d66c4911f2decb5a839b5"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Nefer/desire-1-v002.png": {
+      "bytes": 1858182,
+      "sha256": "6050b5cff7a80a4aa5c4d55a2d26532528fe40fcf962bcecdc7215c7205500d1"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Neuvillette/love-1-v002.png": {
+      "bytes": 1473423,
+      "sha256": "54425a3a60f7de989b547242c321880920305be2ce5ff9f1cf4581cf8b2047a6"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Nicole/desire-1-v002.png": {
+      "bytes": 1829456,
+      "sha256": "49391b9a5aa91f79a08087a59681ed69c986b833493b91760946578d5083c6cf"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Ningguang/desire-1-v002.png": {
+      "bytes": 1599584,
+      "sha256": "8a3432d045b5b41eb5850c2160c2dc62c880f0409d923e23550bc95298684c7a"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Ororon/desire-1-v002.png": {
+      "bytes": 1358390,
+      "sha256": "937e17d3cdb2abfeb9920cb9a38595e1c83a7b1a11397856ab45c38792a626c7"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Ororon/love-1-v002.png": {
+      "bytes": 1342757,
+      "sha256": "5ee9352f1e4dbb7bc6be3ce20ed46b09c05a17d0bcfed408b3eaf27d72b3da31"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Shikanoin Heizou/desire-1-v002.png": {
+      "bytes": 1196144,
+      "sha256": "b3ec65c84cb5276b8d0e38ad8ab475d8b12c6cba019749667335174bcd2e0e7d"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Tartaglia/desire-1-v002.png": {
+      "bytes": 1037274,
+      "sha256": "4d7f68f6be35e39d599cbe496d0a7e27f17dd907d313edf9f40111286a89cf02"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Thoma/desire-1-v002.png": {
+      "bytes": 1661380,
+      "sha256": "32eb61d525d0dfa4d831bf15fa147becbf813c4f7600c53dfb0365ab62a2e7e9"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Thoma/love-1-v002.png": {
+      "bytes": 1657462,
+      "sha256": "80e432891141eef42c09af41f60a28c75a52389a25572f2fa97dbad8d36f942e"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Tighnari/anger-v002.png": {
+      "bytes": 1363620,
+      "sha256": "ff4bf22f698eb181898533b81a08b31a30501ec18feae0e0846c868f44df6818"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Tighnari/desire-1-v002.png": {
+      "bytes": 1329054,
+      "sha256": "ce613c8d0c3ebd0b69bb2d9cb602742b5241d8c650ccc92dbd1bf3ec0b8cd5ab"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Varka/desire-1-v002.png": {
+      "bytes": 2116101,
+      "sha256": "ce88cbe15c8f7d26dd318b5be300ebcbee0359556d5e8cbdf4195bc1db2bd5ef"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Varka/love-1-v002.png": {
+      "bytes": 1749350,
+      "sha256": "344b384d1469984c15400ba153db2db266684f36d4ad81b19b02e1fcb8711f00"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Vodyanitsa/desire-1-v002.png": {
+      "bytes": 2421008,
+      "sha256": "db5fbdb17981f409b1a27c49a0b9c5e4340606168f056238dbb7106d1324edd1"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Wriothesley/desire-1-v002.png": {
+      "bytes": 1827001,
+      "sha256": "df1dbc176fb0f33ca615657e6e83c98aba84e509e91090ae18492c84de027b51"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Wriothesley/love-1-v002.png": {
+      "bytes": 1862567,
+      "sha256": "6bf97ddc66d1124511be8f769e266b79f2e4f19b9e18a0bb0342a88f35ceebc4"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Xiao/desire-1-v002.png": {
+      "bytes": 1796366,
+      "sha256": "3fcb12ef4f1c26b245faa75d64b58f8e087f87055af3363bb3fd95e34a47841a"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Xiao/love-1-v002.png": {
+      "bytes": 1773473,
+      "sha256": "e076cebe8d0f606f262b9255fd0f94f6bb2d830fc5fa09efbd5b9e7d014901ee"
+    },
+    "art/sprites/2026-12-12-audit-retries/raw/Zibai/love-1-v002.png": {
+      "bytes": 1522427,
+      "sha256": "cbf0a9a80851556b0248c4b0385511e6efaedda6bf1950cf3fbcf6d29859e0bf"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Alhaitham/love-1.png": {
+      "bytes": 1268212,
+      "sha256": "f59159bcafd495c810c59318b3886caab7375fdb80c09192ae4b38135b4b3f0d"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Chasca/desire-1.png": {
+      "bytes": 1996026,
+      "sha256": "8beb320eb44d43fcc74370bf1d71de6240fe764ca6f7b534329429ef28dd0bc5"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Clorinde/desire-1.png": {
+      "bytes": 1969201,
+      "sha256": "840edf8ea280fad3acc84abcc9dcbd564a31a8417d2f0b39bb7971ac055ab0f2"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Cyno/desire-1.png": {
+      "bytes": 2067337,
+      "sha256": "0b9053d1e09676a4aaa531ba243ceb50a75ee98323dc1b62b5a490fffe57744a"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Dehya/love-1.png": {
+      "bytes": 1480987,
+      "sha256": "597c77c3dba3cde29a4802535f4462b9f123b0881039d066c526d37e0c1c9bca"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Durin/love-1.png": {
+      "bytes": 1486219,
+      "sha256": "d7c8f61b024955a1c3fa599be0b868108bd04804f55330d0b148e0a9d92f69f0"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Emilie/love-1.png": {
+      "bytes": 1366221,
+      "sha256": "6c6c85201f06dd1c2b86d0f5e2d3e71e71a22ebd4b96664b711559575accf8b4"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Flins/desire-1.png": {
+      "bytes": 1637018,
+      "sha256": "7789eebe898397514d58e988f7304d109ac4c0ec5c1667ce9c3c9180742f4b37"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Flins/love-1.png": {
+      "bytes": 1770337,
+      "sha256": "21a74fba96cc3517f286fce544b4b6ea0c4358a125933af27e6abfa470fe4b74"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Ifa/desire-1.png": {
+      "bytes": 1803432,
+      "sha256": "df0009540ad03e4ab133d2ca0dee85426a0e1bf8e79344a987301d040d3b8b5a"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Illuga/desire-1.png": {
+      "bytes": 1563607,
+      "sha256": "9933f98686071d308f9470426b837d7de854c6eb6879a2e9f2ac78455d10d255"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Kaeya/desire-1.png": {
+      "bytes": 1294388,
+      "sha256": "193598c22dbae355f3200058eb2408d244bfe30373f257e8a4ff6d1fc60f2d5e"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Kaeya/love-1.png": {
+      "bytes": 1253979,
+      "sha256": "041c7415a953637c456ac368ee32cfbf8d63ba92ff4bbdfdc09c62b60d8b7763"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Kinich/love-1.png": {
+      "bytes": 1434129,
+      "sha256": "18c438c3714c7e5a2a773881814b46a8143be658937d66c4911f2decb5a839b5"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Nefer/desire-1.png": {
+      "bytes": 1858182,
+      "sha256": "6050b5cff7a80a4aa5c4d55a2d26532528fe40fcf962bcecdc7215c7205500d1"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Neuvillette/love-1.png": {
+      "bytes": 1473423,
+      "sha256": "54425a3a60f7de989b547242c321880920305be2ce5ff9f1cf4581cf8b2047a6"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Nicole/desire-1.png": {
+      "bytes": 1829456,
+      "sha256": "49391b9a5aa91f79a08087a59681ed69c986b833493b91760946578d5083c6cf"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Ningguang/desire-1.png": {
+      "bytes": 1599584,
+      "sha256": "8a3432d045b5b41eb5850c2160c2dc62c880f0409d923e23550bc95298684c7a"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Ororon/desire-1.png": {
+      "bytes": 1358390,
+      "sha256": "937e17d3cdb2abfeb9920cb9a38595e1c83a7b1a11397856ab45c38792a626c7"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Ororon/love-1.png": {
+      "bytes": 1342757,
+      "sha256": "5ee9352f1e4dbb7bc6be3ce20ed46b09c05a17d0bcfed408b3eaf27d72b3da31"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Shikanoin Heizou/desire-1.png": {
+      "bytes": 1196144,
+      "sha256": "b3ec65c84cb5276b8d0e38ad8ab475d8b12c6cba019749667335174bcd2e0e7d"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Tartaglia/desire-1.png": {
+      "bytes": 1037274,
+      "sha256": "4d7f68f6be35e39d599cbe496d0a7e27f17dd907d313edf9f40111286a89cf02"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Thoma/desire-1.png": {
+      "bytes": 1661380,
+      "sha256": "32eb61d525d0dfa4d831bf15fa147becbf813c4f7600c53dfb0365ab62a2e7e9"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Thoma/love-1.png": {
+      "bytes": 1657462,
+      "sha256": "80e432891141eef42c09af41f60a28c75a52389a25572f2fa97dbad8d36f942e"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Tighnari/anger.png": {
+      "bytes": 1363620,
+      "sha256": "ff4bf22f698eb181898533b81a08b31a30501ec18feae0e0846c868f44df6818"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Tighnari/desire-1.png": {
+      "bytes": 1329054,
+      "sha256": "ce613c8d0c3ebd0b69bb2d9cb602742b5241d8c650ccc92dbd1bf3ec0b8cd5ab"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Varka/desire-1.png": {
+      "bytes": 2116101,
+      "sha256": "ce88cbe15c8f7d26dd318b5be300ebcbee0359556d5e8cbdf4195bc1db2bd5ef"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Varka/love-1.png": {
+      "bytes": 1749350,
+      "sha256": "344b384d1469984c15400ba153db2db266684f36d4ad81b19b02e1fcb8711f00"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Vodyanitsa/desire-1.png": {
+      "bytes": 2421008,
+      "sha256": "db5fbdb17981f409b1a27c49a0b9c5e4340606168f056238dbb7106d1324edd1"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Wriothesley/desire-1.png": {
+      "bytes": 1827001,
+      "sha256": "df1dbc176fb0f33ca615657e6e83c98aba84e509e91090ae18492c84de027b51"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Wriothesley/love-1.png": {
+      "bytes": 1862567,
+      "sha256": "6bf97ddc66d1124511be8f769e266b79f2e4f19b9e18a0bb0342a88f35ceebc4"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Xiao/desire-1.png": {
+      "bytes": 1796366,
+      "sha256": "3fcb12ef4f1c26b245faa75d64b58f8e087f87055af3363bb3fd95e34a47841a"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Xiao/love-1.png": {
+      "bytes": 1773473,
+      "sha256": "e076cebe8d0f606f262b9255fd0f94f6bb2d830fc5fa09efbd5b9e7d014901ee"
+    },
+    "art/sprites/2026-12-12-audit-retries/sprites/Zibai/love-1.png": {
+      "bytes": 1522427,
+      "sha256": "cbf0a9a80851556b0248c4b0385511e6efaedda6bf1950cf3fbcf6d29859e0bf"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Alhaitham/full_1.png": {
+      "bytes": 930166,
+      "sha256": "fa93d7abf7b0195e62a4467b3c6891194148a0e94a888072345b80dace86f7d7"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Alhaitham/hands_1.png": {
+      "bytes": 768076,
+      "sha256": "3b3ec945015091f8c4e4883d005a5904dfe97b22bd44c30855a683ea1ef6bc1f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Aloy/full_1.png": {
+      "bytes": 768648,
+      "sha256": "2a2cbb4b52a736711295a206865be5151003685756f98388b1d6c0b1f7bc7854"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Aloy/hands_1.png": {
+      "bytes": 598291,
+      "sha256": "79534cdceb467d4eb903f502f114a8578b831c8617c893a9cb38fb35c08cd567"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Candace/full_1.png": {
+      "bytes": 1998305,
+      "sha256": "5d23033a58a0a3aa75a68de35fe4a13d49d35ce3ada771629324828518b64c13"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Candace/hands_1.png": {
+      "bytes": 2167665,
+      "sha256": "d542622492f5d35f6c4cd0c9081daa077a37eeec66ee81b03c6ac19ccb97d2bc"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Clorinde/full_1.png": {
+      "bytes": 856370,
+      "sha256": "aef79e068bc4fd9e7a741f5e3b7caef2ba851a8cf7e84d85a84677247a25a1f7"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Clorinde/hands_1.png": {
+      "bytes": 704128,
+      "sha256": "a0690cf92c3883be0718a1e2f4fa4965b481456d83b475a97301f565580a799c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Cyno/full_1.png": {
+      "bytes": 1019416,
+      "sha256": "60f08ffcec4987a6c8a257bbf80e181e4ca573e76ccbf7dac69899c1a13be97a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Cyno/hands_1.png": {
+      "bytes": 843144,
+      "sha256": "24792a2307c7d16c9dc08c3a4b2ad3f6a56c69b0656a328eb5daa44dd652dcda"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Dahlia/full_1.png": {
+      "bytes": 698471,
+      "sha256": "e2f3ab174871d375741738ae9805a3338371c2c152a175fa21f8e81e5afc48b6"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Dahlia/hands_1.png": {
+      "bytes": 660604,
+      "sha256": "195dc1bc6eed8f7b95f0bf9a7d77ab882adae0566211d37131ee5723d569d47a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Kaveh/full_1.png": {
+      "bytes": 937847,
+      "sha256": "71058d4876a626b48eb6e8bed6833221dc65f3d7706703446f4c7ce8904feff2"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Kaveh/hands_1.png": {
+      "bytes": 786599,
+      "sha256": "0ed8d188021c0444f5683dbf11b2d119ab5d18756d0a1b0f661c604f8afcb7ae"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Kuki Shinobu/full_1.png": {
+      "bytes": 760618,
+      "sha256": "ae2ebb054f11eb3fb1e5efdf1e9315601a36a5ae25381e287e8af19a85f18f60"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Kuki Shinobu/hands_1.png": {
+      "bytes": 619063,
+      "sha256": "76c419a0c3cdb820975c0f39fcf228142b0df152f3408b3254e6515ef188c13b"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Lohen/full_1.png": {
+      "bytes": 896268,
+      "sha256": "57f882db0824411f617661279ef03a34428c61631601f33779453c513eab5f8c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Lohen/hands_1.png": {
+      "bytes": 857794,
+      "sha256": "bfb06171769ccd97ac274a7314aae7356a94d9517eb5c59e07a4bac697ad1e41"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Nicole/full_1.png": {
+      "bytes": 990071,
+      "sha256": "2709641dea6b75d94136bde893f1f7ec57f6c63928246f6d3ba066519539140f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Nicole/hands_1.png": {
+      "bytes": 838003,
+      "sha256": "f1a293467154c60b4274db0c30c3d6153f40e8df97f2c78c0eef9504d66d00ea"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Odette/full_1.png": {
+      "bytes": 2091466,
+      "sha256": "ecd5c1a399784cf31412a1f6c83941994a8f2b4b2ba066e2b3e33b5a6cece9ca"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Odette/full_2.png": {
+      "bytes": 2090866,
+      "sha256": "a044c2d596db59a42c718ba1d4b528adc7a4f3d36e28a65ae830021580b2d2b7"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Odette/hands_1.png": {
+      "bytes": 2082367,
+      "sha256": "9462341648a2db078f4271b1b25f785f5e0b340e23976aab31936802434ae6e0"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Odette/hands_2.png": {
+      "bytes": 2099530,
+      "sha256": "d69f2564d6c64490c4ce4954957da688c7febf26cf5ab534efe46908fe28753e"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Odette/hands_3.png": {
+      "bytes": 714178,
+      "sha256": "40f9411d64e138464ef7166528044212cfe361e71e5f11064990c5333e2711e1"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Sandrone/full_1.png": {
+      "bytes": 1047298,
+      "sha256": "3bcbf1fe1f1f9bfe5391cc7d38333a4aa861b5497684455a915ee6c68b9494df"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Sandrone/hands_1.png": {
+      "bytes": 919573,
+      "sha256": "705da07c8b42c3e79c9a6d31c54c6ef9dea8aa57372460ac5c2afa2a72616b8a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Vesna/full_1.png": {
+      "bytes": 2481484,
+      "sha256": "4c86f07e8eadae6d05c8acc5e7d3670b57227a61be5bbc730e377fd1d31ff727"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regen__Vesna/hands_1.png": {
+      "bytes": 2939573,
+      "sha256": "9faee598ce03965bc2c344a128d66497d8932021d6fd6904b513c1afe84eceb0"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/regenerated-heart-eyes-zoom.png": {
+      "bytes": 1829777,
+      "sha256": "6a203f28be76c5296ab29751099eb4d1a850fb71fd95fbd3b73a90a212f09d62"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/previews/rw1-faces-zoom.png": {
+      "bytes": 914239,
+      "sha256": "99f83bd8de9ea7304b2e0f2ac7e42dcc1cdab21496667d20d19c36dc8f402d59"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Alhaitham/love-1-v001.jpg": {
+      "bytes": 620742,
+      "sha256": "a0a60f43999cc4498b80d7a3db8a02d887508e0be67dc2c4a33153666bd6c5fe"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Aloy/anger-v001.jpg": {
+      "bytes": 546153,
+      "sha256": "f9d59f1c4dcce1412b7ae0f512376e3d0e9ab58e265537310012af66b9ddf452"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Candace/admiration-v001.jpg": {
+      "bytes": 610100,
+      "sha256": "d083314736125c1903f8ddb234463c61eea9263434c0e1eb37b49c0f978ba271"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Candace/disappointment-v001.jpg": {
+      "bytes": 609049,
+      "sha256": "9ebac3db882a2ee5560fccaf34388218cee7592d57fc36d7cc9ca2c45ee70e92"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Candace/relief-v001.jpg": {
+      "bytes": 577397,
+      "sha256": "9174ad18cd8b7420bef934747099a2cec430a3f7091b78786123ab89d82aa51c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Clorinde/love-1-v001.jpg": {
+      "bytes": 568665,
+      "sha256": "19828f0ddb83eb6383c92742e552484bb598698aa54ffaab7cf428a7aec48c23"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Cyno/love-1-v001.jpg": {
+      "bytes": 695693,
+      "sha256": "6884f513a7d6a6424d79661f07b3b1c972ab8d99417e4b499c9ad7fed528d31e"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Dahlia/admiration-v001.jpg": {
+      "bytes": 541233,
+      "sha256": "e6e9a7b1a56487d66f6676e98a584f7001d95cffb516c8ca7c5326db412e1522"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Kaveh/disgust-v001.jpg": {
+      "bytes": 617912,
+      "sha256": "afbc9e7e8fdf5145f0c56a37975c532b905054028f4648da3a676d08603aec2d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Kuki Shinobu/desire-1-v001.jpg": {
+      "bytes": 501188,
+      "sha256": "f27f7c7f4e801950d7a92744cb1554d3e15095a13155e95f24df524ff08dca7a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Lohen/desire-1-v001.jpg": {
+      "bytes": 644891,
+      "sha256": "247610c4497620abd41fe7ca7a4ecdf4b26cd81a22fdaa19d4860f10e464639d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Nicole/love-1-v001.jpg": {
+      "bytes": 669651,
+      "sha256": "05c1ed1dedd69cfd2f2bf839f9cf44fdf98bd674502da81bf5a1bf3ebf3fa47d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/admiration-v001.jpg": {
+      "bytes": 575919,
+      "sha256": "aafdb337b72e7bf321741d4b196b23c2247aaab7d1e0f8ac94aa2cbafbcbc909"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/anger-v001.jpg": {
+      "bytes": 581261,
+      "sha256": "2670e834eda96e538bce2ae7d8c2d9ec6a567dea7127ae0ef6dfade8281c3dde"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/caring-v001.jpg": {
+      "bytes": 581406,
+      "sha256": "a501a339ec3e36f4ed04e49fb780af2fedee823ae1e55d77a57d0ad7c82f4dc9"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/desire-1-v001.jpg": {
+      "bytes": 587733,
+      "sha256": "6ac601955a37c078d49c7a5254ee7bc92ae6a1e0ff3bc0b2121ee13cb31e2697"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/disappointment-v001.jpg": {
+      "bytes": 560596,
+      "sha256": "da89969f1b8e0c9968fcbb9518d5a605c8daef4a2c65c9ae50221c2c9cd13821"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/disgust-v001.jpg": {
+      "bytes": 590423,
+      "sha256": "f05aeeeebff38e5536915e38f6b9f19f47be97c5c6f725a70de22de6676ed1ed"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Odette/gratitude-v001.jpg": {
+      "bytes": 588829,
+      "sha256": "e46f384969e985555ea37aacb97f5b040ef4b9ca984263a5a93a049a550a5e48"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Sandrone/desire-1-v001.jpg": {
+      "bytes": 644398,
+      "sha256": "d1b02f7b0cf3918dc07981e7c575ea4858d66a0e87bd8b8fb18e5bfb08645d55"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Vesna/desire-1-v001.jpg": {
+      "bytes": 714302,
+      "sha256": "733199a3bd12a3773bef8cb0257400bef4f99943c3abfe41556db87fd112650f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Vesna/disgust-v001.jpg": {
+      "bytes": 659692,
+      "sha256": "a9a3dcb785bccdcf92b760d86fd1963d288f3362f0f107102d9c6734a04e0dd0"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/raw/Vesna/love-1-v001.jpg": {
+      "bytes": 717535,
+      "sha256": "523f5457ccd7a1dfdb899178e28c181e8578287d0cd731e6aff3a6fe6df1592d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Alhaitham/approved-neutral.png": {
+      "bytes": 1239324,
+      "sha256": "34dd6fc22b5a4b6e107d468f4c92bf2a3a99f2c8a16da4fed1cd182e58784ae0"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Aloy/approved-neutral.png": {
+      "bytes": 1061848,
+      "sha256": "e52ff434c92cf5f2813306a3a55a0f637b20d9b3bb9ffb41f38287ebb6f74c0e"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Candace/approved-neutral.png": {
+      "bytes": 1970647,
+      "sha256": "0130233f06109fe39476c313f0ad47b8b1562086ed2bfb7ce1c66af1d08ee626"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Chasca/approved-neutral.png": {
+      "bytes": 2085300,
+      "sha256": "61752792e854680d36a6bbf3562efd757bf5b11e5bdd71c1799be9998b69000f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Clorinde/approved-neutral.png": {
+      "bytes": 1879280,
+      "sha256": "3b58dec293abdcc6694c97ce03c5dff4a7bc134ad6bb824023491c91119dba8f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Cyno/approved-neutral.png": {
+      "bytes": 2054375,
+      "sha256": "56c57a72bd2fcf280e9c334df5cd9f601a31214f08683ce01f681763da5b4fd3"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dahlia/approved-neutral.png": {
+      "bytes": 987743,
+      "sha256": "060e97d7ba0abddca72d6ac0747edf38b53406a888687ac3017da95c4dfb03d8"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Dehya/approved-neutral.png": {
+      "bytes": 1173781,
+      "sha256": "936fa34007f161bea0e8912a15151abb7ec619dc129d717fc162c960ee0dc00c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Durin/approved-neutral.png": {
+      "bytes": 1337390,
+      "sha256": "ef4a731b1126f5e66ccdb522415dc9a5079a68b07aecf58f3a68f2bba3cd133d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Emilie/approved-neutral.png": {
+      "bytes": 1373236,
+      "sha256": "ad9fde9a5479a1e2d581ab05eaca7d496cc16e9555b81d32a6028d7f9a1cc49c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Flins/approved-neutral.png": {
+      "bytes": 1464165,
+      "sha256": "fd0d46fba81aa6eb15bf6f3f18b9a5dc2ceafcb85dd6a25ef821b156f1314cf6"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ifa/approved-neutral.png": {
+      "bytes": 1818043,
+      "sha256": "fcad0c7f6d2fa49ccaa615d83af96a400a697481988d228db4c186378f34b1dd"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Illuga/approved-neutral.png": {
+      "bytes": 1210368,
+      "sha256": "9d1c902f98172411dbd8f11c76129cc8d2d0da53d67f3cf936b358161e1b7ff8"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaeya/approved-neutral.png": {
+      "bytes": 1113938,
+      "sha256": "7efaf3537463789688e903f99c3b4c6488a4be681b502d44b1a523f7bbb4811c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kaveh/approved-neutral.png": {
+      "bytes": 1348434,
+      "sha256": "dbb4108c4c26960199264e70b754828abd0de48a5441e086f0336bfddfbd22c6"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kinich/approved-neutral.png": {
+      "bytes": 1283224,
+      "sha256": "45fcdd3e3c59eba880fe1c06e224b6a1c9266f0c64f7d6e7c751239da5de862d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Kuki Shinobu/approved-neutral.png": {
+      "bytes": 876842,
+      "sha256": "be128c9b3e026a988baf331524b219341fd46733b019ef31c5c8c9bd74244bb1"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Lohen/approved-neutral.png": {
+      "bytes": 1038901,
+      "sha256": "a139092e0e87fdaac90db63089e547442e082ffbf381543763dfbf412ab2b97a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Mavuika/approved-neutral.png": {
+      "bytes": 1867117,
+      "sha256": "8c72d12bfaae1cd3d49dd5d1b0701e976bf0b1e84e1b7be22bf10712ce464291"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Navia/approved-neutral.png": {
+      "bytes": 1087273,
+      "sha256": "05347c1d1ae1cd8fc6fe1e3ee9d1b2816ed02291f765d3603a3313d28fca534a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nefer/approved-neutral.png": {
+      "bytes": 1857280,
+      "sha256": "932d546bdcb1eb2f9aa8aadc5d8de90355c574bbdea7d9d64ca2bfe34e9bb9a4"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Neuvillette/approved-neutral.png": {
+      "bytes": 1548608,
+      "sha256": "ef0811d3de345db5b16e2bdb77ce12714897909ea2df765ea2867e6f8b1817cd"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Nicole/approved-neutral.png": {
+      "bytes": 1682814,
+      "sha256": "e49495533680f4c165a37c6dd7a2ae0067752b60a9550b37656a849041b6edcf"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ningguang/approved-neutral.png": {
+      "bytes": 1418810,
+      "sha256": "df8b63e71689d4a7936daafad5235d95219bfdd6f46a53419ab6cf8b7b06b43f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Odette/approved-neutral.png": {
+      "bytes": 929162,
+      "sha256": "9c07165383b38b0a3b8798b1cd63ca3f29f0d4cffc2d2b75f054dc57eed73935"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Ororon/approved-neutral.png": {
+      "bytes": 1013582,
+      "sha256": "7206a6d006a94e70ff66a72db633523949e1a054039ec7a85d61d7cd9459dc60"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Rosaria/approved-neutral.png": {
+      "bytes": 1200612,
+      "sha256": "5ccb70fb828797a6329c903178199c84c704605691dbedeb6c55e8259a5a380a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Sandrone/approved-neutral.png": {
+      "bytes": 1278982,
+      "sha256": "a92d1ef447655e89ef8e41c1d1e16b49a35007333fbd6d92e4c31b334cbcde66"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Sethos/approved-neutral.png": {
+      "bytes": 1016260,
+      "sha256": "21032ae87ede6147b7427b2718ca96d17e44a4c629ec7c9e7aa12088d2e88fa0"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Shikanoin Heizou/approved-neutral.png": {
+      "bytes": 1089936,
+      "sha256": "ef39c8253865145e25c47cd2a6706142fb864250d5a58fcff5ea6591d091b2ca"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tartaglia/approved-neutral.png": {
+      "bytes": 1106272,
+      "sha256": "1ebc7d9f3d27068c043a94782e7cc9d03bb976d4a609a146fdfd5182a76c355c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Thoma/approved-neutral.png": {
+      "bytes": 1706920,
+      "sha256": "ad0fb914f79a0fece602e40efac476669b8871df1d149f32bb1368f21850172d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Tighnari/approved-neutral.png": {
+      "bytes": 1326994,
+      "sha256": "524b7aa233fca1f82d644882a2d2fa869530e051d27af725b6e9b889594e1c5b"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Varka/approved-neutral.png": {
+      "bytes": 1965935,
+      "sha256": "14e242b5c802807c7d9dbe7e3352ef05f3452af49aac5b6f48f9b9d6fc46426f"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vesna/approved-neutral.png": {
+      "bytes": 1271660,
+      "sha256": "34f2da3beb9802a3a787a0905b2401120a8797a61f56d4502f212503f9c72cb5"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Vodyanitsa/approved-neutral.png": {
+      "bytes": 1683541,
+      "sha256": "a6859b8dd44820ea3df112d9600c4df6c482bc7f297d394c48dc8574c553ee4a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wanderer/approved-neutral.png": {
+      "bytes": 1622548,
+      "sha256": "e61a5bd3eb1bcc24c74c036cae6005e0a95cb4d088148b5febf85a29d7082b9e"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Wriothesley/approved-neutral.png": {
+      "bytes": 1360970,
+      "sha256": "8e8db0c2e058aa1db7a656a2675b3816e1be04eedbfd4d39f8d86e8345e83c84"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xiao/approved-neutral.png": {
+      "bytes": 1076121,
+      "sha256": "cac9f02ac93cfa411f20a2729b2427adc177aa6f00f6b6befdb2cebcc48d1104"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Xilonen/approved-neutral.png": {
+      "bytes": 1219446,
+      "sha256": "be1677f773c39105e0b3d7818fe9f4a7cf5e42bc2b42fc8ee8a02e63ac0294fe"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/references/Zibai/approved-neutral.png": {
+      "bytes": 1300090,
+      "sha256": "8e5aac53a8009ac3bb80193e5df0f3c026766964a84fbeac1a7b976f2268ddad"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Aloy/anger.png": {
+      "bytes": 738108,
+      "sha256": "c551dee2bb6c097bfae0c083c98a4e2152961df380219e7436c46d58e3a57601"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Candace/admiration.png": {
+      "bytes": 800565,
+      "sha256": "3163ca954f73cc2a8779a96b64d6273131c4987f29119f508fa1bfbeec13734d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Candace/disappointment.png": {
+      "bytes": 771610,
+      "sha256": "4e63174ffdc73be3027c8bc4d7f698598f806bdc864ffa5265ec0708de33f4b8"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Candace/relief.png": {
+      "bytes": 795993,
+      "sha256": "6f8bf30c77ddd66057abd033857d534e1dde76bf7d39b3160e6975e0e2923abb"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Cyno/love-1.png": {
+      "bytes": 980200,
+      "sha256": "fd70b1300072f9f78c54348082d04bef810ca0130577d6e6afe0e6927090ea6c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Dahlia/admiration.png": {
+      "bytes": 633649,
+      "sha256": "2c2e6c3156925df0cdc3879ff0bdce5d7ae04842d936e364b476b6ccb4c4d67c"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Kaveh/disgust.png": {
+      "bytes": 820309,
+      "sha256": "21f5f3da8008f40f047fed7dbc97dfb203f0937bf05706b1e5b60fcc95e0dd3a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Kuki Shinobu/desire-1.png": {
+      "bytes": 710100,
+      "sha256": "be34a9b4aa2ca228fc7079a358732e8527c1ed2ac30788c14999955db3cdbc1e"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Lohen/desire-1.png": {
+      "bytes": 894497,
+      "sha256": "2ae20dac633b0b1076dd0c5cf62cce65ede3b1ce32fbe1645247d3c0c11b3938"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Nicole/love-1.png": {
+      "bytes": 1024515,
+      "sha256": "feb5ac2998aa5bd375759d50ce458d7364985112497c2d85f34a524509fb8ece"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/admiration.png": {
+      "bytes": 759256,
+      "sha256": "6458bedb557187f530e564e143180df5e18568a62a35a525656aef1c5fc28fb8"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/anger.png": {
+      "bytes": 750270,
+      "sha256": "443ed71a93e3590348923fea82d9fb3de4822389d9a17b0b39569efd255baf15"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/caring.png": {
+      "bytes": 763929,
+      "sha256": "7dc834727c25174c7cfa0298dfb1544693e763e2cae43940c9e21a4405749f4d"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/desire-1.png": {
+      "bytes": 763164,
+      "sha256": "0a25fd85fa93072fe4f2646866391f450c3b6d7d76321ad9444168f3278b55ff"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/disappointment.png": {
+      "bytes": 749545,
+      "sha256": "f2c87e89735ceefc0ed0ab95ec3b2d074bef6a2f6cf7f4e1bb63709dd23ec90a"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/disgust.png": {
+      "bytes": 778765,
+      "sha256": "4b4ee9c9d81002af87a3adbed0a89034cf3dc3393c04cb987659958effe48bf5"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Odette/gratitude.png": {
+      "bytes": 764184,
+      "sha256": "9130a31a1602af7027ddad991e77c1d7f4cd0583fce9854b3cdf7d17b98228f7"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Sandrone/desire-1.png": {
+      "bytes": 931316,
+      "sha256": "f06cf84e04251878b109700eee8723805f9072afc10ec01f159c75a988308c59"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Vesna/desire-1.png": {
+      "bytes": 1079013,
+      "sha256": "f246bb22c3906e66669d28e75194e5a55dd8141f4ff87bb9b2e6b43837a5f97e"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Vesna/disgust.png": {
+      "bytes": 1014842,
+      "sha256": "dbc118af971cd0345039ed33a0ea6ea182ce46b76fabc6a55b7628aa1bb42a16"
+    },
+    "art/sprites/2026-12-12-sprite-audit-regenerations/sprites/Vesna/love-1.png": {
+      "bytes": 1071416,
+      "sha256": "bd11a2a2107843fed68e4fb432b7dd2030046ee6c1e15aea568991381285f4e5"
+    },
     "art/tcg/2026-11-11-alyosha/raw/Alyosha.png": {
       "bytes": 2666795,
       "sha256": "9612aefa1508fc06f9e24fb93189e2af774c2780d25d3ebbb0b416d1346f5ac1"
