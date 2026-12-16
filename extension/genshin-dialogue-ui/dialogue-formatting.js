@@ -32,9 +32,15 @@ export function dialoguePresentation(fragment,{hideDialogueQuotes=false,streamin
     const copy=fragment.cloneNode(true),doc=copy.ownerDocument;
     const walker=doc.createTreeWalker(copy,NodeFilter.SHOW_TEXT);let offset=0;
     while(walker.nextNode()){
-        const node=walker.currentNode,original=node.data;
-        node.data=Array.from({length:original.length},(_,i)=>positions.has(offset+i)?'':original[i]).join('');
-        offset+=original.length;
+        const node=walker.currentNode,original=node.data,end=offset+original.length;
+        let hit=false;
+        for(const p of positions)if(p>=offset&&p<end){hit=true;break;}
+        if(hit){
+            let out='';
+            for(let i=0;i<original.length;i++)if(!positions.has(offset+i))out+=original[i];
+            node.data=out;
+        }
+        offset=end;
     }
     return copy;
 }

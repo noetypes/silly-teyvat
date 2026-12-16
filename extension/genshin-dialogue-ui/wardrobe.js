@@ -188,7 +188,16 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
     const $ = sel => dialog.querySelector(sel);
     const spriteTrustUI=mountHeartInput({input:$('#gi-sprite-trust'),signal:abort.signal}),cgTrustUI=mountHeartInput({input:$('#gi-cg-required-trust'),signal:abort.signal});
     let character, sets = [], sprites = [], selected, selectedCG, tab = 'attributes', backup, revision = 0, opener,personaRefreshPending=false;
-    const status = text => { const p=$('footer p'); p.textContent = text; p.classList.remove('gi-toast'); void p.offsetWidth; p.classList.add('gi-toast'); };
+    const status = text => {
+        const p=$('footer p');
+        if(p.textContent!==text)p.textContent = text;
+        const had=p.classList.contains('gi-toast');
+        p.classList.remove('gi-toast');
+        if(text){
+            if(had)requestAnimationFrame(()=>{if(p.isConnected&&p.textContent===text)p.classList.add('gi-toast');});
+            else p.classList.add('gi-toast');
+        }
+    };
     const propertiesPanel=document.createElement('details');propertiesPanel.className='gi-card-properties';$('.gi-character-staging').before(propertiesPanel);
     const propertiesUI=mountCharacterProperties({panel:propertiesPanel,getContext,getCharacter:()=>character,status,onChange:()=>{startingTrustUI.refresh();giftTrustUI.refresh();starterDeckUI.refresh();paintElement();onChange(character,{classification:true});}});
     const trustPanel=document.createElement('details');trustPanel.className='gi-card-properties gi-start-trust';propertiesPanel.after(trustPanel);
@@ -264,7 +273,7 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
     }
     for(const strip of dialog.querySelectorAll('header .gi-roster, .gi-wardrobe-tabs, .gi-roster-view, .gi-wardrobe-controls'))edgeHints(strip);
     {
-        const refit=()=>{fitRoster();centreSelectedFace();},sizes=new ResizeObserver(refit),faces=new MutationObserver(refit);
+        const refit=()=>{fitRoster();centreSelectedFace('instant');},sizes=new ResizeObserver(refit),faces=new MutationObserver(refit);
         sizes.observe($('header'));faces.observe($('header .gi-roster'),{childList:true});
         abort.signal.addEventListener('abort',()=>{sizes.disconnect();faces.disconnect();},{once:true});
     }
@@ -292,10 +301,9 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
     }
     function expectArrival(){arrival=true;dialog.classList.remove('gi-cs-arrive');}
     const movesetEditor=document.createElement('section');$('[data-panel="moveset"]').append(movesetEditor);
-    const movesetUI=mountMovesetEditor({panel:movesetEditor,getContext,getCharacter:()=>character,status,onElementChange:()=>{combatArtUI.refresh();propertiesUI.refresh();paintElement();onChange(character,{classification:true});},onHealthChange:()=>onChange(character,{classification:true})});
+    const movesetUI=mountMovesetEditor({panel:movesetEditor,getContext,getCharacter:()=>character,status,onElementChange:()=>{combatArtUI.refresh();propertiesUI.refresh();paintElement();onChange(character,{classification:true});},onHealthChange:()=>onChange(character,{classification:true}),onKitChange:()=>combatArtUI.refresh()});
     const artPanel=document.createElement('section');$('[data-panel="moveset"]').append(artPanel,deckPanel);deckPanel.classList.add('gi-editor-disclosure');
     const combatArtUI=mountCombatArtEditor({panel:artPanel,getContext,getCharacter:()=>character,adapter:mediaAdapter,status});
-    movesetEditor.addEventListener('click',event=>{if(event.target.closest('[data-save-kit],[data-reset-kit]'))setTimeout(()=>combatArtUI.refresh());},{signal:abort.signal});
     const burstPanel=document.createElement('section');$('[data-panel="moveset"]').append(burstPanel);
     disclosure(burstPanel,'Elemental Burst audio');
     const burstAudioUI=mountBurstAudioEditor({panel:burstPanel,getContext,getCharacter:()=>character,adapter:mediaAdapter,previewAudio,status});
@@ -319,7 +327,8 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
     const registry = () => {
         const prefs = getContext().extensionSettings[KEY]; prefs.outfits ??= {}; return prefs.outfits;
     };
-    function makeButton(text, click) { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', click, {signal:abort.signal}); return b; }
+    // Ephemeral buttons are replaced on redraw; omit the dialog's lifetime AbortSignal so discarded nodes can be GC'd.
+    function makeButton(text, click) { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (click) b.addEventListener('click', click); return b; }
     function currentFolder() {
         if(character.isPersona)return personaSpriteSettings(getContext(),character.personaAvatar).folder;
         return getContext().extensionSettings.expressionOverrides?.find(x => x.name === character.avatar.replace(/\.[^.]+$/, ''))?.path || character.name;
@@ -369,7 +378,8 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
             if (trimmer.generation !== generation || img.dataset.art !== path) return;
             applyCrop(img, better);
         });
-        const crop = mediaSettings(getContext()).trimSprites === false ? Promise.resolve(null) : trimmer.trim(spriteFolder, path, { refine, viewBox: supportsViewBox(), dims: img.complete && img.naturalWidth && img.getAttribute('src') === path ? `${img.naturalWidth}x${img.naturalHeight}` : undefined });
+        const loaded = img.complete && img.naturalWidth && img.getAttribute('src') === path;
+        const crop = mediaSettings(getContext()).trimSprites === false ? Promise.resolve(null) : trimmer.trim(spriteFolder, path, { refine, viewBox: supportsViewBox(), dims: loaded ? `${img.naturalWidth}x${img.naturalHeight}` : undefined, image: loaded ? img : null });
         crop.catch(() => null).then(async trimmed => {
             if (trimmer.generation !== generation || !img.isConnected || img.dataset.art !== path || img.getAttribute('src') !== path) return;
             if (trimmed) applyCrop(img, trimmed);
@@ -429,7 +439,7 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         for(const file of selectedCG?.audio || []){
             const row=document.createElement('div');row.className='gi-wardrobe-row';
             const label=document.createElement('label');label.className='gi-check';const loop=document.createElement('input');loop.type='checkbox';loop.checked=Boolean(file.loop);loop.setAttribute('aria-label',`Loop ${file.name}`);
-            loop.addEventListener('change',()=>{file.loop=loop.checked;getContext().saveSettingsDebounced();},{signal:abort.signal});label.append(loop,'Loop');
+            loop.addEventListener('change',()=>{file.loop=loop.checked;getContext().saveSettingsDebounced();});label.append(loop,'Loop');
             row.append(makeButton(`Play ${file.name}`,()=>previewAudio([file]).catch(e=>status(e.message))),label,makeButton('Unlink',()=>{selectedCG.audio.splice(selectedCG.audio.indexOf(file),1);getContext().saveSettingsDebounced();renderCGAudio();}));list.append(row);
         }
         if(!list.children.length)list.textContent='No CG audio assigned.';
@@ -472,12 +482,13 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         }
     }
     function saveNeeds(message){getContext().saveSettingsDebounced();renderCGNeeds();onMediaChange();status(message);}
+    const lowerName=s=>String(s ?? '').toLocaleLowerCase();
     function addNeed(kind){
         if(!selectedCG)return status('Select a scene first.');
         const ctx=getContext(),key=NEEDS[kind];let id;
         if(kind==='people'){
             const input=$('#gi-cg-need-character'),name=input.value.trim().toLocaleLowerCase();if(!name)return status('Type a character name first.');
-            const card=cardsByName(ctx,name,s=>String(s ?? '').toLocaleLowerCase()).find(c=>c.avatar!==character?.avatar);
+            const card=cardsByName(ctx,name,lowerName).find(c=>c.avatar!==character?.avatar);
             if(!card)return status(`No other character card is named ${input.value.trim()}.`);
             id=card.avatar;input.value='';
         }else{id=$('#gi-cg-need-location').value;if(!id)return status('Choose a location first.');}
@@ -503,18 +514,18 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         if(selectedCG)chooseCG(selectedCG);else{$('#gi-cg-label').value='';$('#gi-cg-description').value='';$('#gi-cg-classifications').value='';renderCGAudio();renderCGNeeds();showCGVideo(null);$('.gi-cg-video-tools').hidden=true;$('.gi-cg-details').hidden=true;$('.gi-cg-audio-tools').closest('details').hidden=true;}
     }
     // Match the game's element / character breadcrumb; unaligned cards show only their name.
-    function paintTitle(){
+    function paintTitle(relayout = true){
         const element=character?characterProperties(getContext(),character).element:'None';
         const name=character?.name || 'Characters';
         // The crest names the element, so the heading carries only the character's name.
         const emblem=$('.gi-cs-emblem');
         if(emblem){if(element==='None'){emblem.setAttribute('aria-hidden','true');emblem.removeAttribute('role');emblem.removeAttribute('aria-label');}else{emblem.removeAttribute('aria-hidden');emblem.setAttribute('role','img');emblem.setAttribute('aria-label',element);}}
         $('#gi-wardrobe-title').textContent=name;$('#gi-wardrobe-title').title=element==='None'?name:`${element} · ${name}`;
-        if(dialog.open){fitRoster();centreSelectedFace();}
+        if(relayout&&dialog.open){fitRoster();centreSelectedFace();}
     }
-    function paintElement(){
+    function paintElement(relayout = true){
         const element=character?characterProperties(getContext(),character).element:'None';
-        dialog.dataset.element=element;$('.gi-cs-emblem').innerHTML=elementCrest(element);backdrop.setElement(element);paintTitle();
+        dialog.dataset.element=element;$('.gi-cs-emblem').innerHTML=elementCrest(element);backdrop.setElement(element);paintTitle(relayout);
     }
     // The stage opens on the whole figure; two steps move in on the face, and a third returns to the whole figure.
     function setZoom(level){
@@ -561,33 +572,38 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         nameMeasure??=document.createElement('canvas').getContext('2d');nameMeasure.font=getComputedStyle(name).font;
         return Math.ceil(nameMeasure.measureText('Aether').width);
     }
-    function centreSelectedFace(){
+    function centreSelectedFace(behavior='smooth'){
         const strip=$('.gi-roster'),face=strip.querySelector('button[aria-pressed="true"]');if(!face)return;
         const left=strip.scrollLeft+face.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-face.offsetWidth)/2;
-        strip.scrollTo({left,top:0,behavior:'smooth'});
+        strip.scrollTo({left,top:0,behavior});
     }
     function switchTab(next) {
         if(next!==tab&&dialog.open)replay(dialog,'gi-cs-sweep');
         const changedTab=next!==tab;
         tab=next;dialog.dataset.tab=tab;for(const panel of dialog.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==tab;
-        if(changedTab)$('.gi-wardrobe-controls').scrollTop=0;
-        paintTitle();$('.gi-wardrobe-controls').classList.remove('gi-panel-in');void $('.gi-wardrobe-controls').offsetWidth;$('.gi-wardrobe-controls').classList.add('gi-panel-in');
+        if(changedTab){
+            const controls=$('.gi-wardrobe-controls');controls.scrollTop=0;
+            paintTitle(false);controls.classList.remove('gi-panel-in');void controls.offsetWidth;controls.classList.add('gi-panel-in');
+        }else{
+            paintTitle(false);
+        }
         for(const button of dialog.querySelectorAll('.gi-wardrobe-tabs button')){
             const active=button.dataset.w===`tab-${tab}`;button.setAttribute('aria-pressed',String(active));
-            if(active&&dialog.open)button.scrollIntoView({block:'nearest',inline:'nearest'});
+            if(changedTab&&active&&dialog.open)button.scrollIntoView({block:'nearest',inline:'nearest'});
         }
         if(!ready())return;
         if(tab==='moveset'){movesetUI.refresh();combatArtUI.refresh();burstAudioUI.refresh();}
         $('.gi-cs-identity h3').textContent=character?.name || '';
-        if(tab==='cgs'){renderCGs();if(!selectedCG&&cgs().length)chooseCG(cgs()[0]);else if(!selectedCG){$('.gi-wardrobe-preview img').hidden=true;$('.gi-outfit-caption').textContent='Scene artwork';}const n=cgs().filter(cg=>cg.path).length;status(n?`${n} scene ${n===1?'artwork':'artworks'} for ${character?.name || 'this character'}.`:`No scene artwork for ${character?.name || 'this character'}.`);}
-        else if(selected)chooseSprite(selected);
+        if(tab==='cgs'){arrival=false;renderCGs();if(!selectedCG&&cgs().length)chooseCG(cgs()[0]);else if(!selectedCG){$('.gi-wardrobe-preview img').hidden=true;$('.gi-outfit-caption').textContent='Scene artwork';}const n=cgs().filter(cg=>cg.path).length;status(n?`${n} scene ${n===1?'artwork':'artworks'} for ${character?.name || 'this character'}.`:`No scene artwork for ${character?.name || 'this character'}.`);}
+        else if(selected){if(selected.blank)arrival=false;chooseSprite(selected);}
+        else arrival=false;
         if(changedTab&&tab!=='cgs'&&!selected?.blank)status(sprites.length?`${sprites.length} sprites · ${$('#gi-outfit').selectedOptions[0]?.textContent || folder()}`:'No sprites yet. Open Expressions to add images.');
     }
     function placeholder(symbol='◇') {
         const art=document.createElement('span');art.className='gi-slot-placeholder';art.textContent=symbol;art.setAttribute('aria-hidden','true');return art;
     }
     function addTile(action,label) {
-        const button=makeButton('',()=>{});button.className='gi-add-tile';button.dataset.w=action;button.setAttribute('aria-label',label);
+        const button=makeButton('');button.className='gi-add-tile';button.dataset.w=action;button.setAttribute('aria-label',label);
         const caption=document.createElement('span');caption.textContent='Add';button.append(placeholder('+'),caption);return button;
     }
     function renderSprites() {
@@ -641,7 +657,7 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         }
         await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
         if (token !== revision || !dialog.open) return;
-        propertiesUI.refresh(); cardProfileUI.refresh(); startingTrustUI.refresh(); giftTrustUI.refresh(); starterDeckUI.refresh(); personaProfileUI.refresh(); burstAudioUI.refresh();
+        propertiesUI.refresh(); cardProfileUI.refresh(); startingTrustUI.refresh(); giftTrustUI.refresh(); starterDeckUI.refresh(); personaProfileUI.refresh(); if(tab!=='moveset')burstAudioUI.refresh();
         populateExpressions(); renderSprites(); content.send('READY');
         const personaExpr = personaSpriteSettings(getContext(),character.personaAvatar).expression.toLowerCase();
         const personaExpression = character.isPersona && sprites.find(x => spriteIdentity(x.path).name.toLowerCase() === personaExpr);
@@ -652,7 +668,7 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
     }
     async function selectCharacter(c) {
         dialog.classList.remove('gi-cs-sweep');
-        character = c;expectArrival();paintElement();const cp=characterPreferences(getContext(),c.avatar);$('#gi-character-expression-mode').value=cp.expressionMode || 'inherit';$('#gi-character-scale').value=cp.scale ?? 100;$('#gi-manual-position').checked=cp.positionX!=null;$('#gi-character-x').value=cp.positionX ?? 50;$('#gi-character-x').disabled=cp.positionX==null;$('#gi-character-y').value=cp.offsetY ?? 0; selectedCG=undefined;$('#gi-cg-label').value='';$('#gi-cg-description').value='';$('#gi-cg-classifications').value='';$('.gi-cs-identity h3').textContent = c.name;
+        character = c;expectArrival();paintElement(false);const cp=characterPreferences(getContext(),c.avatar);$('#gi-character-expression-mode').value=cp.expressionMode || 'inherit';$('#gi-character-scale').value=cp.scale ?? 100;$('#gi-manual-position').checked=cp.positionX!=null;$('#gi-character-x').value=cp.positionX ?? 50;$('#gi-character-x').disabled=cp.positionX==null;$('#gi-character-y').value=cp.offsetY ?? 0; selectedCG=undefined;$('#gi-cg-label').value='';$('#gi-cg-description').value='';$('#gi-cg-classifications').value='';$('.gi-cs-identity h3').textContent = c.name;
         $('#gi-persona-display-control').hidden=!c.isPersona;
         $('.gi-takeover').hidden=Boolean(c.isPersona);$('[data-w="take-over"]').textContent=`Play as ${c.name}`;
         $('#gi-persona-visible').checked=Boolean(c.isPersona&&personaSpriteSettings(getContext(),c.personaAvatar).enabled);
@@ -665,7 +681,7 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         $('#gi-outfit-folder').placeholder = `${origFolder(c).split('/')[0]}/Summer`;
         const activeKey = rosterKey(c);
         dialog.querySelectorAll('.gi-roster button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rosterKey === activeKey)));
-        centreSelectedFace();
+        if(dialog.open){fitRoster();centreSelectedFace();}
         await load();
     }
     async function changed(path = folder(), options) { await adapter.refreshNative?.(character); if (path === currentFolder()) await onChange(character,options); }
@@ -933,11 +949,12 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         getContext().saveSettingsDebounced();void onChange(character,classification?{classification:true}:{presentation:true}).then(()=>status(trustChanged?'Required Trust saved.':classification?'Sprite classification mode saved.':'Scale and placement saved for this scene and future scenes.')).catch(e=>status(e.message));
     },{signal:abort.signal});
     $('#gi-outfit').addEventListener('change', () => { closeSetEditor(); if (!busy()) load().catch(e => status(e.message)); }, {signal:abort.signal});
+    const syncModalOpen=()=>document.body.classList.toggle('gi-modal-open',Boolean(document.querySelector('#gi-battle[open], #gi-world-map[open], #gi-wardrobe[open]')));
     dialog.addEventListener('close', () => {
         // The browser queues this event. An already reopened dialog owns its new load.
         if(dialog.open)return;
-        clearTimeout(pinchTimer);dialog.classList.remove('gi-pinching');revision++;trimmer.reset();content.send('CLOSE');
-        arrival=false;dialog.classList.remove('gi-cs-arrive','gi-cs-sweep');setZoom(false);backdrop.stop();showArchive(false);opener?.focus();
+        clearTimeout(pinchTimer);dialog.classList.remove('gi-pinching','gi-cs-ready');revision++;trimmer.reset();content.send('CLOSE');
+        arrival=false;dialog.classList.remove('gi-cs-arrive','gi-cs-sweep');setZoom(false);backdrop.stop();showArchive(false);syncModalOpen();opener?.focus();
     }, {signal:abort.signal});
     // Q/E change character and W/S change section, as in the game. Text fields keep their letters.
     dialog.addEventListener('keydown', event => {
@@ -971,8 +988,8 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         if(search.value){search.value='';paintRoster();}
         if(dialog.open)$('.gi-cs-archive-open').focus({preventScroll:true});
     }
-    function archiveCard(ctx,c){
-        const b=makeButton('',()=>{if(busy())return;showArchive(false);selectCharacter(c).catch(e=>status(e.message));}),element=characterProperties(ctx,c).element,icon=elementCrest(element)&&document.createElement('img');
+    function archiveCard(ctx,c,element=characterProperties(ctx,c).element){
+        const b=makeButton('',()=>{if(busy())return;showArchive(false);selectCharacter(c).catch(e=>status(e.message));}),icon=elementCrest(element)&&document.createElement('img');
         b.dataset.element=element;b.dataset.giSound='section-profile';b.setAttribute('aria-label',c.isPersona?`${c.name} (your persona)`:c.name);b.setAttribute('aria-pressed',String(rosterKey(c)===rosterKey(character)));
         const art=document.createElement('img');art.alt='';art.loading='lazy';art.src=circularCharacterAvatar(ctx,c);
         const face=document.createElement('span');face.className='gi-cs-archive-face';face.append(art);
@@ -981,10 +998,10 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
         return b;
     }
     function paintRoster(){
-        const ctx=getContext(),persona=personaCard(ctx),party=roster(ctx).map(c=>c.avatar),view=rosterView(ctx);
+        const ctx=getContext(),persona=personaCard(ctx),partyOrder=new Map(roster(ctx).map((c,i)=>[c.avatar,i])),view=rosterView(ctx);
         const hide=hideNonGenshin(ctx),query=fold($('#gi-character-search').value.trim()),selectedAvatar=character?.avatar ?? ctx.characters?.[ctx.characterId]?.avatar;
         const played=playedAvatars(ctx);
-        const cards=(ctx.characters?.filter(c=>c?.avatar&&c?.name&&!isNarrator(c)&&!played.has(c.avatar)&&(!hide||hasGenshinTag(ctx,c)||c.avatar===selectedAvatar)) || []).map((c,i)=>({c,i,p:party.indexOf(c.avatar)})).sort((a,b)=>(a.p<0)-(b.p<0)||(a.p-b.p)||(a.i-b.i)).map(x=>x.c);
+        const cards=(ctx.characters?.filter(c=>c?.avatar&&c?.name&&!isNarrator(c)&&!played.has(c.avatar)&&(!hide||hasGenshinTag(ctx,c)||c.avatar===selectedAvatar)) || []).map((c,i)=>({c,i,p:partyOrder.get(c.avatar) ?? -1})).sort((a,b)=>(a.p<0)-(b.p<0)||(a.p-b.p)||(a.i-b.i)).map(x=>x.c);
         const matches=c=>!query||fold(c.name).includes(query)||(c.tags || []).some(t=>fold(t).includes(query));
         const traits=new Map([persona,...cards].filter(Boolean).map(c=>[c,rosterTraits(ctx,c)]));
         const fits=c=>{const t=traits.get(c);return ['type','element','body','gender','region'].every(key=>!view[key]||t[key]===view[key]);};
@@ -1003,14 +1020,14 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
             const b=makeButton(c.name,()=>{if(!busy())selectCharacter(c).catch(e=>status(e.message));});b.dataset.avatar=c.avatar;b.dataset.rosterKey=rosterKey(c);b.dataset.giSound='section-profile';
             b.title=c.isPersona?`${c.name} (your persona)`:c.name;b.setAttribute('aria-label',b.title);
             if(c.isPersona){b.dataset.persona='true';const badge=document.createElement('span');badge.className='gi-persona-badge';badge.textContent='You';b.append(badge);}
-            if(!c.isPersona&&party.includes(c.avatar))b.dataset.party='true';
+            if(!c.isPersona&&partyOrder.has(c.avatar))b.dataset.party='true';
             const img=document.createElement('img');img.alt='';img.loading='lazy';img.draggable=false;
             img.src=circularCharacterAvatar(ctx,c);
             const face=document.createElement('span');face.className='gi-roster-face';face.append(img);b.prepend(face);
             if(rosterKey(c)===activeKey)b.setAttribute('aria-pressed','true');
             return b;
         }));
-        if(!$('.gi-cs-archive').hidden)$('.gi-cs-archive-grid').replaceChildren(...characters.map(c=>archiveCard(ctx,c)));
+        if(!$('.gi-cs-archive').hidden)$('.gi-cs-archive-grid').replaceChildren(...characters.map(c=>archiveCard(ctx,c,traits.get(c)?.element)));
         return characters;
     }
     async function renderRoster(preferred){
@@ -1023,14 +1040,16 @@ export function mountWardrobe({host, getContext, onChange = async () => {}, onMe
     return {
         async open(options={}) {
             opener = document.activeElement;
-            if (!dialog.open) { dialog.showModal(); dialog.focus({preventScroll:true}); }
+            const openingFresh = !dialog.open;
+            if (openingFresh) { dialog.classList.remove('gi-cs-ready'); dialog.showModal(); syncModalOpen(); dialog.focus({preventScroll:true}); }
             backdrop.start();
             if (busy()) { status('Finishing the current sprite operation…'); personaRefreshPending = true; return; }
             const persona=personaCard(getContext());
             await renderRoster(options.persona?rosterKey(persona):options.avatar);
+            if (openingFresh && dialog.open) requestAnimationFrame(() => { if (dialog.open) dialog.classList.add('gi-cs-ready'); });
         },
         async refreshPersona(){if(!dialog.open)return;if(busy()){personaRefreshPending=true;return;}await renderRoster(character?.isPersona?rosterKey(personaCard(getContext())):undefined);},
-        close() { if (dialog.open) dialog.close(); },
-        dispose() { clearTimeout(pinchTimer); revision++; abort.abort(); backdrop.dispose(); trimmer.reset(); propertiesUI.dispose();cardProfileUI.dispose();startingTrustUI.dispose();giftTrustUI.dispose();starterDeckUI.dispose();movesetUI.dispose();combatArtUI.dispose();burstAudioUI.dispose();personaProfileUI.dispose();dialog.close(); dialog.remove(); },
+        close() { if (dialog.open) dialog.close(); syncModalOpen(); },
+        dispose() { clearTimeout(pinchTimer); revision++; abort.abort(); backdrop.dispose(); trimmer.reset(); propertiesUI.dispose();cardProfileUI.dispose();startingTrustUI.dispose();giftTrustUI.dispose();starterDeckUI.dispose();movesetUI.dispose();combatArtUI.dispose();burstAudioUI.dispose();personaProfileUI.dispose();dialog.close(); dialog.remove(); syncModalOpen(); },
     };
 }

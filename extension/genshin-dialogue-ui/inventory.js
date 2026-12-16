@@ -268,6 +268,6 @@ export function mountInventory({host,getContext,announce=()=>{},onEat=()=>{},onC
         },
         refresh(){if(dialog.open)paint();},
         close,
-        dispose(){clearTimeout(closeTimer);abort.abort();dialog.remove();},
+        dispose(){clearTimeout(closeTimer);abort.abort();if(dialog.open)dialog.close();dialog.remove();},
     };
 }

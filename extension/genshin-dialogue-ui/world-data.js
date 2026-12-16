@@ -5,7 +5,7 @@ import {mediaSettings,localMediaPath} from './media-store.js';
 import {backgroundRegions,travelState,saveTravel} from './backgrounds.js';
 import {pageSignature} from './page-sprites.js';
 import {locationResidentsIndex} from './location-encounters.js';
-import {openingCharacter} from './opening-scene.js';
+import {openingCharacter,leaveOpeningScene} from './opening-scene.js';
 import {partyAvatars,recordTravel} from './travel-history.js';
 import {promptText,renderPrompt} from './prompt-templates.js';
 import {abyssAvatar} from './twin-roles.js';
@@ -77,7 +77,7 @@ export function syncWorldPrompt(ctx,enabled=true){
 export function teleportTo(ctx,locationId,{avatars,record=true,encounter}={}){
     const target=worldWaypoints(ctx).find(w=>w.location.id===locationId);
     if(!target)throw new Error('Choose a waypoint with background artwork.');
-    const state=travelState(ctx),from=structuredClone(state.location);leaveDefeatedGuildStaff(ctx,from,target.location);state.regionId=target.region.id;state.epoch=newLocalId();state.location=structuredClone(target.location);state.entry=structuredClone(target.location);
+    const state=travelState(ctx),from=structuredClone(state.location);leaveOpeningScene(ctx,from,target.location);leaveDefeatedGuildStaff(ctx,from,target.location);state.regionId=target.region.id;state.epoch=newLocalId();state.location=structuredClone(target.location);state.entry=structuredClone(target.location);
     const last=ctx.chat?.at(-1);
     // Teleport takes effect immediately; old dialogue must not classify us back.
     state.manualAt=last?{id:ctx.chat.length-1,swipe:String(last.swipe_id ?? 0),signature:pageSignature(last.mes || '')}:null;

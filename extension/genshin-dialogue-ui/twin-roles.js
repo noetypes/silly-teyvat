@@ -6,7 +6,8 @@ import {mediaSettings} from './media-store.js';
 import {linkedCard} from './persona-link.js';
 import {generationPrompt,syncPromptOrder} from './prompt-order.js';
 import {promptText,renderPrompt} from './prompt-templates.js';
-import {cardByName} from './card-index.js';
+import {cardByName,libraryMemo} from './card-index.js';
+import {bundledCharacterName,mayAssignGameContent} from './game-character-ownership.js';
 
 export const TWINS=['Aether','Lumine'];
 // Both twins' default home is Traveler's Cove, where their cards open. Playing a twin hides them, and this
@@ -14,12 +15,28 @@ export const TWINS=['Aether','Lumine'];
 // The sibling is first met in the Chasm, so that is the only place the Abyss twin is found.
 export const ABYSS_HOME="wild-liyue-lumberpick-valley";
 const otherTwin=name=>TWINS.find(twin=>twin!==name);
-export const playedTwin=ctx=>[linkedCard(ctx)?.name,ctx.name1].find(name=>TWINS.includes(name)) || '';
+function twinCard(ctx,name){
+    const direct=cardByName(ctx,name);
+    if(direct&&mayAssignGameContent(ctx,direct))return direct;
+    const renamed=libraryMemo(ctx,'twin-cards',()=>{
+        const map=new Map();
+        for(const card of ctx.characters || []){
+            const known=bundledCharacterName(ctx,card);
+            if(TWINS.includes(known)&&!map.has(known))map.set(known,card);
+        }
+        return map;
+    });
+    return renamed.get(name) || null;
+}
+export const playedTwin=ctx=>{
+    const linked=linkedCard(ctx);
+    return [linked?bundledCharacterName(ctx,linked):'',ctx.name1].find(name=>TWINS.includes(name)) || '';
+};
 export function twinRoles(ctx){
     const played=playedTwin(ctx),traveler=played || (mediaSettings(ctx).travelerTwin==='Lumine'?'Lumine':'Aether');
     return {traveler,abyss:otherTwin(traveler),played};
 }
-export const abyssAvatar=ctx=>cardByName(ctx,twinRoles(ctx).abyss)?.avatar || '';
+export const abyssAvatar=ctx=>twinCard(ctx,twinRoles(ctx).abyss)?.avatar || '';
 // A twin the player is playing already settles who is who, so this note is only for playing someone else.
 export function twinRolesPrompt(ctx){
     const {traveler,abyss,played}=twinRoles(ctx);
@@ -31,23 +48,24 @@ export function syncTwinPrompt(ctx,on=true){
     return text;
 }
 const FIELDS=['description','personality','scenario'];
-const pick=object=>Object.fromEntries(FIELDS.map(field=>[field,object?.[field]]));
+const pick=object=>object?FIELDS.map(field=>[field,Object.hasOwn(object,field),object[field]]):null;
+const applySaved=(object,saved)=>{if(!object||!saved)return;for(const [field,had,value] of saved){if(had)object[field]=value;else delete object[field];}};
 const worn=new Map();
 export function restoreTwinCards(){
-    for(const [card,saved] of worn){Object.assign(card,saved.card);if(card.data)Object.assign(card.data,saved.data);}
+    for(const [card,saved] of worn){applySaved(card,saved.card);applySaved(card.data,saved.data);}
     worn.clear();
 }
 // Called once a generation has started, and undone as soon as its prompt is built.
 export function wearTwinCards(ctx){
     restoreTwinCards();
-    const {abyss}=twinRoles(ctx),card=ctx.characters?.find(c=>c.name===abyss);if(!card)return;
+    const {abyss}=twinRoles(ctx),card=twinCard(ctx,abyss);if(!card)return;
     const key=`abyss_${abyss.toLowerCase()}`,text={description:promptText(ctx,key),personality:'',scenario:promptText(ctx,`${key}_scenario`)};
     worn.set(card,{card:pick(card),data:pick(card.data)});
     Object.assign(card,text);if(card.data)Object.assign(card.data,text);
 }
 export function abyssGreeting(ctx,card){
     const {abyss}=twinRoles(ctx);
-    return card?.name===abyss?promptText(ctx,`abyss_${abyss.toLowerCase()}_greeting`):'';
+    return bundledCharacterName(ctx,card)===abyss?promptText(ctx,`abyss_${abyss.toLowerCase()}_greeting`):'';
 }
 // SillyTavern asks extensions for a first message only in group chats, so a new solo chat is corrected
 // once it exists. Dropping the swipes leaves no way back to the Traveler's greetings on the card.

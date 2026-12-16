@@ -1,6 +1,7 @@
 import {activeGroup} from './party.js';
 import {splitBlock} from './group-reply.js';
 import {castIdentity} from './location-cast.js';
+import {cardByName,cardPosition} from './card-index.js';
 // Use the normal chat generation path, retaining the active model and settings.
 // A reply split into speaker parts (group-reply.js) is regenerated as a whole: from its first part,
 // for the character it was written for.
@@ -15,8 +16,8 @@ export function regenerationState(ctx, {id, generating=false, editing=false, bus
     const target=ctx.chat[targetId],owner=target.silly_teyvat_owner;
     let characterId;
     if(ctx.groupId){
-        const avatar=owner?.avatar || target.original_avatar;
-        characterId=ctx.characters.findIndex(c=>avatar?c.avatar===avatar:c.name===(owner?.name || target.name));
+        const avatar=owner?.avatar || target.original_avatar || cardByName(ctx,owner?.name || target.name)?.avatar;
+        characterId=avatar?cardPosition(ctx,avatar):-1;
         const group=activeGroup(ctx),card=ctx.characters[characterId]?.avatar;
         if(!card || !group?.members.includes(card) || group.disabled_members?.includes(card))return {visible:true,allowed:false,reason:'Enable this character in the group before regenerating.'};
     }
@@ -38,7 +39,11 @@ export async function regenerateReply(ctx,state,getContext=()=>ctx) {
     const isCurrent=()=>{const current=getContext();return current.chat===ctx.chat&&castIdentity(current)===identity;};
     const atReply=()=>isCurrent()&&ctx.chat[state.targetId-1]===before;
     const parts=ctx.chat.slice(state.targetId+1);
-    while(atReply()&&ctx.chat[state.targetId]===target&&ctx.chat.length>state.targetId+1)await deleteTail(ctx);
+    while(atReply()&&ctx.chat[state.targetId]===target&&ctx.chat.length>state.targetId+1){
+        const prevLen=ctx.chat.length;
+        await deleteTail(ctx);
+        if(ctx.chat.length>=prevLen)break;
+    }
     if(!atReply()||ctx.chat.at(-1)!==target)return;
     if(!ctx.groupId){
         // SillyTavern's regenerate deletes the reply's first part before it asks the model, and does not put

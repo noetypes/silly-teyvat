@@ -6,7 +6,8 @@ const root=()=>document.documentElement;
 const element=()=>document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
 // Opened from the Home Screen or as an installed app: the page already fills the screen.
 // (Not `display-mode: fullscreen`, which also matches while this page is full screen.)
-export const standalone=()=>Boolean(globalThis.navigator?.standalone)||Boolean(globalThis.matchMedia?.('(display-mode: standalone)').matches);
+const standaloneQuery=globalThis.matchMedia?.('(display-mode: standalone)');
+export const standalone=()=>Boolean(globalThis.navigator?.standalone)||Boolean(standaloneQuery?.matches);
 export const supported=()=>Boolean(document.fullscreenEnabled ?? document.webkitFullscreenEnabled)&&Boolean(root().requestFullscreen || root().webkitRequestFullscreen);
 export const active=()=>Boolean(element());
 export function hint(){

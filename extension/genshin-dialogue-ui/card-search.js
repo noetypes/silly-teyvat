@@ -43,14 +43,14 @@ const huntingGround=location=>Boolean(location?.wilderness);
 // The searched cards that drop at this waypoint, or none if it is not a Wilderness or Boss waypoint.
 export function questCardsAt(ctx,location,cards=searchedCards(ctx)){
     if(!cards.length||!huntingGround(location))return [];
-    const pool=new Set(locationCardPool(ctx,location.id));
+    const pool=new Set(locationCardPool(ctx,location.id,{location}));
     return cards.filter(id=>pool.has(id));
 }
 // Every Wilderness and Boss waypoint, with the cards it drops. Worked out once for the search menu.
 export function cardDropSites(ctx){
     const sites=new Map();
     for(const {region,location} of allLocations(ctx).filter(({location})=>huntingGround(location)))
-        for(const id of locationCardPool(ctx,location.id))(sites.get(id) || sites.set(id,[]).get(id)).push({region,location});
+        for(const id of locationCardPool(ctx,location.id,{location,region:region.name}))(sites.get(id) || sites.set(id,[]).get(id)).push({region,location});
     return sites;
 }
 // The Guild branch the party is standing in, if any.

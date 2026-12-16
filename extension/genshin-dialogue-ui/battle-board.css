@@ -58,7 +58,7 @@
 .tb-delta-hurt { background: linear-gradient(#e2473a, #a51d16); }
 .tb-delta-heal { background: linear-gradient(#5fd66a, #23863a); }
 .tb-delta-shield { background: linear-gradient(#f2c94c, #b8861f); color: #3a2a08 !important; }
-#gi-battle.tb-previewing .tb-card:not(.tb-front):not(.tb-aim):not(.tb-choosable):not(.tb-picked):not(:has(.tb-delta:not([hidden]))) { filter: brightness(.55) saturate(.7); }
+#gi-battle.tb-previewing .tb-card:not(.tb-front):not(.tb-aim):not(.tb-choosable):not(.tb-picked):not(.tb-has-delta) { filter: brightness(.55) saturate(.7); }
 #gi-battle.tb-previewing .tb-board { box-shadow: 0 0 0 2px #1d2148, 0 0 0 5px #b9bdf0, 0 0 0 9px #3a3f82, 0 0 0 11px #c9b27a, 0 0 0 13px #1d2148, inset 0 0 0 2000px #10132e66; }
 .tb-choosable .tb-art { animation: tb-choose 800ms ease-in-out infinite alternate; }
 
@@ -81,8 +81,8 @@
 #gi-battle .tb-pick-die { width: 40px; height: 44px; padding: 0; border: 0; cursor: pointer; opacity: .5; transition: transform 160ms, opacity 160ms, filter 160ms; }
 #gi-battle .tb-pick-die svg, #gi-battle .tb-pick-die img { width: 22px; height: 22px; }
 #gi-battle .tb-pick-die[aria-pressed="true"] { opacity: 1; transform: scale(1.08); filter: drop-shadow(0 0 7px #fff8d0) drop-shadow(0 0 2px #fff); }
-#gi-battle .tb-pick-die.tb-tunable { opacity: 1; animation: tb-choose-die 700ms ease-in-out infinite alternate; }
-@keyframes tb-choose-die { to { filter: drop-shadow(0 0 10px #fff) brightness(1.2); } }
+#gi-battle .tb-pick-die.tb-tunable { opacity: 1; filter: drop-shadow(0 0 8px #fff); animation: tb-choose-die 700ms ease-in-out infinite alternate; }
+@keyframes tb-choose-die { from { opacity: .82; transform: scale(1); } to { opacity: 1; transform: scale(1.09); } }
 .tb-drawer-note { margin: 0; max-width: 112px; font-size: 12px; line-height: 1.3; text-align: center; color: #fff8e6; text-shadow: 0 1px 2px #0008; }
 .tb-drawer-note.tb-bad { color: #ffe0d8; animation: tb-shake 320ms ease; }
 .tb-drawer-actions { display: grid; gap: 8px; width: 100%; }
@@ -109,7 +109,7 @@
 .tb-foe-acts, .tb-dice-left { display: grid; place-items: center; min-width: 30px; height: 26px; padding: 0 6px; font-size: 14px; font-weight: 400; color: #fff; background: linear-gradient(160deg, #6a71c4, #3a4082); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .tb-dice-left { background: linear-gradient(160deg, #e8c472, #a8742a); color: #3a2a08; }
 .tb-turn-tools { display: flex; gap: 8px; }
-#gi-battle .tb-end:not(.tb-go) { animation: none; }
+#gi-battle .tb-end:not(.tb-go), #gi-battle .tb-end:not(.tb-go)::after { animation: none; }
 #gi-battle[data-mode] .tb-turn { opacity: 1; pointer-events: auto; }
 #gi-battle .tb-turn button:disabled { filter: grayscale(.85) brightness(.75); cursor: not-allowed; }
 #gi-battle .tb-confirm { background: #1f2446f4; box-shadow: 0 0 0 1px #b9bdf088, 0 10px 30px #000b; }
@@ -129,9 +129,9 @@
 /* Hand: cards peek from the bottom edge and fan out on hover or when one is picked. */
 #gi-battle .tb-move-cost { gap: 2px; }
 #gi-battle .tb-hand { --n: 5; bottom: calc(var(--hh) * -.55); transition: bottom 260ms var(--ty-ease, ease); }
-#gi-battle .tb-hand.tb-open, #gi-battle .tb-hand:has(.tb-held), #gi-battle .tb-hand:focus-within { bottom: calc(var(--hh) * -.08); }
+#gi-battle .tb-hand.tb-open, #gi-battle .tb-hand.tb-has-held, #gi-battle .tb-hand:focus-within { bottom: calc(var(--hh) * -.08); }
 #gi-battle .tb-item { margin: 0 calc(var(--hh) * -.1); }
-#gi-battle .tb-hand:not(.tb-open):not(:has(.tb-held)) .tb-item { margin: 0 calc(var(--hh) * -.12); }
+#gi-battle .tb-hand:not(.tb-open):not(.tb-has-held) .tb-item { margin: 0 calc(var(--hh) * -.12); }
 #gi-battle .tb-item.tb-held { transform: translateY(-34%) scale(1.12) rotate(0); }
 #gi-battle[data-mode] .tb-hand { opacity: 1; pointer-events: auto; transform: none; }
 #gi-battle:is([data-mode="enemy"], [data-mode="intro"]) .tb-hand { opacity: .6; pointer-events: none; }

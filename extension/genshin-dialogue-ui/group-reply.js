@@ -3,7 +3,7 @@ import {isJourneyGroup} from './journey-library.js';
 import {NARRATOR_NAME,NARRATOR_AVATAR,narratorAvatar} from './narrator.js';
 import {newLocalId} from './local-id.js';
 import {mediaSettings} from './media-store.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,cardByName} from './card-index.js';
 // Speaker parts. A reply may voice everyone present in the scene: each part starts with a name and a
 // colon ("Kamisato Ayato: ...", "Narrator: ..."). The reply is saved as one chat message per part, so
 // the name plate, sprites, expressions, Trust and the history all follow the character who is talking.
@@ -61,7 +61,7 @@ export function sceneSpeakers(ctx,speakerName){
     const group=activeGroup(ctx),cards=(group?group.members.filter(a=>!group.disabled_members?.includes(a)):[ctx.characters?.[ctx.characterId]?.avatar])
         .map(avatar=>cardByAvatar(ctx,avatar)).filter(card=>card&&card.avatar!==NARRATOR_AVATAR);
     const speakers=cards.map(card=>({name:card.name,avatar:card.avatar,kind:'character'}));
-    if(speakerName&&!speakers.some(s=>s.name===speakerName)){const card=ctx.characters?.find(c=>c.name===speakerName);speakers.push({name:speakerName,avatar:card?.avatar,kind:speakerName===NARRATOR_NAME?'narrator':'character'});}
+    if(speakerName&&!speakers.some(s=>s.name===speakerName)){const card=cardByName(ctx,speakerName);speakers.push({name:speakerName,avatar:card?.avatar,kind:speakerName===NARRATOR_NAME?'narrator':'character'});}
     if(!speakers.some(s=>s.name===NARRATOR_NAME))speakers.push({name:NARRATOR_NAME,kind:'narrator'});
     if(ctx.name1&&!speakers.some(s=>s.name===ctx.name1))speakers.push({name:ctx.name1,kind:'player'});
     return speakers;
@@ -86,8 +86,8 @@ export function replySections(text,speaker,speakers){
     const source=String(text ?? ''),map=labels(speakers,speaker);
     if(!map.size)return null;
     const names=[...map.keys()].sort((a,b)=>b.length-a.length).map(escape);
-    const pattern=new RegExp(`(^|\\n)[ \\t]*${WRAP}[\\[(]?(${names.join('|')})[\\])]?${WRAP}[ \\t]*[:：][ \\t]*${WRAP}[ \\t]*`,'giu');
-    const marks=[...source.matchAll(pattern)].map(m=>({index:m.index,end:m.index+m[0].length,who:map.get(m[2].toLowerCase())}));
+    const pattern=new RegExp(`(^|\\n)[ \\t]*(${WRAP})[\\[(]?(${names.join('|')})[\\])]?(?:\\2[ \\t]*[:：]|[ \\t]*[:：]\\2?)[ \\t]*`,'giu');
+    const marks=[...source.matchAll(pattern)].map(m=>({index:m.index,end:m.index+m[0].length,who:map.get(m[3].toLowerCase())}));
     if(!marks.some(m=>!sameSpeaker(m.who,speaker)))return null;
     const parts=[];
     const add=(who,body)=>{body=body.trim();if(!body)return;const last=parts.at(-1);if(sameSpeaker(last?.who,who))last.text+=`\n\n${body}`;else parts.push({who,text:body});};

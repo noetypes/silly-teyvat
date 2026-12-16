@@ -1,7 +1,7 @@
 import {mediaSettings,localMediaPath} from './media-store.js';
 import {createSpriteSoundPlayer} from './scene-media.js';
 import {linkedCard} from './persona-link.js';
-import {personaCard} from './persona-wardrobe.js';
+import {activePersonaAvatar,personaCard} from './persona-wardrobe.js';
 import {characterProperties,ELEMENTS} from './character-properties.js';
 import {volumeLevel} from './audio-levels.js';
 import {cardByAvatar} from './card-index.js';
@@ -28,8 +28,9 @@ export function createBurstVoicePlayer({getContext,sound=createSpriteSoundPlayer
     let on=false,identity='',disposed=false;const warned=new Set();
     return {
         sync({enabled}){
-            const ctx=getContext(),next=JSON.stringify([ctx.groupId ?? ctx.characterId,ctx.getCurrentChatId?.() || ctx.chatId || '',personaCard(ctx)?.personaAvatar]);
-            if(identity!==next || !enabled || mediaSettings(ctx).burstAudio===false)sound.stop();
+            const ctx=getContext(),next=`${ctx.groupId ?? ctx.characterId ?? ''}\0${ctx.getCurrentChatId?.() || ctx.chatId || ''}\0${activePersonaAvatar(ctx) || ''}`;
+            const active=Boolean(enabled)&&mediaSettings(ctx).burstAudio!==false;
+            if(identity!==next||(on&&!active))sound.stop();
             identity=next;on=Boolean(enabled);if(!enabled)warned.clear();
         },
         async play(unit){
@@ -72,7 +73,7 @@ export function mountBurstAudioEditor({panel,getContext,getCharacter,adapter,pre
             const uploaded=[];for(const file of files)uploaded.push({...await adapter.upload(file,'audio'),...(element?{element}:{})});
             if(abort.signal.aborted||token!==revision||burstAudioKey(getContext(),getCharacter())!==key)throw new Error('Character changed during upload. Select that character and add the uploaded files again.');
             setBurstAudioFiles(ctx,card,[...(button.dataset.burst==='replace'?[]:burstAudioFiles(ctx,card)),...uploaded]);input.value='';refresh();status('Burst audio saved.');
-        }catch(error){status(error.message);}finally{busy=false;panel.querySelectorAll('button,input,select').forEach(x=>x.disabled=false);}
+        }catch(error){if(!abort.signal.aborted)status(error.message);}finally{busy=false;if(!abort.signal.aborted)panel.querySelectorAll('button,input,select').forEach(x=>x.disabled=false);}
     },{signal:abort.signal});
     burstAudioReady.then(()=>{if(!abort.signal.aborted&&!busy)refresh();});
     return {refresh,dispose(){abort.abort();}};

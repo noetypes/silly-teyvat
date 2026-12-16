@@ -7,11 +7,25 @@
 const IMAGE_EXTENSION=/\.(png|webp|jpe?g|gif|avif)$/i;
 
 export const spriteStem=filename=>String(filename ?? '').replace(IMAGE_EXTENSION,'');
-const lastSegment=path=>decodeURIComponent(String(path).split('?')[0].split('#')[0].split('/').at(-1) || '');
+const lastSegment=path=>{
+    const raw=String(path).split('?')[0].split('#')[0].split('/').at(-1) || '';
+    try{return decodeURIComponent(raw);}catch{return raw;}
+};
+const pathCache=new Map();
+function urlPathname(src){
+    if(typeof src!=='string'||!src)return '';
+    let pathname=pathCache.get(src);
+    if(pathname===undefined){
+        try{pathname=new URL(src,location.href).pathname;}catch{pathname='';}
+        if(pathCache.size>=4000)pathCache.clear();
+        pathCache.set(src,pathname);
+    }
+    return pathname;
+}
 
 // Key for per-sprite settings (voice lines, size): "Folder/name", whatever the file's extension.
 export function spriteAudioKey(folder,src){
-    return `${folder}/${spriteStem(lastSegment(new URL(src,location.href).pathname))}`;
+    return `${folder}/${spriteStem(lastSegment(urlPathname(src)))}`;
 }
 
 // The voice lines a sprite plays, by its key ("Klee/Blossoming Starlight/joy"). A sprite with none of its own
@@ -37,8 +51,10 @@ export function spriteVoiceLines(prefs,key,{ignoreMuted=false}={}){
 // "/characters/Aether/Traveler%20Persona/neutral.png?t=1" -> {folder:'Aether/Traveler Persona', stem:'neutral'}, or null
 // when the address is not a sprite in SillyTavern's characters folder.
 export function spriteLocation(src){
+    const raw=urlPathname(src);
+    if(!raw)return null;
     let pathname;
-    try{pathname=decodeURIComponent(new URL(src,location.href).pathname);}catch{return null;}
+    try{pathname=decodeURIComponent(raw);}catch{return null;}
     const match=/^\/characters\/(.+)\/([^/]+)$/.exec(pathname);
     return match&&IMAGE_EXTENSION.test(match[2])?{folder:match[1],stem:spriteStem(match[2])}:null;
 }
@@ -78,8 +94,8 @@ export function healSceneSources(scene,inventoryFor){
         if(!where){healed.push(sprite);continue;}
         const listing=inventoryFor(where.folder);
         if(!listing){pending.add(where.folder);continue;}
-        const path=new URL(sprite.src,location.href).pathname;
-        if(listing.some(file=>new URL(file.path,location.href).pathname===path)){healed.push(sprite);continue;}
+        const path=urlPathname(sprite.src);
+        if(listing.some(file=>urlPathname(file.path)===path)){healed.push(sprite);continue;}
         const match=listing.find(file=>spriteLocation(file.path)?.stem===where.stem);
         // No file by that name any more: keep the old address, which is what happened before.
         healed.push(match?{...sprite,src:match.path}:sprite);

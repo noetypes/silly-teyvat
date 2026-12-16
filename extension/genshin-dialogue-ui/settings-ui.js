@@ -53,25 +53,32 @@ const differs=(input,value)=>input.type==='checkbox'?input.checked!==Boolean(val
 // Values come from the inputs, so a Reset is lit exactly when something on screen differs.
 export function paintResets(panel,defaults){
     if(!panel)return;
-    // One pass over the inputs, grouped by setting, instead of a scan of every input for every key of every Reset.
-    const byKey=new Map();
-    for(const input of settingInputs(panel)){const key=input.dataset.giSetting;if(!Object.hasOwn(defaults,key)||!differs(input,defaults[key]))continue;byKey.set(key,(byKey.get(key)||0)+1);}
+    // One pass over the inputs, recording changed keys and counts per Advanced drawer.
+    const changedKeys=new Set(),drawerCounts=new Map();
+    for(const input of settingInputs(panel)){
+        const key=input.dataset.giSetting;
+        if(!Object.hasOwn(defaults,key)||!differs(input,defaults[key]))continue;
+        changedKeys.add(key);
+        const drawer=input.closest('.gi-set-advanced');
+        if(drawer)drawerCounts.set(drawer,(drawerCounts.get(drawer)||0)+1);
+    }
     for(const button of panel.querySelectorAll('.gi-set-reset')){
-        const changed=button.dataset.keys.split(' ').filter(key=>byKey.has(key));
+        const changed=button.dataset.keys.split(' ').filter(key=>changedKeys.has(key));
         button.disabled=!changed.length;button.title=changed.length?`${changed.length} changed`:'All default';
     }
     for(const drawer of panel.querySelectorAll('.gi-set-advanced')){
-        const changed=settingInputs(drawer).filter(input=>Object.hasOwn(defaults,input.dataset.giSetting)&&byKey.has(input.dataset.giSetting)&&differs(input,defaults[input.dataset.giSetting])).length;
+        const changed=drawerCounts.get(drawer)||0;
         drawer.querySelector('.gi-set-advanced-count').textContent=changed?`${changed} changed`:'';
     }
 }
 // Each input is set and announced with a change event, exactly as if the player had changed it.
 export function resetSection(panel,button,defaults){
     let count=0;
+    const inputs=settingInputs(panel);
     for(const key of button.dataset.keys.split(' ')){
         if(!Object.hasOwn(defaults,key))continue;
-        for(const input of settingInputs(panel).filter(item=>item.dataset.giSetting===key)){
-            if(!differs(input,defaults[key]))continue;
+        for(const input of inputs){
+            if(input.dataset.giSetting!==key||!differs(input,defaults[key]))continue;
             if(input.type==='checkbox')input.checked=Boolean(defaults[key]);else input.value=String(defaults[key] ?? '');
             input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));count++;
         }
@@ -82,9 +89,8 @@ export function resetSection(panel,button,defaults){
 // Words a row answers to: its label, tooltip, options and the section it sits in.
 function rowText(row){
     const section=row.closest('.gi-set-section,.gi-set-advanced-group'),heading=section?.querySelector('h4,h5')?.textContent || '';
-    const options=[...row.querySelectorAll('option')].map(option=>option.textContent).join(' ');
     const labels=[...row.querySelectorAll('[aria-label]')].map(node=>node.getAttribute('aria-label')).join(' ');
-    return norm([row.textContent,row.title,row.getAttribute('aria-label'),options,labels,heading].join(' '));
+    return norm([row.textContent,row.title,row.getAttribute('aria-label'),labels,heading].join(' '));
 }
 const searchable=page=>[...page.querySelectorAll('.gi-row, .gi-set-actions, .gi-prompt-text, #gi-prompt-library > *')];
 // While searching, every tab shows its matches under its own name; clearing returns to the open tab.
@@ -96,7 +102,8 @@ export function searchSettings(panel,query){
         const tab=panel.querySelector(`.gi-set-tabs [data-tab="${page.dataset.page}"]`)?.textContent || '';
         page.dataset.title=tab;
         for(const row of searchable(page)){
-            const hit=!words.length||words.every(word=>rowText(row).includes(word));
+            const text=words.length?rowText(row):'';
+            const hit=!words.length||words.every(word=>text.includes(word));
             row.classList.toggle('gi-search-miss',!hit);
             if(hit&&words.length&&!row.hidden&&!row.closest('[hidden]:not(.gi-set-page)'))total++;
         }

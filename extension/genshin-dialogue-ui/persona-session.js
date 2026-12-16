@@ -27,12 +27,14 @@ export function inheritCharacterHistory(ctx,card){
     return count;
 }
 export function detachPlayedMetadata(ctx){
-    const state=locationCastState(ctx),played=playedAvatars(ctx),before=JSON.stringify(state);
-    for(const key of ['core','managed'])if(state[key])state[key]=state[key].filter(a=>!played.has(a));
-    state.pendingGreetings=(state.pendingGreetings || []).filter(x=>!played.has(x.avatar));
-    if(state.opening&&played.has(state.opening.avatar))state.opening.active=false;
-    if(state.encounter)for(const key of ['present','travellers','enemies'])if(state.encounter[key])state.encounter[key]=state.encounter[key].filter(x=>!played.has(x.avatar || x));
-    return JSON.stringify(state)!==before;
+    const state=locationCastState(ctx),played=playedAvatars(ctx);
+    let changed=false;
+    for(const key of ['core','managed'])if(state[key]){const next=state[key].filter(a=>!played.has(a));if(next.length!==state[key].length){state[key]=next;changed=true;}}
+    const greetings=state.pendingGreetings || [],nextGreetings=greetings.filter(x=>!played.has(x.avatar));
+    if(nextGreetings.length!==greetings.length){state.pendingGreetings=nextGreetings;changed=true;}else if(!state.pendingGreetings){state.pendingGreetings=[];changed=true;}
+    if(state.opening&&played.has(state.opening.avatar)&&state.opening.active!==false){state.opening.active=false;changed=true;}
+    if(state.encounter)for(const key of ['present','travellers','enemies'])if(state.encounter[key]){const next=state.encounter[key].filter(x=>!played.has(x.avatar || x));if(next.length!==state.encounter[key].length){state.encounter[key]=next;changed=true;}}
+    return changed;
 }
 export function soloParty(ctx){
     const group=activeGroup(ctx),played=playedAvatars(ctx);
@@ -155,7 +157,7 @@ export function createPersonaSessionAdapter(getContext,{loadScript=()=>import('/
 }
 export function createPersonaSession({getContext,adapter=createPersonaSessionAdapter(getContext),onChange=()=>{},announce=()=>{}}){
     let running=null,pending=false,start=false,startPlace='',disposed=false,failed='';
-    const key=()=>JSON.stringify([castIdentity(getContext()),activePersonaAvatar(getContext()),linkedCard(getContext())?.avatar]);
+    const key=()=>{const ctx=getContext();return `${castIdentity(ctx)}\0${activePersonaAvatar(ctx) || ''}\0${linkedCard(ctx)?.avatar || ''}`;};
     async function reconcile(){
         for(let attempt=0;pending&&!disposed&&attempt<8;attempt++){
             pending=false;const ctx=getContext(),card=linkedCard(ctx),identity=key(),valid=()=>!disposed&&key()===identity;
@@ -165,15 +167,15 @@ export function createPersonaSession({getContext,adapter=createPersonaSessionAda
             const history=card&&!kin&&(ctx.chat || []).some(m=>!m.is_user&&!m.is_system&&m.extra?.type!=='narrator'&&(m.original_avatar?m.original_avatar===card.avatar:m.name===card.name));
             const remove=card&&!kin&&group?.members?.includes(card.avatar);
             const newJourney=start&&noChatOpen(ctx),place=startPlace;start=false;startPlace='';
-            if(!ownSingle&&!history&&!remove&&!newJourney)continue;
+            if(!ownSingle&&!history&&!remove&&!newJourney){failed='';continue;}
             // A journey asked for while SillyTavern is busy is dropped, not kept: nothing retries it, so a kept
             // request would start a journey on some later, unrelated request. The player is told to ask again.
             if(await adapter.busy?.()){if(newJourney)throw new Error('Wait for the current chat operation to finish before starting a solo journey.');return;}
             if(!valid())continue;
-            if(newJourney){if(await adapter.createSolo(ctx,valid,{startAt:place})){pending=true;onChange({converted:true});}continue;}
+            if(newJourney){if(await adapter.createSolo(ctx,valid,{startAt:place})){pending=true;onChange({converted:true});}failed='';continue;}
             if(ownSingle){
                 const result=await adapter.apply(ctx,{members:[],core:[],managed:[],removed:[card.avatar],added:[],greetings:[]},valid);
-                if(result?.converted){pending=true;onChange({converted:true});}continue;
+                if(result?.converted){pending=true;onChange({converted:true});}failed='';continue;
             }
             if(remove){
                 const plan={members:group.members.filter(a=>a!==card.avatar),core:(locationCastState(ctx).core || []).filter(a=>a!==card.avatar),managed:(locationCastState(ctx).managed || []).filter(a=>a!==card.avatar),removed:[card.avatar],added:[],greetings:[]};
@@ -190,9 +192,9 @@ export function createPersonaSession({getContext,adapter=createPersonaSessionAda
         // startAt: the waypoint a new solo journey begins at, instead of the player's home.
         request({startJourney=false,startAt=''}={}){
             if(disposed)return;pending=true;start ||= startJourney;if(startJourney&&startAt)startPlace=String(startAt);
-            if(!running)running=reconcile().catch(error=>{const id=key()+':'+error.message;if(failed!==id){failed=id;announce(error.message);console.warn('[Silly Teyvat] Persona identity',error);}}).finally(()=>{running=null;if(pending&&!disposed)queueMicrotask(()=>api.request());});
+            if(!running)running=reconcile().catch(error=>{const id=key()+':'+error.message;if(failed!==id){failed=id;announce(error.message);console.warn('[Silly Teyvat] Persona identity',error);}}).finally(()=>{running=null;if(pending&&!disposed)queueMicrotask(()=>{if(pending&&!disposed&&!running)api.request();});});
         },
-        async flush(options){api.request(options);while(running)await running;},
+        async flush(options){api.request(options);while(running){await running;if(pending&&!disposed&&!running)api.request();}},
         async ensureJourney(){await api.flush({startJourney:noChatOpen(getContext())});},
         dispose(){disposed=true;pending=false;},
     };return api;

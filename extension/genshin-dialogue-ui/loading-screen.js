@@ -1,4 +1,5 @@
 import {requestFrame,cancelFrame} from './frame-rate.js';
+import {createMachine} from './machine.js';
 // A loading screen in the style of Genshin Impact's, shown over the stage while a chat opens or the
 // party travels, so half-loaded sprites and the previous place never show. The emblem is the
 // destination's region, the seven elements fill from left to right and a tip sits above them.
@@ -42,16 +43,24 @@ export function createLoadingScreen({random=Math.random,isReady=()=>true,onChang
     root.innerHTML=`<div class="gi-loading-emblem"></div><div class="gi-loading-tip"><h2></h2><p></p></div><div class="gi-loading-elements">${ELEMENTS.map(name=>`<span><img class="gi-loading-dim" alt="" src="${asset(`battle/elements/${name}-white.svg`)}"><img class="gi-loading-fill" alt="" src="${asset(`battle/elements/${name}-white.svg`)}"></span>`).join('')}</div>`;
     document.body.append(root);
     const emblem=root.querySelector('.gi-loading-emblem'),tipBox=root.querySelector('.gi-loading-tip'),title=root.querySelector('h2'),text=root.querySelector('p'),fills=[...root.querySelectorAll('.gi-loading-fill')];
-    let shownAt=0,progress=0,target=0,frame=0,tipTimer=0,settleTimer=0,fadeTimer=0,swapTimer=0,lastTitle='',location=null,region=null,leaving=false,epoch=0,emblemTimer=0;
-    const holds=new Set();
+    let shownAt=0,progress=0,target=0,frame=0,lastStep=0,transitionFrame=0,tipTimer=0,settleTimer=0,fadeTimer=0,swapTimer=0,lastTitle='',location=null,region=null,emblemTimer=0;
+    const holds=new Map();
+    const clearSettle=()=>{clearTimeout(settleTimer);clearTimeout(fadeTimer);settleTimer=fadeTimer=0;};
+    const clearHolds=()=>{for(const timer of holds.values())clearTimeout(timer);holds.clear();};
     const paint=()=>fills.forEach((img,i)=>{img.style.clipPath=`inset(0 ${100-Math.round(Math.max(0,Math.min(1,progress-i))*100)}% 0 0)`;});
-    function step(){
+    function step(now){
         // Creep towards the last icon while work continues; sweep through the rest once it is done.
-        progress+=(target-progress)*(target>=ELEMENTS.length?.16:.006);
+        // Scale by frame delta so 30fps (Low graphics) and 144Hz move at the same real-time pace.
+        const dt=lastStep?Math.min(.1,Math.max(0,(now-lastStep)/1000)):1/60;
+        lastStep=now;
+        const rate=target>=ELEMENTS.length?1-(1-.16)**(dt*60):1-(1-.006)**(dt*60);
+        progress+=(target-progress)*rate;
         if(target-progress<.004)progress=target;
-        paint();frame=progress<target?requestFrame(step):0;
+        paint();
+        if(progress<target)frame=requestFrame(step);
+        else{frame=0;lastStep=0;}
     }
-    const animate=()=>{cancelFrame(frame);frame=requestFrame(step);};
+    const animate=()=>{cancelFrame(frame);lastStep=0;frame=requestFrame(step);};
     function setTip(){const [heading,body]=pickTip({location,random,last:lastTitle});lastTitle=heading;title.textContent=heading;text.textContent=body;}
     function rotateTip(){
         clearTimeout(swapTimer);tipBox.classList.add('gi-loading-swap');
@@ -68,63 +77,91 @@ export function createLoadingScreen({random=Math.random,isReady=()=>true,onChang
         if(place&&place!==location){location=place;}
         if(name||region===null)setRegion(name);
     }
-    function enter({instant=false}={}){
-        epoch++;clearTimeout(settleTimer);clearTimeout(fadeTimer);settleTimer=fadeTimer=0;
-        if(leaving){leaving=false;root.classList.remove('gi-loading-out');document.body.classList.add('gi-loading-active');onChange();return;}
-        if(!root.hidden)return;
-        progress=0;target=ELEMENTS.length-1;shownAt=performance.now();region=null;lastTitle='';paint();
-        root.classList.remove('gi-loading-out');root.classList.toggle('gi-loading-in',instant);root.style.transitionDuration=instant?'0s':'';
-        root.hidden=false;document.body.classList.add('gi-loading-active');
-        if(!instant){void root.offsetWidth;root.classList.add('gi-loading-in');}
-        requestFrame(()=>{root.style.transitionDuration='';});
-        clearInterval(tipTimer);tipTimer=setInterval(rotateTip,TIP_INTERVAL);animate();
-    }
-    function finish(){
-        clearTimeout(settleTimer);settleTimer=0;
-        const token=epoch,startedAt=performance.now();let readyStreak=0;
-        // Wait for the scene, then a short quiet spell in which no new work starts.
-        const poll=()=>{
-            if(token!==epoch||holds.size)return;
-            let ready;try{ready=Boolean(isReady());}catch{ready=true;}
-            readyStreak=ready?readyStreak+1:0;
-            if(readyStreak<2&&performance.now()-startedAt<READY_TIMEOUT){settleTimer=setTimeout(poll,SETTLE_STEP);return;}
-            target=ELEMENTS.length;animate();
-            settleTimer=setTimeout(()=>{
-                if(token!==epoch||holds.size)return;
-                leaving=true;root.classList.add('gi-loading-out');document.body.classList.remove('gi-loading-active');onChange();
-                fadeTimer=setTimeout(()=>{
-                    if(token!==epoch||holds.size||!leaving)return;
-                    leaving=false;root.hidden=true;root.classList.remove('gi-loading-out','gi-loading-in');clearInterval(tipTimer);clearTimeout(swapTimer);tipBox.classList.remove('gi-loading-swap');cancelFrame(frame);frame=0;
-                },FADE_OUT);
-            },Math.max(FILL_FINISH,MIN_VISIBLE-(performance.now()-shownAt)));
-        };
-        settleTimer=setTimeout(poll,SETTLE_STEP);
-    }
-    function dismiss(){
-        clearTimeout(settleTimer);const token=epoch;
-        settleTimer=setTimeout(()=>{
-            if(token!==epoch||holds.size)return;
-            leaving=false;root.hidden=true;root.classList.remove('gi-loading-out','gi-loading-in');document.body.classList.remove('gi-loading-active');
-            clearInterval(tipTimer);clearTimeout(swapTimer);tipBox.classList.remove('gi-loading-swap');cancelFrame(frame);frame=0;onChange();
-        },SETTLE_STEP);
-    }
+    // Screen lifecycle: hidden -> holding (active holds) -> settling (waiting for scene + minimum time)
+    // -> leaving (fade-out) -> hidden; or dismissing (short grace period for unneeded holds) -> hidden.
+    // A hold taken during settling, dismissing or leaving cancels its timers on exit and returns to holding.
+    const phase=createMachine({name:'loading-screen',initial:'hidden',states:{
+        hidden:{
+            on:{HOLD:'holding',DISPOSE:{target:'hidden',internal:true}},
+            enter(){
+                clearSettle();clearInterval(tipTimer);clearTimeout(swapTimer);clearTimeout(emblemTimer);tipTimer=swapTimer=emblemTimer=0;
+                cancelFrame(frame);cancelFrame(transitionFrame);frame=transitionFrame=lastStep=0;
+                root.hidden=true;root.classList.remove('gi-loading-out','gi-loading-in');
+                document.body.classList.remove('gi-loading-active');tipBox.classList.remove('gi-loading-swap');emblem.classList.remove('gi-loading-swap');
+            },
+        },
+        holding:{
+            on:{HOLD:{target:'holding',internal:true},SETTLE:'settling',DISMISS:'dismissing',DISPOSE:'hidden'},
+            enter(_,from,payload){
+                clearSettle();
+                if(from!=='hidden'){
+                    if(target>=ELEMENTS.length){target=ELEMENTS.length-1;if(progress>target){progress=target;paint();}}
+                    if(from==='leaving'){root.classList.remove('gi-loading-out');document.body.classList.add('gi-loading-active');onChange();}
+                    return;
+                }
+                const instant=Boolean(payload?.instant);
+                progress=0;target=ELEMENTS.length-1;shownAt=performance.now();region=null;lastTitle='';paint();
+                root.classList.remove('gi-loading-out');root.classList.toggle('gi-loading-in',instant);root.style.transitionDuration=instant?'0s':'';
+                root.hidden=false;document.body.classList.add('gi-loading-active');
+                if(!instant){void root.offsetWidth;root.classList.add('gi-loading-in');}
+                cancelFrame(transitionFrame);transitionFrame=requestFrame(()=>{transitionFrame=0;root.style.transitionDuration='';});
+                clearInterval(tipTimer);tipTimer=setInterval(rotateTip,TIP_INTERVAL);animate();
+                onChange();
+            },
+        },
+        settling:{
+            on:{HOLD:'holding',FADE:'leaving',DISPOSE:'hidden'},
+            enter(){
+                const startedAt=performance.now();let readyStreak=0;
+                // Wait for the scene, then a short quiet spell in which no new work starts.
+                const poll=()=>{
+                    if(!phase.is('settling')||holds.size)return;
+                    let ready;try{ready=Boolean(isReady());}catch{ready=true;}
+                    readyStreak=ready?readyStreak+1:0;
+                    if(readyStreak<2&&performance.now()-startedAt<READY_TIMEOUT){settleTimer=setTimeout(poll,SETTLE_STEP);return;}
+                    target=ELEMENTS.length;animate();
+                    settleTimer=setTimeout(()=>{if(phase.is('settling')&&!holds.size)phase.send('FADE');},Math.max(FILL_FINISH,MIN_VISIBLE-(performance.now()-shownAt)));
+                };
+                settleTimer=setTimeout(poll,SETTLE_STEP);
+            },
+            exit:clearSettle,
+        },
+        dismissing:{
+            on:{HOLD:'holding',SETTLE:'settling',DONE:'hidden',DISPOSE:'hidden'},
+            enter(){
+                settleTimer=setTimeout(()=>{
+                    if(!phase.is('dismissing')||holds.size)return;
+                    phase.send('DONE');onChange();
+                },SETTLE_STEP);
+            },
+            exit:clearSettle,
+        },
+        leaving:{
+            on:{HOLD:'holding',DONE:'hidden',DISPOSE:'hidden'},
+            enter(){
+                root.classList.add('gi-loading-out');document.body.classList.remove('gi-loading-active');onChange();
+                fadeTimer=setTimeout(()=>{if(phase.is('leaving')&&!holds.size)phase.send('DONE');},FADE_OUT);
+            },
+            exit:clearSettle,
+        },
+    }});
     const api={
-        get visible(){return !root.hidden&&!leaving;},
-        get holds(){return holds.size;},
+        get visible(){return phase.is('holding','settling','dismissing');},
         // Cover the stage until the returned release function is called.
         hold(info={},{instant=false}={}){
-            const fresh=root.hidden;enter({instant});update(info);if(fresh)setTip();
-            const token={};holds.add(token);
+            const fresh=phase.is('hidden');phase.send('HOLD',{instant});update(info);if(fresh)setTip();
+            const token={};
             const safety=setTimeout(()=>release(),MAX_HOLD);
+            holds.set(token,safety);
             // unneeded: the work turned out not to need the screen. If this hold raised it, it goes at
             // once rather than after the usual minimum, unless other work starts in the next moment.
-            function release({unneeded=false}={}){clearTimeout(safety);if(!holds.delete(token))return;if(holds.size)return;if(unneeded&&fresh)dismiss();else finish();}
+            function release({unneeded=false}={}){clearTimeout(safety);if(!holds.delete(token))return;if(holds.size)return;phase.send(unneeded&&fresh?'DISMISS':'SETTLE');}
             return release;
         },
         update,
         // Drop every hold, e.g. when the extension is switched off.
-        hide(){holds.clear();if(!root.hidden&&!leaving)finish();},
-        dispose(){epoch++;holds.clear();clearTimeout(settleTimer);clearTimeout(emblemTimer);clearTimeout(fadeTimer);clearTimeout(swapTimer);clearInterval(tipTimer);cancelFrame(frame);document.body.classList.remove('gi-loading-active');root.remove();},
+        hide(){clearHolds();if(phase.is('holding'))phase.send('SETTLE');else if(phase.is('dismissing')){phase.send('DONE');onChange();}},
+        dispose(){clearHolds();phase.send('DISPOSE');root.remove();},
     };
     return api;
 }

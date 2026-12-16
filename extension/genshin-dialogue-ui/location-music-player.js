@@ -6,15 +6,17 @@ export function shuffledMusic(tracks,lastId,random=Math.random){
     return bag;
 }
 export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math.random,onState=()=>{},onError=()=>{}}={}){
-    const make=()=>({audio:makeAudio(),track:null,token:0,sourceToken:0,pending:false,playing:false,cleanup:()=>{}});
+    // Each channel is 'idle', 'pending' (play() promise in flight), or 'playing'.
+    const make=()=>({audio:makeAudio(),track:null,token:0,sourceToken:0,state:'idle',cleanup:()=>{}});
     const normal=make(),battle=make(),preview=make(),channels=[normal,battle,preview];
-    let disposed=false,key='',signature='',tracks=[],combatTrack=null,inCombat=false,enabled=false,volume=.45,bag=[],last='',previewTrack=null,blocked=false;
+    let disposed=false,key='',configured=false,tracks=[],combatTrack=null,inCombat=false,enabled=false,volume=.45,bag=[],last='',previewTrack=null,blocked=false;
     const failed=new Set();
     const same=(a,b)=>a?.id===b?.id&&a?.path===b?.path;
+    const sameTracks=(a,b)=>a.length===b.length&&a.every((t,i)=>same(t,b[i]));
     const desired=()=>previewTrack?preview:enabled&&inCombat&&combatTrack&&!failed.has(combatTrack.id)?battle:enabled?normal:null;
-    function status(){const channel=desired();return {mode:channel===preview?'preview':channel===battle?'combat':channel===normal?'exploration':'off',track:channel?.track || null,playing:Boolean(channel?.playing),blocked};}
+    function status(){const channel=desired();return {mode:channel===preview?'preview':channel===battle?'combat':channel===normal?'exploration':'off',track:channel?.track || null,playing:channel?.state==='playing',blocked};}
     function emit(){onState(status());}
-    function pause(channel){if(channel.pending||channel.playing){channel.token++;channel.pending=false;channel.playing=false;}channel.audio.pause();}
+    function pause(channel){if(channel.state!=='idle'){channel.token++;channel.state='idle';}channel.audio.pause();}
     function clear(channel){pause(channel);channel.token++;channel.sourceToken++;channel.cleanup();channel.cleanup=()=>{};channel.track=null;try{channel.audio.currentTime=0;}catch{}channel.audio.removeAttribute?.('src');channel.audio.load?.();}
     function next(){
         const available=tracks.filter(track=>!failed.has(track.id));if(!available.length)return null;
@@ -27,7 +29,7 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
         const token=channel.sourceToken;
         const ended=()=>{
             if(disposed||token!==channel.sourceToken||desired()!==channel)return;
-            channel.playing=false;
+            channel.state='idle';
             if(channel===preview){previewTrack=null;clear(preview);reconcile();}
             else if(channel===normal){clear(normal);reconcile();}
         };
@@ -50,15 +52,15 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
         if(!same(channel.track,track))load(channel,track,loop);
         else channel.track=track;
         channel.audio.volume=volume;
-        if(blocked||channel.pending||channel.playing)return;
-        const token=channel.token;channel.pending=true;
+        if(blocked||channel.state!=='idle')return;
+        const token=channel.token;channel.state='pending';
         Promise.resolve().then(()=>{
             if(disposed||token!==channel.token||desired()!==channel)return;
             return channel.audio.play();
         }).then(()=>{
             if(disposed||token!==channel.token||desired()!==channel)return;
-            channel.pending=false;channel.playing=true;emit();
-        }).catch(error=>{if(!disposed&&token===channel.token){channel.pending=false;failure(channel,error);}});
+            channel.state='playing';emit();
+        }).catch(error=>{if(!disposed&&token===channel.token){channel.state='idle';failure(channel,error);}});
     }
     function reconcile(){
         const channel=desired();for(const item of channels)if(item!==channel)pause(item);
@@ -73,16 +75,19 @@ export function createLocationMusicPlayer({makeAudio=()=>new Audio(),random=Math
     return {
         configure(scene){
             if(disposed)return;
-            if(scene.key!==key){key=scene.key;for(const channel of channels)clear(channel);bag=[];last='';failed.clear();previewTrack=null;signature='';}
             const valid=track=>track?.id&&localMediaPath(track.path);
             const incoming=(scene.tracks || []).filter(valid),combat=valid(scene.combatTrack)?scene.combatTrack:null;
-            const nextSignature=JSON.stringify(incoming.map(track=>[track.id,track.path]));
-            if(nextSignature!==signature){signature=nextSignature;bag=[];failed.clear();if(!incoming.some(track=>same(track,normal.track)))clear(normal);}
+            const nextActive=scene.active!==false,nextInCombat=Boolean(scene.inCombat),nextEnabled=nextActive&&Boolean(scene.enabled);
+            const nextVolume=Math.max(0,Math.min(1,Number(scene.volume)||0));
+            if(configured&&scene.key===key&&sameTracks(tracks,incoming)&&same(combat,combatTrack)&&nextInCombat===inCombat&&nextEnabled===enabled&&nextVolume===volume&&(nextActive||!previewTrack))return;
+            configured=true;
+            if(scene.key!==key){key=scene.key;for(const channel of channels)clear(channel);bag=[];last='';failed.clear();previewTrack=null;tracks=[];}
+            if(!sameTracks(tracks,incoming)){bag=[];failed.clear();if(!incoming.some(track=>same(track,normal.track)))clear(normal);}
             // A boss changing form changes its own music while the exploration playlist is paused.
             if(!same(combat,combatTrack)){if(combat)failed.delete(combat.id);clear(battle);}
-            tracks=incoming;combatTrack=combat;inCombat=Boolean(scene.inCombat);enabled=Boolean(scene.enabled);volume=Math.max(0,Math.min(1,Number(scene.volume)||0));
+            tracks=incoming;combatTrack=combat;inCombat=nextInCombat;enabled=nextEnabled;volume=nextVolume;
             for(const channel of channels)channel.audio.volume=volume;
-            if(scene.active===false){if(previewTrack)clear(preview);previewTrack=null;enabled=false;}
+            if(!nextActive){if(previewTrack)clear(preview);previewTrack=null;}
             reconcile();
         },
         preview(track){if(disposed||!localMediaPath(track?.path))return;if(same(previewTrack,track)){previewTrack=null;clear(preview);}else{previewTrack=track;blocked=false;}reconcile();},

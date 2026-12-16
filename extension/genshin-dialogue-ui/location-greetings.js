@@ -7,7 +7,7 @@ import {queueSoloHint} from './narrator.js';
 import {linkedCard} from './persona-link.js';
 import {TWINS} from './twin-roles.js';
 import {cardGreetings,greetingScene} from './greeting-scenes.js';
-import {cardByAvatar} from './card-index.js';
+import {cardByAvatar,cardPosition} from './card-index.js';
 
 // One character met while travelling alone: the same arrival as the card's written greeting, wherever it happens.
 export const soloMeeting=entry=>entry.mode!=='narrator'&&entry.travellers?.length===0&&entry.residents?.length===1&&entry.residents[0]===entry.avatar;
@@ -55,7 +55,7 @@ export async function deliverLocationGreeting(getContext,entry,isCurrent,{loadSc
     }
     if(script.isGenerating()||script.isChatSaving)throw new Error('The chat is busy. Use Retry location guests after it finishes to receive the arrival greeting.');
     if(!isCurrent())return false;
-    const index=ctx.characters.findIndex(c=>c.avatar===entry.avatar);
+    const index=cardPosition(ctx,entry.avatar);
     if(index<0)return true;
     await script.unshallowCharacter?.(index);
     if(!isCurrent())return false;ctx=getContext();
@@ -71,7 +71,7 @@ export async function deliverLocationGreeting(getContext,entry,isCurrent,{loadSc
     if(dynamic){
         syncWorldPrompt(ctx);
         if(ctx.onlineStatus==='no_connection')throw new Error(`Connect your main API, then use Retry location guests to generate ${character.name}'s arrival greeting.`);
-        text=await ctx.generateQuietPrompt({quietPrompt:narrated?narratorGreetingPrompt(ctx,destination,region,entry):solo?soloGreetingPrompt(ctx,character,destination,home,entry):locationGreetingPrompt(ctx,character,destination,home,entry),quietToLoud:true,forceChId:ctx.characters.indexOf(character),responseLength:350,removeReasoning:true});
+        text=await ctx.generateQuietPrompt({quietPrompt:narrated?narratorGreetingPrompt(ctx,destination,region,entry):solo?soloGreetingPrompt(ctx,character,destination,home,entry):locationGreetingPrompt(ctx,character,destination,home,entry),quietToLoud:true,forceChId:cardPosition(ctx,character.avatar),responseLength:350,removeReasoning:true});
     }else{
         text=written[Math.min(written.length-1,Math.floor(random()*written.length))];
         const args={input:text,output:'',character};

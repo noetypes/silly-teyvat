@@ -40,11 +40,21 @@ export function locationResidentsIndex(ctx){
     const abyss=abyssAvatar(ctx);if(abyss)homes.set(abyss,ABYSS_HOME);
     for(const [avatar,destination] of Object.entries(chatPlacements(ctx)))homes.set(avatar,destination);
     const played=playedAvatars(ctx),staff=findKatheryne(ctx)?.avatar,branches=locations.filter(isGuildLocation).map(l=>l.id);
-    for(const card of ctx.characters || []){
-        if(played.has(card.avatar)||isEnemy(ctx,card))continue;
-        for(const id of card.avatar===staff?branches.filter(id=>!guildStaffAbsent(ctx,id)):[homes.get(card.avatar)]){
-            if(!id)continue;if(!result.has(id))result.set(id,[]);result.get(id).push(card);
-        }
+    // Start from the assigned avatars (plus Katheryne) rather than scanning a huge character library.
+    const candidates=[];
+    for(const [avatar,id] of homes){
+        if(!id||avatar===staff||played.has(avatar))continue;
+        const at=cardPosition(ctx,avatar);
+        if(at>=0&&!isEnemy(ctx,ctx.characters[at]))candidates.push([at,ctx.characters[at],[id]]);
+    }
+    if(staff&&!played.has(staff)){
+        const at=cardPosition(ctx,staff);
+        if(at>=0&&!isEnemy(ctx,ctx.characters[at]))candidates.push([at,ctx.characters[at],branches.filter(id=>!guildStaffAbsent(ctx,id))]);
+    }
+    candidates.sort((a,b)=>a[0]-b[0]);
+    for(const [,card,ids] of candidates)for(const id of ids){
+        if(!result.has(id))result.set(id,[]);
+        result.get(id).push(card);
     }
     return result;
 }

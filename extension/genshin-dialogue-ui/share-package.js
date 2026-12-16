@@ -54,9 +54,11 @@ export function mergeSettings(target,source,replace=false,depth=0){
         const current=Object.hasOwn(target,key)?target[key]:undefined;
         if(isRecord(value)&&isRecord(current))mergeSettings(current,value,replace,depth+1);
         else if(Array.isArray(value)&&Array.isArray(current)){
+            const existing=new Map();
+            for(let i=0;i<current.length;i++){const id=identity(current[i]);if(!existing.has(id))existing.set(id,i);}
             for(const item of value){
-                const index=current.findIndex(entry=>identity(entry)===identity(item));
-                if(index<0)current.push(structuredClone(item));
+                const id=identity(item),index=existing.get(id);
+                if(index===undefined){existing.set(id,current.length);current.push(structuredClone(item));}
                 else if(isRecord(item)&&isRecord(current[index]))mergeSettings(current[index],item,replace,depth+1);
             }
         }
@@ -66,8 +68,9 @@ export function mergeSettings(target,source,replace=false,depth=0){
     return target;
 }
 export const gameCards=(ctx,prefs)=>{
-    const text=JSON.stringify(prefs);
-    return (ctx.characters || []).filter(card=>hasGenshinTag(ctx,card)||text.includes(JSON.stringify(card.avatar)));
+    const strings=new Set();
+    walkStrings(prefs,value=>strings.add(value));
+    return (ctx.characters || []).filter(card=>hasGenshinTag(ctx,card)||strings.has(card.avatar));
 };
 function walkStrings(value,visit){
     if(typeof value==='string')visit(value);
@@ -194,13 +197,14 @@ export async function exportGameData({ctx,sink,report=()=>{},signal,version=''})
     ];
     const zip=createZipWriter(sink),missing=await exportFiles(zip,files,report,signal),lorebooks={};
     for(const name of lorebookNames){signal?.throwIfAborted();lorebooks[name]=await post('/api/worldinfo/get',{name});}
+    const usedTags=new Set(cards.flatMap(card=>ctx.tagMap?.[card.avatar] || []));
     await zip.add(GAME_MANIFEST,JSON.stringify({
         format:FORMAT,version,lorebooks,activeLorebooks,characterLore,
         theme:named(server.themes,THEME),quickReplies:named(server.quickReplyPresets,QUICK_REPLIES),
         settings,
         expressions:ctx.extensionSettings.expressions?.custom || [],
         overrides:(ctx.extensionSettings.expressionOverrides || []).filter(item=>avatars.has(`${item.name}.png`)),
-        tags:(ctx.tags || []).filter(tag=>cards.some(card=>ctx.tagMap?.[card.avatar]?.includes(tag.id))),
+        tags:(ctx.tags || []).filter(tag=>usedTags.has(tag.id)),
         tagMap:Object.fromEntries(cards.map(card=>[card.avatar,ctx.tagMap?.[card.avatar]]).filter(([,list])=>list?.length)),
         personas:personas.map(avatar=>({avatar,name:power.personas?.[avatar] || stem(avatar),description:power.persona_descriptions?.[avatar] || null})),
     }));

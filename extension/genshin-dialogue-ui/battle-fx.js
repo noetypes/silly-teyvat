@@ -32,12 +32,11 @@ export const weaponIcon=weapon=>`<svg class="gb-weapon" viewBox="0 0 24 24" aria
 // whole sequences are queued at once and clear() stops them all.
 export function createParticles(canvas){
     const ctx=canvas.getContext('2d'),parts=[],bolts=[],LIMIT=1600;let frame=0,last=0,scale=1,W=0,H=0;
-    function fit(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;scale=Math.min(2,globalThis.devicePixelRatio || 1);canvas.width=Math.max(1,Math.round(r.width*scale));canvas.height=Math.max(1,Math.round(r.height*scale));}
+    function fit(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;const cap=W<=600||H<=600?1:2;scale=Math.min(cap,globalThis.devicePixelRatio || 1);canvas.width=Math.max(1,Math.round(r.width*scale));canvas.height=Math.max(1,Math.round(r.height*scale));}
     const TAU=Math.PI*2;
     function draw(p,t){
         const s=p.size*(p.shrink?t:1)*(1+(p.grow2 || 0)*(1-t));
         switch(p.shape){
-            case 'square':ctx.fillRect(-s/2,-s/2,s,s);break;
             case 'tri':ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s*.5,s*.6);ctx.lineTo(-s*.5,s*.6);ctx.closePath();ctx.fill();break;
             case 'leaf':ctx.beginPath();ctx.ellipse(0,0,s,s*.42,0,0,TAU);ctx.fill();break;
             case 'streak':ctx.lineWidth=Math.max(1,s*.28);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-p.vx*(p.tail || .05),-p.vy*(p.tail || .05));ctx.stroke();break;
@@ -234,7 +233,6 @@ export function createParticles(canvas){
             ring(x,y,color,28*strength,{delay:.3*Math.max(.8,strength*.7),width:3});
         },
         trail(x,y,element){const color=EL_COLORS[element] || '#fff';add(2,()=>({x:x+rand(-4,4),y:y+rand(-4,4),vx:rand(-30,30),vy:rand(-30,30),life:rand(.15,.3),size:rand(4,8),color}));if(element==='Electro'&&Math.random()<.3)add(1,()=>({x,y,vx:rand(-200,200),vy:rand(-200,200),drag:6,life:.15,size:4,shape:'streak',shrink:false,color:'#eed9ff'}));},
-        slash:(x,y,color='#fff4dc',strength=1)=>add(1,()=>({x,y,life:.28,size:40*strength,shape:'slash',rot:rand(-1,-.4),width:14*strength,shrink:false,fade:3,color})),
         burst(element,{targets=[],origin,width=W,height=H}={}){const list=targets.length?targets:[origin || {x:width/2,y:height/2}];(BURST[element] || BURST.Physical)({targets:list,origin,w:width || W,h:height || H});},
         heal:(x,y)=>{add(16,()=>({x:x+rand(-30,30),y:y+rand(-10,30),vy:rand(-90,-40),life:rand(.7,1.2),size:rand(6,10),shape:'plus',shrink:false,color:'#9dff9a'}));add(8,()=>({x:x+rand(-30,30),y:y+rand(0,30),vy:rand(-60,-20),life:rand(.6,1),size:rand(6,12),color:'#c8ffc6'}));ring(x,y+20,'#9dff9a',36,{squash:.4,life:.6});},
         buff:(x,y,color='#ffd76a')=>{add(14,()=>({x:x+rand(-30,30),y:y+rand(0,30),vy:rand(-120,-60),life:rand(.6,1),size:rand(4,7),shape:'tri',color}));add(5,()=>({x:x+rand(-30,30),y:y+rand(-20,30),life:rand(.3,.6),size:rand(6,10),shape:'star',color:'#fff3c4',delay:rand(0,.3)}));},

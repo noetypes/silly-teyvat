@@ -169,7 +169,7 @@ export function clearPromptOrder(ctx) {
     for(const key of ownKeys)if(ctx.extensionPrompts)delete ctx.extensionPrompts[key];
     const settings=settingsOf(ctx);
     if(!hasPromptOrder(settings))return;
-    const prompts=settings.prompts.filter(isOurs).map(prompt=>({...prompt,content:ORDERED.some(item=>item.key===prompt.identifier&&item.editable)?prompt.content:''}));
+    const prompts=settings.prompts.filter(isOurs).map(prompt=>({...prompt,content:editableKeys.has(prompt.identifier)?prompt.content:''}));
     const orders=settings.prompt_order.map(({character_id:id,order})=>({id,entries:order.flatMap((entry,index)=>isOurs(entry)?[{entry:{...entry},index,next:order[index+1]?.identifier}]:[])})).filter(item=>item.entries.length);
     if(!prompts.length&&!orders.length)return;
     const saved={prompts,orders},prefs=prefsOf(ctx);

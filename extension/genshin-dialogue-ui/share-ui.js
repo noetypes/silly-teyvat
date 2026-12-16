@@ -80,7 +80,7 @@ export function mountShare({getContext,announce,signal:mountSignal}){
         const popup=new ctx.Popup(body,ctx.POPUP_TYPE.TEXT,'',{okButton:false,cancelButton:'Stop'});
         const controller=job;
         let open=true,closing=false;
-        popup.show().then(()=>{open=false;if(!closing)controller.abort();});
+        popup.show().then(()=>{open=false;if(!closing)controller.abort();},()=>{open=false;if(!closing)controller.abort();});
         return async()=>{closing=true;if(open)await popup.completeAffirmative();};
     }
     // The installed release, and the characters this player keeps as their own instead of the game's.
@@ -92,11 +92,18 @@ export function mountShare({getContext,announce,signal:mountSignal}){
         prefs.gameData={version,...(keep.length?{kept:keep}:{}),...(repaired?{fischlGiftRepaired:true}:{})};
     }
     async function saveRelease(ctx,version){
-        const prefs=ctx.extensionSettings[KEY],before=structuredClone(prefs);
+        const prefs=ctx.extensionSettings[KEY];
+        const hadGameData=Object.hasOwn(prefs,'gameData'),beforeGameData=hadGameData?structuredClone(prefs.gameData):undefined;
+        const hadGiftTrust=Object.hasOwn(prefs,'giftTrust'),beforeGiftTrust=hadGiftTrust?structuredClone(prefs.giftTrust):undefined;
+        const before=JSON.stringify([beforeGameData,beforeGiftTrust]);
         record(prefs,version);
-        if(JSON.stringify(prefs)===JSON.stringify(before))return;
+        if(JSON.stringify([prefs.gameData,prefs.giftTrust])===before)return;
         try{await saveShareSettings();}
-        catch(error){ctx.extensionSettings[KEY]=before;throw error;}
+        catch(error){
+            if(hadGameData)prefs.gameData=beforeGameData;else delete prefs.gameData;
+            if(hadGiftTrust)prefs.giftTrust=beforeGiftTrust;else delete prefs.giftTrust;
+            throw error;
+        }
     }
     // Nothing to download: the release is recorded, and the player sees that they already have it.
     async function alreadyHave(release,plan,{startup,signal}){

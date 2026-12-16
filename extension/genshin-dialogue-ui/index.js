@@ -2,7 +2,7 @@ import {activeGroup,inPartyChat,noChatOpen} from './party.js';
 import {createMachine} from './machine.js';
 import {normalizeSpriteKeys} from './sprite-files.js';
 import {loadCharacterProperties,loadCharacterOwnership,registerGenshinTags} from './character-properties.js';
-import {cardByAvatar,invalidateCardLibrary} from './card-index.js';
+import {cardByAvatar,cardPosition,invalidateCardLibrary} from './card-index.js';
 import {registerOfficialArt} from './official-art.js';
 import {mountCombat} from './combat.js';
 import {syncCombatPrompt,activeEnemies,defeatedHere} from './combat-state.js';
@@ -70,7 +70,8 @@ const KEY = 'genshin_dialogue_ui';
 // A GitHub install takes the repository's name, so the folder is read from where this file is served.
 const FOLDER = `third-party/${decodeURIComponent(new URL('./', import.meta.url).pathname.split('/').filter(Boolean).at(-1))}`;
 const defaults = Object.freeze({ ...stagingDefaults, enabled: false, choices: true, hud: true, shell: true, worldEnabled: true, battles: true, groupReplies: true, composer: true, frameCap: 'unlimited', frameCapCustom: 90, graphics: 'auto', textScale: 1, scrim: 0.8, revealSpeed: 45, tapAdvance: true, pageExpressions: true, narration: false, narrationKeyword: 'Narrator:', hideDialogueQuotes:false, nameTagFilter:true, nameTagScope:'all', nameTagExtra:'', guestSpeakers:false, wardrobe: true, locationEncounters:true, locationCharacterLimit:5, randomEncounters:true, encounterRate:40, allowMainDeparture:false, worldPromptAllRegions:false, roleplayPromptsEnabled:true, wildernessEncounters:true, maxEnemies:3, enemyStrikeBack:true,combatTriggerPhrase:'[start_combat]', combatDifficulty:'normal', battleEffects:true, battleSound:true,uiSound:true,uiSoundVolume:.7,masterVolume:1,locationMusicEnabled:true,locationMusicVolume:.45,voiceVolume:.8,cgVolume:.8,effectsVolume:.8, personaSpriteClassify:false, soloGreeting:'standard', personaIconMode:'auto', hudTopIcons:'auto', namecard:'', signature:'', trimSprites:true, cgEnabled:true, cgClassifier:'main', cgProfile:'', choicesProfile:'', cgBypassReasoning:true, choicesBypassReasoning:true, cgPrompt:defaultCGPrompt, cgDisplayMode:'each', cgCooldown:10, cgAudio:true, spriteAudio:true, burstAudio:true, diceSound:true, trustSystem:false, travelerTwin:'Aether', master:true, cardArt:true, paimonLinks:PAIMON_LINKS, paimonLinksVersion:2, paimonRestore:{} });
-const bodyClasses = ['gi-menu-open', 'gi-enabled', 'gi-scene', 'gi-history', 'gi-hidden', 'gi-compose', 'gi-generating', 'gi-reading', 'gi-hud-enabled', 'gi-native-staging', 'gi-sprite-idle', 'gi-hud-top-off', 'gi-welcome', 'gi-classic'];
+const DEFAULT_ENTRIES = Object.entries(defaults);
+const bodyClasses = ['gi-menu-open', 'gi-modal-open', 'gi-enabled', 'gi-scene', 'gi-history', 'gi-hidden', 'gi-compose', 'gi-generating', 'gi-reading', 'gi-hud-enabled', 'gi-native-staging', 'gi-sprite-idle', 'gi-hud-top-off', 'gi-welcome', 'gi-classic'];
 const icons = {
     compass: '<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="m12 8 4 4-4 4-4-4Z"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
@@ -85,8 +86,9 @@ const svg = name => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
 const button = (action, label, icon = action, tooltip = true) => `<button type="button" data-gi-action="${action}" aria-label="${label}"${tooltip ? ` title="${label}"` : ''}>${svg(icon)}<span>${label}</span></button>`;
 // Paimon menu tiles and rail use the game's own menu icons (tools/build-menu-icons.py).
 const MENU_ICONS = new Set(['auto', 'book', 'wardrobe', 'map', 'compose', 'hide', 'back', 'settings', 'bag', 'cg']);
+const iconMenuButton = (action, label, src, attrs = '') => `<button type="button" data-gi-action="${action}" aria-label="${label}"${attrs}><img class="gi-pm-icon" src="${src}" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"><span>${label}</span></button>`;
 const menuButton = (action, label, icon = action) => MENU_ICONS.has(icon)
-    ? `<button type="button" data-gi-action="${action}" aria-label="${label}"><img class="gi-pm-icon" src="${new URL(`assets/menu/${icon}.webp`, import.meta.url).href}" alt="" aria-hidden="true" draggable="false"><span>${label}</span></button>`
+    ? iconMenuButton(action, label, new URL(`assets/menu/${icon}.webp`, import.meta.url).href)
     : button(action, label, icon, false);
 // Trust has no icon in the game, so its heart is drawn to match them: their white, their outline.
 const TRUST_ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.2 3.6 12.8a5.4 5.4 0 0 1 7.6-7.6l.8.8.8-.8a5.4 5.4 0 0 1 7.6 7.6Z" fill="#fff" stroke="#1c1c1c" stroke-width="1" stroke-linejoin="round"/></svg>')}`;
@@ -94,13 +96,13 @@ const TRUST_ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
 // pointing out to enter and in to leave.
 const cornerIcon = path => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path}" stroke="#1c1c1c" stroke-width="4.2"/><path d="${path}" stroke="#fff" stroke-width="2.4"/></svg>`)}`;
 const FULLSCREEN_ICONS = { enter: cornerIcon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'), exit: cornerIcon('M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5') };
-const fullscreenButton = () => `<button type="button" data-gi-action="fullscreen" aria-label="Full Screen" aria-pressed="false"><img class="gi-pm-icon" src="${FULLSCREEN_ICONS.enter}" alt="" aria-hidden="true" draggable="false"><span>Full Screen</span></button>`;
+const fullscreenButton = () => iconMenuButton('fullscreen', 'Full Screen', FULLSCREEN_ICONS.enter, ' aria-pressed="false"');
 // Story view has its own tile: the speech bubble the map uses for a waypoint where someone is waiting.
 const STORY_ICON = iconAsset('map-badge-people');
-const storyButton = () => `<button type="button" data-gi-action="story" aria-label="Story view" aria-pressed="false"><img class="gi-pm-icon" src="${STORY_ICON}" alt="" aria-hidden="true" draggable="false"><span>Story view</span></button>`;
+const storyButton = () => iconMenuButton('story', 'Story view', STORY_ICON, ' aria-pressed="false"');
 // Card Search is available throughout a chat, with the game's Quests icon.
-const questButton = () => `<button type="button" data-gi-action="card-search" aria-label="Card Search" hidden><img class="gi-pm-icon" src="${QUEST_MENU_ICON}" alt="" aria-hidden="true" draggable="false"><span>Card Search</span></button>`;
-const trustButton = () => `<button type="button" data-gi-action="trust" aria-label="Trust"><img class="gi-pm-icon" src="${TRUST_ICON}" alt="" aria-hidden="true" draggable="false"><span>Trust</span></button>`;
+const questButton = () => iconMenuButton('card-search', 'Card Search', QUEST_MENU_ICON, ' hidden');
+const trustButton = () => iconMenuButton('trust', 'Trust', TRUST_ICON);
 let mounted = false;
 let removeJourneyFilter;
 let backgroundUI;
@@ -152,51 +154,114 @@ let mediaUI,shareUI,uiSound;
 let stageEffects;
 let trustTagsMasked=false;
 let visit = 0;
-const reveal = createTextReveal(schedule);
-
-function hideChatTrustTags(){
-    if(!trustEnabled(context()))return;
-    for(const text of document.querySelectorAll('#chat .mes:not([is_user="true"]) .mes_text'))maskRenderedTrustTags(text);
+let settingsVisible = false;
+let ui = null;
+let frameCtx = null;
+let chatMesDirty = true, cachedMes = [], cachedMesChildLen = -1, cachedMesChatLen = -1, cachedMesOwn = null;
+let chatEditDirty = true, cachedEditing = false, pendingTextOnly = false;
+let lastSelectedEl = null, lastSelectedIdx = -1;
+const INLINE_STREAM_TAGS = new Set(['P', 'EM', 'STRONG', 'SPAN', 'BR', 'Q', 'I', 'B', 'CODE', 'DEL', 'SUB', 'SUP']);
+let metricsMeasured = false, lastMetricsKey = '', lastDialogueState = { active: false, history: false, classic: false, selected: null };
+const reveal = createTextReveal(() => schedule(reveal.revealing));
+const rootVars = new Map();
+const actionCache = new Map();
+function setRootVar(name, value) {
+    const next = String(value);
+    if (rootVars.get(name) === next) return;
+    rootVars.set(name, next);
+    document.body.style.setProperty(name, next);
 }
-function pageState(message) {
+function setAttr(el, name, value) {
+    const next = String(value);
+    if (el.getAttribute(name) !== next) el.setAttribute(name, next);
+}
+function setText(el, value) {
+    if (el.textContent !== value) el.textContent = value;
+}
+function setHidden(el, value) {
+    const next = Boolean(value);
+    if (el.hidden !== next) el.hidden = next;
+}
+function setDisabled(el, value) {
+    const next = Boolean(value);
+    if (el.disabled !== next) el.disabled = next;
+}
+
+function hideChatTrustTags(id){
+    if(!trustEnabled(context()))return;
+    const chat=document.querySelector('#chat');
+    if(!chat)return;
+    if(id!=null&&/^\d+$/.test(String(id))){
+        const text=chat.querySelector(`:scope > .mes[mesid="${id}"]:not([is_user="true"]) .mes_text`);
+        if(text)maskRenderedTrustTags(text);
+        return;
+    }
+    for(const el of chat.children){
+        if(!el.classList.contains('mes')||el.getAttribute('is_user')==='true')continue;
+        const text=el.querySelector('.mes_text');
+        if(text)maskRenderedTrustTags(text);
+    }
+}
+function pageState(message, prefs = preferences(), ctx = context()) {
     const source = message?.querySelector('.mes_text');
     if (!source) return { index: 0, pages: [], source: null };
-    const prefs = preferences();
-    if (prefs.trustSystem && message.getAttribute('is_user') !== 'true') maskRenderedTrustTags(source);
+    const isUser = message.getAttribute('is_user') === 'true';
+    if (prefs.trustSystem && !isUser) maskRenderedTrustTags(source);
     let state = pageStates.get(source);
     if (!state) { state = { source, index: 0 }; pageStates.set(source, state); }
-    const entry = context().chat?.[Number(message.getAttribute('mesid'))], hint = soloHintFor(entry);
-    const nameTags = message.getAttribute('is_user') === 'true' ? [] : nameTagNames(context(), entry, prefs);
-    const guestNames = prefs.guestSpeakers && message.getAttribute('is_user') !== 'true' && entry ? guestNamesFor(ownTagNames(context(), entry, prefs), prefs) : null;
-    const mode = `${prefs.narration}:${prefs.narrationKeyword}:${prefs.combatTriggerPhrase}:${prefs.trustSystem}:${hint}:${nameTags.join('|')}:${guestNames ? guestNames.own.join('|') : ''}`;
-    if (state.html !== source.innerHTML || state.mode !== mode) {
+    const entry = ctx.chat?.[Number(message.getAttribute('mesid'))], hint = soloHintFor(entry);
+    const tagKey = isUser ? 'u' : `${(ctx.characters || []).length}:${ctx.groupId || ''}:${entry?.name || ''}:${entry?.original_avatar || ''}:${prefs.nameTagFilter?1:0}:${prefs.nameTagScope}:${prefs.nameTagExtra}:${prefs.guestSpeakers?1:0}`;
+    if (state.tagKey !== tagKey) {
+        state.tagKey = tagKey;
+        state.nameTags = isUser ? [] : nameTagNames(ctx, entry, prefs);
+        state.guestNames = prefs.guestSpeakers && !isUser && entry ? guestNamesFor(ownTagNames(ctx, entry, prefs), prefs) : null;
+        state.tagSig = `${state.nameTags.join('|')}:${state.guestNames ? state.guestNames.own.join('|') : ''}`;
+    }
+    const mode = `${prefs.narration}:${prefs.narrationKeyword}:${prefs.combatTriggerPhrase}:${prefs.trustSystem}:${hint}:${state.tagSig}`;
+    const content = source.firstElementChild === null ? `T:${source.textContent}` : `H:${source.innerHTML}`;
+    if (state.html !== content || state.mode !== mode) {
         state.mode = mode;
-        state.html = source.innerHTML;
-        state.pages = dialoguePages(source, prefs, { is_user: message.getAttribute('is_user') === 'true', is_system: message.getAttribute('is_system') === 'true', is_narrator:entry?.extra?.type==='narrator'||narratorMessage(entry),is_enemy:Boolean(enemySpeaker(context(),entry)||hostileSpeaker(context(),entry)), nameTags, guestNames });
+        state.html = content;
+        state.pages = dialoguePages(source, prefs, { is_user: isUser, is_system: message.getAttribute('is_system') === 'true', is_narrator:entry?.extra?.type==='narrator'||narratorMessage(entry),is_enemy:Boolean(enemySpeaker(ctx,entry)||hostileSpeaker(ctx,entry)), nameTags: state.nameTags, guestNames: state.guestNames });
         if (hint) { const page = document.createDocumentFragment(); page.append(hint); page.giNarration = true; state.pages.push(page); }
         state.index = Math.max(0, Math.min(state.index, state.pages.length - 1));
     }
     return state;
 }
 function showGuestName(selected, guest) {
-    for (const el of Array.from(chatWith('gi-guest'))) if (el !== selected || !guest) { el.classList.remove('gi-guest'); el.querySelector('.gi-guest-name')?.remove(); }
+    const guests = chatWith('gi-guest');
+    if (guests.length && (guests.length > 1 || guests[0] !== selected || !guest)) {
+        for (const el of Array.from(guests)) if (el !== selected || !guest) { el.classList.remove('gi-guest'); el.querySelector('.gi-guest-name')?.remove(); }
+    }
     const name = selected?.querySelector('.name_text');
     if (!guest || !name) return;
-    selected.classList.add('gi-guest');
+    if (!selected.classList.contains('gi-guest')) selected.classList.add('gi-guest');
     let plate = selected.querySelector('.gi-guest-name');
     if (!plate) { plate = document.createElement('span'); plate.className = 'gi-guest-name'; name.after(plate); }
     if (plate.textContent !== guest) plate.textContent = guest;
 }
-function presentPage(selected, state, active) {
-    for (const el of Array.from(chatWith('gi-paginated'))) {
-        if (el !== selected || !active) {
-            el.classList.remove('gi-paginated');
-            el.querySelector('.gi-page')?.remove();
+function pageSignature(fragment) {
+    if (fragment._giSig !== undefined) return fragment._giSig;
+    if (!fragment.firstElementChild) return fragment._giSig = `T:${fragment.textContent}`;
+    let sig = 'H:';
+    for (const node of fragment.childNodes) {
+        sig += node.nodeType === 1 ? node.outerHTML : node.data;
+    }
+    return fragment._giSig = sig;
+}
+function presentPage(selected, state, active, prefs = preferences(), isLast = false) {
+    const paginated = chatWith('gi-paginated');
+    if (paginated.length && (paginated.length > 1 || paginated[0] !== selected || !active)) {
+        for (const el of Array.from(paginated)) {
+            if (el !== selected || !active) {
+                el.classList.remove('gi-paginated');
+                el.querySelector('.gi-page')?.remove();
+            }
         }
     }
     if (!active || !state.source) { reveal.reset(); return; }
-    selected.classList.add('gi-paginated');
-    let view = selected.querySelector('.gi-page');
+    if (!selected.classList.contains('gi-paginated')) selected.classList.add('gi-paginated');
+    let view = state.shownView?.isConnected && state.shownView.parentElement === selected ? state.shownView : selected.querySelector('.gi-page');
     if (!view) {
         view = document.createElement('div');
         view.className = 'gi-page';
@@ -206,15 +271,20 @@ function presentPage(selected, state, active) {
     }
     const original = state.pages[state.index];
     if (!original) return;
-    const fragment=dialoguePresentation(original,{hideDialogueQuotes:preferences().hideDialogueQuotes,streaming:generating&&selected===messages().at(-1)&&state.index===state.pages.length-1});
-    const template = document.createElement('div'); template.append(fragment.cloneNode(true));
+    const hideQuotes = prefs.hideDialogueQuotes, streaming = generating && isLast && state.index === state.pages.length - 1;
     const identity = `${selected.getAttribute('mesid')}:${state.index}:${visit}`;
-    reveal.show(view, fragment, identity, {
-        html: template.innerHTML,
-        speed: preferences().revealSpeed,
-        instant: selected.getAttribute('is_user') === 'true',
-    });
-    view.setAttribute('aria-label', `Dialogue page ${state.index + 1} of ${state.pages.length}`);
+    const pageSig = pageSignature(original);
+    if (state.shownPageSig !== pageSig || state.shownHide !== hideQuotes || state.shownStreaming !== streaming || state.shownIdentity !== identity || state.shownSpeed !== prefs.revealSpeed || state.shownView !== view) {
+        const fragment = dialoguePresentation(original, { hideDialogueQuotes: hideQuotes, streaming });
+        const htmlKey = `${pageSig}|${hideQuotes ? 1 : 0}|${streaming ? 1 : 0}`;
+        state.shownPage = original; state.shownPageSig = pageSig; state.shownHide = hideQuotes; state.shownStreaming = streaming; state.shownIdentity = identity; state.shownSpeed = prefs.revealSpeed; state.shownView = view;
+        reveal.show(view, fragment, identity, {
+            html: htmlKey,
+            speed: prefs.revealSpeed,
+            instant: selected.getAttribute('is_user') === 'true',
+        });
+    }
+    setAttr(view, 'aria-label', `Dialogue page ${state.index + 1} of ${state.pages.length}`);
 
 }
 function announcePage(selected) {
@@ -222,13 +292,25 @@ function announcePage(selected) {
     announce(`${state.pages[state.index]?.giGuest || selected?.querySelector('.name_text')?.textContent || 'Message'}, page ${state.index + 1} of ${state.pages.length}.`);
 }
 
-function context() { return SillyTavern.getContext(); }
+function context() { return frameCtx || SillyTavern.getContext(); }
 // Buttons live in the extension's own roots, so look there rather than through the whole page.
-const uiActions = name => ['#gi-root', '#gi-settings'].flatMap(root => [...(document.querySelector(root)?.querySelectorAll(`[data-gi-action="${name}"]`) || [])]);
+function uiActions(name) {
+    let cached = actionCache.get(name);
+    if (!cached) {
+        cached = ['#gi-root', '#gi-settings'].flatMap(root => [...(document.querySelector(root)?.querySelectorAll(`[data-gi-action="${name}"]`) || [])]);
+        actionCache.set(name, cached);
+    }
+    return cached;
+}
+function otherDialogOpen() {
+    for (const d of document.getElementsByTagName('dialog')) if (d.open && d.id !== 'gi-statue') return true;
+    return false;
+}
 // Auto hides the top-right SillyTavern icons on phones, upright or on their side; every panel is also in the Paimon menu.
-const topIconsHidden = prefs => prefs.hudTopIcons === 'off' || prefs.hudTopIcons === 'auto' && matchMedia('(max-width: 768px), (max-height: 500px)').matches;
-function preferences() {
-    const store = context().extensionSettings;
+const compactHudQuery = globalThis.matchMedia?.('(max-width: 768px), (max-height: 500px)');
+const topIconsHidden = prefs => prefs.hudTopIcons === 'off' || prefs.hudTopIcons === 'auto' && Boolean(compactHudQuery?.matches);
+function preferences(ctx = context()) {
+    const store = ctx.extensionSettings;
     if (!store[KEY] || typeof store[KEY] !== 'object') store[KEY] = { ...defaults };
     if (!['auto', 'recent', 'all'].includes(store[KEY].spriteCrowd ?? 'auto')) store[KEY].spriteCrowd = 'auto';
     migrateVolumes(store[KEY]);
@@ -241,7 +323,7 @@ function preferences() {
     }
     // 0.68a: the Paimon menu switch turns every set off by default, leaving only the menu. Links chosen before then are replaced once.
     if (store[KEY].paimonLinksVersion !== 2) { store[KEY].paimonLinks = [...PAIMON_LINKS]; store[KEY].paimonRestore = {}; store[KEY].paimonLinksVersion = 2; }
-    for (const [key, value] of Object.entries(defaults)) {
+    for (const [key, value] of DEFAULT_ENTRIES) {
         if (typeof store[KEY][key] !== typeof value) store[KEY][key] = value;
     }
     if (!['auto','Aether','Lumine'].includes(store[KEY].personaIconMode)) store[KEY].personaIconMode = 'auto';
@@ -259,25 +341,50 @@ function preferences() {
     store[KEY].scrim = Math.min(0.95, Math.max(0.4, Number(store[KEY].scrim) || 0.8));
     return store[KEY];
 }
-function messages() {
+function messages(prefs = preferences(), ctx = context(), { passive = false } = {}) {
+    const chatEl = ui?.chatEl?.isConnected ? ui.chatEl : document.querySelector('#chat');
+    if (!chatEl) return [];
     // Native staging reads the full transcript without mutating another extension's classes.
-    const own = preferences().nativeStaging;
-    const chat = context().chat || [];
-    return [...document.querySelectorAll('#chat > .mes[mesid]')]
-        .filter(el => /^\d+$/.test(el.getAttribute('mesid')) && (own || !el.classList.contains('displayNone')))
-        .filter(el => { const log = combatLog(chat[Number(el.getAttribute('mesid'))]); el.classList.toggle('gi-combat-log', log); return !log; });
+    const own = prefs.nativeStaging;
+    const chat = ctx.chat || [];
+    const childLen = chatEl.children.length;
+    if (passive && !chatMesDirty && cachedMesChildLen === childLen && cachedMesChatLen === chat.length && cachedMesOwn === own && (!cachedMes.length || cachedMes[cachedMes.length - 1].parentElement === chatEl)) {
+        return cachedMes;
+    }
+    const result = [];
+    for (const el of chatEl.children) {
+        if (!el.classList.contains('mes')) continue;
+        const mesid = el.getAttribute('mesid');
+        if (!mesid || !/^\d+$/.test(mesid)) continue;
+        if (!own && el.classList.contains('displayNone')) continue;
+        const log = combatLog(chat[Number(mesid)]);
+        if (el.classList.contains('gi-combat-log') !== log) el.classList.toggle('gi-combat-log', log);
+        if (!log) result.push(el);
+    }
+    chatMesDirty = false;
+    cachedMes = result;
+    cachedMesChildLen = childLen;
+    cachedMesChatLen = chat.length;
+    cachedMesOwn = own;
+    return result;
 }
 // Battle round summaries stay in the chat for the roleplay model to read, but are not shown as dialogue.
 const combatLog = message => message?.extra?.silly_teyvat_combat?.kind === 'round';
 // Class lookups on #chat come from the browser's cached index; a descendant selector would walk every message each refresh.
-const chatWith = name => document.querySelector('#chat')?.getElementsByClassName(name) || [];
-function editing() { return chatWith('edit_textarea').length > 0 || chatWith('reasoning_edit_textarea').length > 0; }
+const chatWith = name => (ui?.chatEl?.isConnected ? ui.chatEl : document.querySelector('#chat'))?.getElementsByClassName(name) || [];
+function editing(passive = false) {
+    if (passive && !chatEditDirty) return cachedEditing;
+    cachedEditing = chatWith('edit_textarea').length > 0 || chatWith('reasoning_edit_textarea').length > 0;
+    chatEditDirty = false;
+    return cachedEditing;
+}
 function deleting() {
-    const panel = document.querySelector('#dialogue_del_mes');
-    return Boolean(panel && !panel.hidden && getComputedStyle(panel).display !== 'none');
+    const panel = ui?.delPanel?.isConnected ? ui.delPanel : document.querySelector('#dialogue_del_mes');
+    if (!panel || panel.hidden || panel.style.display === 'none') return false;
+    return getComputedStyle(panel).display !== 'none';
 }
 function announce(text) {
-    const status = document.querySelector('#gi-status');
+    const status = ui?.statusEl?.isConnected ? ui.statusEl : document.querySelector('#gi-status');
     if (status && status.textContent !== text) status.textContent = text;
 }
 // announce() reaches screen readers only. When something the player asked for fails, everyone sees it, as in combat and Share.
@@ -345,16 +452,26 @@ function syncBackgroundMenu(on) {
         teleport:id=>worldMapUI.teleport(id)});
     else if (!on && backgroundMenuUI) { backgroundMenuUI.dispose(); backgroundMenuUI = undefined; }
 }
-function schedule() {
-    if (!mounted || frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; refresh({passive:true}); });
+function schedule(textOnly = false) {
+    if (!mounted) return;
+    const isTextOnly = textOnly === true;
+    if (!frame) {
+        pendingTextOnly = isTextOnly;
+        frame = requestAnimationFrame(() => {
+            const fast = pendingTextOnly;
+            frame = 0; pendingTextOnly = false;
+            refresh({ passive: true, textOnly: fast });
+        });
+    } else if (!isTextOnly) {
+        pendingTextOnly = false;
+    }
 }
-function conflictText() {
-    const settings = context().extensionSettings;
+function conflictText(prefs = preferences(), ctx = context()) {
+    const settings = ctx.extensionSettings;
     const prome = settings['Prome-VN-Extension'];
     const issues = [];
-    if (!preferences().nativeStaging && prome?.hideSheld) issues.push('Prome VN: turn off Hide Sheld to see dialogue and replies.');
-    if (!preferences().nativeStaging && prome?.showOnlyLastMessage) issues.push('Prome VN: turn off Show Only Last Message to browse the full history.');
+    if (!prefs.nativeStaging && prome?.hideSheld) issues.push('Prome VN: turn off Hide Sheld to see dialogue and replies.');
+    if (!prefs.nativeStaging && prome?.showOnlyLastMessage) issues.push('Prome VN: turn off Show Only Last Message to browse the full history.');
     if (settings['Guinevere-UI-Extension']?.enabled) issues.push('Guinevere is also replacing the interface. Turn off its replacement layout if controls overlap.');
     return issues.join(' ');
 }
@@ -364,16 +481,15 @@ function settingsShown() {
     const content = document.querySelector('#gi-settings .inline-drawer-content');
     return Boolean(content) && (content.checkVisibility ? content.checkVisibility() : content.getClientRects().length > 0);
 }
-function syncSettings(force=true) {
-    const prefs = preferences();
-    const profiles=context().extensionSettings.connectionManager?.profiles || [];
+function syncSettings(force=true, prefs = preferences(), ctx = context()) {
+    const profiles=ctx.extensionSettings.connectionManager?.profiles || [];
     // A profile deleted in Connection Manager falls back to the main API rather than failing every time.
-    if(prefs.choicesProfile&&profiles.length&&!profiles.some(p=>p.id===prefs.choicesProfile)){prefs.choicesProfile='';context().saveSettingsDebounced();}
+    if(prefs.choicesProfile&&profiles.length&&!profiles.some(p=>p.id===prefs.choicesProfile)){prefs.choicesProfile='';ctx.saveSettingsDebounced();}
     // The panel's inputs are painted only while it can be seen, or when a change was made on purpose (force).
     // Chat mutations and streaming call this every frame, and the panel is closed almost all of the time.
-    if(!force&&!settingsShown())return;
+    if(!force&&!(settingsObserver?settingsVisible:settingsShown()))return;
     // Saved Connection Manager profiles that can answer a chat prompt, for the CG classifier and Teyvat Choices.
-    const usable=profiles.filter(p=>{const api=context().CONNECT_API_MAP?.[p.api];return api ? api.selected==='openai'&&api.source || api.selected==='textgenerationwebui'&&api.type : Boolean(p.api);});
+    const usable=profiles.filter(p=>{const api=ctx.CONNECT_API_MAP?.[p.api];return api ? api.selected==='openai'&&api.source || api.selected==='textgenerationwebui'&&api.type : Boolean(p.api);});
     const signature=JSON.stringify(usable.map(p=>[p.id,p.name,p.model,p.api]));
     for(const [selector,empty] of [['#gi-cg-profile','Choose a saved connection profile'],['#gi-choices-profile','Main API']]){
         const select=document.querySelector(selector);
@@ -386,7 +502,7 @@ function syncSettings(force=true) {
         else input.value = value;
     });
     paintFeatureSwitches(document.querySelector('#gi-settings'),prefs);
-    paintRoleplayPrompts(context());
+    paintRoleplayPrompts(ctx);
     document.querySelector('#gi-cg-profile-row')?.toggleAttribute('hidden', prefs.cgClassifier !== 'profile');
     document.querySelector('#gi-cg-reasoning-row')?.toggleAttribute('hidden', prefs.cgClassifier !== 'main');
     document.querySelector('#gi-choices-reasoning-row')?.toggleAttribute('hidden', Boolean(prefs.choicesProfile));
@@ -406,14 +522,73 @@ function syncSettings(force=true) {
     for(const key of ['masterVolume','locationMusicVolume','voiceVolume','cgVolume','effectsVolume','uiSoundVolume']){const output=document.querySelector(`#gi-settings output[data-gi-volume="${key}"]`);if(output)output.value=`${Math.round(prefs[key]*100)}%`;}
     paintResets(document.querySelector('#gi-settings'),defaults);
 }
-function refresh({passive=false}={}) {
+function syncDialogueMetrics() {
+    if (!mounted || !ui) return;
+    const { navigation, next } = ui;
+    const { active, history, classic, selected } = lastDialogueState;
+    const chatEl = ui.chatEl?.isConnected ? ui.chatEl : document.querySelector('#chat');
+    const chatHeight = ((active && !history) || classic) && chatEl ? chatEl.getBoundingClientRect().height : null;
+    if (!navigation.hidden) {
+        const arrow = next.getBoundingClientRect(), nav = navigation.getBoundingClientRect();
+        const dialogue = (selected?.querySelector('.gi-page') || selected?.querySelector('.mes_block') || chatEl).getBoundingClientRect();
+        const actionLeft = Math.max(arrow.right + 5, Math.min(innerWidth - 8, dialogue.right) - (arrow.width || 44));
+        if (chatHeight !== null) setRootVar('--gi-dialogue-height', `${Math.round(chatHeight)}px`);
+        setRootVar('--gi-stop-left', `${actionLeft}px`); setRootVar('--gi-stop-top', `${arrow.top}px`); setRootVar('--gi-action-size', `${arrow.height || 44}px`); setRootVar('--gi-action-width', `${arrow.width || 44}px`); setRootVar('--gi-action-left', `${actionLeft - nav.left}px`); setRootVar('--gi-attack-left', `${Math.max(8, dialogue.left) - nav.left}px`); setRootVar('--gi-action-top', `${arrow.top - nav.top}px`);
+    } else if (chatHeight !== null) {
+        setRootVar('--gi-dialogue-height', `${Math.round(chatHeight)}px`);
+    }
+    metricsMeasured = true;
+}
+function refresh({passive=false, syncPanel=!passive, textOnly=false}={}) {
     if (!mounted) return;
-    const prefs = preferences();
-    const ctx = context();
-    const stop = document.querySelector('#mes_stop');
+    const ownCtx = !frameCtx;
+    const ctx = frameCtx || SillyTavern.getContext();
+    if (ownCtx) frameCtx = ctx;
+    try {
+    const prefs = preferences(ctx);
+    const stop = ui?.stopEl?.isConnected ? ui.stopEl : document.querySelector('#mes_stop');
     // Native Stop visibility is the source of truth, including pending or
     // non-streaming generation and events emitted by other extensions.
-    if (stop) generating = !stop.hidden && !stop.classList.contains('displayNone') && getComputedStyle(stop).display !== 'none';
+    const prevGenerating = generating;
+    if (stop) generating = !stop.hidden && !stop.classList.contains('displayNone') && stop.style.display !== 'none' && getComputedStyle(stop).display !== 'none';
+    if (textOnly && generating === prevGenerating && lastDialogueState.active && !lastDialogueState.history && !lastDialogueState.classic && !uiHidden() && !chatMesDirty && !chatEditDirty && !cachedEditing && lastSelectedEl?.isConnected && lastSelectedEl.getAttribute('mesid') === current && lastSelectedIdx >= 0 && lastSelectedIdx < cachedMes.length && cachedMes[lastSelectedIdx] === lastSelectedEl) {
+        const selected = lastSelectedEl, index = lastSelectedIdx, list = cachedMes, selectedId = Number(current);
+        const page = pageState(selected, prefs, ctx);
+        const morePages = page.index < page.pages.length - 1;
+        const shownPage = page.index;
+        const narrated = Boolean(page.pages[shownPage]?.giNarration);
+        const narrs = chatWith('gi-narration');
+        if (narrs.length && (narrs.length > 1 || narrs[0] !== selected || !narrated)) {
+            for (const el of Array.from(narrs)) if (el !== selected || !narrated) el.classList.remove('gi-narration');
+        }
+        if (narrated && !selected.classList.contains('gi-narration')) selected.classList.add('gi-narration');
+        const guest = !narrated ? page.pages[shownPage]?.giGuest || '' : '';
+        showGuestName(selected, guest);
+        presentPage(selected, page, true, prefs, selected === list.at(-1));
+        const bodyCl = document.body.classList;
+        const reading = morePages || index < list.length - 1 || generating || reveal.revealing;
+        if (bodyCl.contains('gi-reading') !== reading) bodyCl.toggle('gi-reading', reading);
+        const inChat = ctx.characterId !== undefined && ctx.characterId !== null || Boolean(ctx.groupId);
+        const feature = featureState(prefs, inChat);
+        spriteUI?.sync({ on: Boolean(feature.stage), id: selectedId, page: shownPage, text: page.pages[shownPage]?.textContent || '', narration: narrated || Boolean(guest), guest: Boolean(guest), classifyPages: prefs.pageExpressions, enemyAction: page.pages[shownPage]?.giEnemyAction || 'neutral', complete: !generating || index < list.length - 1 || morePages, generating });
+        stageEffects?.sync(Boolean(feature.scene), Boolean(reveal.revealing || generating));
+        mediaUI?.sync({ on: Boolean(feature.cgs || feature.stage || feature.story), id: selectedId, page: shownPage, generating });
+        const { position, previous, next, latest } = ui;
+        setText(position, `${index + 1} / ${list.length}${page.pages.length > 1 ? ` · ${page.index + 1} / ${page.pages.length}` : ''}`);
+        setAttr(position, 'aria-label', `Message ${index + 1} of ${list.length}, page ${page.index + 1} of ${page.pages.length}`);
+        setDisabled(previous, index <= 0 && page.index <= 0);
+        const prevTitle = page.index > 0 ? 'Previous dialogue page' : 'Previous message';
+        if (previous.title !== prevTitle) previous.title = prevTitle;
+        setAttr(previous, 'aria-label', prevTitle);
+        setDisabled(next, index === list.length - 1 && !morePages && !reveal.revealing);
+        const nextTitle = reveal.revealing ? 'Show the rest of this dialogue' : morePages ? 'Next dialogue page' : 'Next message';
+        if (next.title !== nextTitle) next.title = nextTitle;
+        setAttr(next, 'aria-label', nextTitle);
+        setDisabled(latest, index === list.length - 1 && !morePages);
+        if (generating) stopAuto();
+        return;
+    }
+    const isEditingOrDeleting = editing(passive) || deleting();
     const inChat = ctx.characterId !== undefined && ctx.characterId !== null || Boolean(ctx.groupId);
     // The place and neutral roster exist before a quiet opening narration has
     // returned. Dialogue controls still wait for an actual rendered message.
@@ -425,153 +600,181 @@ function refresh({passive=false}={}) {
     if(prefs.trustSystem!==trustTagsMasked){
         trustTagsMasked=prefs.trustSystem;
         if(trustTagsMasked)hideChatTrustTags();
-        else restoreRenderedTrustTags(document.querySelector('#chat'));
+        else restoreRenderedTrustTags(ui?.chatEl?.isConnected ? ui.chatEl : document.querySelector('#chat'));
     }
     const world = feature.scene, classic = world && !prefs.enabled;
-    const list = world ? messages() : [];
+    const list = world ? messages(prefs, ctx, { passive }) : [];
     if (!world || !feature.battles) for (const el of Array.from(chatWith('gi-combat-log'))) el.classList.remove('gi-combat-log');
     const sceneActive = prefs.enabled && world;
     const active = sceneActive && list.length > 0, live = world && list.length > 0;
-    if ((editing() || deleting()) && active) { view.send('OPEN_REVIEW'); stopAuto(); }
+    if (isEditingOrDeleting && active) { view.send('OPEN_REVIEW'); stopAuto(); }
     const history = inReview(), hidden = uiHidden(), menuOpen = menuIsOpen();
-    if (!list.some(el => el.getAttribute('mesid') === current)) current = list.at(-1)?.getAttribute('mesid') ?? null;
-    else if (followLatest) {
+    let index = -1;
+    if (current != null) {
+        if (lastSelectedEl && lastSelectedIdx >= 0 && lastSelectedIdx < list.length && list[lastSelectedIdx] === lastSelectedEl && lastSelectedEl.getAttribute('mesid') === current) {
+            index = lastSelectedIdx;
+        } else {
+            index = list.findIndex(el => el.getAttribute('mesid') === current);
+        }
+    }
+    let selected = index >= 0 ? list[index] : undefined;
+    let page = null;
+    if (!selected) {
+        index = list.length - 1;
+        selected = list[index];
+        current = selected?.getAttribute('mesid') ?? null;
+    } else if (followLatest) {
         // A new message never pulls the reader away. Only what the player does (a message they send,
         // the narration of a gift they give) or the reply being regenerated moves the view on, once
         // the current message is on its last page and fully revealed. Replies and other narration
         // wait for Next (or Auto), even after they load.
-        const latest = list.at(-1)?.getAttribute('mesid') ?? null, shown = list.find(el => el.getAttribute('mesid') === current);
-        const unread = latest !== current && shown && (pageState(shown).index < pageState(shown).pages.length - 1 || reveal.revealing);
-        const newest = ctx.chat?.[Number(latest)];
-        if (!unread && (regenerating || newest?.is_user || newest?.extra?.silly_teyvat_gift)) current = latest;
+        const lastEl = list.at(-1), latest = lastEl?.getAttribute('mesid') ?? null;
+        if (latest !== current) {
+            page = pageState(selected, prefs, ctx);
+            const unread = page.index < page.pages.length - 1 || reveal.revealing;
+            const newest = ctx.chat?.[Number(latest)];
+            if (!unread && (regenerating || newest?.is_user || newest?.extra?.silly_teyvat_gift)) {
+                current = latest;
+                index = list.length - 1;
+                selected = lastEl;
+                page = null;
+            }
+        }
     }
     // The classic chat shows every message, so the stage follows the newest one.
-    if (classic) current = list.at(-1)?.getAttribute('mesid') ?? null;
-    const selected = list.find(el => el.getAttribute('mesid') === current);
+    if (classic) {
+        const lastEl = list.at(-1);
+        if (lastEl !== selected) { index = list.length - 1; selected = lastEl; current = selected?.getAttribute('mesid') ?? null; page = null; }
+    }
+    lastSelectedEl = selected || null;
+    lastSelectedIdx = index;
     const selectedId = selected ? Number(current) : -1;
-    const index = list.indexOf(selected);
-    const page = pageState(selected);
+    page ??= pageState(selected, prefs, ctx);
     const morePages = active && page.index < page.pages.length - 1;
     // The classic chat shows the whole message, so the stage takes its last page.
     const shownPage = classic ? Math.max(0, page.pages.length - 1) : page.index;
     const narrated = Boolean(page.pages[shownPage]?.giNarration);
     for (const el of Array.from(chatWith('gi-narration'))) if (el !== selected || !narrated || !active) el.classList.remove('gi-narration');
-    if (active && narrated) selected.classList.add('gi-narration');
+    if (active && narrated && !selected.classList.contains('gi-narration')) selected.classList.add('gi-narration');
     // Guest speakers: the name plate shows whoever the character is voicing (Oz, Ajaw) on their pages.
     const guest = live && !narrated ? page.pages[shownPage]?.giGuest || '' : '';
     showGuestName(selected, guest);
-    presentPage(selected, page, active && !history);
+    presentPage(selected, page, active && !history, prefs, Boolean(selected) && selected === list.at(-1));
     for (const el of Array.from(chatWith('gi-current'))) if (el.parentElement?.id === 'chat' && (el !== selected || !active)) el.classList.remove('gi-current');
-    if (active && selected) selected.classList.add('gi-current');
+    if (active && selected && !selected.classList.contains('gi-current')) selected.classList.add('gi-current');
     // The welcome page is styled by this class rather than by #chat:has(> .welcomePanel): a :has() on #chat is re-checked on every text change in it, and re-styles every message with it.
-    const flags = { 'gi-welcome': prefs.shell && Boolean(document.querySelector('#chat > .welcomePanel')), 'gi-native-staging': prefs.nativeStaging, 'gi-sprite-idle': feature.stage && prefs.spriteIdle !== false, 'gi-hud-top-off': prefs.hud && topIconsHidden(prefs), 'gi-enabled': true, 'gi-scene': sceneActive, 'gi-classic': classic, 'gi-history': active && history, 'gi-hidden': active && hidden, 'gi-compose': active && (composing || history), 'gi-generating': active && generating, 'gi-reading': active && (morePages || index < list.length - 1 || generating || reveal.revealing) };
-    const wasClassic = document.body.classList.contains('gi-classic');
-    for (const [name, value] of Object.entries(flags)) document.body.classList.toggle(name, Boolean(value));
+    const hideTop = topIconsHidden(prefs);
+    const bodyCl = document.body.classList;
+    const wasClassic = bodyCl.contains('gi-classic');
+    const toggleBody = (name, val) => { const b = Boolean(val); if (bodyCl.contains(name) !== b) bodyCl.toggle(name, b); };
+    toggleBody('gi-welcome', prefs.shell && chatWith('welcomePanel').length > 0);
+    toggleBody('gi-native-staging', prefs.nativeStaging);
+    toggleBody('gi-sprite-idle', feature.stage && prefs.spriteIdle !== false);
+    toggleBody('gi-hud-top-off', prefs.hud && hideTop);
+    toggleBody('gi-enabled', true);
+    toggleBody('gi-scene', sceneActive);
+    toggleBody('gi-classic', classic);
+    toggleBody('gi-history', active && history);
+    toggleBody('gi-hidden', active && hidden);
+    toggleBody('gi-compose', active && (composing || history));
+    toggleBody('gi-generating', active && generating);
+    toggleBody('gi-reading', active && (morePages || index < list.length - 1 || generating || reveal.revealing));
     // The box opens on the newest message, as SillyTavern's own chat does, with every avatar shown as its card.
-    if (classic && !wasClassic) { cardArtUI?.refresh(); requestAnimationFrame(() => { const chat = document.querySelector('#chat'); if (chat) chat.scrollTop = chat.scrollHeight; }); }
+    if (classic && !wasClassic) { cardArtUI?.refresh(); requestAnimationFrame(() => { const chat = ui?.chatEl?.isConnected ? ui.chatEl : document.querySelector('#chat'); if (chat) chat.scrollTop = chat.scrollHeight; }); }
     spriteUI?.sync({ on: Boolean(feature.stage && !history), id: selectedId, page: shownPage, text: page.pages[shownPage]?.textContent || '', narration: narrated || Boolean(guest), guest: Boolean(guest), classifyPages: prefs.pageExpressions, enemyAction:page.pages[shownPage]?.giEnemyAction || 'neutral', complete: !generating || index < list.length - 1 || morePages, generating });
     stageEffects?.sync(Boolean(world&&!history&&!hidden),Boolean(reveal.revealing||generating));
     mediaUI?.sync({on:Boolean(live && (feature.cgs || feature.stage || feature.story) && !history && !hidden),id:selectedId,page:shownPage,generating});
     syncBackgroundMenu(prefs.worldEnabled);
     backgroundUI?.sync({on:Boolean(placed&&!history),id:selectedId,generating:generating||openingHome});
     const placeNow=backgroundUI?.current;
-    if(placeNow?.location?.id){if(lastPlaceId&&placeNow.location.id!==lastPlaceId)holdTravelLoad(placeNow);if(placeNow.location.id!==lastPlaceId)backgroundMenuUI?.sync();lastPlaceId=placeNow.location.id;}
+    if(placeNow?.location?.id){if(placeNow.location.id!==lastPlaceId){if(lastPlaceId)holdTravelLoad(placeNow);backgroundMenuUI?.sync();lastPlaceId=placeNow.location.id;}}
     locationCastUI?.sync({on:Boolean(placed&&!openingHome),generating:generating||groupGenerating||combatUI?.busy||personaSession?.busy});
     worldMapUI?.sync({on:placed,show:Boolean(placed&&!history&&!hidden&&!menuOpen),location:backgroundUI?.current,loading:Boolean(loadingUI?.visible),generating});
     // Arriving at a Statue of The Seven offers the Traveler its element once the new place is on screen and nothing is busy.
-    statueUI?.sync({on:placed,ready:Boolean(placed&&live&&!history&&!hidden&&!menuOpen&&!generating&&!groupGenerating&&!loadingUI?.visible&&!combatUI?.busy&&!combatUI?.engaged&&!locationCastUI?.busy&&!personaSession?.busy&&!worldMapUI?.busy&&!document.querySelector('dialog[open]:not(#gi-statue)'))});
-    for (const el of uiActions('wardrobe')) el.hidden = !prefs.wardrobe;
-    for (const el of uiActions('persona')) el.disabled = !prefs.wardrobe;
-    for (const el of uiActions('trust')) el.hidden = !prefs.trustSystem;
+    statueUI?.sync({on:placed,ready:Boolean(placed&&live&&!history&&!hidden&&!menuOpen&&!generating&&!groupGenerating&&!loadingUI?.visible&&!combatUI?.busy&&!combatUI?.engaged&&!locationCastUI?.busy&&!personaSession?.busy&&!worldMapUI?.busy&&!otherDialogOpen())});
+    for (const el of uiActions('wardrobe')) setHidden(el, !prefs.wardrobe);
+    for (const el of uiActions('persona')) setDisabled(el, !prefs.wardrobe);
+    for (const el of uiActions('trust')) setHidden(el, !prefs.trustSystem);
     // A tile is offered only while its feature set is on.
     const canSearch = feature.battles;
-    for (const el of uiActions('card-search')) el.hidden = !canSearch;
-    for (const el of uiActions('inventory')) el.hidden = !prefs.battles;
-    for (const el of uiActions('map')) el.hidden = !prefs.worldEnabled;
-    for (const el of uiActions('gallery')) el.hidden = !prefs.cgEnabled;
-    for (const action of ['auto', 'history', 'compose', 'hide']) for (const el of uiActions(action)) el.hidden = !prefs.enabled;
+    for (const el of uiActions('card-search')) setHidden(el, !canSearch);
+    for (const el of uiActions('inventory')) setHidden(el, !prefs.battles);
+    for (const el of uiActions('map')) setHidden(el, !prefs.worldEnabled);
+    for (const el of uiActions('gallery')) setHidden(el, !prefs.cgEnabled);
+    for (const action of ['auto', 'history', 'compose', 'hide']) for (const el of uiActions(action)) setHidden(el, !prefs.enabled);
     if (!prefs.battles) inventoryUI?.close?.();
     if (!canSearch && cardSearchUI?.isOpen) cardSearchUI.close();
     if (!prefs.wardrobe) wardrobeUI?.close();
     // Top-right SillyTavern icons: shown, hidden, or (Auto) hidden on phones for a clean layout.
-    const hideTop = topIconsHidden(prefs);
-    syncHudIcons(prefs.hud, personaMenuIcon(ctx), hideTop, prefs.shell);
-    document.querySelectorAll('#gi-toolbar .gi-pm-tavern img[data-persona]').forEach(img => { const src = drawerIcon('persona-management-button', personaMenuIcon(ctx)); if (img.src !== src) img.src = src; });
-    if (menuOpen) paintProfile();
+    const personaIcon = personaMenuIcon(ctx);
+    syncHudIcons(prefs.hud, personaIcon, hideTop, prefs.shell);
+    for (const img of ui.personaImgs) { const src = drawerIcon('persona-management-button', personaIcon); if (img.src !== src) img.src = src; }
+    if (menuOpen) paintProfile(prefs, ctx);
     combatUI?.sync({on:Boolean(feature.battles&&!openingHome),id:selectedId,generating:generating||groupGenerating||locationCastUI?.busy||personaSession?.busy,show:Boolean(feature.battles&&live&&!history&&!hidden),idle:!(morePages||active&&index<list.length-1||generating||reveal.revealing)});
-    locationMusicUI?.sync({on:Boolean(placed&&!openingHome),manage:prefs.worldEnabled,viewed:placeNow?.location || null,combat:Boolean(placed&&feature.battles&&!openingHome&&(combatUI?.busy||combatUI?.engaged||activeEnemies(ctx).some(enemy=>!activeGroup(ctx)?.disabled_members?.includes(enemy.avatar))))});
+    const disabledMembers=activeGroup(ctx)?.disabled_members;
+    locationMusicUI?.sync({on:Boolean(placed&&!openingHome),manage:prefs.worldEnabled,viewed:placeNow?.location || null,combat:Boolean(placed&&feature.battles&&!openingHome&&(combatUI?.busy||combatUI?.engaged||activeEnemies(ctx).some(enemy=>!disabledMembers?.includes(enemy.avatar))))});
     soloChatUI?.sync({on:placed});
     choiceUI?.sync({ on: Boolean(feature.choices && !soloChatUI?.solo), generating:generating||groupGenerating||Boolean(combatUI?.busy)||Boolean(locationCastUI?.busy) });
     if(!feature.any)clearPromptOrder(ctx);
-    if (active && !history) {
-        const height = document.querySelector('#chat').getBoundingClientRect().height;
-        document.body.style.setProperty('--gi-dialogue-height', `${Math.round(height)}px`);
-    }
-    document.body.style.setProperty('--gi-text-scale', prefs.textScale);
-    document.body.style.setProperty('--gi-scrim-opacity', prefs.scrim);
-    const launcher = document.querySelector('#gi-launcher');
-    launcher.setAttribute('aria-expanded', String(menuOpen));
-    launcher.setAttribute('aria-label', menuOpen ? 'Close Silly Teyvat menu' : 'Open Silly Teyvat menu');
-    const toolbar = document.querySelector('#gi-toolbar');
+    setRootVar('--gi-text-scale', prefs.textScale);
+    setRootVar('--gi-scrim-opacity', prefs.scrim);
+    const { launcher, toolbar, storyTile, toggle, soloButton, reviewHeading, navigation, regenerateButton, position, previous, next, latest, autoBtn, historyBtn, composeBtn, hideBtn, hideLabelSpan, notice, noticeText } = ui;
+    setAttr(launcher, 'aria-expanded', menuOpen);
+    setAttr(launcher, 'aria-label', menuOpen ? 'Close Silly Teyvat menu' : 'Open Silly Teyvat menu');
     if (toolbar.classList.contains('gi-open') !== menuOpen) {
-        toolbar.classList.toggle('gi-open', menuOpen); toolbar.inert = !menuOpen; toolbar.setAttribute('aria-hidden', String(!menuOpen));
+        toolbar.classList.toggle('gi-open', menuOpen); toolbar.inert = !menuOpen; setAttr(toolbar, 'aria-hidden', !menuOpen);
         document.body.classList.toggle('gi-menu-open', menuOpen);
-        if (menuOpen) paintProfile(); else paintNamecards();
+        if (!menuOpen) paintNamecards(prefs, ctx);
     }
-    const storyTile = document.querySelector('#gi-toolbar [data-gi-action="story"]');
-    storyTile.setAttribute('aria-pressed', String(prefs.enabled)); storyTile.setAttribute('aria-label', prefs.enabled ? 'Story view: On' : 'Story view: Off');
-    const toggle = document.querySelector('#gi-toolbar [data-gi-action="toggle"]');
-    toggle.setAttribute('aria-pressed', String(paimonOn(prefs)));
-    toggle.setAttribute('aria-label', paimonOn(prefs) ? 'Silly Teyvat: On' : 'Silly Teyvat: Off');
+    setAttr(storyTile, 'aria-pressed', prefs.enabled); setAttr(storyTile, 'aria-label', prefs.enabled ? 'Story view: On' : 'Story view: Off');
+    setAttr(toggle, 'aria-pressed', paimonOn(prefs));
+    setAttr(toggle, 'aria-label', paimonOn(prefs) ? 'Silly Teyvat: On' : 'Silly Teyvat: Off');
     // Only a welcome page with no character or journey open can start a solo journey.
-    const soloButton = document.querySelector('#gi-toolbar [data-gi-action="solo-journey"]');
-    soloButton.hidden = inChat || !prefs.worldEnabled;
-    soloButton.disabled = Boolean(personaSession?.busy);
-    for (const action of ['auto', 'history', 'hide']) document.querySelector(`#gi-toolbar [data-gi-action="${action}"]`).disabled = !active;
-    document.querySelector('#gi-review-heading').hidden = !active || !history;
-    const navigation = document.querySelector('#gi-navigation');
-    navigation.hidden = !active || history || hidden;
-    const regeneration=regenerationState(ctx,{id:selectedId,generating,editing:editing()||deleting(),busy:regenerating});
-    const regenerateButton=document.querySelector('#gi-regenerate');
-    regenerateButton.hidden=!active || history || hidden || generating || !regeneration.visible;regenerateButton.disabled=!regeneration.allowed;
-    regenerateButton.title=regeneration.reason;regenerateButton.setAttribute('aria-label',regeneration.reason);
-    const position = document.querySelector('#gi-position');
-    position.textContent = `${index + 1} / ${list.length}${page.pages.length > 1 ? ` · ${page.index + 1} / ${page.pages.length}` : ''}`;
-    position.setAttribute('aria-label', `Message ${index + 1} of ${list.length}, page ${page.index + 1} of ${page.pages.length}`);
-    // Scoped to the navigation bar: an attribute lookup from the document walks the whole transcript first.
-    const previous = navigation.querySelector('[data-gi-action="previous"]');
-    previous.disabled = index <= 0 && page.index <= 0;
-    previous.title = page.index > 0 ? 'Previous dialogue page' : 'Previous message';
-    previous.setAttribute('aria-label', previous.title);
-    const next = navigation.querySelector('[data-gi-action="next"]');
-    next.disabled = index === list.length - 1 && !morePages && !reveal.revealing;
-    next.title = reveal.revealing ? 'Show the rest of this dialogue' : morePages ? 'Next dialogue page' : 'Next message';
-    next.setAttribute('aria-label', next.title);
-    navigation.querySelector('[data-gi-action="latest"]').disabled = index === list.length - 1 && !morePages;
-    for (const action of ['auto', 'history', 'compose', 'hide']) {
-        const el = document.querySelector(`#gi-toolbar [data-gi-action="${action}"]`);
-        el.setAttribute('aria-pressed', String(({ auto, history, compose: composing, hide: hidden })[action]));
-    }
-    document.querySelector('#gi-toolbar [data-gi-action="compose"]').setAttribute('aria-label', composing ? 'Hide chat box' : 'Show chat box');
-    const hide = document.querySelector('#gi-toolbar [data-gi-action="hide"]');
+    setHidden(soloButton, inChat || !prefs.worldEnabled);
+    setDisabled(soloButton, Boolean(personaSession?.busy));
+    setDisabled(autoBtn, !active); setDisabled(historyBtn, !active); setDisabled(hideBtn, !active);
+    setHidden(reviewHeading, !active || !history);
+    setHidden(navigation, !active || history || hidden);
+    const regeneration=regenerationState(ctx,{id:selectedId,generating,editing:isEditingOrDeleting,busy:regenerating});
+    setHidden(regenerateButton, !active || history || hidden || generating || !regeneration.visible); setDisabled(regenerateButton, !regeneration.allowed);
+    if (regenerateButton.title !== regeneration.reason) regenerateButton.title = regeneration.reason;
+    setAttr(regenerateButton, 'aria-label', regeneration.reason);
+    setText(position, `${index + 1} / ${list.length}${page.pages.length > 1 ? ` · ${page.index + 1} / ${page.pages.length}` : ''}`);
+    setAttr(position, 'aria-label', `Message ${index + 1} of ${list.length}, page ${page.index + 1} of ${page.pages.length}`);
+    setDisabled(previous, index <= 0 && page.index <= 0);
+    const prevTitle = page.index > 0 ? 'Previous dialogue page' : 'Previous message';
+    if (previous.title !== prevTitle) previous.title = prevTitle;
+    setAttr(previous, 'aria-label', prevTitle);
+    setDisabled(next, index === list.length - 1 && !morePages && !reveal.revealing);
+    const nextTitle = reveal.revealing ? 'Show the rest of this dialogue' : morePages ? 'Next dialogue page' : 'Next message';
+    if (next.title !== nextTitle) next.title = nextTitle;
+    setAttr(next, 'aria-label', nextTitle);
+    setDisabled(latest, index === list.length - 1 && !morePages);
+    setAttr(autoBtn, 'aria-pressed', auto);
+    setAttr(historyBtn, 'aria-pressed', history);
+    setAttr(composeBtn, 'aria-pressed', composing);
+    setAttr(hideBtn, 'aria-pressed', hidden);
+    setAttr(composeBtn, 'aria-label', composing ? 'Hide chat box' : 'Show chat box');
     const hideLabel = hidden ? 'Show UI' : 'Hide UI';
-    hide.setAttribute('aria-label', hideLabel);
-    hide.querySelector('span').textContent = hideLabel;
+    setAttr(hideBtn, 'aria-label', hideLabel);
+    setText(hideLabelSpan, hideLabel);
     paintFullscreen();
-    const notice = document.querySelector('#gi-notice');
-    const conflict = conflictText();
-    notice.hidden = !conflict || conflict === dismissedNotice || hidden;
-    notice.querySelector('p').textContent = conflict;
-    syncSettings(!passive);
-    // Measure everything first: reading layout between these writes would force a reflow for each one.
-    const arrow=next.getBoundingClientRect(),nav=navigation.getBoundingClientRect();
-    const dialogue=(selected?.querySelector('.gi-page') || selected?.querySelector('.mes_block') || document.querySelector('#chat')).getBoundingClientRect();
-    const actionLeft=Math.max(arrow.right+5,Math.min(innerWidth-8,dialogue.right)-(arrow.width || 44));
-    document.body.style.setProperty('--gi-stop-left',`${actionLeft}px`);document.body.style.setProperty('--gi-stop-top',`${arrow.top}px`);document.body.style.setProperty('--gi-action-size',`${arrow.height || 44}px`);document.body.style.setProperty('--gi-action-width',`${arrow.width || 44}px`);document.body.style.setProperty('--gi-action-left',`${actionLeft-nav.left}px`);document.body.style.setProperty('--gi-attack-left',`${Math.max(8,dialogue.left)-nav.left}px`);document.body.style.setProperty('--gi-action-top',`${arrow.top-nav.top}px`);
+    const conflict = conflictText(prefs, ctx);
+    setHidden(notice, !conflict || conflict === dismissedNotice || hidden);
+    setText(noticeText, conflict);
+    syncSettings(syncPanel, prefs, ctx);
+    lastDialogueState = { active, history, classic, selected };
+    // Measure geometry when layout-relevant state changes; ResizeObserver keeps measurements
+    // current during streaming without forcing a synchronous reflow on every appended word.
+    const metricsKey = `${active?1:0}:${history?1:0}:${classic?1:0}:${navigation.hidden?1:0}:${current}:${innerWidth}x${innerHeight}`;
+    if (!passive || !metricsMeasured || metricsKey !== lastMetricsKey) {
+        lastMetricsKey = metricsKey;
+        syncDialogueMetrics();
+    }
     if (!active || history || hidden || generating) stopAuto();
+    } finally { if (ownCtx) frameCtx = null; }
 }
-function paintProfile() {
-    const ctx = context(), prefs = preferences();
+function paintProfile(prefs = preferences(), ctx = context()) {
     const img = document.querySelector('#gi-toolbar .gi-pm-avatar img');
     if (img) { const src = circularCharacterAvatar(ctx); if (img.getAttribute('src') !== src) img.src = src; }
     const name = document.querySelector('#gi-toolbar .gi-pm-name');
@@ -589,18 +792,18 @@ function paintProfile() {
     if (signature && document.activeElement !== signature) signature.value = prefs.signature;
     const card = chooseNamecard(prefs.namecard, ctx.groupId ? '' : who), art = document.querySelector('#gi-toolbar .gi-pm-namecard');
     if (art) { const src = namecardUrl(card); if (art.getAttribute('src') !== src) { if (src) art.src = src; else art.removeAttribute('src'); } art.title = card?.name || ''; }
-    paintNamecards();
+    paintNamecards(prefs, ctx);
 }
 // The namecard picker: "Match companion" first, then every downloaded namecard.
-function paintNamecards() {
+function paintNamecards(prefs = preferences(), ctx = context()) {
     const box = document.querySelector('#gi-toolbar .gi-pm-namecards'), toolbar = document.querySelector('#gi-toolbar');
     if (!box) return;
     const picking = pickingNamecard();
     box.hidden = !picking; toolbar.classList.toggle('gi-pm-picking', picking);
     document.querySelectorAll('#gi-toolbar [data-gi-action="namecards"]').forEach(b => b.setAttribute('aria-expanded', String(picking)));
     if (!picking) return;
-    const chosen = preferences().namecard, list = box.querySelector('.gi-pm-nc-list');
-    const ctx = context(), companion = chooseNamecard('', ctx.groupId ? '' : ctx.characters?.[ctx.characterId]?.name);
+    const chosen = prefs.namecard, list = box.querySelector('.gi-pm-nc-list');
+    const companion = chooseNamecard('', ctx.groupId ? '' : ctx.characters?.[ctx.characterId]?.name);
     // Built once the namecards have loaded. The first tile follows the companion of the open chat.
     if (list.childElementCount !== namecards().length + 1) {
         const options = [{ id: '', name: 'Match companion' }, ...namecards()];
@@ -727,8 +930,8 @@ async function startSoloJourney(locationId=''){
 // last chat first; a card with no chats gets its new one then, so no second chat is made for it.
 let pendingStart=null,chatsCreated=0;
 async function startCharacterJourney(avatar,locationId){
-    const ctx=context(),id=ctx.characters?.findIndex(c=>c.avatar===avatar);
-    if(id==null||id<0)throw new Error('This character card is no longer installed.');
+    const ctx=context(),id=cardPosition(ctx,avatar);
+    if(id<0)throw new Error('This character card is no longer installed.');
     const script=await import('/script.js');
     if(script.isGenerating()||script.isChatSaving)throw new Error('Wait for the current chat operation to finish before starting a journey.');
     const release=loadingUI?.hold(loadingPlace(ctx,avatar,locationId));
@@ -755,15 +958,16 @@ function toggleHistory() {
 }
 // The Paimon menu's Full Screen tile follows the page's state, including Esc or the browser's own exit.
 function paintFullscreen() {
-    const tile = document.querySelector('#gi-toolbar [data-gi-action="fullscreen"]');
+    const tile = ui?.fullscreenTile || document.querySelector('#gi-toolbar [data-gi-action="fullscreen"]');
     if (!tile) return;
     // The tile keeps its short name (the longer one would wrap) and shows the state with its icon.
     // Opened from the Home Screen, the game already fills it and there is nothing to leave.
-    tile.hidden = fullscreen.standalone();
+    setHidden(tile, fullscreen.standalone());
     const on = fullscreen.active(), label = on ? 'Exit Full Screen' : 'Full Screen';
-    tile.setAttribute('aria-pressed', String(on)); tile.setAttribute('aria-label', label);
-    tile.title = fullscreen.supported() ? label : fullscreen.hint();
-    const icon = tile.querySelector('img'), src = FULLSCREEN_ICONS[on ? 'exit' : 'enter'];
+    setAttr(tile, 'aria-pressed', on); setAttr(tile, 'aria-label', label);
+    const title = fullscreen.supported() ? label : fullscreen.hint();
+    if (tile.title !== title) tile.title = title;
+    const icon = ui?.fullscreenIcon || tile.querySelector('img'), src = FULLSCREEN_ICONS[on ? 'exit' : 'enter'];
     if (icon.getAttribute('src') !== src) icon.src = src;
 }
 function toggleFullscreen() {
@@ -783,30 +987,29 @@ function handleAction(event) {
         return;
     }
     const action = target.dataset.giAction;
-    const list = messages();
     switch (action) {
-        case 'menu': menu.send(uiHidden() ? 'OPEN' : 'TOGGLE'); if (menuIsOpen()) view.send('SHOW'); refresh(); if (menuIsOpen()) document.querySelector('#gi-toolbar .gi-pm-switch')?.focus({ preventScroll: true }); break;
+        case 'menu': menu.send(uiHidden() ? 'OPEN' : 'TOGGLE'); if (menuIsOpen()) view.send('SHOW'); refresh({syncPanel:false}); if (menuIsOpen()) document.querySelector('#gi-toolbar .gi-pm-switch')?.focus({ preventScroll: true }); break;
         case 'namecards':
             menu.send('NAMECARDS'); paintNamecards();
             if (pickingNamecard()) (document.querySelector('#gi-toolbar .gi-pm-nc-list [aria-checked="true"]') || document.querySelector('#gi-toolbar .gi-pm-nc-list button'))?.focus({ preventScroll: true });
             break;
         case 'namecard': preferences().namecard = target.dataset.namecard || ''; context().saveSettingsDebounced(); paintProfile(); announce(`Namecard: ${target.title}.`); break;
-        case 'st-drawer': menu.send('CLOSE'); refresh(); document.querySelector(`#${CSS.escape(target.dataset.drawer)} > .drawer-toggle`)?.click(); break;
-        case 'persona': if(!preferences().wardrobe)break;menu.send('CLOSE');refresh();wardrobeUI?.open({persona:true}).catch(fail);break;
-        case 'map': menu.send('CLOSE'); refresh(); void openWorldMap().catch(fail); break;
+        case 'st-drawer': menu.send('CLOSE'); refresh({syncPanel:false}); document.querySelector(`#${CSS.escape(target.dataset.drawer)} > .drawer-toggle`)?.click(); break;
+        case 'persona': if(!preferences().wardrobe)break;menu.send('CLOSE');refresh({syncPanel:false});wardrobeUI?.open({persona:true}).catch(fail);break;
+        case 'map': menu.send('CLOSE'); refresh({syncPanel:false}); void openWorldMap().catch(fail); break;
         case 'toggle': togglePaimon(); break;
         case 'story': setEnabled(!preferences().enabled); syncSettings(); break;
         case 'paimon-link': linkPaimon(preferences(),target.dataset.group,target.getAttribute('aria-pressed')!=='true'); context().saveSettingsDebounced(); refresh(); break;
         case 'solo-journey': {
             // The journey is saved and opened before CHAT_CHANGED takes its own hold, so cover the
             // welcome page from the click, showing the place the journey begins.
-            menu.send('CLOSE'); refresh();
+            menu.send('CLOSE'); refresh({syncPanel:false});
             void startSoloJourney().catch(fail);
             break;
         }
         case 'history': toggleHistory(); break;
         case 'fullscreen': toggleFullscreen(); break;
-        case 'hide': view.send('HIDE'); if (uiHidden()) menu.send('CLOSE'); stopAuto(); refresh(); break;
+        case 'hide': view.send('HIDE'); if (uiHidden()) menu.send('CLOSE'); stopAuto(); refresh({syncPanel:false}); break;
         case 'compose':
             composing = !composing; preferences().composer = composing; context().saveSettingsDebounced(); view.send('SHOW'); stopAuto(); refresh();
             if (composing) document.querySelector('#send_textarea')?.focus();
@@ -814,13 +1017,13 @@ function handleAction(event) {
         case 'regenerate': void regenerateCurrent(); break;
         case 'previous': stopAuto(); retreat(); break;
         case 'next': stopAuto(); advance(); break;
-        case 'latest': stopAuto(); selectMessage(list.length - 1, -1); break;
+        case 'latest': stopAuto(); selectMessage(messages().length - 1, -1); break;
         case 'auto':
             auto = !auto;
             if (auto) queueAuto(); else stopAuto();
-            refresh();
+            refresh({syncPanel:false});
             break;
-        case 'dismiss': dismissedNotice = conflictText(); refresh(); break;
+        case 'dismiss': dismissedNotice = conflictText(); refresh({syncPanel:false}); break;
         case 'settings-tab': {
             const tab = target.dataset.tab;
             clearSettingsSearch(document.querySelector('#gi-settings'));
@@ -839,11 +1042,11 @@ function handleAction(event) {
             syncSettings();
             break;
         }
-        case 'wardrobe': menu.send('CLOSE'); refresh(); wardrobeUI?.open().catch(fail); break;
-        case 'inventory': menu.send('CLOSE'); refresh(); inventoryUI?.open(); break;
-        case 'trust': menu.send('CLOSE'); refresh(); trustUI?.open(); break;
-        case 'card-search': menu.send('CLOSE'); refresh(); cardSearchUI?.open(); break;
-        case 'gallery': menu.send('CLOSE'); refresh(); mediaUI?.openGallery(); break;
+        case 'wardrobe': menu.send('CLOSE'); refresh({syncPanel:false}); wardrobeUI?.open().catch(fail); break;
+        case 'inventory': menu.send('CLOSE'); refresh({syncPanel:false}); inventoryUI?.open(); break;
+        case 'trust': menu.send('CLOSE'); refresh({syncPanel:false}); trustUI?.open(); break;
+        case 'card-search': menu.send('CLOSE'); refresh({syncPanel:false}); cardSearchUI?.open(); break;
+        case 'gallery': menu.send('CLOSE'); refresh({syncPanel:false}); mediaUI?.openGallery(); break;
         case 'share-extension': void shareUI?.exportExtension(); break;
         case 'share-export': void shareUI?.exportGameData(); break;
         case 'share-import': shareUI?.chooseImport(); break;
@@ -970,10 +1173,10 @@ async function mount(options, version) {
     // Kept because tester packages made before 1.73 can still be imported.
     if(normalizeSpriteKeys(mediaSettings(context())))context().saveSettingsDebounced();
     if(anyFeatureOn(preferences())){
-        await loadPersona();
-        if(!mounted || version!==mountVersion)return;
+        await Promise.all([loadPersona(), loadCharacterProperties()]);
+    } else {
+        await loadCharacterProperties();
     }
-    await loadCharacterProperties();
     if(!mounted||version!==mountVersion)return;
     composing = preferences().composer;
     const opening=context();if(preferences().worldEnabled&&!inPartyChat(opening)&&opening.characters?.[opening.characterId])beginOpeningScene(opening,opening.characters[opening.characterId].avatar,opening.chatMetadata?.silly_teyvat_world?.location?.id);
@@ -1002,7 +1205,7 @@ async function mount(options, version) {
                 <button type="button" class="gi-pm-switch gi-pm-solo" data-gi-action="solo-journey" hidden><span>Start solo journey</span></button>
                 <section id="gi-pm-namecards" class="gi-pm-namecards" aria-label="Namecards" hidden><header><h3>Namecard</h3>${menuButton('namecards', 'Done', 'close')}</header><div class="gi-pm-nc-list" role="radiogroup" aria-label="Choose a namecard"></div></section>
                 <div class="gi-pm-grid">${menuButton('auto', 'Auto')}${menuButton('history', 'Review', 'book')}${menuButton('wardrobe', 'Characters')}${menuButton('inventory', 'Inventory', 'bag')}${questButton()}${trustButton()}${menuButton('map', 'Map')}${menuButton('gallery', 'Gallery', 'cg')}${menuButton('compose', 'Chat Box')}${menuButton('hide', 'Hide UI')}${fullscreenButton()}${storyButton()}</div>
-                <section class="gi-pm-tavern" aria-label="SillyTavern"><h3>SillyTavern</h3><div class="gi-pm-grid">${ST_DRAWERS.map(([id, label]) => `<button type="button" data-gi-action="st-drawer" data-drawer="${id}" aria-label="${label}"><img src="${drawerIcon(id)}" alt="" aria-hidden="true" draggable="false"${id === 'persona-management-button' ? ' data-persona' : ''}><span>${label}</span></button>`).join('')}</div></section>
+                <section class="gi-pm-tavern" aria-label="SillyTavern"><h3>SillyTavern</h3><div class="gi-pm-grid">${ST_DRAWERS.map(([id, label]) => `<button type="button" data-gi-action="st-drawer" data-drawer="${id}" aria-label="${label}"><img src="${drawerIcon(id)}" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async"${id === 'persona-management-button' ? ' data-persona' : ''}><span>${label}</span></button>`).join('')}</div></section>
             </div>
         </nav>
         <header id="gi-review-heading" hidden><h2>${svg('history')} Dialogue Review</h2>${button('history', 'Close review', 'close')}</header>
@@ -1010,6 +1213,24 @@ async function mount(options, version) {
         <aside id="gi-notice" role="note" hidden><p></p>${button('dismiss', 'Dismiss notice', 'close')}</aside>
         <div id="gi-status" class="gi-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>`;
     document.body.append(host);
+    const toolbar = host.querySelector('#gi-toolbar'), navigation = host.querySelector('#gi-navigation'), hideBtn = toolbar.querySelector('[data-gi-action="hide"]'), notice = host.querySelector('#gi-notice'), fullscreenTile = toolbar.querySelector('[data-gi-action="fullscreen"]');
+    ui = {
+        launcher: host.querySelector('#gi-launcher'), toolbar,
+        storyTile: toolbar.querySelector('[data-gi-action="story"]'), toggle: toolbar.querySelector('[data-gi-action="toggle"]'),
+        soloButton: toolbar.querySelector('[data-gi-action="solo-journey"]'),
+        autoBtn: toolbar.querySelector('[data-gi-action="auto"]'), historyBtn: toolbar.querySelector('[data-gi-action="history"]'),
+        composeBtn: toolbar.querySelector('[data-gi-action="compose"]'), hideBtn, hideLabelSpan: hideBtn.querySelector('span'),
+        fullscreenTile, fullscreenIcon: fullscreenTile?.querySelector('img') || null,
+        personaImgs: [...toolbar.querySelectorAll('.gi-pm-tavern img[data-persona]')],
+        reviewHeading: host.querySelector('#gi-review-heading'), navigation,
+        regenerateButton: navigation.querySelector('#gi-regenerate'), position: navigation.querySelector('#gi-position'),
+        previous: navigation.querySelector('[data-gi-action="previous"]'), next: navigation.querySelector('[data-gi-action="next"]'),
+        latest: navigation.querySelector('[data-gi-action="latest"]'),
+        notice, noticeText: notice.querySelector('p'),
+        chatEl: document.querySelector('#chat'), stopEl: document.querySelector('#mes_stop'),
+        delPanel: document.querySelector('#dialogue_del_mes'), statusEl: host.querySelector('#gi-status'),
+    };
+    actionCache.clear();
     personaSession=createPersonaSession({getContext:context,adapter:personaSessionAdapter,announce,onChange:()=>{void spriteUI?.refreshPresentation().catch(error=>console.warn('[Silly Teyvat] Persona stage',error));schedule();}});
     soloChatUI=mountSoloChat({getContext:context,identity:personaSession,adapter:soloAdapter,announce,onChange:schedule});
     host.querySelector('.gi-pm-signature').addEventListener('change', event => { preferences().signature = event.target.value.trim().slice(0, 60); context().saveSettingsDebounced(); }, { signal: abort.signal });
@@ -1053,13 +1274,14 @@ async function mount(options, version) {
         document.querySelector('#extensions_settings2').insertAdjacentHTML('beforeend', html);
         renderFeatureSwitches(document.querySelector('#gi-settings'));
         structureSettings(document.querySelector('#gi-settings'));bindSettingsSearch(document.querySelector('#gi-settings'),abort.signal);
+        actionCache.clear();
         // The panel is painted only while it is on screen (syncSettings). Its inputs are painted once, just before
         // SillyTavern slides the drawer open, so the slide animates finished content. The observer only notices the
         // drawer appearing some other way (the Extensions panel opening around it); it does not refresh the whole
         // extension on every frame of the slide.
         const settingsPanel=document.querySelector('#gi-settings');
         settingsPanel.querySelector('.inline-drawer-toggle')?.addEventListener('click',()=>{if(!settingsShown())syncSettings();},{capture:true,signal:abort.signal});
-        if(typeof ResizeObserver!=='undefined'){let shown=settingsShown();settingsObserver=new ResizeObserver(()=>{const now=settingsShown();if(now&&!shown)syncSettings();shown=now;});settingsObserver.observe(settingsPanel.querySelector('.inline-drawer-content') || settingsPanel);}
+        if(typeof ResizeObserver!=='undefined'){settingsVisible=settingsShown();settingsObserver=new ResizeObserver(()=>{const now=settingsShown(),opened=now&&!settingsVisible;settingsVisible=now;if(opened)syncSettings();});settingsObserver.observe(settingsPanel.querySelector('.inline-drawer-content') || settingsPanel);}
         manifest.then(m => { const footer = document.querySelector('#gi-settings .gi-set-footer span'); if (footer) footer.textContent = m.version || ''; }).catch(() => {});
     } catch (error) {
         console.warn('[Silly Teyvat] Settings panel unavailable. Alt+G and the compass still work.', error);
@@ -1131,7 +1353,7 @@ async function mount(options, version) {
                 setPersonaSpriteSetting(context(),{personaSprite:'enabled',personaSpriteFolder:'folder',personaSpriteExpression:'expression'}[key],value);
             }else preferences()[key] = value;
             if (key === 'composer') composing = value;
-            if(Object.hasOwn(stagingDefaults,key))spriteUI?.relayout?.();if(Object.hasOwn(stagingDefaults,key))void spriteUI?.refreshPresentation().catch(error=>{console.warn('[Silly Teyvat] Stage controls unavailable',error);announce('Could not update sprite staging. Keeping the recorded scene.');});
+            if(Object.hasOwn(stagingDefaults,key)){spriteUI?.relayout?.();void spriteUI?.refreshPresentation().catch(error=>{console.warn('[Silly Teyvat] Stage controls unavailable',error);announce('Could not update sprite staging. Keeping the recorded scene.');});}
             if(['cgClassifier','cgProfile','cgPrompt','cgBypassReasoning','cgEnabled'].includes(key))mediaUI?.refresh();
             if(key==='cgEnabled'&&value)void loadScenes();
             if(key==='choicesProfile')choiceUI?.reset();
@@ -1160,33 +1382,81 @@ async function mount(options, version) {
     }, { signal: abort.signal });
     window.addEventListener('resize', schedule, { passive: true, signal: abort.signal });
     document.querySelector('#chat').addEventListener('scroll', schedule, { capture: true, passive: true, signal: abort.signal });
+    const chatRoot = ui.chatEl || document.querySelector('#chat');
     observer = new MutationObserver(records => {
         // SillyTavern empties #chat before it announces the next chat (New Chat, another character).
         // Cover the stage in this same task, before a frame of the bare interface can paint.
-        const shown=Boolean(document.querySelector('#chat > .mes'));
-        if(!shown&&records.some(record=>record.target.id==='chat'&&[...record.removedNodes].some(node=>node.classList?.contains('mes'))))bridgeChatSwitch();
-        else if(bridgeRelease&&shown&&(context().getCurrentChatId?.() ?? null)===bridgeChatId)bridgeRelease({unneeded:true});
+        let directChildChange = false, hasRealChange = false, onlyCurrentText = true;
+        const activeMesText = lastDialogueState.active && !lastDialogueState.history && !lastDialogueState.classic && lastSelectedEl?.isConnected
+            ? lastSelectedEl.querySelector('.mes_text') : null;
+        for (const record of records) {
+            if (record.target === chatRoot && record.type === 'childList') directChildChange = true;
+            const targetEl = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+            if (targetEl?.closest('.gi-page')) continue;
+            if (record.type === 'childList') {
+                let nonPage = false, hasElement = false, hasNonInlineEl = false;
+                for (const node of record.addedNodes) {
+                    if (node.classList?.contains('gi-page')) continue;
+                    nonPage = true;
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        hasElement = true;
+                        if (!INLINE_STREAM_TAGS.has(node.tagName)) hasNonInlineEl = true;
+                    }
+                }
+                for (const node of record.removedNodes) {
+                    if (node.classList?.contains('gi-page')) continue;
+                    nonPage = true;
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        hasElement = true;
+                        if (!INLINE_STREAM_TAGS.has(node.tagName)) hasNonInlineEl = true;
+                    }
+                }
+                if (!nonPage) continue;
+                hasRealChange = true;
+                if (hasElement) chatEditDirty = true;
+                if (hasNonInlineEl || !activeMesText || !activeMesText.contains(record.target)) onlyCurrentText = false;
+            } else {
+                hasRealChange = true;
+                if (!activeMesText || !activeMesText.contains(record.target)) onlyCurrentText = false;
+            }
+        }
+        if (directChildChange) chatMesDirty = true;
+        if (directChildChange || bridgeRelease) {
+            const shown = Boolean(chatRoot.querySelector(':scope > .mes'));
+            if(!shown&&directChildChange&&records.some(record=>record.target===chatRoot&&[...record.removedNodes].some(node=>node.classList?.contains('mes'))))bridgeChatSwitch();
+            else if(bridgeRelease&&shown&&(context().getCurrentChatId?.() ?? null)===bridgeChatId)bridgeRelease({unneeded:true});
+        }
         // Ignore our own presentation copy; native streaming and edit mutations
         // still schedule a refresh. This avoids an observer/render feedback loop.
-        if (records.some(record => !(record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement)?.closest('.gi-page') &&
-            (record.type !== 'childList' || [...record.addedNodes, ...record.removedNodes].some(node => !node.classList?.contains('gi-page'))))) schedule();
+        if (hasRealChange) schedule(!directChildChange && onlyCurrentText);
     });
-    observer.observe(document.querySelector('#chat'), { childList: true, subtree: true, characterData: true });
+    observer.observe(chatRoot, { childList: true, subtree: true, characterData: true });
     const sendControls = document.querySelector('#form_sheld');
     if (sendControls) {
         generationObserver = new MutationObserver(schedule);
         generationObserver.observe(sendControls, { attributes: true, attributeFilter: ['class', 'style', 'hidden'], childList: true, subtree: true });
     }
     if (typeof ResizeObserver !== 'undefined') {
-        resizeObserver = new ResizeObserver(entries => {
-            const height = entries[0]?.target.getBoundingClientRect().height || 0;
-            document.body.style.setProperty('--gi-composer-height', `${Math.round(height)}px`);
-            schedule();
-        });
         const form = document.querySelector('#form_sheld');
+        resizeObserver = new ResizeObserver(entries => {
+            let formChanged = false, dialogueResized = false;
+            for (const entry of entries) {
+                if (entry.target === form) {
+                    const height = entry.target.getBoundingClientRect().height || 0;
+                    setRootVar('--gi-composer-height', `${Math.round(height)}px`);
+                    formChanged = true;
+                } else {
+                    dialogueResized = true;
+                }
+            }
+            if (dialogueResized) syncDialogueMetrics();
+            if (formChanged) schedule();
+        });
         if (form) resizeObserver.observe(form);
+        if (chatRoot) resizeObserver.observe(chatRoot);
+        if (navigation) resizeObserver.observe(navigation);
     }
-    for (const key of ['CHARACTER_MESSAGE_RENDERED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'MESSAGE_SWIPE_DELETED', 'MORE_MESSAGES_LOADED', 'SETTINGS_UPDATED']) subscribe(key, schedule);
+    for (const key of ['CHARACTER_MESSAGE_RENDERED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'MESSAGE_SWIPE_DELETED', 'MORE_MESSAGES_LOADED', 'SETTINGS_UPDATED']) subscribe(key, () => { chatMesDirty = true; schedule(); });
     for(const key of ['CHARACTER_EDITED','CHARACTER_RENAMED'])subscribe(key,()=>{invalidateCardLibrary(context());schedule();});
     // Choosing a persona in SillyTavern's own list plays its character, as Play as does.
     subscribe('PERSONA_CHANGED',async()=>{
@@ -1209,7 +1479,8 @@ async function mount(options, version) {
     });
     subscribe('CHARACTER_MESSAGE_RENDERED',id=>trustUI?.noteMessage(Number(id)));
     // Dialogue pages hide tags as they are shown. This covers the native chat, for when Story view is off.
-    for(const key of ['CHARACTER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MORE_MESSAGES_LOADED','CHAT_CHANGED','CHAT_LOADED'])subscribe(key,hideChatTrustTags);
+    for(const key of ['CHARACTER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED'])subscribe(key,id=>hideChatTrustTags(id));
+    for(const key of ['MORE_MESSAGES_LOADED','CHAT_CHANGED','CHAT_LOADED'])subscribe(key,()=>hideChatTrustTags());
     subscribe('USER_MESSAGE_RENDERED',async id=>{if(preferences().battles)await combatUI?.onUserMessage(id);schedule();});
     subscribe('APP_READY',()=>{void prepareCardData();loadScenes();});
     subscribe('CHAT_CHANGED',async()=>{
@@ -1329,7 +1600,7 @@ async function mount(options, version) {
 }
 
 export function dispose() {
-    mounted = false;regenerating=false;groupGenerating=false;openingHome=true;homeOpenRevision++;
+    mounted = false;regenerating=false;groupGenerating=false;openingHome=true;homeOpenRevision++;pendingStart=null;
     mountVersion++;
     bridgeRelease?.({unneeded:true});bridgeRelease=null;bridgeChatId=null;
     clearTimeout(readyTimer);
@@ -1370,6 +1641,15 @@ export function dispose() {
     document.querySelector('#gi-root')?.remove();
     document.querySelector('#gi-settings')?.remove();
     document.body.classList.remove(...bodyClasses);removeGraphics();
+    rootVars.clear();
+    actionCache.clear();
+    ui = null;
+    frameCtx = null;
+    chatMesDirty = true; cachedMes = []; cachedMesChildLen = -1; cachedMesChatLen = -1; cachedMesOwn = null;
+    chatEditDirty = true; cachedEditing = false; pendingTextOnly = false;
+    lastSelectedEl = null; lastSelectedIdx = -1;
+    metricsMeasured = false; lastMetricsKey = ''; lastDialogueState = { active: false, history: false, classic: false, selected: null };
+    settingsVisible = false;
     for (const name of ['--gi-text-scale', '--gi-scrim-opacity', '--gi-composer-height', '--gi-dialogue-height','--gi-stop-left','--gi-stop-top','--gi-action-size','--gi-action-width','--gi-action-top','--gi-action-left','--gi-attack-left']) document.body.style.removeProperty(name);
     document.querySelectorAll('#chat .gi-narration').forEach(el => el.classList.remove('gi-narration'));
     showGuestName(null, '');

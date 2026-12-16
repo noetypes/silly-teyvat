@@ -56,11 +56,13 @@ export function saveLocationMusic(ctx,id,{tracks=[],combatTrack=null}={}){
 // replace its combat track while an enemy is in that form, so her arena plays phase 1, then phase 2.
 export function locationMusicCue(ctx,viewed=null,forms=new Set()){
     const state=ctx.chatMetadata?.silly_teyvat_world,location=musicLocation(ctx,viewed?.id || state?.location?.id);
+    const key=`${ctx.groupId ?? ''}\0${ctx.characterId ?? ''}\0${ctx.getCurrentChatId?.() || ctx.chatId || ''}\0${location?.id || ''}`;
+    const music=location?.music,base=music?.combatTrack || null,rawTracks=music?.tracks || [];
+    if(!base&&!rawTracks.length)return {location,tracks:[],combatTrack:null,key};
     const library=new Map(musicLibrary(ctx).map(track=>[track.id,track]));
-    const music=location?.music,base=music?.combatTrack || null;
     const formId=base?Object.entries(music.formTracks || {}).find(([form,id])=>forms.has(form)&&library.has(id))?.[1]:null;
     const combatId=formId || base;
-    const tracks=[...new Set(music?.tracks || [])].filter(id=>id!==base&&id!==formId).map(id=>library.get(id)).filter(Boolean);
-    return {location,tracks,combatTrack:library.get(combatId) || null,key:JSON.stringify([ctx.groupId ?? null,ctx.characterId ?? null,ctx.getCurrentChatId?.() || ctx.chatId || '',location?.id || ''])};
+    const tracks=[...new Set(rawTracks)].filter(id=>id!==base&&id!==formId).map(id=>library.get(id)).filter(Boolean);
+    return {location,tracks,combatTrack:library.get(combatId) || null,key};
 }
 export function musicSummary(location){const count=new Set(location?.music?.tracks || []).size;return `${count?`${count} exploration track${count===1?'':'s'}${count>1?' · shuffled':''}`:'No exploration music'}${location?.music?.combatTrack?' · battle track set':''}`;}

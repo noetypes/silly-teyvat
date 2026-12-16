@@ -56,14 +56,14 @@ function stamp(shape,color){
 // mote travels per second. Counts and sizes are measured from the game, where only a few motes are lit at once.
 const pebbles=(behind,front,rate)=>({behind:{shape:'pebble',count:behind[0],size:behind[1],rate},front:{shape:'pebble',count:front[0],size:front[1],rate:rate.map(n=>n*1.5)}});
 const ELEMENTS={
-    Pyro:{motion:'rise',flip:true,beam:'#ffc93a',colors:['#ffe14a','#ffc92e','#ffb01f'],...pebbles([9,[4,10]],[4,[9,19]],[8,24])},
-    Hydro:{motion:'float',flip:true,beam:'#8fe6ff',colors:['#7fe9ff','#3fd0ff','#b8f4ff'],...pebbles([8,[3,8]],[3,[7,14]],[6,18])},
-    Anemo:{motion:'swirl',flip:true,beam:'#c8fff0',colors:['#d8fff4','#a4f5e0','#ffffff'],...pebbles([8,[3,7]],[3,[6,11]],[14,30])},
-    Electro:{motion:'float',flip:true,beam:'#e2b8ff',colors:['#ee6bff','#c46bff','#ff7adf'],...pebbles([8,[4,10]],[3,[9,20]],[6,18])},
-    Dendro:{motion:'float',flip:true,beam:'#e4ff7a',colors:['#e8ff4a','#c8f52e','#f4ff8a'],...pebbles([9,[3,7]],[3,[6,12]],[6,16])},
-    Cryo:{motion:'fall',beam:'#c8f6ff',colors:['#f0fcff','#c8f2ff','#ffffff'],behind:{shape:'flake',count:7,size:[9,22],rate:[8,20]},front:{shape:'flare',count:5,size:[16,58],rate:[8,18]}},
-    Geo:{motion:'fall',flip:true,beam:'#ffe27a',colors:['#ffd94a','#f2bb34','#d99a26'],...pebbles([9,[3,8]],[3,[7,14]],[8,20])},
-    None:{motion:'float',beam:'#ffe8a8',colors:['#f2dca0','#ffe8a8','#ffffff'],behind:{shape:'dot',count:12,size:[8,16],rate:[5,12]},front:{shape:'dot',count:4,size:[16,30],rate:[8,16]}},
+    Pyro:{motion:'rise',flip:true,beam:'#ffc93a',cloud:'#ff8d70',shade:'#3f0d12',colors:['#ffe14a','#ffc92e','#ffb01f'],...pebbles([9,[4,10]],[4,[9,19]],[8,24])},
+    Hydro:{motion:'float',flip:true,beam:'#8fe6ff',cloud:'#6fd0ff',shade:'#0a2064',colors:['#7fe9ff','#3fd0ff','#b8f4ff'],...pebbles([8,[3,8]],[3,[7,14]],[6,18])},
+    Anemo:{motion:'swirl',flip:true,beam:'#c8fff0',cloud:'#a8ffe6',shade:'#0c4a4c',colors:['#d8fff4','#a4f5e0','#ffffff'],...pebbles([8,[3,7]],[3,[6,11]],[14,30])},
+    Electro:{motion:'float',flip:true,beam:'#e2b8ff',cloud:'#c77bff',shade:'#26064a',colors:['#ee6bff','#c46bff','#ff7adf'],...pebbles([8,[4,10]],[3,[9,20]],[6,18])},
+    Dendro:{motion:'float',flip:true,beam:'#e4ff7a',cloud:'#d8ff8a',shade:'#2f6a22',colors:['#e8ff4a','#c8f52e','#f4ff8a'],...pebbles([9,[3,7]],[3,[6,12]],[6,16])},
+    Cryo:{motion:'fall',beam:'#c8f6ff',cloud:'#d6f6ff',shade:'#174a68',colors:['#f0fcff','#c8f2ff','#ffffff'],behind:{shape:'flake',count:7,size:[9,22],rate:[8,20]},front:{shape:'flare',count:5,size:[16,58],rate:[8,18]}},
+    Geo:{motion:'fall',flip:true,beam:'#ffe27a',cloud:'#ffe9a0',shade:'#5e4816',colors:['#ffd94a','#f2bb34','#d99a26'],...pebbles([9,[3,8]],[3,[7,14]],[8,20])},
+    None:{motion:'float',beam:'#ffe8a8',cloud:'#7f93c8',shade:'#0b1228',colors:['#f2dca0','#ffe8a8','#ffffff'],behind:{shape:'dot',count:12,size:[8,16],rate:[5,12]},front:{shape:'dot',count:4,size:[16,30],rate:[8,16]}},
 };
 function createMote(style,config,width,height,prewarm){
     const lifespan=rand(9,18);
@@ -108,27 +108,58 @@ function drawBeam(ctx,beam,x,color){
     ctx.globalAlpha=fade*.95;ctx.fillRect(left-width/2,beam.top,width,beam.length);
 }
 // Soft fractal noise that wraps left to right, so a nebula can roll forever without a seam.
+const NEBULA_LUT=Uint8Array.from({length:256},(_,i)=>Math.round(Math.max(0,Math.min(1,(i/255-.44)*3.4))**1.35*255));
+let nebulaMasks=null;
+const tintedNebulae=new Map();
 function nebulaCanvas(seed){
-    const width=512,height=256,canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-    const ctx=canvas.getContext('2d'),image=ctx.createImageData(width,height);
+    const width=64,height=32,canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d'),image=ctx.createImageData(width,height),data=image.data;
     let state=seed;const next=()=>(state=Math.imul(state,1664525)+1013904223|0,(state>>>8)/16777216);
-    const octaves=[0,1,2,3,4].map(i=>{const columns=3<<i,rows=(2<<i)+1;return {columns,rows,weight:.5**i,grid:Float32Array.from({length:columns*rows},next)};});
-    const ease=t=>t*t*(3-2*t),total=octaves.reduce((sum,o)=>sum+o.weight,0);
-    for(let py=0;py<height;py++)for(let px=0;px<width;px++){
-        let value=0;
-        for(const {columns,rows,weight,grid} of octaves){
-            const x=px/width*columns,y=py/height*(rows-1),x0=Math.floor(x),y0=Math.floor(y),tx=ease(x-x0),ty=ease(y-y0),x1=(x0+1)%columns,y1=Math.min(rows-1,y0+1);
-            const top=grid[y0*columns+x0]*(1-tx)+grid[y0*columns+x1]*tx,bottom=grid[y1*columns+x0]*(1-tx)+grid[y1*columns+x1]*tx;
-            value+=(top*(1-ty)+bottom*ty)*weight;
+    const ease=t=>t*t*(3-2*t);
+    const octaves=[0,1,2,3,4].map(i=>{
+        const columns=3<<i,rows=(2<<i)+1,weight=.5**i,grid=Float32Array.from({length:columns*rows},next);
+        const x0=new Uint16Array(width),x1=new Uint16Array(width),tx=new Float32Array(width);
+        for(let px=0;px<width;px++){const x=px/width*columns,i0=Math.floor(x);x0[px]=i0;x1[px]=(i0+1)%columns;tx[px]=ease(x-i0);}
+        const y0=new Uint16Array(height),y1=new Uint16Array(height),ty=new Float32Array(height);
+        for(let py=0;py<height;py++){const y=py/height*(rows-1),j0=Math.floor(y);y0[py]=j0*columns;y1[py]=Math.min(rows-1,j0+1)*columns;ty[py]=ease(y-j0);}
+        return {weight,grid,x0,x1,tx,y0,y1,ty};
+    });
+    const invTotal=255/octaves.reduce((sum,o)=>sum+o.weight,0);
+    for(let py=0;py<height;py++){
+        const rowOff=py*width;
+        for(let px=0;px<width;px++){
+            let value=0;
+            for(let o=0;o<5;o++){
+                const {weight,grid,x0,x1,tx,y0,y1,ty}=octaves[o];
+                const r0=y0[py],r1=y1[py],ix0=x0[px],ix1=x1[px],fx=tx[px],fy=ty[py];
+                const top=grid[r0+ix0]+(grid[r0+ix1]-grid[r0+ix0])*fx;
+                const bottom=grid[r1+ix0]+(grid[r1+ix1]-grid[r1+ix0])*fx;
+                value+=(top+(bottom-top)*fy)*weight;
+            }
+            const at=(rowOff+px)*4;
+            data[at]=data[at+1]=data[at+2]=255;
+            data[at+3]=NEBULA_LUT[Math.max(0,Math.min(255,(value*invTotal)|0))];
         }
-        const alpha=Math.max(0,Math.min(1,(value/total-.44)*3.4))**1.35,at=(py*width+px)*4;
-        image.data[at]=image.data[at+1]=image.data[at+2]=255;image.data[at+3]=alpha*255;
     }
     ctx.putImageData(image,0,0);return canvas;
 }
+function nebulaTints(element){
+    const config=ELEMENTS[element] || ELEMENTS.None,key=`${config.cloud}|${config.shade}`;
+    let pair=tintedNebulae.get(key);
+    if(pair)return pair;
+    nebulaMasks ??= {a:nebulaCanvas(20261101),b:nebulaCanvas(77141)};
+    const tint=(mask,color)=>{
+        const c=document.createElement('canvas');c.width=mask.width;c.height=mask.height;
+        const g=c.getContext('2d');g.drawImage(mask,0,0);g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(0,0,c.width,c.height);
+        return c;
+    };
+    pair={shade:tint(nebulaMasks.b,config.shade),far:tint(nebulaMasks.a,config.cloud),near:tint(nebulaMasks.b,config.cloud)};
+    tintedNebulae.set(key,pair);
+    return pair;
+}
 export function mountCharacterBackdrop({sky,behind,front,stage}){
-    const urls=[],layers=[],contexts=[behind.getContext('2d'),front.getContext('2d')];
-    let raf=0,last=0,time=0,width=0,height=0,dpr=1,quality=1,slowFrames=0,frames=0,dust=[],stars=[],beams=[],beamX=0,current,running=false,nebulae=false,disposed=false;
+    const layers=[],contexts=[behind.getContext('2d'),front.getContext('2d')];
+    let raf=0,last=0,time=0,nebulaFade=0,width=0,height=0,dpr=1,quality=1,slowFrames=0,frames=0,dust=[],stars=[],beams=[],beamX=0,current,running=false,disposed=false;
     const density=()=>Math.max(.45,Math.min(1.4,width*height/REFERENCE_AREA))*quality;
     function seedStars(){
         const star=(shape,size,rate)=>({image:stamp(shape,pick(STAR_COLORS)),x:Math.random(),y:Math.random(),size:rand(...size),rate:rand(...rate),twinkle:rand(.5,1.9),phase:rand(0,TAU),turn:shape==='sparkle'?rand(-.2,.2):0});
@@ -143,15 +174,41 @@ export function mountCharacterBackdrop({sky,behind,front,stage}){
         for(let i=0;i<list.length;i++)if(!moveMote(list[i],config,dt,time,width,height))list[i]=createMote(style,config,width,height,false);
     }
     function paintStars(ctx,dt){
-        for(const list of [dust,stars])for(const star of list){
-            star.x+=star.rate*dt/width;if(star.x>1.02)star.x=-.02;
-            const wave=.5+.5*Math.sin(time*star.twinkle+star.phase),size=star.size*(list===stars?.7+.5*wave:1);
-            ctx.globalAlpha=(list===stars?.18+.6*wave*wave:.2+.45*wave);ctx.save();ctx.translate(star.x*width,star.y*height);ctx.rotate(star.turn);ctx.drawImage(star.image,-size,-size,size*2,size*2);ctx.restore();
+        const invW=1/width;
+        for(let i=0;i<dust.length;i++){
+            const star=dust[i];
+            star.x+=star.rate*dt*invW;if(star.x>1.02)star.x=-.02;
+            const wave=.5+.5*Math.sin(time*star.twinkle+star.phase),size=star.size;
+            ctx.globalAlpha=.2+.45*wave;
+            ctx.drawImage(star.image,star.x*width-size,star.y*height-size,size*2,size*2);
         }
+        for(let i=0;i<stars.length;i++){
+            const star=stars[i];
+            star.x+=star.rate*dt*invW;if(star.x>1.02)star.x=-.02;
+            const wave=.5+.5*Math.sin(time*star.twinkle+star.phase),size=star.size*(.7+.5*wave);
+            ctx.globalAlpha=.18+.6*wave*wave;ctx.save();ctx.translate(star.x*width,star.y*height);ctx.rotate(star.turn);ctx.drawImage(star.image,-size,-size,size*2,size*2);ctx.restore();
+        }
+    }
+    function paintNebulaLayer(ctx,img,alpha,period,offset,flipY){
+        const shift=(((time+offset)%period)/period)*width,y=-height*.06,h=height*1.12;
+        ctx.globalAlpha=alpha*nebulaFade;
+        if(flipY){ctx.save();ctx.translate(0,height);ctx.scale(1,-1);}
+        ctx.drawImage(img,shift-width,y,width,h);
+        ctx.drawImage(img,shift,y,width,h);
+        if(flipY)ctx.restore();
     }
     function paint(dt){
         const [back,fore]=contexts;time+=dt;
-        for(const ctx of contexts){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,width,height);ctx.globalCompositeOperation='lighter';}
+        for(const ctx of contexts){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,width,height);}
+        if(!document.body.classList.contains('gi-gfx-low')){
+            nebulaFade=Math.min(1,nebulaFade+(dt>0?dt/.9:.2));
+            const tints=nebulaTints(current);
+            back.globalCompositeOperation='source-over';
+            paintNebulaLayer(back,tints.shade,.56,720,200,false);
+            paintNebulaLayer(back,tints.far,.26,600,120,false);
+            paintNebulaLayer(back,tints.near,.17,420,0,true);
+        }
+        back.globalCompositeOperation='lighter';fore.globalCompositeOperation='lighter';
         paintStars(back,dt);
         for(let i=layers.length-1;i>=0;i--){
             const item=layers[i],{config}=item;
@@ -180,27 +237,24 @@ export function mountCharacterBackdrop({sky,behind,front,stage}){
     }
     function frame(now){
         if(!running)return;raf=requestFrame(frame);
-        const dt=Math.min(.05,(now-last)/1000 || 0);last=now;if(!width)return;paint(dt);watch(dt);
+        const elapsed=now-last;
+        // Ambient stars and motes drift slowly (6-14 px/s); ~25 fps cuts canvas draw and commit cost with smooth motion.
+        if(elapsed<38&&last>0)return;
+        const dt=Math.min(.05,elapsed/1000 || 0);last=now;if(!width)return;paint(dt);watch(dt);
     }
     function resize(){
         const box=sky.getBoundingClientRect();if(!box.width||!box.height)return;
+        const hadSize=width>0&&height>0;
         const resized=Math.abs(box.width-width)>1||Math.abs(box.height-height)>1;
-        dpr=Math.min(MAX_DPR,globalThis.devicePixelRatio || 1);width=box.width;height=box.height;
+        const cap=box.width<=600||box.height<=600?1:MAX_DPR;
+        dpr=Math.min(cap,globalThis.devicePixelRatio || 1);width=box.width;height=box.height;
         for(const canvas of [behind,front]){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
         if(resized||!dust.length)seedStars();
+        // If setElement() ran before first layout, re-seed active layers so motes span the real canvas instead of (0,0).
+        if(!hadSize&&current){layers.length=0;layers.push(layer(current));}
         if(!running&&layers.length)paint(0);
     }
     const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;observer?.observe(sky);
-    async function paintNebulae(){
-        if(nebulae)return;nebulae=true;
-        for(const [name,seed] of [['--cs-nebula-a',20261101],['--cs-nebula-b',77141]]){
-            const canvas=nebulaCanvas(seed),blob=await new Promise(done=>canvas.toBlob(done));if(!blob||disposed)continue;
-            const url=URL.createObjectURL(blob);urls.push(url);sky.style.setProperty(name,`url("${url}")`);
-        }
-    }
-    // The two nebulae are a quarter of a million pixels of noise. They are made while the page is idle, so
-    // opening the screen for the first time does not wait for them; start() still makes them if it comes first.
-    const idle=typeof requestIdleCallback==='function',warm=idle?requestIdleCallback(()=>void paintNebulae(),{timeout:8000}):setTimeout(()=>void paintNebulae(),3000);
     return {
         setElement(element){
             element=ELEMENTS[element]?element:'None';if(element===current)return;current=element;
@@ -214,10 +268,11 @@ export function mountCharacterBackdrop({sky,behind,front,stage}){
             beamX=box.left+box.width/2-origin.left;beams=createBeams(height).map(beam=>({...beam,age:0}));
         },
         start(){
-            void paintNebulae();resize();
-            if(running)return;running=true;last=performance.now();raf=requestFrame(frame);
+            if(disposed)return;
+            resize();
+            if(running)return;running=true;last=0;raf=requestFrame(frame);
         },
         stop(){running=false;beams=[];cancelFrame(raf);},
-        dispose(){disposed=true;if(idle)cancelIdleCallback(warm);else clearTimeout(warm);this.stop();observer?.disconnect();for(const url of urls)URL.revokeObjectURL(url);urls.length=0;},
+        dispose(){disposed=true;this.stop();observer?.disconnect();},
     };
 }

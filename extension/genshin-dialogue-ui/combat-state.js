@@ -15,7 +15,7 @@ import {COMBAT_COMPANIONS,defaultKit} from './combat-kits.js';
 import {hostileEnemy,playingEnemy} from './enemy-persona.js';
 import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar,hasCard} from './card-index.js';
-export const combatIdentity=ctx=>JSON.stringify([ctx.groupId ?? null,ctx.characterId ?? null,ctx.getCurrentChatId?.() || ctx.chatId || '']);
+export const combatIdentity=ctx=>`${ctx.groupId ?? ''}\0${ctx.characterId ?? ''}\0${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
 // Version 2 is the turn-based system. Health and battles saved by the older dice combat are discarded.
 const COMBAT_VERSION=2;
 export function combatState(ctx){
@@ -52,15 +52,18 @@ export function encounterForms(ctx){
 export function activeEnemies(ctx){
     const cast=ctx.chatMetadata?.silly_teyvat_cast || {},encounter=cast.encounter,locationId=ctx.chatMetadata?.silly_teyvat_world?.location?.id;
     const key=visitKey(ctx);
-    const store=combatState(ctx);
+    const existingVisits=ctx.chatMetadata?.silly_teyvat_combat?.version===COMBAT_VERSION?ctx.chatMetadata.silly_teyvat_combat.visits:null;
     // An enemy left in the group from a fight somewhere else (defeated, fled or left behind) does not
     // follow the party: it is present here only if this location's encounter lists it.
-    const elsewhere=a=>Object.entries(store.visits).some(([k,v])=>k!==key&&v.locationId!==locationId&&v.enemies?.[a]);
+    const elsewhere=a=>existingVisits?Object.entries(existingVisits).some(([k,v])=>k!==key&&v.locationId!==locationId&&v.enemies?.[a]):false;
     const listed=encounter&&encounter.locationId===locationId?[...(encounter.enemies || []),...(encounter.travellers || [])]:[];
     const avatars=[...new Set([...listed,...sceneMembers(ctx).filter(a=>isEnemy(ctx,a)&&!cast.managed?.includes(a)&&!elsewhere(a))])];
-    const visit=store.visits[key] ??= {locationId,enemies:{}},played=playedAvatars(ctx);
+    const played=playedAvatars(ctx);
     // Playing an enemy, only bosses are hostile; the other enemies are friends (friendlyEnemies).
-    return avatars.filter(a=>!played.has(a)&&isEnemy(ctx,a)&&hostileEnemy(ctx,a)&&hasCard(ctx,a)).map(avatar=>{
+    const hostiles=avatars.filter(a=>!played.has(a)&&isEnemy(ctx,a)&&hostileEnemy(ctx,a)&&hasCard(ctx,a));
+    if(!hostiles.length)return [];
+    const visit=combatState(ctx).visits[key] ??= {locationId,enemies:{}};
+    return hostiles.map(avatar=>{
         let enemy=visit.enemies[avatar];
         if(!enemy){const props=characterProperties(ctx,avatar),max=enemyMaxHp(ctx,avatar);enemy=visit.enemies[avatar]={avatar,hp:max,maxHp:max,deathMessage:props.deathMessage,defeated:false};}
         return {...enemy,key};
@@ -107,7 +110,7 @@ export function partyMember(ctx,avatar){
     return {avatar,name,hp:entry.hp,maxHp:max,downed:entry.hp<=0};
 }
 export const partyStatus=ctx=>partyMembers(ctx).map(a=>partyMember(ctx,a));
-export function healParty(ctx){for(const avatar of partyMembers(ctx)){const m=partyMember(ctx,avatar);partyStore(ctx)[avatar].hp=m.maxHp;}for(const entry of Object.values(partyStore(ctx)))entry.hp=entry.maxHp;const store=combatState(ctx);store.battles={};restockBag(journeyBag(ctx,store),store.starter);}
+export function healParty(ctx){for(const avatar of partyMembers(ctx))partyMember(ctx,avatar);for(const entry of Object.values(partyStore(ctx)))entry.hp=entry.maxHp;const store=combatState(ctx);store.battles={};restockBag(journeyBag(ctx,store),store.starter);}
 const partyLine=ctx=>partyStatus(ctx).map(m=>`${m.name}: ${m.hp}/${m.maxHp} HP${m.downed?' (downed)':''}`).join('; ');
 export function combatPrompt(ctx){
     const disabled=activeGroup(ctx)?.disabled_members || [],enemies=activeEnemies(ctx).filter(e=>!disabled.includes(e.avatar));if(!enemies.length)return '';

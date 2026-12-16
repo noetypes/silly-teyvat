@@ -10,8 +10,9 @@ import { keyboardShown } from './keyboard-frame.js';
 import { stageCharacter } from './persona-wardrobe.js';
 import { playingEnemy, hostileEnemy } from './enemy-persona.js';
 import { previousSpeech, expressionContext } from './narration.js';
-import { createSpriteTrimmer } from './sprite-trim.js';
+import { createSpriteTrimmer, supportsViewBox } from './sprite-trim.js';
 import { healSceneSources } from './sprite-files.js';
+import { localMediaPath } from './media-store.js';
 import { spriteTrustAllowed } from './sprite-trust.js';
 import { trustEnabled } from './trust.js';
 import { sceneTrustLevels } from './scene-trust.js';
@@ -29,11 +30,7 @@ export const pageSignature = text => {
     for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
     return `${text.length}:${(hash >>> 0).toString(36)}`;
 };
-function safeSource(src) {
-    if (!src || typeof src !== 'string') return '';
-    try { const url = new URL(src, location.href); return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url.pathname + url.search : ''; }
-    catch { return ''; }
-}
+const safeSource = localMediaPath;
 export function captureScene() {
     const scene = [];
     for (const holder of document.querySelectorAll('#expression-wrapper .expression-holder, #visual-novel-wrapper .expression-holder')) {
@@ -177,7 +174,7 @@ const liveArrival = (ctx, id) => travelled(ctx.chat[id]) && !beforeArrival(ctx, 
 export function mountPageSprites({ host, getContext, adapter = createNativeSpriteAdapter(), isDefeated = () => false, announce = () => {}, renderMessage = () => null, onAppearance = () => {}, decodeImage = image => image.decode?.() || Promise.resolve(), trimmer = adapter.inventory ? createSpriteTrimmer({ inventory: adapter.inventory }) : null }) {
     const stage = document.createElement('div'); stage.id = 'gi-sprite-stage'; stage.setAttribute('aria-hidden', 'true'); host.append(stage);
     let active = false, selection = '', displayed = '', epoch = 0, lastScene = [], lastChat = null, selectedPage;
-    let drawVersion=0,committedVersion=0,initialPreparation=null,unmounted=false;
+    let drawVersion=0,committedVersion=0,initialPreparation=null,unmounted=false,healingListings=false;
     // Scenes saved before a sprite was converted (joy.png, now joy.webp) name the old file. Each folder's listing is
     // loaded once per chat; until it is, a saved sprite is held back, then drawn with the right file.
     const listings=new Map(),loading=new Map(),failedListings=new Map();
@@ -214,14 +211,18 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
         }
     }
     stage.addEventListener('animationstart', event => { if (MOTIONS.has(event.animationName)) syncMotion(event.target); });
+    const activeAnims = new WeakMap();
     function animate(image, cls, done = () => { image.classList.remove(cls); syncMotion(image); }) {
+        activeAnims.get(image)?.();
         image.classList.remove(cls); void image.offsetWidth; image.classList.add(cls);
         let timer = 0;
-        const end = event => { if (event && event.target !== image) return; clearTimeout(timer); image.removeEventListener('animationend', end); done(); };
+        const cancel = () => { clearTimeout(timer); image.removeEventListener('animationend', end); activeAnims.delete(image); };
+        const end = event => { if (event && event.target !== image) return; cancel(); done(); };
+        activeAnims.set(image, () => { cancel(); image.classList.remove(cls); });
         image.addEventListener('animationend', end); timer = setTimeout(end, 1400);
     }
     let queue = Promise.resolve();
-    const pending = new Set();
+    const pending = new Map();
     const speechSeeds = new Map();
     const chatKey = ctx => `${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
     function persist(ctx) {
@@ -245,8 +246,29 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
         return playingEnemy(ctx) ? 1 : 0;
     };
     let stageAt = -1, lastDraw = null, arranged = { images: [], scene: [] };
-    function focusScene(scene) {
-        const ctx = getContext(), message = ctx.chat?.[stageAt], p = prefsNow();
+    let stageW = 0, stageH = 0, layoutDirty = true, lastBodyMode = '';
+    const stageObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => {
+        for (const entry of entries) {
+            if (entry.target === stage) {
+                stageW = Math.round(entry.contentRect.width);
+                stageH = Math.round(entry.contentRect.height);
+            }
+            layoutDirty = true;
+        }
+    }) : null;
+    if (stageObserver) {
+        stageObserver.observe(stage);
+        for (const sel of ['#gi-navigation', '#form_sheld', '#sheld']) {
+            const node = document.querySelector(sel);
+            if (node) stageObserver.observe(node);
+        }
+    }
+    function currentBodyMode() {
+        const cl = document.body.classList;
+        return `${cl.contains('gi-classic')?1:0}${cl.contains('gi-scene')?1:0}${cl.contains('gi-history')?1:0}${cl.contains('gi-hidden')?1:0}${cl.contains('gi-compose')?1:0}`;
+    }
+    function focusScene(scene, p = prefsNow()) {
+        const ctx = getContext(), message = ctx.chat?.[stageAt];
         if (!message) return scene;
         // A guest's line (Fischl speaking for Oz) lights nobody: the character is not the one talking.
         const speaking = !message.is_system && message.extra?.type !== 'narrator' && !selectedPage?.guest &&
@@ -256,8 +278,8 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
     }
     // Who stands on the stage on this screen: the "only the speaking enemy/companion" options,
     // then Auto hides listeners above 5 sprites on a desktop or 3 on a phone (or Recent speakers).
-    function crowd(scene) {
-        const ctx = getContext(), p = prefsNow();
+    function crowd(scene, p = prefsNow()) {
+        const ctx = getContext();
         if (!p.nativeStaging || scene.length < 2) return scene;
         const chat = ctx.chat || [];
         const recent = [], unseen = new Set(scene.map(actorOf));
@@ -275,8 +297,8 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
     }
     // On a phone with three or more on stage, listeners also step back a little (smaller and
     // darker) so the speaker stands out without the row having to shrink.
-    function livePresentation(sprite, depth = false) {
-        const p = prefsNow(), focus = Boolean(sprite.presentation?.focus), staged = Boolean(sprite.presentation);
+    function livePresentation(sprite, depth = false, p = prefsNow()) {
+        const focus = Boolean(sprite.presentation?.focus), staged = Boolean(sprite.presentation);
         return { focus, focusScale: staged && p.spriteFocus && focus ? bounded(p.spriteFocusScale, 100, 125, 105) / 100 : staged && p.spriteFocus && depth ? .88 : 1,
             dim: staged && p.spriteDim && !focus ? bounded(p.spriteDimBrightness, .15, 1, .55) : 1,
             shadow: staged && p.spriteShadow ? `drop-shadow(${bounded(p.shadowX, -100, 100, 15)}px ${bounded(p.shadowY, -100, 100, 5)}px ${bounded(p.shadowBlur, 0, 80, 9)}px #1119)` : '',
@@ -298,10 +320,14 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
     // dialogue and background; here the last real layout is kept while a field has focus on a touch
     // device and only the height has dropped.
     let stable = null;
+    const coarseQuery = globalThis.matchMedia?.('(pointer: coarse)');
     function keyboardUp() {
         if (!stable) return false;
         if (document.body.classList.contains('gi-keyboard')) return true;
-        return keyboardShown({ width: innerWidth, height: innerHeight, stable: stable.view, coarse: matchMedia('(pointer: coarse)').matches, typing: Boolean(document.activeElement?.matches?.('textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=range]), [contenteditable=""], [contenteditable="true"]')) });
+        if (innerWidth !== stable.view.width || innerHeight >= stable.view.height - 80) return false;
+        if (!coarseQuery?.matches) return false;
+        const activeEl = document.activeElement;
+        return keyboardShown({ width: innerWidth, height: innerHeight, stable: stable.view, coarse: true, typing: Boolean(activeEl && activeEl !== document.body && activeEl.matches?.('textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=range]), [contenteditable=""], [contenteditable="true"]')) });
     }
     function arrange(images, scene, fresh = new Set()) {
         arranged = { images, scene, top: NaN };
@@ -313,10 +339,11 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
         // Your side on the left (you first), whoever is hostile to you on the right, as in a Genshin standoff. Playing
         // an enemy only changes who is on which side, never how you stand: you are always first on the left.
         staged.sort((a, b) => sideOf(a.sprite) - sideOf(b.sprite) || Number(kindOf(b.sprite) === 'user') - Number(kindOf(a.sprite) === 'user') || scene.indexOf(a.sprite) - scene.indexOf(b.sprite));
+        const hasFocus = staged.length >= 3 && staged.some(x => x.sprite.presentation?.focus) && compactViewport(W, H);
         const items = staged.map(({ image, sprite }) => {
             const card = stageCharacter(ctx, sprite), cp = p.characterSprites?.[card?.avatar || sprite.avatar] || {};
-            const look = livePresentation(sprite, staged.length >= 3 && staged.some(x => x.sprite.presentation?.focus) && compactViewport(W, H));
-            return { group: sideOf(sprite), h: sprite.h, aspect: Number(image.dataset.trim) || image.naturalWidth / image.naturalHeight || sprite.aspect, scale: (sprite.presentation ? liveSpriteScale(ctx, sprite, card) : 1) * look.focusScale,
+            const look = livePresentation(sprite, hasFocus, p);
+            return { group: sideOf(sprite), h: sprite.h, aspect: Number(image.dataset.trim) || image.naturalWidth / image.naturalHeight || sprite.aspect, scale: (sprite.presentation ? liveSpriteScale(ctx, sprite, card, p) : 1) * look.focusScale,
                 lift: Math.max(-.4, Math.min(.5, 1 - sprite.h - sprite.y)), pinned: cp.positionX == null ? null : bounded(cp.positionX, 0, 100, 50) / 100 };
         });
         // On a phone on its side the HUD runs along the top edge; frame faces just under it.
@@ -341,35 +368,51 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
         });
         if (fresh.size) { void stage.offsetWidth; requestAnimationFrame(() => { for (const image of fresh) image.classList.remove('gi-sprite-placing'); }); }
     }
-    function relayout() { if (!active || !lastDraw) return; displayed = ''; draw(lastDraw.scene, lastDraw.key); }
+    function relayout() { layoutDirty = true; if (!active || !lastDraw) return; displayed = ''; draw(lastDraw.scene, lastDraw.key); }
     let resizeFrame = 0;
-    const onResize = () => { if (resizeFrame) return; resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; relayout(); }); };
+    const onResize = () => { layoutDirty = true; if (resizeFrame) return; resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; relayout(); }); };
     addEventListener('resize', onResize, { passive: true });
     globalThis.visualViewport?.addEventListener('resize', onResize, { passive: true });
     function draw(scene, key) {
         lastDraw = { scene, key };
+        const ctx = getContext(), p = prefsNow();
         // Fall back to the saved URL for this page after a failure. Streamed text does not change the retry key.
         const pageKey=selectedPage?.pageKey || lastChat,callerKey=key;
         const healed=healSceneSources(scene,folder=>!adapter.inventory||failedListings.get(folder)===pageKey?[]:listings.get(folder));scene=healed.scene;
+        healingListings=healed.pending.length>0;
         if(healed.pending.length)void Promise.all(healed.pending.map(folder=>loadListing(folder,pageKey))).then(()=>{if(!unmounted&&lastDraw?.key===callerKey){displayed='';draw(lastDraw.scene,lastDraw.key);}});
-        scene=openingScene(getContext(),scene);key+=`:opening:${openingCharacter(getContext()) || ''}`;
-        const gone = avatar => avatar && isDefeated(getContext(), avatar) && (fallen.has(avatar) || !enemyImage(avatar));
+        const opening = openingCharacter(ctx);
+        scene=openingScene(ctx,scene);key+=`:opening:${opening || ''}`;
+        const onStageEnemies = new Set();
+        for (const el of stage.children) {
+            if (el.tagName !== 'IMG' || el.dataset.leaving === 'true') continue;
+            const enemy = enemyOf({ avatar: el.dataset.avatar, folder: el.dataset.folder });
+            if (enemy) onStageEnemies.add(enemy);
+        }
+        const gone = avatar => avatar && isDefeated(ctx, avatar) && (fallen.has(avatar) || !onStageEnemies.has(avatar));
         scene = scene.filter(sprite => !gone(enemyOf(sprite)));
         for (const sprite of scene) fallen.delete(enemyOf(sprite));
-        scene=crowd(focusScene(scene.filter(sprite=>safeSource(sprite.src))));
-        scene=fitModelHeights(refreshModels(getContext(),scene));key+=`:models:${scene.map(sprite=>`${sprite.avatar}/${sprite.model}`).join(',')}`;
+        scene=crowd(focusScene(scene.filter(sprite=>safeSource(sprite.src)), p), p);
+        scene=fitModelHeights(refreshModels(ctx,scene));key+=`:models:${scene.map(sprite=>`${sprite.avatar || ''}/${sprite.folder || ''}/${sprite.src || ''}/${sprite.model}`).join(',')}`;
         // Sizes come from current settings, so earlier pages follow Wardrobe changes.
-        const scales=scene.map(sprite=>sprite.presentation?liveSpriteScale(getContext(),sprite):1);key+=`:scale:${scales.join(',')}`;
-        const depth=scene.length>=3&&scene.some(sprite=>sprite.presentation?.focus)&&compactViewport(stage.clientWidth || innerWidth,stage.clientHeight || innerHeight);
-        const looks=scene.map(sprite=>livePresentation(sprite,depth));key+=`:look:${JSON.stringify(looks)}:${stage.clientWidth}x${stage.clientHeight}${playingEnemy(getContext())?':sides-reversed':''}`;
-        document.body.classList.toggle('gi-sprite-replay', active && (scene.length > 0 || Boolean(openingCharacter(getContext()))));
-        document.body.classList.toggle('gi-sprite-crowd', scene.length >= 4);
+        const scales=scene.map(sprite=>sprite.presentation?liveSpriteScale(ctx,sprite,undefined,p):1);key+=`:scale:${scales.join(',')}`;
+        const sw=stageW || stage.clientWidth,sh=stageH || stage.clientHeight;
+        const depth=scene.length>=3&&scene.some(sprite=>sprite.presentation?.focus)&&compactViewport(sw || innerWidth,sh || innerHeight);
+        const looks=scene.map(sprite=>livePresentation(sprite,depth,p));
+        key+=`:look:${looks.map(l=>`${l.focus?1:0},${l.focusScale},${l.dim},${l.shadow},${l.duration},${l.easing},${l.shake?1:0}`).join(';')}:${sw}x${sh}${playingEnemy(ctx)?':sides-reversed':''}`;
+        const wantReplay = active && (scene.length > 0 || Boolean(opening));
+        if (document.body.classList.contains('gi-sprite-replay') !== wantReplay) document.body.classList.toggle('gi-sprite-replay', wantReplay);
+        const wantCrowd = scene.length >= 4;
+        if (document.body.classList.contains('gi-sprite-crowd') !== wantCrowd) document.body.classList.toggle('gi-sprite-crowd', wantCrowd);
         if (displayed === key) return;
         displayed = key; lastScene = scene;
         const version=++drawVersion,previousImages=[...stage.children].filter(el=>el.tagName==='IMG'),nextImages=[],decoding=[],swaps=new Map();
-        for (const sprite of scene) {
-            if (!safeSource(sprite.src)) continue;
-            const src=safeSource(getContext().extensionSettings.genshin_dialogue_ui?.archivedSprites?.[safeSource(sprite.src)] || sprite.src);
+        const trimEnabled = trimmer && p.trimSprites !== false;
+        for (let i = 0; i < scene.length; i++) {
+            const sprite = scene[i];
+            const safeSrc = safeSource(sprite.src);
+            if (!safeSrc) continue;
+            const src=safeSource(p.archivedSprites?.[safeSrc] || sprite.src);
             if(!src)continue;
             const prior=previousImages.find(el=>el.dataset.leaving!=='true'&&el.dataset.avatar===(sprite.avatar || '')&&el.dataset.folder===(sprite.folder || '')&&!nextImages.includes(el));
             // Reusing a filtered/transformed <img> with new transparent pixels can
@@ -383,7 +426,6 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
                 for(const key of ['focus','shake'])if(prior.dataset[key])image.dataset[key]=prior.dataset[key];
                 if(prior.dataset.trim)image.dataset.trim=prior.dataset.trim;
             }
-            const trimEnabled=trimmer&&getContext().extensionSettings.genshin_dialogue_ui?.trimSprites!==false;
             const native=sprite.model>0&&sprite.baseH>0;
             const place=()=>{
                 if(native)return;
@@ -398,8 +440,13 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             if(image!==prior){
                 image.dataset.spriteSrc=src;image.hidden=true;
                 decoding.push(Promise.resolve().then(async()=>{
-                    const trimmed=trimEnabled?await trimmer.trim(sprite.folder,src):null;
-                    if(trimmed){image.dataset.trim=String(trimmed.aspect);image.src=trimmed.url;place();}else{delete image.dataset.trim;image.src=src;}
+                    const trimmed=trimEnabled?await trimmer.trim(sprite.folder,src,{viewBox:supportsViewBox()}):null;
+                    if(trimmed){
+                        image.dataset.trim=String(trimmed.aspect);
+                        if(trimmed.viewBox){image.style.objectViewBox=trimmed.viewBox;image.src=src;}
+                        else{image.style.objectViewBox='';image.src=trimmed.url;}
+                        place();
+                    }else{delete image.dataset.trim;image.style.objectViewBox='';image.src=src;}
                     await decodeImage(image);
                 }).then(()=>{image.hidden=false;},()=>{image.hidden=true;}));
             }
@@ -408,8 +455,8 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             Object.assign(image.style, { opacity: String(sprite.opacity ?? 1), objectFit: sprite.fit || 'contain', objectPosition: sprite.position || 'center bottom' });
             if(!swaps.has(image))image.style.zIndex=String(sprite.z);
             place();
-            const look=looks[scene.indexOf(sprite)],base=/url|\\/i.test(sprite.filter || '') || !sprite.filter || sprite.filter==='none'?'':sprite.filter;
-            image.style.setProperty('--gi-sprite-scale',scales[scene.indexOf(sprite)]);
+            const look=looks[i],base=/url|\\/i.test(sprite.filter || '') || !sprite.filter || sprite.filter==='none'?'':sprite.filter;
+            image.style.setProperty('--gi-sprite-scale',scales[i]);
             const apply=()=>{
                 image.style.setProperty('--gi-focus-scale',native ? 1 : look.focusScale);
                 image.style.setProperty('--gi-focus-duration',`${look.duration}s`);image.style.setProperty('--gi-focus-easing',look.easing);
@@ -427,13 +474,14 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             const live=previousImages.filter(image=>image.dataset.leaving!=='true');
             const before=new Set(live.map(image=>enemyOf({avatar:image.dataset.avatar,folder:image.dataset.folder})).filter(Boolean));
             const fresh=new Set(nextImages.filter(image=>!image.isConnected&&!swaps.has(image)));
+            const swappedOut=new Set(swaps.values());
             // Moving a node that is already in place restarts its animations and styles, so only a changed order is applied.
             const order=[...nextImages,...[...stage.children].filter(image=>image.dataset.leaving==='true'&&!nextImages.includes(image))];
             if(order.length!==stage.children.length||order.some((image,i)=>stage.children[i]!==image))for(const image of order)stage.append(image);
             for(const image of live)if(!nextImages.includes(image)){
                 // A new expression replaces the old node at once (see above) and eases from its
                 // look to its own. A character leaving the stage fades away behind the scene.
-                if([...swaps.values()].includes(image)){image.remove();continue;}
+                if(swappedOut.has(image)){image.remove();continue;}
                 image.dataset.leaving='true';stage.append(image);
                 animate(image,'gi-sprite-exit',()=>image.remove());
             }
@@ -485,8 +533,10 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             // An arrival starts a new scene, so nobody before it carries past it.
             if ((message.is_user || message.is_system || message.extra?.type==='narrator') && !travelled(message)) continue;
             const pages = message.extra?.[STORE]?.swipes?.[String(message.swipe_id ?? 0)];
-            const keys = Object.keys(pages || {}).map(Number).sort((a, b) => b - a);
-            if (keys.length) return pages[keys[0]].scene;
+            if (!pages) continue;
+            let best = -1;
+            for (const k in pages) { const n = Number(k); if (n > best) best = n; }
+            if (best >= 0) return pages[best].scene;
         }
         return null;
     }
@@ -501,8 +551,7 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
         if (!spoken) {
             // An unvisited older line has no exact scene. Seed from its last
             // spoken page, never from the narration's emotion or native result.
-            const text = contextText;
-            const emotion = enemySpeaker(ctx,prior.message)?'neutral':await classifyOnce(ctx, prior.message, prior.page, text);
+            const emotion = enemySpeaker(ctx,prior.message)?'neutral':await classifyOnce(ctx, prior.message, prior.page, contextText);
             if (!isCurrent()) return base;
             spoken = (await adapter.resolve(ctx, prior.message, emotion || 'neutral', base.length ? base : adapter.capture())).scene;
             speechSeeds.set(seedKey, spoken);
@@ -527,7 +576,12 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             if (!on) { selection = ''; document.body.classList.remove('gi-sprite-replay', 'gi-sprite-crowd'); stage.hidden = true; return; }
             stage.hidden = false;
             // The dialogue box moved (the scene opened, the reply box appeared, the UI was hidden): re-fit.
-            if (arranged.images.length && arranged.images.every(image => image.isConnected) && !keyboardUp() && Math.abs(dialogueTop(stage.clientHeight || innerHeight) - arranged.top) > 12) arrange(arranged.images, arranged.scene);
+            const bodyMode = currentBodyMode();
+            if (bodyMode !== lastBodyMode) { lastBodyMode = bodyMode; layoutDirty = true; }
+            if (layoutDirty) {
+                layoutDirty = false;
+                if (arranged.images.length && arranged.images.every(image => image.isConnected) && !keyboardUp() && Math.abs(dialogueTop(stageH || stage.clientHeight || innerHeight) - arranged.top) > 12) arrange(arranged.images, arranged.scene);
+            }
             const message = ctx.chat[id];
             if (!message) {
                 // A solo journey can have no messages while its first narration
@@ -572,27 +626,28 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
                 // skips the queue so a classification of an old page cannot hold up the arrival.
                 draw(cached?.scene || [], `${identity}:arriving`);
                 if (pending.has(identity)) return;
-                pending.add(identity);
                 const token = epoch, isCurrent = () => token === epoch && active && chatKey(getContext()) === key;
+                pending.set(identity, token);
                 void Promise.resolve(adapter.prepare?.(ctx, [], isCurrent, { message, id })).then(prepared => {
                     if (!isCurrent() || !ctx.chat.includes(message)) return;
                     const scene = stageFresh(ctx, prepared || [], message);
                     save(message, page, signature, { scene, emotion: null, kind, party, enemyActionsVersion: 1 }, ctx);
                     if (selection === identity) draw(scene, identity);
-                }).catch(error => console.warn('[Silly Teyvat] Arrival sprites', error)).finally(() => pending.delete(identity));
+                }).catch(error => console.warn('[Silly Teyvat] Arrival sprites', error)).finally(() => { if (pending.get(identity) === token) pending.delete(identity); });
                 return;
             }
             if (cached && (cached.enemyActionsVersion===1 || !hasEnemy(cached.scene))) { draw(cached.scene, identity); return; }
             const previous = previousScene(ctx, id, page);
-            const native = adapter.capture();
             // New messages capture the current native arrangement; later pages inherit it.
             // Native workers may already be reacting to the player's text or
             // an unfinished response. Only completed character dialogue may
             // replace a saved scene, including between different group speakers.
             // A message from before an arrival never borrows the people standing here now.
             const past = beforeArrival(ctx, id);
-            const base = cached?.scene || previous || (past ? [] : lastScene.length && lastScene || native);
-            draw(base, `${identity}:pending`);
+            const base = cached?.scene || previous || (past ? [] : lastScene.length ? lastScene : adapter.capture());
+            // Key pending draws by page and scene state rather than growing streamed text so unchanged sprites do not re-layout every word.
+            const pendingKey = `${pageKey}${arriving ? `:party:${party}` : ''}${guest ? ':guest' : ''}:${kind}:pending`;
+            draw(base, pendingKey);
             // The first narration of a chat has nobody before it to inherit, so it seats the party itself.
             const seat = passive && !message.is_user && !past && !base.length && Boolean(ctx.extensionSettings.genshin_dialogue_ui?.nativeStaging);
             if (!complete && !seat || pending.has(identity)) return;
@@ -601,8 +656,8 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             // LLM classifiers share the main API. Wait for reply generation to finish.
             if (!enemy && generating && mode==='message') return;
             if (!enemy && generating && [2, 3].includes(ctx.extensionSettings.expressions?.api)) return;
-            pending.add(identity);
             const token = epoch, swipe = message.swipe_id ?? 0;
+            pending.set(identity, token);
             queue = queue.catch(() => {}).then(async () => {
                 if (token !== epoch || chatKey(getContext()) !== key || !active) return;
                 const isCurrent = () => token === epoch && active && chatKey(getContext()) === key && (message.swipe_id ?? 0) === swipe;
@@ -641,12 +696,12 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
                 }
                 const whole=mode==='message'?message.extra?.[STORE]?.expressions?.[String(swipe)]:null;
                 if(whole?.signature===fullSignature&&(!hasEnemy(whole.data.scene)||whole.data.enemyActionsVersion===1)){save(message,page,signature,{...whole.data,kind},ctx);if(selection===identity)draw(whole.data.scene,identity);return;}
-                const prepared = past ? base : await adapter.prepare?.(ctx, base, () => token === epoch && active && chatKey(getContext()) === key,{message,id}) || base;
-                if (token !== epoch || chatKey(getContext()) !== key || !active) return;
+                const prepared = past ? base : await adapter.prepare?.(ctx, base, isCurrent, {message,id}) || base;
+                if (!isCurrent()) return;
                 const emotion = enemy?action:classifyPages ? await classifyOnce(ctx, message, mode==='message'?'message':page, mode==='message'?message.mes:contextText) : null;
-                if (token !== epoch || chatKey(getContext()) !== key || !active || (message.swipe_id ?? 0) !== swipe) return;
+                if (!isCurrent()) return;
                 const data = emotion ? await adapter.resolve(ctx, message, emotion, prepared) : { scene: prepared, emotion: null };
-                if (token !== epoch || chatKey(getContext()) !== key || !active || !ctx.chat.includes(message)) return;
+                if (!isCurrent() || !ctx.chat.includes(message)) return;
                 data.scene=await resolveEnemyScene(ctx,adapter,data.scene,message,action);data.enemyActionsVersion=1;data.kind=kind;
                 if(!isCurrent()||!ctx.chat.includes(message))return;
                 data.scene=stageFresh(ctx,data.scene,message);
@@ -659,7 +714,7 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
                     draw(data.scene, identity);
                     if (message === ctx.chat.at(-1)) onAppearance({ scene: data.scene, previous: before, message, id, page });
                 }
-            }).catch(error => { console.warn('[Silly Teyvat] Page expression unavailable', error); if (selection === identity) announce('Page expression unavailable. Keeping the previous sprites.'); }).finally(() => pending.delete(identity));
+            }).catch(error => { console.warn('[Silly Teyvat] Page expression unavailable', error); if (selection === identity) announce('Page expression unavailable. Keeping the previous sprites.'); }).finally(() => { if (pending.get(identity) === token) pending.delete(identity); });
         },
         async refreshSprite(character, {renamedFrom,renamedTo} = {}) {
             resetListings(); trimmer?.reset?.();
@@ -722,7 +777,7 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
         },
         relayout,
         // The latest scene has decoded and is on stage (the loading screen waits for this).
-        get settled() { return !active || (displayed !== '' && committedVersion === drawVersion); },
+        get settled() { return !active || (!healingListings && displayed !== '' && committedVersion === drawVersion); },
         // A defeated enemy's sprite plays its fall and leaves the stage at once.
         defeat(avatar) {
             fallen.add(avatar);
@@ -731,7 +786,7 @@ export function mountPageSprites({ host, getContext, adapter = createNativeSprit
             image.dataset.leaving = 'true';
             animate(image, 'gi-enemy-defeat', () => image.remove());
         },
-        reset() { epoch++;drawVersion++;initialPreparation=null;fallen.clear(); selection = displayed = ''; pending.clear(); speechSeeds.clear(); selectedPage = undefined; lastScene = []; lastDraw = null; stageAt = -1; resetListings(); stage.replaceChildren(); document.body.classList.remove('gi-sprite-replay', 'gi-sprite-crowd'); },
-        dispose() { unmounted=true; this.reset(); trimmer?.reset?.(); removeEventListener('resize', onResize); globalThis.visualViewport?.removeEventListener('resize', onResize); cancelAnimationFrame(resizeFrame); stage.remove(); },
+        reset() { epoch++;drawVersion++;initialPreparation=null;healingListings=false;fallen.clear(); selection = displayed = ''; pending.clear(); speechSeeds.clear(); selectedPage = undefined; lastScene = []; lastDraw = null; arranged = { images: [], scene: [] }; stageAt = -1; layoutDirty = true; lastBodyMode = ''; resetListings(); trimmer?.reset?.(); stage.replaceChildren(); document.body.classList.remove('gi-sprite-replay', 'gi-sprite-crowd'); },
+        dispose() { unmounted=true; stageObserver?.disconnect(); this.reset(); labels.clear(); removeEventListener('resize', onResize); globalThis.visualViewport?.removeEventListener('resize', onResize); cancelAnimationFrame(resizeFrame); stage.remove(); },
     };
 }

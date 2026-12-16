@@ -1,6 +1,7 @@
 // Validate the full portrait catalog and its actual wardrobe/map rendering.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -15,7 +16,7 @@ try{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     await page.route('**/__head-icon-sprite/*',async route=>{
         const entry=run.entries[Number(new URL(route.request().url()).pathname.split('/').at(-1))];
-        await route.fulfill({contentType:'image/webp',body:fs.readFileSync(entry.source)});
+        await route.fulfill({contentType:'image/webp',body:fs.readFileSync(entry.source.replace(/^~(?=\/)/,os.homedir()))});
     });
     await page.addInitScript(()=>{window.requestAnimationFrame=fn=>setTimeout(()=>fn(performance.now()),16);window.cancelAnimationFrame=clearTimeout;});
     await page.goto(base+'/preview.html');

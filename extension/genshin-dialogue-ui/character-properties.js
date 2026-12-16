@@ -42,10 +42,23 @@ export const GENSHIN_TAG='Genshin';
 // Some cards, Aloy's among them, spell the tag out in full.
 const sameTag=tag=>['genshin','genshin impact'].includes(String(tag ?? '').trim().toLowerCase());
 // Genshin characters carry a "Genshin" tag, from the card file or SillyTavern's tag map.
+const genshinTagCache=new WeakMap();
+function genshinTagIds(tags){
+    if(!Array.isArray(tags)||!tags.length)return null;
+    const n=tags.length;let entry=genshinTagCache.get(tags);
+    if(!entry||entry.n!==n||entry.first!==tags[0]||entry.last!==tags[n-1]){
+        const ids=new Set();
+        for(const tag of tags)if(tag&&sameTag(tag.name))ids.add(tag.id);
+        entry={n,first:tags[0],last:tags[n-1],ids};
+        genshinTagCache.set(tags,entry);
+    }
+    return entry.ids;
+}
 export function hasGenshinTag(ctx,card){
     if(!card)return false;
     if((card.tags || card.data?.tags || []).some(tag=>sameTag(tag)))return true;
-    return (ctx.tagMap?.[card.avatar] || []).some(id=>sameTag(ctx.tags?.find(tag=>tag.id===id)?.name));
+    const ids=genshinTagIds(ctx.tags);
+    return Boolean(ids?.size&&(ctx.tagMap?.[card.avatar] || []).some(id=>ids.has(id)));
 }
 // Card tags are only read when a card is imported. Add the Genshin tag to SillyTavern's own tag map too, so it appears in its tag filters.
 export async function registerGenshinTags(ctx,load=()=>import('/scripts/tags.js')){
@@ -64,11 +77,11 @@ export function saveCharacterProperties(ctx,card,values){
     if(card?.isPersona && next.role!=='character')throw new Error('Your persona is a player character.');
     if(!['enemy','character'].includes(next.role))throw new Error('Choose Character or Enemy.');
     if(next.role==='enemy'&&before.role!=='enemy'){
-        const assigned=(mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations).find(l=>l.residents?.includes(card.avatar));
+        const assigned=(mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations || []).find(l=>l.residents?.includes(card.avatar));
         if(assigned)throw new Error(`Remove ${card.name} from ${assigned.label} before changing this card to an enemy.`);
     }
     if(next.role!=='enemy'&&before.role==='enemy'){
-        const assigned=(mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations).find(l=>l.enemyPool?.includes(card.avatar));
+        const assigned=(mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations || []).find(l=>l.enemyPool?.includes(card.avatar));
         if(assigned)throw new Error(`Remove ${card.name} from ${assigned.label}'s enemy pool before changing its role.`);
     }
     if(!Number.isInteger(Number(next.maxHp))||Number(next.maxHp)<1||Number(next.maxHp)>100000)throw new Error('Enemy health must be a whole number from 1 to 100000.');

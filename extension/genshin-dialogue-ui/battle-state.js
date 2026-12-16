@@ -17,12 +17,15 @@ import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar} from './card-index.js';
 
 // Genius Invokation TCG card art, for characters and enemies that have a card of the same name.
-let tcgCards=new Set();
-export const tcgCardsReady=fetch(new URL('./assets/tcg/characters.json',import.meta.url)).then(r=>r.ok?r.json():[]).then(list=>{tcgCards=new Set(list);}).catch(()=>{});
+let tcgCards=new Map();
+export const tcgCardsReady=fetch(new URL('./assets/tcg/characters.json',import.meta.url)).then(r=>r.ok?r.json():[]).then(list=>{
+    tcgCards=new Map();
+    for(const name of list){tcgCards.set(name,name);const plain=name.replace(/:/g,'');if(!tcgCards.has(plain))tcgCards.set(plain,name);}
+}).catch(()=>{});
 export const tcgArt=name=>{
     if(!name)return '';
     // Some native cards omit a colon from the display name but retain the same enemy.
-    const canonical=tcgCards.has(name)?name:[...tcgCards].find(n=>n.replace(/:/g,'')===String(name));
+    const canonical=tcgCards.get(String(name));
     return canonical?new URL(`./assets/tcg/characters/${encodeURIComponent(canonical.replace(/:/g,''))}.webp`,import.meta.url).href:'';
 };
 // The party's shared item bag, saved per chat. A new journey starts with its character's starter deck.
@@ -112,10 +115,10 @@ export function battleSnapshot(ctx,{portrait=()=>'',duel=null,includeEnemies=fal
     // The Travelers' Burst art follows the element they resonate with.
     const travelerSplash=(name,element)=>{const file=burstSplashName(name,element);return file&&file!==name?new URL(`./assets/splash/${encodeURIComponent(file)}.webp`,import.meta.url).href:'';};
     for(const ally of duel?combatAllies(ctx).filter(a=>a.avatar===USER_KEY):combatAllies(ctx)){
-        const kit=kitForAlly(ctx,ally),m=partyMember(ctx,ally.avatar),keep=saved.units[ally.avatar] || {};
+        const kit=kitForAlly(ctx,ally),m=partyMember(ctx,ally.avatar),keep=saved.units[ally.avatar] || {},element=allyElement(ctx,ally);
         const card=ally.avatar===USER_KEY?linkedCard(ctx):cardByAvatar(ctx,ally.avatar);
         const own=combatArt(ctx,ally.avatar===USER_KEY?personaCard(ctx):card),known=bundledCharacterName(ctx,card);
-        units.push({id:ally.avatar,side:'party',name:m.name,card:known,img:portrait(ctx,ally.avatar),circle:circularCharacterAvatar(ctx,ally.avatar===USER_KEY?personaCard(ctx):card) || portrait(ctx,ally.avatar),art:own.card || tcgArt(known),customArt:Boolean(own.card),burstArt:own.burst || travelerSplash(known,allyElement(ctx,ally)),moveArt:own.moves,element:allyElement(ctx,ally),isUser:ally.avatar===USER_KEY,
+        units.push({id:ally.avatar,side:'party',name:m.name,card:known,img:portrait(ctx,ally.avatar),circle:circularCharacterAvatar(ctx,ally.avatar===USER_KEY?personaCard(ctx):card) || portrait(ctx,ally.avatar),art:own.card || tcgArt(known),customArt:Boolean(own.card),burstArt:own.burst || travelerSplash(known,element),moveArt:own.moves,element,isUser:ally.avatar===USER_KEY,
             hp:m.hp,maxHp:m.maxHp,shield:keep.shield || 0,energy:keep.energy ?? 0,maxEnergy:kit.resource?.max || Math.max(1,Math.min(5,Number(kit.energy)||2)),aura:keep.aura || null,statuses:keep.statuses || [],evasion:Math.max(0,Math.min(90,Number(kit.evasion)||0)),kit});
     }
     for(const avatar of duel || []){

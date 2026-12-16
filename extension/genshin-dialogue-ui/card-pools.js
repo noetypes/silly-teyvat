@@ -59,9 +59,9 @@ export function defaultCardPool(id,region){
     });
 }
 const findLocation=(ctx,id)=>(mediaSettings(ctx).backgroundRegions || []).flatMap(r=>r.locations || []).find(l=>l.id===id);
-export function locationCardPool(ctx,id){
-    const saved=findLocation(ctx,id)?.cardPool;
-    return Array.isArray(saved)?saved.filter(card=>ITEMS[card]):defaultCardPool(id || 'teyvat',locationRegion(ctx,id));
+export function locationCardPool(ctx,id,{location,region}={}){
+    const saved=(location ?? findLocation(ctx,id))?.cardPool;
+    return Array.isArray(saved)?saved.filter(card=>ITEMS[card]):defaultCardPool(id || 'teyvat',region ?? locationRegion(ctx,id));
 }
 export function saveCardPool(ctx,id,cards){
     const location=findLocation(ctx,id);if(!location)return;
@@ -113,8 +113,8 @@ export function mountCardPoolMenu({host,getContext,getLocation,onChange=()=>{},s
     });
     on($('input[type="search"]'),'input',event=>{const query=event.target.value.trim().toLocaleLowerCase();for(const b of grid.children)b.hidden=!b.textContent.toLocaleLowerCase().includes(query);});
     on($('[data-pool-close]'),'click',event=>{event.stopPropagation();dialog.close();});
-    on($('[data-pool-reset]'),'click',event=>{event.stopPropagation();const location=getLocation();selected=new Set(defaultCardPool(location.id,locationRegion(getContext(),location.id)));paint();$('footer').textContent='Default cards chosen. Save to keep them.';});
-    on($('[data-pool-save]'),'click',event=>{event.stopPropagation();const location=getLocation();saveCardPool(getContext(),location.id,[...selected]);dialog.close();status(`Card drops saved for ${location.label}.`);onChange();});
+    on($('[data-pool-reset]'),'click',event=>{event.stopPropagation();const location=getLocation();if(!location)return;selected=new Set(defaultCardPool(location.id,locationRegion(getContext(),location.id)));paint();$('footer').textContent='Default cards chosen. Save to keep them.';});
+    on($('[data-pool-save]'),'click',event=>{event.stopPropagation();const location=getLocation();if(!location)return;saveCardPool(getContext(),location.id,[...selected]);dialog.close();status(`Card drops saved for ${location.label}.`);onChange();});
     return {
         open(){const location=getLocation();if(!location)return;selected=new Set(locationCardPool(getContext(),location.id));$('h2').textContent=location.label;$('footer').textContent='';paint();if(!dialog.open)dialog.showModal();},
         close(){if(dialog.open)dialog.close();},

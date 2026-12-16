@@ -81,9 +81,9 @@
     #gi-battle .tb-row-foe { bottom: calc(100% - var(--axis) + var(--gap)); }
     #gi-battle .tb-row-you { top: calc(var(--axis) + var(--gap)); }
     #gi-battle .tb-hand { bottom: max(10px, env(safe-area-inset-bottom)); padding: 12px 6px 4px; overflow: visible; justify-content: center; }
-    #gi-battle .tb-hand.tb-open, #gi-battle .tb-hand:has(.tb-held), #gi-battle .tb-hand:focus-within { bottom: max(10px, env(safe-area-inset-bottom)); }
+    #gi-battle .tb-hand.tb-open, #gi-battle .tb-hand.tb-has-held, #gi-battle .tb-hand:focus-within { bottom: max(10px, env(safe-area-inset-bottom)); }
     /* Each card gives up just enough width for the whole hand to fit; the cost stays on the visible edge. */
-    #gi-battle .tb-hand .tb-item, #gi-battle .tb-hand:not(.tb-open):not(:has(.tb-held)) .tb-item { margin: 0 min(2px, calc((100% - var(--n) * var(--hh) * .583) / (2 * var(--n)))); transform: none; }
+    #gi-battle .tb-hand .tb-item, #gi-battle .tb-hand:not(.tb-open):not(.tb-has-held) .tb-item { margin: 0 min(2px, calc((100% - var(--n) * var(--hh) * .583) / (2 * var(--n)))); transform: none; }
     #gi-battle .tb-hand .tb-item:hover { transform: translateY(-6px); }
     #gi-battle .tb-hand .tb-item.tb-held { transform: translateY(-14px) scale(1.04); z-index: 2; }
     #gi-battle .tb-item-cost { left: -3px; top: -6px; width: 24px; height: 24px; font-size: 13px; }
@@ -144,8 +144,8 @@
     /* The hand keeps between your name plate and the skills, closing up as it grows, and stays
        down when a card is chosen (it glows; its details show at the left), so it never covers your party. */
     #gi-battle .tb-hand { left: min(50%, calc(170px + (100% - 400px) / 2)); }
-    #gi-battle .tb-hand .tb-item, #gi-battle .tb-hand:not(.tb-open):not(:has(.tb-held)) .tb-item { margin: 0 min(calc(var(--hh) * -.1), calc((100vw - 420px - var(--n) * var(--hh) * .583) / (2 * var(--n)))); }
-    #gi-battle .tb-hand.tb-open, #gi-battle .tb-hand:has(.tb-held), #gi-battle .tb-hand:focus-within { bottom: calc(var(--hh) * -.3); }
+    #gi-battle .tb-hand .tb-item, #gi-battle .tb-hand:not(.tb-open):not(.tb-has-held) .tb-item { margin: 0 min(calc(var(--hh) * -.1), calc((100vw - 420px - var(--n) * var(--hh) * .583) / (2 * var(--n)))); }
+    #gi-battle .tb-hand.tb-open, #gi-battle .tb-hand.tb-has-held, #gi-battle .tb-hand:focus-within { bottom: calc(var(--hh) * -.3); }
     #gi-battle .tb-item.tb-held { transform: translateY(-3%) scale(1.03) rotate(0); filter: drop-shadow(0 0 8px #ffe7a3); }
     /* HP previews stay on their own small card. */
     #gi-battle .tb-delta { left: 6px; } #gi-battle .tb-delta b { padding: 0 4px; font-size: 11px; }
@@ -225,7 +225,7 @@ body #gi-attack-controls #gi-attack-toggle[aria-pressed="true"]::after {
 }
 @property --gi-armed-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes gi-armed-turn { to { --gi-armed-turn: 360deg; } }
-@keyframes gi-armed-breathe { 50% { box-shadow: inset 0 0 0 1.5px #fff6d6, inset 0 0 16px #ffe08aaa, 0 0 22px #f7cf6bcc; } }
+@keyframes gi-armed-breathe { 50% { opacity: .88; scale: 1.03; } }
 @keyframes gi-armed-halo { 50% { opacity: .45; scale: 1.18; } }
 @keyframes gi-armed-spark { from { scale: .6; opacity: 1; background: radial-gradient(circle, #fff8dd 0%, #ffd77a99 40%, #ffd77a00 70%); } }
 
@@ -351,7 +351,7 @@ body #gi-attack-controls #gi-attack-toggle[aria-pressed="true"]::after {
 #gi-battle :is(.tb-continue, .tb-intro-go:not(:disabled)):active { transform: scale(.98); }
 
 @keyframes tb-crest-in { 0% { opacity: 0; transform: rotate(-200deg) scale(.2); } 60% { opacity: 1; transform: rotate(12deg) scale(1.12); } to { opacity: .9; transform: rotate(0) scale(1); } }
-@keyframes tb-crest-glow { 50% { filter: drop-shadow(0 0 28px #ffcf6bee); } }
+@keyframes tb-crest-glow { 50% { opacity: 1; scale: 1.05; } }
 @keyframes tb-band { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
 /* Not tb-rays-in: that name is the Burst build-up (battle.css), and a second definition would replace it. */
 @keyframes tb-result-rays-in { 0% { opacity: 0; transform: scale(.3) rotate(-25deg); } 30% { opacity: 1; } to { opacity: .6; transform: scale(1) rotate(0); } }

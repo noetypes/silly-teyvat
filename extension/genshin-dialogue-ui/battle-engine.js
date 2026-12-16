@@ -269,8 +269,13 @@ export function startRound(snapshot,{dice=null,first='party',hand=[],deck=[],ite
 }
 const rngOf=round=>round.rng || Math.random;
 // A copy of a round to try something on, without touching the real one.
-export function cloneRound(round,{forecast=round.forecast}={}){
-    const copy=structuredClone(round);copy.forecast=forecast;
+// `items` is the read-only card catalog, so share its reference instead of deep-cloning ~180 cards every call.
+export function cloneRound(round,{forecast=round.forecast,keepTimeline=false}={}){
+    const {items,timeline,...rest}=round;
+    const copy=structuredClone(rest);
+    copy.items=items;
+    copy.timeline=keepTimeline?structuredClone(timeline):[];
+    copy.forecast=forecast;
     Object.defineProperty(copy,'rng',{value:forecast?()=>.5:rngOf(round),writable:true,enumerable:false});
     return copy;
 }
@@ -348,7 +353,7 @@ function core(round){
                 // Lunar-Crystallize: +1, and a Moondrift Harmony card in your hand (it summons or strengthens Moondrift).
                 case 'Lunar-Crystallize':result.flat+=R;result.after.push(()=>addCards(Array(1+(team.moondriftMore || 0)).fill('moondrift-harmony'),{step:ctx.step}));break;
             }
-            result.flat+=listenBonus('lunarBonus',lunar);
+            result.flat+=listenBonus('lunarBonus',lunar,attacker.side);
             result.name=result.name?`${result.name} + ${lunar}`:lunar;
             if(resonant('Dendro'))result.flat+=1;
             state.combo++;result.combo=state.combo;
@@ -429,13 +434,13 @@ function core(round){
         }
     }
     // Extra damage a side's listeners add to one kind of hit (Pale Hymn on Lunar-Bloom, Kinetic Energy Scale…).
-    function listenBonus(kind,detail){
+    function listenBonus(kind,detail,sideName='party'){
         let bonus=0;
-        for(const {s,owner} of listeners())if(s.on===kind&&(!s.reactions||s.reactions.includes(detail))&&(!s.kinds||s.kinds.includes(detail))&&(s.n || 0)<(s.per || 99)){
+        for(const {s,owner,sideName:ownerSide} of listeners())if(ownerSide===sideName&&s.on===kind&&(!s.reactions||s.reactions.includes(detail))&&(!s.kinds||s.kinds.includes(detail))&&(s.n || 0)<(s.per || 99)){
             // Kinetic Energy Scale: while its owner is in Nightsoul's Blessing, a Nightsoul point pays instead of a use.
             if(s.spendFromOwner&&owner&&nightsoulOf(owner)>0){spendNightsoul(owner,1,round.step,true);bonus+=s.amount || 0;continue;}
             bonus+=s.amount || 0;s.n=(s.n || 0)+1;
-            if(s.uses){s.uses--;if(s.uses<=0){const t=state.team[owner?.side || 'party'];if(t)t.listen=t.listen.filter(x=>x!==s);if(owner)owner.statuses=(owner.statuses || []).filter(x=>x!==s);}}
+            if(s.uses){s.uses--;if(s.uses<=0){const t=state.team[ownerSide];if(t)t.listen=t.listen.filter(x=>x!==s);if(owner)owner.statuses=(owner.statuses || []).filter(x=>x!==s);}}
         }
         return bonus;
     }
@@ -710,7 +715,8 @@ function core(round){
                     // Arlecchino: consume up to N stacks of the target's Bond of Life for +1 each.
                     let bonus=0;if(effect.consumeBond){const t=targets()[0],b=statusOf(t,'bond');if(b){const n=Math.min(effect.consumeBond,b.amount);b.amount-=n;bonus=n*REACTION_UNIT;if(b.amount<=0)t.statuses=t.statuses.filter(s=>s!==b);}}
                     const piercing=effect.piercing ?? (effect.target==='standby');
-                    for(const t of targets())damage(actor,t,power+bonus+(actor.side==='party'?listenBonus('dealt',move.kind):0),piercing?'Piercing':element,{step,kind:move.kind,piercing});
+                    const list=targets(),dealtBonus=list.length?listenBonus('dealt',move.kind,actor.side):0;
+                    for(const t of list)damage(actor,t,power+bonus+dealtBonus,piercing?'Piercing':element,{step,kind:move.kind,piercing});
                     if(!foesOf(state,actor).length)break;
                 }
                 break;
@@ -832,7 +838,7 @@ function core(round){
             case 'cleanse':for(const t of list()){t.statuses=(t.statuses || []).filter(x=>!['vuln','weaken','stun','frozen','burning','charged'].includes(x.stat));push({type:'cleanse',actor:'items',target:t.id,statuses:structuredClone(t.statuses),step});}break;
             case 'dice':addDice(effect.faces || Array(Math.max(1,amount)).fill(effect.face || 'Omni'),owner,source);break;
             case 'draw':draw(Math.max(1,amount),source);break;
-            case 'damage':{const t=activeOf(state,'enemy');if(t)damage(cards,t,amount,effect.element || 'Physical',{source,noCrit:true,step,piercing:Boolean(effect.piercing)});break;}
+            case 'damage':case 'enemyDamage':{const t=activeOf(state,'enemy');if(t)damage(cards,t,amount,effect.element || 'Physical',{source,noCrit:true,step,piercing:Boolean(effect.piercing)});break;}
             case 'summon':{
                 // Abyssal Summons picks one of several hilichurls.
                 const pick=effect.choices?.length?effect.choices[Math.min(effect.choices.length-1,Math.floor(rand()*effect.choices.length))]:null;
@@ -852,7 +858,6 @@ function core(round){
             case 'nightsoul':for(const t of list())gainNightsoul(t,amount,{enter:effect.enter!==false,max:effect.max || 2,step});break;
             case 'resource':if(effect.kind)gainResource(front() || cards,effect.kind,amount,step);else for(const t of list())gainResource(t,t.kit?.resource?.kind,amount,step);break;
             case 'skill':{const lead=front();if(lead){const move={name:source,kind:'technique'};for(const e of effect.effects || [])apply(lead,move,e,null,step);}break;}
-            case 'enemyDamage':{const t=activeOf(state,'enemy');if(t)damage(cards,t,amount,effect.element || 'Physical',{source,noCrit:true,step});break;}
             case 'technique':case 'status':{const t=effect.skirk?side(state,'party').find(u=>alive(u)&&resourceOf(u)?.kind==='serpent'):list()[0] || front();if(t)apply(t,{name:source,kind:'status'},effect,null,step);break;}
             case 'fastSwitch':round.fastSwitch=true;round.freeSwitch=round.freeSwitch||Boolean(effect.free);break;
         }
@@ -997,7 +1002,8 @@ export function chooseCard(round,id){
     const start=round.timeline.length,keep=round.chooser;round.chooser=false;core(round).addCards([pick],{step:offer.step});round.chooser=keep;
     return {ok:true,events:slice(round,start)};
 }
-const switchSupport=round=>core(round).supportReady(def=>def.switchDiscount);
+const supportReady=(round,test)=>(round.state.supports || []).find(entry=>{const def=round.items?.[entry.item]?.support;return def&&test(def)&&(entry.n || 0)<(def.per || 99);}) || null;
+const switchSupport=round=>supportReady(round,def=>def.switchDiscount);
 // Efficient Switch takes a die off the next switch; Agile Switch makes it a Fast Action.
 export function switchCost(round){return round.freeSwitch||switchSupport(round)||(round.state.team?.party?.efficient || 0)>0?anyCost(0):anyCost(SWITCH_COST);}
 // Combat Action (or free, when your active character has just fallen): bring another character forward.
@@ -1030,7 +1036,7 @@ export function switchTo(round,id,{dice}={}){
     return {ok:true,events:slice(round,start)};
 }
 // What a card costs now: a support such as Xudong (Food) or Master Zhang (Weapons) may take dice off.
-const cardSupport=(round,item)=>core(round).supportReady(def=>def.cardDiscount&&(def.cardDiscount.kinds.includes(item.kind)||def.cardDiscount.kinds.includes(item.group))&&item.cost>=(def.cardDiscount.min || 1));
+const cardSupport=(round,item)=>supportReady(round,def=>def.cardDiscount&&(def.cardDiscount.kinds.includes(item.kind)||def.cardDiscount.kinds.includes(item.group))&&item.cost>=(def.cardDiscount.min || 1));
 export function cardCost(round,item,id=Object.keys(round.items || {}).find(k=>round.items[k]===item)){
     const entry=item.cost?cardSupport(round,item):null;
     // Cost Reduction on this card (Lunar-Bloom, Lauma, Nefer): one die less per stack.
@@ -1159,7 +1165,7 @@ export function enemyTurn(round){
 // End Phase: summons, regeneration, statuses, cooldowns, next intents, and two new cards.
 export function endPhase(round){
     if(round.over||round.phase!=='end')return fail('The round is not over yet.');
-    const state=round.state,{push,damage,heal,rand}=core(round),start=round.timeline.length;
+    const state=round.state,c=core(round),{push,damage,heal,rand}=c,start=round.timeline.length;
     push({type:'phase',label:'End Phase',round:state.round});
     for(const summon of [...state.summons].sort((a,b)=>a.side===b.side?0:a.side==='party'?-1:1)){
         const owner=unitById(state,summon.owner) || {id:summon.owner,side:summon.side,statuses:[],kit:null};
@@ -1191,10 +1197,10 @@ export function endPhase(round){
     // Equipment that renews each round: shields (ward) and Energy (charge).
     for(const u of side(state,'party').filter(alive)){
         const ward=statusSum(u,'ward'),charge=statusSum(u,'charge');
-        if(ward>0&&(u.shield || 0)<ward){u.shield=Math.min(SHIELD_CAP,ward);push({type:'shield',actor:'items',target:u.id,amount:ward,shieldAfter:u.shield,source:'Equipment'});}
+        if(ward>0&&(u.shield || 0)<ward){const before=u.shield || 0;u.shield=Math.min(SHIELD_CAP,ward);if(u.shield>before)push({type:'shield',actor:'items',target:u.id,amount:u.shield-before,shieldAfter:u.shield,source:'Equipment'});}
         if(charge>0&&!resourceOf(u)&&(u.energy || 0)<(u.maxEnergy || 2)){u.energy=Math.min(u.maxEnergy || 2,(u.energy || 0)+charge);push({type:'energy',actor:'items',target:u.id,energy:u.energy});}
     }
-    const c=core(round);c.supportFire('end',null,round.step);
+    c.supportFire('end',null,round.step);
     for(const entry of state.supports || []){const keep=round.items?.[entry.item]?.support?.bank;if(keep&&round.dice?.length){entry.banked=round.dice.slice(0,keep).map(d=>d.face);round.dice=round.dice.slice(keep);push({type:'support',action:'act',support:entry.id,name:entry.name,supports:structuredClone(state.supports)});}}
     for(const entry of state.supports || [])entry.n=0;
     settle(round);
@@ -1322,7 +1328,6 @@ function boardValue(round){
     v+=(round.hand || []).length*.4;
     return v;
 }
-const AUTO_SKIP=new Set(['flee']);
 // The value of the best Combat Action open now, and that action. Ending the round is worth nothing.
 function bestCombat(round){
     const state=round.state,u=activeOf(state,'party'),base=boardValue(round);let best={value:0,action:{type:'end'}};
@@ -1364,12 +1369,14 @@ export function bestAction(round){
     if(preparedDue(round))return {type:'prepared'};
     if(round.needsActive)return {type:'switch',id:side(state,'party').filter(alive).sort((a,b)=>(burstReady(b)?8:0)+b.hp-(burstReady(a)?8:0)-a.hp)[0]?.id};
     if(!activeOf(state,'party'))return {type:'end'};
-    const now=bestCombat(round),base=boardValue(round);let card=null;
+    const now=bestCombat(round),base=boardValue(round),cardValues=new Map();let card=null;
     for(const [index,id] of (round.hand || []).entries()){
-        const item=round.items[id];if(!item||item.dice==='reroll'||AUTO_SKIP.has(item.kind))continue;
-        const target=cardTarget(round,item);if(!cardCheck(round,index,target).ok)continue;
-        const copy=cloneRound(round,{forecast:true}),r=playCard(copy,index,{target});if(!r.ok)continue;
-        let value=boardValue(copy)-base+(copy.over==='victory'?50:0);
+        const item=round.items[id];if(!item||item.dice==='reroll')continue;
+        const target=cardTarget(round,item);if(!cardCheck(round,index,target).ok){cardValues.set(index,-1);continue;}
+        const copy=cloneRound(round,{forecast:true}),r=playCard(copy,index,{target});if(!r.ok){cardValues.set(index,-1);continue;}
+        const gain=boardValue(copy)-base;
+        cardValues.set(index,gain);
+        let value=gain+(copy.over==='victory'?50:0);
         // A card that ends your turn (a Combat Action) is weighed on its own; a Fast Action keeps the turn.
         if(copy.turn==='party'&&!copy.over&&!copy.needsActive)value+=bestCombat(copy).value;
         if(value>now.value+.25&&(!card||value>card.value))card={value,action:{type:'card',index,target}};
@@ -1379,8 +1386,15 @@ export function bestAction(round){
     // that is worth least, when that opens a better move than what the dice allow now.
     const lead=activeOf(state,'party');
     if(round.dice&&round.hand?.length&&lead&&ELEMENTS.includes(lead.element)){
-        const cheapest=round.hand.map((id,index)=>{const copy=cloneRound(round,{forecast:true}),item=round.items[id],target=item?cardTarget(round,item):null;const r=item&&cardCheck(round,index,target).ok?playCard(copy,index,{target}):null;return {index,value:r?.ok?boardValue(copy)-base:-1};}).sort((a,b)=>a.value-b.value)[0];
-        const useless=round.dice.map((d,i)=>({d,i})).filter(({d})=>d.face!=='Omni'&&d.face!==lead.element).sort((a,b)=>Number(partyElements(state).has(a.d.face))-Number(partyElements(state).has(b.d.face)))[0];
+        const cheapest=round.hand.map((id,index)=>{
+            if(cardValues.has(index))return {index,value:cardValues.get(index)};
+            const item=round.items[id],target=item?cardTarget(round,item):null;
+            if(!item||!cardCheck(round,index,target).ok)return {index,value:-1};
+            const copy=cloneRound(round,{forecast:true}),r=playCard(copy,index,{target});
+            return {index,value:r.ok?boardValue(copy)-base:-1};
+        }).sort((a,b)=>a.value-b.value)[0];
+        const elems=partyElements(state);
+        const useless=round.dice.map((d,i)=>({d,i})).filter(({d})=>d.face!=='Omni'&&d.face!==lead.element).sort((a,b)=>Number(elems.has(a.d.face))-Number(elems.has(b.d.face)))[0];
         if(cheapest&&useless){
             const copy=cloneRound(round,{forecast:true}),t=tuneDie(copy,useless.i,cheapest.index);
             if(t.ok){const after=bestCombat(copy);if(after.value>now.value+Math.max(.5,cheapest.value))return {type:'tune',die:useless.i,index:cheapest.index};}

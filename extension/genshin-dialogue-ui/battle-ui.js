@@ -7,7 +7,7 @@ import {requestFrame,cancelFrame} from './frame-rate.js';
 // Roll Phase, then turns in alternation. On your turn play cards and tune dice (Fast Actions), then
 // use a skill, switch characters, flee or end your round (Combat Actions). Every action plays out
 // at once: skill name, the card lunging, impacts, damage numbers, reactions and sounds.
-import {startRound,switchTo,tuneDie,enemyTurn,endPhase,finishRound,moveCheck,cardCheck,cardCost,tuneCheck,switchCost,costOf,anyCost,chooseDice,diceFit,forecast,bestAction,takeAction,movesOf,preparedDue,usePrepared,chooseCard,
+import {startRound,switchTo,tuneDie,enemyTurn,endPhase,finishRound,moveCheck,cardCheck,cardCost,tuneCheck,switchCost,costOf,anyCost,chooseDice,diceFit,forecast,bestAction,takeAction,movesOf,preparedDue,usePrepared,chooseCard,statusOf,
     drawCards,battleDeck,sortDice,activeOf,isActive,alive,unitById,moveElement,moveNeedsTarget,intentPreview,fleeChance,partyElements,activeElement,auraList,innateAura,burstReady,REACTIONS,RESONANCE,ELEMENTS,FIELDS,HAND_START} from './battle-engine.js';
 import {describeMove,escapeHtml,KIND_LABEL} from './combat-kits.js';
 // Cards in a battle include the ones skills create (CARD_DEFS); the board reads them all as ITEMS.
@@ -123,12 +123,14 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     const go=name=>phase.send(name);
     // round: the live round from battle-engine.js. pick: what you are about to do, waiting for Confirm.
     let autoPlay=false,autoBusy=false,state,round=null,pick=null,picked=null,tuning=false,opts={},speed=1,skipAll=false,disposed=false,closeTimer=0,turnDone=null,choose=null,finish=null,lastTurn='',token=0,introDone=null;
-    const cards=new Map();
+    const cards=new Map(),pendingTimers=new Set(),pendingWaits=new Set();
+    const after=(fn,ms)=>{const id=setTimeout(()=>{pendingTimers.delete(id);fn();},ms);pendingTimers.add(id);return id;};
+    const clearPendingTimers=()=>{for(const id of pendingTimers)clearTimeout(id);pendingTimers.clear();for(const resolve of pendingWaits)resolve();pendingWaits.clear();};
     const say=text=>{$('.tb-log').textContent=text;};
     // instant: plays every animation at once, for the headless checks. Players always see the full playback.
     const reduced=()=>Boolean(opts.instant);
     const effectsOn=()=>opts.effects!==false&&!reduced();
-    const wait=ms=>new Promise(resolve=>{if(skipAll||ms<=0){resolve();return;}setTimeout(resolve,ms/speed);});
+    const wait=ms=>new Promise(resolve=>{if(skipAll||ms<=0){resolve();return;}const done=()=>{pendingWaits.delete(done);resolve();};pendingWaits.add(done);after(done,ms/speed);});
     const live=t=>!disposed&&t===token;
     const artOf=u=>u.art || u.img || '';
     // Round portrait: the wiki's character icon when there is one.
@@ -161,52 +163,71 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     function paintUnit(u){
         const card=cards.get(u.id);if(!card)return;
         const hp=Math.max(0,u.hp),auras=auraList(u.aura),aura=auras.join(' ');
-        const hpNode=card.querySelector('.tb-hp b'),before=Number(hpNode.textContent);
-        hpNode.textContent=String(hp);if(Number.isFinite(before)&&before!==hp){const b=card.querySelector('.tb-hp');b.classList.remove('tb-bump');void b.offsetWidth;b.classList.add('tb-bump');}
+        const hpNode=card.querySelector('.tb-hp b'),before=Number(hpNode.textContent),hpStr=String(hp);
+        if(hpNode.textContent!==hpStr){hpNode.textContent=hpStr;if(Number.isFinite(before)&&before!==hp){const b=card.querySelector('.tb-hp');const had=b.classList.contains('tb-bump');b.classList.remove('tb-bump');if(had)void b.offsetWidth;b.classList.add('tb-bump');}}
         card.classList.toggle('tb-low',hp>0&&hp<=u.maxHp*.3);card.classList.toggle('tb-defeated',hp<=0);
         card.classList.toggle('tb-front',Boolean(state.active)&&isActive(state,u));
-        const sh=card.querySelector('.tb-shield');sh.hidden=!(u.shield>0);sh.querySelector('b').textContent=u.shield>0?String(u.shield):'';
+        const sh=card.querySelector('.tb-shield'),hasSh=u.shield>0,shStr=hasSh?String(u.shield):'';
+        if(sh.hidden===hasSh)sh.hidden=!hasSh;
+        const shB=sh.querySelector('b');if(shB.textContent!==shStr)shB.textContent=shStr;
         const auraNode=card.querySelector('.tb-aura');
         // Applied elements float above the card; an elemental enemy's own element is marked as innate.
         if(auraNode.dataset.el!==aura){
             auraNode.dataset.el=aura;auraNode.replaceChildren(...auras.map(a=>{const i=el('i','tb-aura-el');i.dataset.el=a;i.style.color=EL_COLORS[a] || '';i.innerHTML=elementImg(a);if(a===innateAura(u))i.classList.add('tb-innate');return i;}));
             auraNode.title=auras.length?`${auras.join(' and ')} applied${auras.includes(innateAura(u))?` (${u.name} is made of ${innateAura(u)})`:''}`:'';
-            if(aura){auraNode.classList.remove('tb-pop');void auraNode.offsetWidth;auraNode.classList.add('tb-pop');}
+            if(aura){const had=auraNode.classList.contains('tb-pop');auraNode.classList.remove('tb-pop');if(had)void auraNode.offsetWidth;auraNode.classList.add('tb-pop');}
         }
         const pips=card.querySelector('.tb-energy');
         if(u.side==='party'){
-            pips.classList.toggle('tb-resource',Boolean(u.kit?.resource));pips.title=u.kit?.resource?`${u.kit.resource.label}: ${whole(u.energy || 0)}/${whole(u.maxEnergy)} (the Burst needs ${u.kit.resource.min})`:'';pips.replaceChildren(...Array.from({length:u.maxEnergy || 2},(_,i)=>{const pip=el('i');if(i<(u.energy || 0))pip.className='tb-on';return pip;}));
+            const maxE=u.maxEnergy || 2,curE=u.energy || 0,res=u.kit?.resource;
+            const pipsKey=`p:${maxE}:${curE}:${res?`${res.label}:${res.min}`:''}`;
+            if(pips.dataset.key!==pipsKey){
+                pips.dataset.key=pipsKey;
+                pips.classList.toggle('tb-resource',Boolean(res));pips.title=res?`${res.label}: ${whole(curE)}/${whole(maxE)} (the Burst needs ${res.min})`:'';
+                pips.replaceChildren(...Array.from({length:maxE},(_,i)=>{const pip=el('i');if(i<curE)pip.className='tb-on';return pip;}));
+            }
             card.classList.toggle('tb-ready',burstReady(u));
         }else{
             // An opponent's Burst (its special move) is charged by waiting: the same diamonds show how close it is.
-            const charge=foeCharge(u);pips.hidden=!charge;pips.classList.remove('tb-resource');
-            if(charge){pips.title=`${charge.name}: ${charge.ready?'charged and ready':`${charge.on}/${charge.total} charged`}`;pips.replaceChildren(...Array.from({length:charge.total},(_,i)=>{const pip=el('i');if(i<charge.on)pip.className='tb-on';return pip;}));}
-            else pips.replaceChildren();
+            const charge=foeCharge(u);
+            const pipsKey=charge?`e:${charge.total}:${charge.on}:${charge.ready?1:0}:${charge.name}`:'e:none';
+            if(pips.dataset.key!==pipsKey){
+                pips.dataset.key=pipsKey;
+                pips.hidden=!charge;pips.classList.remove('tb-resource');
+                if(charge){pips.title=`${charge.name}: ${charge.ready?'charged and ready':`${charge.on}/${charge.total} charged`}`;pips.replaceChildren(...Array.from({length:charge.total},(_,i)=>{const pip=el('i');if(i<charge.on)pip.className='tb-on';return pip;}));}
+                else pips.replaceChildren();
+            }
             card.classList.toggle('tb-ready',Boolean(charge?.ready)&&hp>0);
         }
-        const list=card.querySelector('.tb-status');list.replaceChildren();const seen=new Set();
-        for(const s of u.statuses || []){
-            if(s.slot){
-                if(seen.has(s.slot))continue;seen.add(s.slot);
-                const chip=el('i',`tb-st tb-good tb-st-equip tb-st-${s.slot}`),img=el('img');img.src=itemArt(s.item);img.alt='';img.draggable=false;chip.append(img);
-                chip.title=`${s.label}: ${ITEMS[s.item]?.text || ''}`;list.append(chip);continue;
+        const list=card.querySelector('.tb-status'),statuses=u.statuses || [];
+        const statusKey=statuses.length?statuses.map(s=>`${s.slot||''}:${s.item||''}:${s.stat||''}:${s.label||''}:${s.amount||''}:${s.uses||''}:${s.rounds||''}:${s.innate?1:0}:${s.passive?1:0}`).join('|'):'';
+        if(list.dataset.key!==statusKey){
+            list.dataset.key=statusKey;
+            list.replaceChildren();const seen=new Set();
+            for(const s of statuses){
+                if(s.slot){
+                    if(seen.has(s.slot))continue;seen.add(s.slot);
+                    const chip=el('i',`tb-st tb-good tb-st-equip tb-st-${s.slot}`),img=el('img');img.src=itemArt(s.item);img.alt='';img.draggable=false;chip.append(img);
+                    chip.title=`${s.label}: ${ITEMS[s.item]?.text || ''}`;list.append(chip);continue;
+                }
+                const key=s.stat+(s.label || '');if(seen.has(key))continue;seen.add(key);
+                if(s.innate&&s.stat==='infuse'){const chip=el('i','tb-st tb-good tb-st-infuse tb-st-innate');chip.style.setProperty('--el',EL_COLORS[u.element] || '');chip.innerHTML=elementImg(u.element);chip.title=`Elemental infusion: ${u.name}'s Physical attacks deal ${u.element} damage.`;list.append(chip);continue;}
+                // Passive skills are part of the character, not a state: they have no chip.
+                if(s.passive||s.stat==='swapBurst'&&statuses.some(x=>x.stat==='flash'))continue;
+                if(COUNTED.has(s.stat)||['technique','preparing','listen','crucible','vigil','flash'].includes(s.stat)){
+                    const chip=el('i',`tb-st ${GOOD.has(s.stat)?'tb-good':'tb-bad'} tb-st-${s.stat}`,COUNTED.has(s.stat)?String(whole(s.amount || 0)):(s.label || STATUS[s.stat][0]).replace(/^[^A-Za-z]*/,'').slice(0,1));
+                    const uses=s.uses?` · ${s.uses} use${s.uses===1?'':'s'} left`:'',rounds=s.rounds&&s.rounds<20?` · ${s.rounds} round${s.rounds===1?'':'s'}`:'';
+                    chip.title=s.stat==='nightsoul'?`Nightsoul's Blessing: ${s.amount}/${s.max || 2} Nightsoul points${rounds}`:s.stat==='bond'?`Bond of Life: ${s.amount} (absorbs ${s.amount*2} HP of healing)`:s.stat==='bite'?`Bite Target ×${s.amount}: Mualani's next hit or Shark Missile deals +${s.amount*4}`:s.stat==='plan'?`Battle Plan: the next Skill costs ${s.amount} fewer dice`:s.stat==='technique'?`Technique: ${s.label}${uses}`:s.stat==='preparing'?`${s.label}: it is ${u.name}'s next action`:`${s.label || STATUS[s.stat][0]}${uses}${rounds}`;
+                    list.append(chip);continue;
+                }
+                const [label,arrow]=STATUS[s.stat] || [s.stat,''];const chip=el('i',`tb-st ${GOOD.has(s.stat)?'tb-good':'tb-bad'} tb-st-${s.stat}`,arrow || label.slice(0,1));
+                chip.title=`${s.label || label} ${label}${arrow}${s.amount&&!['stun','frozen','quicken','infuse'].includes(s.stat)?` ${s.amount}${['regen','burning','charged'].includes(s.stat)?'':'%'}`:''} · ${s.rounds}`;list.append(chip);
             }
-            const key=s.stat+(s.label || '');if(seen.has(key))continue;seen.add(key);
-            if(s.innate&&s.stat==='infuse'){const chip=el('i','tb-st tb-good tb-st-infuse tb-st-innate');chip.style.setProperty('--el',EL_COLORS[u.element] || '');chip.innerHTML=elementImg(u.element);chip.title=`Elemental infusion: ${u.name}'s Physical attacks deal ${u.element} damage.`;list.append(chip);continue;}
-            // Passive skills are part of the character, not a state: they have no chip.
-            if(s.passive||s.stat==='swapBurst'&&(u.statuses || []).some(x=>x.stat==='flash'))continue;
-            if(COUNTED.has(s.stat)||['technique','preparing','listen','crucible','vigil','flash'].includes(s.stat)){
-                const chip=el('i',`tb-st ${GOOD.has(s.stat)?'tb-good':'tb-bad'} tb-st-${s.stat}`,COUNTED.has(s.stat)?String(whole(s.amount || 0)):(s.label || STATUS[s.stat][0]).replace(/^[^A-Za-z]*/,'').slice(0,1));
-                const uses=s.uses?` · ${s.uses} use${s.uses===1?'':'s'} left`:'',rounds=s.rounds&&s.rounds<20?` · ${s.rounds} round${s.rounds===1?'':'s'}`:'';
-                chip.title=s.stat==='nightsoul'?`Nightsoul's Blessing: ${s.amount}/${s.max || 2} Nightsoul points${rounds}`:s.stat==='bond'?`Bond of Life: ${s.amount} (absorbs ${s.amount*2} HP of healing)`:s.stat==='bite'?`Bite Target ×${s.amount}: Mualani's next hit or Shark Missile deals +${s.amount*4}`:s.stat==='plan'?`Battle Plan: the next Skill costs ${s.amount} fewer dice`:s.stat==='technique'?`Technique: ${s.label}${uses}`:s.stat==='preparing'?`${s.label}: it is ${u.name}'s next action`:`${s.label || STATUS[s.stat][0]}${uses}${rounds}`;
-                list.append(chip);continue;
-            }
-            const [label,arrow]=STATUS[s.stat] || [s.stat,''];const chip=el('i',`tb-st ${GOOD.has(s.stat)?'tb-good':'tb-bad'} tb-st-${s.stat}`,arrow || label.slice(0,1));
-            chip.title=`${s.label || label} ${label}${arrow}${s.amount&&!['stun','frozen','quicken','infuse'].includes(s.stat)?` ${s.amount}${['regen','burning','charged'].includes(s.stat)?'':'%'}`:''} · ${s.rounds}`;list.append(chip);
         }
-        card.classList.toggle('tb-frozen',(u.statuses || []).some(s=>s.stat==='frozen'));
-        card.classList.toggle('tb-petrified',(u.statuses || []).some(s=>s.stat==='stun'));
-        card.setAttribute('aria-label',`${u.name}${isActive(state,u)?', active':''}, ${hp} of ${u.maxHp} HP${u.shield?`, shield ${u.shield}`:''}${auras.length?`, ${auras.join(' and ')} applied`:''}`);
+        card.classList.toggle('tb-frozen',statuses.some(s=>s.stat==='frozen'));
+        card.classList.toggle('tb-petrified',statuses.some(s=>s.stat==='stun'));
+        const ariaLabel=`${u.name}${isActive(state,u)?', active':''}, ${hp} of ${u.maxHp} HP${u.shield?`, shield ${u.shield}`:''}${auras.length?`, ${auras.join(' and ')} applied`:''}`;
+        if(card.getAttribute('aria-label')!==ariaLabel)card.setAttribute('aria-label',ariaLabel);
     }
     const paintUnits=()=>{for(const u of state.units)paintUnit(u);};
     function paintSummons(summons){
@@ -230,48 +251,74 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
                 box.append(tile);
             }
         }
-        fitZones();
+        scheduleFitZones();
     }
     // Summons and played cards shrink to fit their zone, so a crowded board never runs them into the cards.
-    function fitZone(zone,{room,width,max,ratio,least:floor=.45}){
-        const n=zone.children.length;zone.style.removeProperty('--zh');zone.classList.remove('tb-dense');
-        if(!n||matchMedia('(max-aspect-ratio: 4/5)').matches)return;
-        const gap=parseFloat(getComputedStyle(zone).rowGap) || 8,least=max*floor;let h=max;
+    function fitZone(zone,{room,width,max,ratio,least:floor=.45},isPortrait){
+        const n=zone.children.length;
+        if(!n||isPortrait){
+            if(zone.style.getPropertyValue('--zh'))zone.style.removeProperty('--zh');
+            zone.classList.remove('tb-dense');
+            return;
+        }
+        const gap=8,least=max*floor;let h=max;
         for(;h>least;h-=1){const cols=Math.max(1,Math.floor((width+gap)/(h*ratio+gap))),rows=Math.ceil(n/cols);if(rows*h+(rows-1)*gap<=room)break;}
         zone.style.setProperty('--zh',`${Math.round(h)}px`);zone.classList.toggle('tb-dense',h<max*.75);
     }
+    let fitZonesRaf=0;
+    function scheduleFitZones(){
+        if(fitZonesRaf||!dialog.open)return;
+        fitZonesRaf=requestAnimationFrame(()=>{fitZonesRaf=0;fitZones();});
+    }
     function fitZones(){
         const ch=$('.tb-card')?.offsetHeight;if(!dialog.open||!ch)return;
+        const isPortrait=matchMedia('(max-aspect-ratio: 4/5)').matches;
         const board=$('.tb-board').getBoundingClientRect(),you=$('.tb-summons-you'),foe=$('.tb-summons-foe');
-        const skills=$('.tb-skills').getBoundingClientRect(),top=you.getBoundingClientRect().top;
-        fitZone(you,{room:Math.min(ch,Math.max(ch*.4,skills.top-8-top)),width:you.clientWidth,max:ch*.52,ratio:.81});
-        fitZone(foe,{room:Math.min(ch,foe.getBoundingClientRect().bottom-board.top-10),width:foe.clientWidth,max:ch*.52,ratio:.81});
-        fitDeck();fitPlayed(ch,board);
+        const youN=you.children.length,foeN=foe.children.length;
+        const youRect=youN&&!isPortrait?you.getBoundingClientRect():null;
+        const skillsRect=youN&&!isPortrait?$('.tb-skills').getBoundingClientRect():null;
+        const foeRect=foeN&&!isPortrait?foe.getBoundingClientRect():null;
+        const youW=youN&&!isPortrait?you.clientWidth:0,foeW=foeN&&!isPortrait?foe.clientWidth:0;
+        fitZone(you,{room:youRect?Math.min(ch,Math.max(ch*.4,skillsRect.top-8-youRect.top)):0,width:youW,max:ch*.52,ratio:.81},isPortrait);
+        fitZone(foe,{room:foeRect?Math.min(ch,foeRect.bottom-board.top-10):0,width:foeW,max:ch*.52,ratio:.81},isPortrait);
+        fitDeck();fitPlayed(ch,board,isPortrait);
     }
     // The deck sits above your nameplate. The plate grows when it shows "Round ended.", and narrow boards
     // shrink it, so the deck is lifted clear of the plate (and its icon) whenever they would touch.
     function fitDeck(){
-        const deck=$('.tb-deck'),plate=$('.tb-plate-you');deck.style.removeProperty('bottom');
-        if(!deck.getClientRects().length||!plate.getClientRects().length||!deck.offsetParent)return;
-        const p=plate.getBoundingClientRect(),d=deck.getBoundingClientRect(),badge=deck.querySelector('b')?.getBoundingClientRect(),holder=deck.offsetParent.getBoundingClientRect();
+        const deck=$('.tb-deck'),plate=$('.tb-plate-you');
+        if(deck.style.bottom)deck.style.removeProperty('bottom');
+        if(!deck.offsetParent)return;
+        const p=plate.getBoundingClientRect(),d=deck.getBoundingClientRect();
+        if(!p.height||!d.height)return;
+        const badge=deck.querySelector('b')?.getBoundingClientRect(),holder=deck.offsetParent.getBoundingClientRect();
         const lowest=Math.max(d.bottom,badge?.bottom || 0);
         if(lowest>p.top-8)deck.style.bottom=`${Math.round(holder.bottom-p.top+8+(lowest-d.bottom))}px`;
     }
     // Cards played this round sit in the gap left of your party: clear of the round button, Auto and Flee and
     // the deck on their left, above your nameplate ("Now Acting"), and short of your first character.
-    function fitPlayed(ch,board){
-        const played=$('.tb-played');played.style.removeProperty('left');played.style.removeProperty('max-width');
-        if(matchMedia('(max-aspect-ratio: 4/5)').matches)return fitZone(played,{room:0,width:0,max:ch*.5,ratio:.6});
+    function fitPlayed(ch,board,isPortrait=matchMedia('(max-aspect-ratio: 4/5)').matches){
+        const played=$('.tb-played');
+        if(!played.children.length){
+            if(played.style.left)played.style.removeProperty('left');
+            if(played.style.maxWidth)played.style.removeProperty('max-width');
+            if(played.style.getPropertyValue('--zh'))played.style.removeProperty('--zh');
+            played.classList.remove('tb-dense');return;
+        }
+        if(played.style.left)played.style.removeProperty('left');
+        if(played.style.maxWidth)played.style.removeProperty('max-width');
+        if(isPortrait)return fitZone(played,{room:0,width:0,max:ch*.5,ratio:.6},true);
         const box=s=>{const r=$(s)?.getBoundingClientRect();return r&&r.width&&r.height?r:null;};
         const tools=box('.tb-turn-tools'),deck=box('.tb-deck'),turn=box('.tb-end'),plate=box('.tb-plate-you');
         const first=Math.min(...[...$('.tb-row-you').children].map(c=>c.getBoundingClientRect().left).filter(Number.isFinite));
-        let left=played.getBoundingClientRect().left;
+        const playedRect=played.getBoundingClientRect();
+        let left=playedRect.left;
         for(const r of [tools,deck,turn])if(r)left=Math.max(left,r.right+10);
-        played.style.left=`${Math.round(left-board.left)}px`;
-        const top=played.getBoundingClientRect().top,floor=plate?plate.top-8:board.bottom-8;
+        const top=playedRect.top,floor=plate?plate.top-8:board.bottom-8;
         const width=Math.max(ch*.3,(Number.isFinite(first)?first-14:left+ch*.7)-left);
+        played.style.left=`${Math.round(left-board.left)}px`;
         played.style.maxWidth=`${Math.round(width)}px`;
-        fitZone(played,{room:Math.max(ch*.3,floor-top),width,max:ch*.5,ratio:.6,least:.3});
+        fitZone(played,{room:Math.max(ch*.3,floor-top),width,max:ch*.5,ratio:.6,least:.3},false);
     }
     function paintFields(fields=[]){
         for(const sideName of ['party','enemy']){
@@ -316,15 +363,15 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     const RX_PARTICLES={Vaporize:['#9fd8ff','#ffb46a'],Melt:['#ffb46a','#bff0ff'],Overloaded:['#ff6f6f','#ffd36a'],Superconduct:['#b9a7ff','#cfeaff'],'Electro-Charged':['#c38cf2','#7fc8ff'],Frozen:['#cfeeff','#9fe3ff'],Shatter:['#e6f4ff','#ffffff'],Swirl:['#74e0c0','#ffffff'],Crystallize:['#f2c94c','#fff2b0'],Bloom:['#6fdc7d','#7fc8ff'],Burning:['#ff8f4a','#9be36a'],Quicken:['#7fd36a','#c08cf5']};
     function reactionFx(id,reaction,delay=0){
         if(!effectsOn()||skipAll)return;
-        const card=cards.get(id),p=centerOf(id);
+        const at=token,card=cards.get(id),p=centerOf(id);
         for(const [k,name] of reaction.split(' + ').entries()){
             const slug=name.toLowerCase().replace(/[^a-z]+/g,'-'),color=REACTIONS[name] || '#fff',src=reactionIcon(name);
             const fx=el('div',`gb-rx gb-rx-${slug}`);fx.style.left=`${p.x}px`;fx.style.top=`${p.y}px`;fx.style.setProperty('--c',color);
             fx.style.setProperty('--d',`${delay+k*160}ms`);
             fx.innerHTML=`<i class="gb-rx-ring"></i><i class="gb-rx-ring gb-rx-ring-2"></i><i class="gb-rx-flash"></i>${src?`<img class="gb-rx-icon" src="${src}" alt="">`:''}`;
             dialog.append(fx);setTimeout(()=>fx.remove(),1500+delay+k*160);
-            setTimeout(()=>{const [a,b]=RX_PARTICLES[name] || [color,'#fff'];particles.sparkle(p.x,p.y,a);particles.impact(p.x,p.y,name==='Swirl'?'Anemo':name==='Crystallize'?'Geo':'Physical',.9);if(b)particles.sparkle(p.x,p.y,b);},delay+k*160);
-            if(card){card.dataset.rx=slug;card.classList.remove('tb-rx');void card.offsetWidth;card.classList.add('tb-rx');setTimeout(()=>card.classList.remove('tb-rx'),900);}
+            after(()=>{if(!live(at))return;const [a,b]=RX_PARTICLES[name] || [color,'#fff'];particles.sparkle(p.x,p.y,a);particles.impact(p.x,p.y,name==='Swirl'?'Anemo':name==='Crystallize'?'Geo':'Physical',.9);if(b)particles.sparkle(p.x,p.y,b);},delay+k*160);
+            if(card){card.dataset.rx=slug;card.classList.remove('tb-rx');void card.offsetWidth;card.classList.add('tb-rx');after(()=>card.classList.remove('tb-rx'),900);}
         }
     }
     // ---- Tooltips -------------------------------------------------------------------
@@ -528,9 +575,9 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         ids.forEach((id,i)=>{
             const item=ITEMS[id];if(!item)return;
             const card=el('button','tb-item');card.type='button';card.dataset.item=id;card.dataset.index=String(i);card.style.setProperty('--i',String(i-(ids.length-1)/2));
-            const price=round?cardCost(round,item).cost:item.cost;
+            const price=round?cardCost(round,item,id).cost:item.cost;
             card.innerHTML=`<img alt="" loading="lazy" draggable="false"><b class="tb-item-cost${price<item.cost?' tb-cheaper':''}">${whole(price)}</b>`;
-            card.querySelector('img').src=itemArt(id);card.setAttribute('aria-label',`${item.name}: ${item.text} Costs ${item.cost} dice.`);
+            card.querySelector('img').src=itemArt(id);card.setAttribute('aria-label',`${item.name}: ${item.text} Costs ${whole(price)} dice.`);
             card.classList.toggle('tb-held',pick?.type==='card'&&pick.index===i);
             if(round&&!shown&&myTurn()){
                 const probe=pick?.type==='card'&&pick.index===i?pick.target:item.target==='downed'?party().find(u=>u.hp<=0)?.id:item.target==='ally'?party().find(u=>alive(u)&&!(item.kind==='food'&&round.fed.includes(u.id))&&(!item.weapon||u.kit?.weapon===item.weapon))?.id:undefined;
@@ -538,10 +585,11 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
             }
             listen(card,'pointerdown',event=>cardPointerDown(event,card,i));
             listen(card,'click',event=>{event.stopPropagation();if(suppressClick||!myTurn())return;if(pick?.type==='card'&&pick.index===i){if(!pick.needsTarget||pick.target)confirm();return;}select({type:'card',index:i});});
-            listen(card,'pointerenter',()=>{if(!pick)showTip(card,`<small>${escapeHtml(kindLabel(item))}</small><strong>${escapeHtml(item.name)}</strong>${hexCost(null,item.cost,'tb-any')}<p>${escapeHtml(item.text)}</p>`);});listen(card,'pointerleave',hideTip);
+            listen(card,'pointerenter',()=>{if(!pick)showTip(card,`<small>${escapeHtml(kindLabel(item))}</small><strong>${escapeHtml(item.name)}</strong>${hexCost(null,price,'tb-any')}<p>${escapeHtml(item.text)}</p>`);});listen(card,'pointerleave',hideTip);
             hand.append(card);
         });
-        $('.tb-hand').setAttribute('aria-label',`Your hand: ${ids.length} card${ids.length===1?'':'s'}`);
+        hand.classList.toggle('tb-has-held',pick?.type==='card'&&pick.index>=0&&pick.index<ids.length);
+        hand.setAttribute('aria-label',`Your hand: ${ids.length} card${ids.length===1?'':'s'}`);
         $('.tb-deck b').textContent=String(deckLeft ?? (round?round.deck.length:0));
         const played=$('.tb-played');played.replaceChildren();
         (round?.played || []).slice(0,landing?-1:undefined).forEach(use=>{
@@ -549,7 +597,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
             if(use.target){const t=unitById(state,use.target);if(t)card.querySelector('i').style.backgroundImage=`url("${artOf(t)}")`;}
             card.title=`${item?.name || use.id}${use.target?` on ${unitById(state,use.target)?.name}`:''}`;played.append(card);
         });
-        fitZones();
+        scheduleFitZones();
     }
     function paintSkills(){
         const skills=$('.tb-skills');skills.replaceChildren();
@@ -591,7 +639,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     }
     function paintPreview(){
         const detail=$('.tb-detail'),drawer=$('.tb-drawer'),cancel=$('.tb-cancel');
-        for(const card of cards.values()){card.classList.remove('tb-aim','tb-choosable','tb-picked');const d=card.querySelector('.tb-delta');d.hidden=true;d.replaceChildren();}
+        for(const card of cards.values()){card.classList.remove('tb-aim','tb-choosable','tb-picked','tb-has-delta');const d=card.querySelector('.tb-delta');d.hidden=true;d.replaceChildren();}
         dialog.classList.toggle('tb-previewing',Boolean(pick));
         const held=$('.tb-banner');if(held.classList.contains('tb-banner-hold')&&!choose&&pick?.type!=='card')held.classList.remove('tb-show');
         detail.hidden=drawer.hidden=cancel.hidden=!pick;
@@ -601,7 +649,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         // Detail panel.
         if(pick.type==='skill')detail.innerHTML=`${moveArt(u,movesOf(u)[pick.move]) || skillIcon(movesOf(u)[pick.move])?`<img class="tb-detail-icon" src="${moveArt(u,movesOf(u)[pick.move]) || skillIcon(movesOf(u)[pick.move])}" alt="">`:''}${moveText(u,movesOf(u)[pick.move])}`;
         else if(pick.type==='switch'){const t=unitById(state,pick.id);detail.innerHTML=`<small>Switch Character</small><strong>${escapeHtml(t.name)}</strong><span class="tb-cost-row">${costRow(switchCost(round))}</span><p>${escapeHtml(t.name)} steps forward as your active character. This ends your turn.${round.freeSwitch?' Impetuous Winds makes this switch free.':''}</p>`;cards.get(pick.id)?.classList.add('tb-picked');}
-        else{const id=round.hand[pick.index],item=ITEMS[id];detail.innerHTML=`<img class="tb-detail-card" src="${itemArt(id)}" alt=""><small>${escapeHtml(kindLabel(item))} card</small><strong>${escapeHtml(item.name)}</strong><span class="tb-cost-row">${hexCost(null,cardCost(round,item).cost,'tb-any')}</span><p>${escapeHtml(item.text)}</p><p class="tb-detail-note">${item.combat?'A Combat Action: playing it ends your turn.':'Playing a card does not end your turn.'}</p>`;
+        else{const id=round.hand[pick.index],item=ITEMS[id];detail.innerHTML=`<img class="tb-detail-card" src="${itemArt(id)}" alt=""><small>${escapeHtml(kindLabel(item))} card</small><strong>${escapeHtml(item.name)}</strong><span class="tb-cost-row">${hexCost(null,cardCost(round,item,id).cost,'tb-any')}</span><p>${escapeHtml(item.text)}</p><p class="tb-detail-note">${item.combat?'A Combat Action: playing it ends your turn.':'Playing a card does not end your turn.'}</p>`;
             banner(`Play Card: ${item.name}`,'',null,'tb-banner-hold');}
         fitDetail();
         // Targets and HP previews.
@@ -617,7 +665,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
             }
         }
         for(const [id,change] of Object.entries(f?.units || {})){
-            const d=cards.get(id)?.querySelector('.tb-delta');if(!d)continue;d.hidden=false;
+            const card=cards.get(id),d=card?.querySelector('.tb-delta');if(!d)continue;d.hidden=false;card.classList.add('tb-has-delta');
             if(change.hp<0||change.shield<0)d.append(el('b','tb-delta-hurt',`−${-Math.min(0,change.hp)-Math.min(0,change.shield)}`));
             if(change.hp>0)d.append(el('b','tb-delta-heal',`+${change.hp}`));
             if(change.shield>0)d.append(el('b','tb-delta-shield',`+${change.shield}`));
@@ -685,10 +733,11 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         box.innerHTML=`<i class="tb-coin" data-face="${first==='party'?1:2}"><b class="tb-coin-face">1</b><b class="tb-coin-face tb-coin-back">2</b></i><h3></h3>`;
         box.querySelector('h3').textContent=first==='party'?'You start first':'Your opponent starts first';
         // The coin spins for COIN_LAND ms (as long as its spinning sound), lands with its own sound, then the result shows.
+        const at=token;
         sound.coin?.();
         if(reduced()){sound.coinLand?.();await wait(600);return;}
-        const land=setTimeout(()=>{if(!disposed)sound.coinLand?.();},COIN_LAND);
-        await wait(COIN_LAND+900);clearTimeout(land);
+        const land=after(()=>{if(live(at))sound.coinLand?.();},COIN_LAND);
+        await wait(COIN_LAND+900);clearTimeout(land);pendingTimers.delete(land);
     }
     // Starting Hand: five cards from your bag; tap any to send back for new ones, once.
     async function startingHand(deck){
@@ -725,20 +774,24 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         return {hand,deck:pile};
     }
     // ---- Playback of what an action did ---------------------------------------------------
+    function restartClass(el,cls,had){
+        if(!had||reduced()){el.classList.add(cls);return;}
+        requestAnimationFrame(()=>{if(!disposed&&el.isConnected)el.classList.add(cls);});
+    }
     function banner(title,sub,color,extra=''){
-        const b=$('.tb-banner');b.querySelector('small').textContent=sub || '';b.querySelector('strong').textContent=title;b.style.setProperty('--el',color || '#f5e8bd');
-        b.className=`tb-banner ${extra}`;void b.offsetWidth;b.classList.add('tb-show');say(`${sub?sub+': ':''}${title}`);
+        const b=$('.tb-banner'),had=b.classList.contains('tb-show');b.querySelector('small').textContent=sub || '';b.querySelector('strong').textContent=title;b.style.setProperty('--el',color || '#f5e8bd');
+        b.className=`tb-banner ${extra}`;restartClass(b,'tb-show',had);say(`${sub?sub+': ':''}${title}`);
     }
     async function phaseBanner(title,kind){
-        const b=$('.tb-banner');b.querySelector('small').textContent='';b.querySelector('strong').textContent=title;b.className=`tb-banner tb-strip tb-strip-${kind}`;void b.offsetWidth;b.classList.add('tb-show');say(title);
+        const b=$('.tb-banner'),had=b.classList.contains('tb-show');b.querySelector('small').textContent='';b.querySelector('strong').textContent=title;b.className=`tb-banner tb-strip tb-strip-${kind}`;restartClass(b,'tb-show',had);say(title);
         if(kind==='you')sound.turn?.('party');else if(kind==='foe')sound.turn?.('enemy');else if(title==='End Phase')(sound.phaseEnd || sound.phase)();else sound.phase();
         await wait(reduced()?350:1150);
     }
     function toast(u,move){
-        const t=$('.tb-toast');t.querySelector('img').src=iconOf(u);t.querySelector('strong').textContent=move.name;t.querySelector('small').textContent=KIND_LABEL[move.kind] || '';
-        t.dataset.side=u.side;t.style.setProperty('--el',EL_COLORS[moveElement(u,move)] || EL_COLORS.None);t.classList.remove('tb-show');void t.offsetWidth;t.classList.add('tb-show');
+        const t=$('.tb-toast'),had=t.classList.contains('tb-show');t.querySelector('img').src=iconOf(u);t.querySelector('strong').textContent=move.name;t.querySelector('small').textContent=KIND_LABEL[move.kind] || '';
+        t.dataset.side=u.side;t.style.setProperty('--el',EL_COLORS[moveElement(u,move)] || EL_COLORS.None);t.classList.remove('tb-show');restartClass(t,'tb-show',had);
     }
-    function hurt(id,partySide,big=false){const card=cards.get(id);if(!card)return;card.classList.remove('tb-hurt','tb-hurt-big');void card.offsetWidth;card.classList.add(big?'tb-hurt-big':'tb-hurt');if(partySide&&effectsOn()){const v=dialog.querySelector('.gb-vignette');v.classList.remove('gb-on');void v.offsetWidth;v.classList.add('gb-on');}if(effectsOn()&&!dialog.classList.contains('gb-quake-big')){dialog.classList.remove('gb-quake');void dialog.offsetWidth;dialog.classList.add('gb-quake');}}
+    function hurt(id,partySide,big=false){const card=cards.get(id);if(!card)return;const hadHurt=card.classList.contains('tb-hurt')||card.classList.contains('tb-hurt-big');card.classList.remove('tb-hurt','tb-hurt-big');restartClass(card,big?'tb-hurt-big':'tb-hurt',hadHurt);if(partySide&&effectsOn()){const v=dialog.querySelector('.gb-vignette'),hadV=v.classList.contains('gb-on');v.classList.remove('gb-on');restartClass(v,'gb-on',hadV);}if(effectsOn()&&!dialog.classList.contains('gb-quake-big')){const hadQ=dialog.classList.contains('gb-quake');dialog.classList.remove('gb-quake');restartClass(dialog,'gb-quake',hadQ);}}
     // The attacker's card leaps at its target and springs back, like the game's card lunge.
     function lunge(actorId,targetId,kind){
         const card=cards.get(actorId);if(!card||!effectsOn()||skipAll)return Promise.resolve();
@@ -810,11 +863,12 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         dialog.append(fx);setTimeout(()=>fx.remove(),1400);
     }
     async function burstField(u,element,points){
+        const at=token;
         if(skipAll)return;const fx=ELEMENTS.includes(element)?element:'Physical';
         // A recorded impact may build up before its hit: start it early, so the hit lands with the flash and the shake.
         sound.burstImpact(fx);const lead=Math.round((sound.lead?.('burstImpact') || 0)*1000);
-        if(lead)await new Promise(resolve=>setTimeout(resolve,lead));
-        if(skipAll)return;
+        if(lead)await new Promise(resolve=>{const done=()=>{pendingWaits.delete(done);resolve();};pendingWaits.add(done);after(done,lead);});
+        if(!live(at)||skipAll)return;
         cards.get(u.id)?.classList.add('tb-bursting');sweep(u,fx,points);weapons.burst(u,fx,points.find(id=>id!==u.id));
         if(effectsOn()){
             const wash=$('.gb-burst');wash.dataset.el=fx;wash.style.setProperty('--el',EL_COLORS[fx]);wash.classList.remove('gb-on');void wash.offsetWidth;wash.classList.add('gb-on');
@@ -826,7 +880,8 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     function burstTargets(events,i,e){
         const ahead=[];for(let j=i+1;j<events.length&&!['act','phase'].includes(events[j].type);j++)if(events[j].actor===e.actor)ahead.push(events[j]);
         const pick=types=>[...new Set(ahead.filter(x=>types.includes(x.type)&&!x.source&&cards.has(x.target)).map(x=>x.target))];
-        const hit=pick(['hit']);return hit.length?hit:pick(['heal','shield','buff']).length?pick(['heal','shield','buff']):[e.actor];
+        const hit=pick(['hit']);if(hit.length)return hit;
+        const aid=pick(['heal','shield','buff']);return aid.length?aid:[e.actor];
     }
     // A card played from hand: it flies up to the left of the table, flashes and settles among the played cards.
     async function playCardFx(id,target){
@@ -845,8 +900,6 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         await wait(900);fx.remove();
     }
     function setActing(sideName){dialog.dataset.turn=sideName;paintPlates();}
-    // Plays events from the engine one after another: skills, hits, reactions, heals, switches, summons.
-    const statusOfUnit=(u,stat)=>(u?.statuses || []).find(s=>s.stat===stat) || null;
     // A skill offered cards to choose from (Mavuika's Flamestrider cards): pick one. Auto takes the first.
     async function offerCards(){
         const at=token,offer=round.pendingChoice;if(!offer)return;
@@ -867,7 +920,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     async function playEvents(events){
         const at=token,view=new Map(state.units.map(u=>[u.id,u]));
         // acting: the move being played, so its hits land in the attacker's weapon style.
-        let burst=null,acting=null;const endBurst=()=>{burst=null;staticSkins();for(const card of cards.values())card.classList.remove('tb-bursting','tb-cinema');};
+        let burst=null,acting=null;const endBurst=()=>{burst=null;staticSkins();for(const card of cards.values())card.classList.remove('tb-bursting');};
         for(let i=0;i<events.length;i++){
             if(!live(at))return false;
             const e=events[i],actor=view.get(e.actor),target=view.get(e.target);
@@ -890,7 +943,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
                 }
                 case 'end-round':{banner(e.side==='party'?'Round ended':'I\'m ending my Round.','',null,'tb-banner-end');sound.endRound?.();paintPlates();await wait(900);break;}
                 case 'tune':paintDice();break;
-                case 'draw':{paintHand(e.hand,e.hand?e.deckLeft:null);if((e.cards || []).length){const items=[...dialog.querySelectorAll('.tb-hand .tb-item')].slice(-e.cards.length);items.forEach((n,k)=>{n.style.setProperty('--d',`${k*110}ms`);n.classList.add('tb-drawn');});$('.tb-hand').classList.add('tb-open');setTimeout(()=>{$('.tb-hand').classList.remove('tb-open');items.forEach(n=>n.classList.remove('tb-drawn'));},900+e.cards.length*110);sound.draw?.(e.cards.length);const deck=$('.tb-deck');deck.classList.remove('tb-drawing');void deck.offsetWidth;deck.classList.add('tb-drawing');deck.addEventListener('animationend',()=>deck.classList.remove('tb-drawing'),{once:true});banner(`Drew ${e.cards.length} card${e.cards.length===1?'':'s'}`,'End Phase');await wait(700);}
+                case 'draw':{paintHand(e.hand,e.hand?e.deckLeft:null);if((e.cards || []).length){const items=[...dialog.querySelectorAll('.tb-hand .tb-item')].slice(-e.cards.length);items.forEach((n,k)=>{n.style.setProperty('--d',`${k*110}ms`);n.classList.add('tb-drawn');});const handEl=$('.tb-hand');handEl.classList.add('tb-open');after(()=>{if(live(at)&&!handEl.matches(':hover')&&pick?.type!=='card')handEl.classList.remove('tb-open');items.forEach(n=>n.classList.remove('tb-drawn'));},900+e.cards.length*110);sound.draw?.(e.cards.length);const deck=$('.tb-deck');deck.classList.remove('tb-drawing');void deck.offsetWidth;deck.classList.add('tb-drawing');deck.addEventListener('animationend',()=>deck.classList.remove('tb-drawing'),{once:true});banner(`Drew ${e.cards.length} card${e.cards.length===1?'':'s'}`,'End Phase');await wait(700);}
                     // Unlike the card game, cards that don't fit a full hand of 10 are not lost: they stay in the deck.
                     if((e.burned || []).length){banner('Hand full',`${e.burned.length} card${e.burned.length===1?' stays':'s stay'} in your deck`,'#ffe9a6');await wait(800);}break;}
                 case 'act':{
@@ -991,7 +1044,8 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         paintSummons(state.summons);paintFields(state.fields);refresh();
     }
     // ---- Board setup and the round loop -------------------------------------------------
-    function open(){clearTimeout(closeTimer);dialog.classList.remove('gb-closing');if(!dialog.open){dialog.showModal();dialog.focus({preventScroll:true});}fitZones();requestAnimationFrame(()=>{particles.fit();fitZones();});}
+    const syncModalOpen=()=>document.body.classList.toggle('gi-modal-open',Boolean(document.querySelector('#gi-battle[open], #gi-world-map[open], #gi-wardrobe[open]')));
+    function open(){clearTimeout(closeTimer);dialog.classList.remove('gb-closing');if(!dialog.open){dialog.showModal();dialog.focus({preventScroll:true});}syncModalOpen();requestAnimationFrame(()=>{particles.fit();fitZones();});}
     function setup(snapshot,player){
         state=structuredClone(snapshot);cards.clear();round=null;pick=null;picked=null;tuning=false;choose=null;lastTurn='';
         // A draw's deck animation left on would replay when the board is shown again.
@@ -1053,7 +1107,7 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
                 continue;
             }
             // A prepared skill is the character's next action: it plays by itself.
-            if(preparedDue(round)){go('busy');setActing('party');refresh();const p=statusOfUnit(activeOf(round.state,'party'),'preparing');banner(p?.move?.name || 'Prepared skill','Prepared skill',null,'tb-banner-note');await wait(reduced()?150:600);const r=usePrepared(round);await playEvents(r.events);if(!live(at))return null;continue;}
+            if(preparedDue(round)){go('busy');setActing('party');refresh();const p=statusOf(activeOf(round.state,'party'),'preparing');banner(p?.move?.name || 'Prepared skill','Prepared skill',null,'tb-banner-note');await wait(reduced()?150:600);const r=usePrepared(round);await playEvents(r.events);if(!live(at))return null;continue;}
             go('turn');setActing('party');speed=1;skipAll=false;refresh();
             const turn=new Promise(resolve=>{turnDone=resolve;});
             if(autoPlay)void autoTurn();
@@ -1107,9 +1161,10 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     }
     on($('.tb-continue'),'click',()=>{if(!phase.is('result'))return;go('idle');const f=finish;finish=null;close(true);f?.(true);});
     function close(animated){
+        if(fitZonesRaf){cancelAnimationFrame(fitZonesRaf);fitZonesRaf=0;}
         if(!dialog.open)return;particles.clear();hideTip();
-        if(!animated||reduced()){dialog.close();return;}
-        dialog.classList.add('gb-closing');closeTimer=setTimeout(()=>{dialog.classList.remove('gb-closing');if(dialog.open)dialog.close();},260);
+        if(!animated||reduced()){dialog.close();syncModalOpen();return;}
+        dialog.classList.add('gb-closing');closeTimer=setTimeout(()=>{dialog.classList.remove('gb-closing');if(dialog.open)dialog.close();syncModalOpen();},260);
     }
     // ---- Controls ---------------------------------------------------------------------------
     const confirmOpen=sel=>!$(sel).hidden;
@@ -1153,13 +1208,13 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
     // Tapping empty table puts a choice down.
     on($('.tb-board'),'click',event=>{
         if(!event.target.isConnected)return;
-        if(!event.target.closest('.tb-confirm,.tb-end,.tb-flee'))$('#tb-confirm-flee').hidden=true;
+        if(!event.target.closest('.tb-confirm,.tb-end,.tb-flee'))ask('#tb-confirm-flee',false);
         if(pick&&!event.target.closest('.tb-card,.tb-item,.tb-turn,.tb-skills,.tb-drawer,.tb-detail,.tb-cancel'))clearPick();
     });
     // The hand peeks from the bottom edge and fans out while you hover or hold a card.
     on($('.tb-hand'),'pointerenter',()=>$('.tb-hand').classList.add('tb-open'));on($('.tb-hand'),'pointerleave',()=>{if(pick?.type!=='card')$('.tb-hand').classList.remove('tb-open');});
     on(window,'resize',()=>{if(dialog.open){particles.fit();fitZones();fitDetail();placeRays();}},{passive:true});
-    function stop(){token++;skipAll=true;cancelDrag?.();onStopVoice();introDone?.();introDone=null;dialog.querySelectorAll('.tb-offer').forEach(n=>n.remove());endTurn();choose=null;pick=null;finish?.(null);finish=null;go('idle');}
+    function stop(){token++;skipAll=true;clearPendingTimers();cancelDrag?.();onStopVoice();introDone?.();introDone=null;dialog.querySelectorAll('.tb-offer').forEach(n=>n.remove());endTurn();choose=null;pick=null;finish?.(null);finish=null;go('idle');}
     return {
         get open(){return dialog.open;},
         get round(){return round;},
@@ -1170,6 +1225,6 @@ export function mountBattle({host,sound=createBattleSound(),onBurst=()=>{},onSto
         // Plays engine events on a board set up from a snapshot (tests and previews).
         async replay(snapshot,events,options={}){const at=++token;opts={...options};sound.setVolume(opts.volume ?? 0);setup(snapshot,opts.player);if(snapshot.active)state.active={...snapshot.active};go('busy');open();refresh();await playEvents(events);return live(at);},
         cancel(){stop();close(false);},
-        dispose(){stop();disposed=true;clearTimeout(closeTimer);abort.abort();particles.dispose();sound.dispose();dialog.remove();},
+        dispose(){stop();disposed=true;if(fitZonesRaf){cancelAnimationFrame(fitZonesRaf);fitZonesRaf=0;}clearTimeout(closeTimer);abort.abort();particles.dispose();sound.dispose();dialog.remove();syncModalOpen();},
     };
 }

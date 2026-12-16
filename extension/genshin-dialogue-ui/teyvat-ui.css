@@ -12,12 +12,14 @@
 .gi-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; padding: 0 !important; margin: -1px !important; }
 
 /* ---------- Paimon launcher ---------- */
-#gi-launcher { transition: transform 280ms var(--ty-ease), filter 280ms ease; }
+#gi-launcher { transition: transform 280ms var(--ty-ease); }
 #gi-launcher:hover { transform: scale(1.06); background: transparent; border-color: transparent; }
 #gi-launcher:active { transform: scale(.94); }
 #gi-launcher[aria-expanded="true"] { transform: rotate(-8deg) scale(1.04); filter: drop-shadow(0 0 10px #f6e3a6aa); background: transparent; border-color: transparent; }
 #gi-launcher img { animation: ty-bob 3.2s ease-in-out infinite; }
 @keyframes ty-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+/* Pause looping scene animations while an opaque full-screen modal (Map, Characters, Battle) covers the stage. */
+body.gi-modal-open :is(#gi-launcher img, #gi-sprite-stage img, #gi-navigation svg) { animation-play-state: paused !important; }
 
 /* ---------- Paimon Menu (left slide-in panel) ---------- */
 #gi-menu-scrim { position: fixed; inset: 0; z-index: 3008; background: radial-gradient(ellipse at 18% 40%, #0000 0 20%, #070b14a6 70%), #070b1440; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 320ms ease; }
@@ -91,8 +93,8 @@ body.gi-scene:not(.gi-history) #chat > .mes.gi-current .mes_block { animation: t
 
 /* ---------- Combat: attack toggle ---------- */
 #gi-attack-controls #gi-attack-toggle { transition: color 200ms ease, background 200ms ease, box-shadow 260ms ease, transform 240ms var(--ty-ease); }
-#gi-attack-controls #gi-attack-toggle[aria-pressed="true"] { animation: ty-armed 1.8s ease-in-out infinite; }
-@keyframes ty-armed { 0%,100% { box-shadow: 0 0 8px #e4bc6050; } 50% { box-shadow: 0 0 16px #f2d794aa; } }
+#gi-attack-controls #gi-attack-toggle[aria-pressed="true"] { box-shadow: 0 0 12px #f2d79488; animation: ty-armed 1.8s ease-in-out infinite; }
+@keyframes ty-armed { 50% { opacity: .88; scale: 1.03; } }
 
 /* ---------- Combat: enemy HUD (Genshin boss bar language) ---------- */
 #gi-combat { gap: 10px; font-family: var(--ty-font); }
@@ -165,7 +167,7 @@ body.gi-scene:not(.gi-history) #chat > .mes.gi-current .mes_block { animation: t
 .gi-roll-confirm-icon::after { content: ""; position: absolute; inset: 9px 12px 12px 12px; border: solid #f1d48a; border-width: 0 3px 0 0; transform: skewX(-10deg); }
 .gi-roll-confirm.gi-ready .gi-roll-confirm-icon::after { inset: 8px 13px 13px 13px; border-width: 0 3px 3px 0; transform: rotate(45deg); }
 .gi-roll-confirm.gi-ready { animation: ty-pulse 2.2s ease-in-out 1s infinite; }
-@keyframes ty-pulse { 50% { box-shadow: 0 0 0 4px #ece5d838, 0 4px 18px #0008; } }
+@keyframes ty-pulse { 50% { transform: scale(1.03); } }
 @media (max-height: 560px) {
     .gi-roll-banner { margin-top: 8px; } .gi-roll-banner h2 { font-size: 19px; padding: 2px 24px; }
     .gi-roll-summary { padding: 6px 16px; gap: 6px 20px; } .gi-roll-ally-damage { font-size: 19px; }

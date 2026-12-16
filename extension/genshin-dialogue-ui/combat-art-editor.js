@@ -6,6 +6,7 @@ import {characterProperties} from './character-properties.js';
 import {kitForCard,tcgArt,tcgCardsReady} from './battle-state.js';
 import {skillIcon,iconsReady} from './battle-icons.js';
 import {linkedCard} from './persona-link.js';
+import {baseName} from './card-name.js';
 
 const splashUrl=name=>name?new URL(`./assets/splash/${encodeURIComponent(name)}.webp`,import.meta.url).href:'';
 const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -13,7 +14,7 @@ const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 export function mountCombatArtEditor({panel,getContext,getCharacter,adapter,status=()=>{}}){
     const abort=new AbortController();let revision=0,busy=false;
     panel.className='gi-combat-art';
-    const gameName=(ctx,card)=>card?.isPersona?(linkedCard(ctx,card.personaAvatar)?.name || card.name):card?.name;
+    const gameName=(ctx,card)=>baseName(card?.isPersona?(linkedCard(ctx,card.personaAvatar) || card):card);
     function tile(slot,label,{src,fallback,custom,kind}){
         return `<div class="gi-art-tile" data-slot="${slot}" data-kind="${kind}"${custom?' data-custom':''}>
             <label class="gi-art-pick" title="Choose a new image for ${esc(label)}"><span class="gi-art-thumb">${src?`<img src="${esc(src)}" data-fallback="${esc(fallback || '')}" alt="" draggable="false">`:''}<i class="gi-art-empty" aria-hidden="true">+</i></span>

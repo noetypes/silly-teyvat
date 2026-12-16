@@ -120,7 +120,7 @@ export function mountCardProfile({panel,getContext,getCharacter,adapter=createCa
         <button type="button" data-card-save>Save character details</button></div></details>`;
     const abort=new AbortController(),on=(node,type,fn)=>node.addEventListener(type,fn,{signal:abort.signal}),field=key=>panel.querySelector(`[data-card="${key}"]`);
     const details=panel.querySelector('.gi-card-details'),greetingBox=panel.querySelector('.gi-card-greetings'),name=field('name'),portrait=panel.querySelector('.gi-card-portrait img');
-    let loaded='',token=0;
+    let loaded='',token=0,loadingDetails=false;
     const portraitUrl=card=>getContext().getThumbnailUrl?.('avatar',card.avatar) || `/characters/${encodeURIComponent(card.avatar)}`;
     const uploaded=new Map();let shown='';
     // The portrait is the character's icon. Their card art is a picture of its own (card-art-store.js).
@@ -178,11 +178,11 @@ export function mountCardProfile({panel,getContext,getCharacter,adapter=createCa
     function paintDetails(card){for(const f of CARD_FIELDS)field(f[0]).value=cardField(card,f);readGreetings(card);loaded=card.avatar;}
     const editors=()=>panel.querySelectorAll('textarea,[data-card-save],.gi-card-greetings-body :is(select,button)');
     async function loadDetails(){
-        const card=getCharacter();if(!card||card.isPersona)return;const mine=++token;
+        const card=getCharacter();if(!card||card.isPersona)return;const mine=++token;loadingDetails=true;
         for(const node of editors())node.disabled=true;
         try{const full=await adapter.load(card);if(mine===token&&getCharacter()?.avatar===card.avatar)paintDetails(full);}
         catch(error){status(error.message);}
-        finally{if(mine===token){for(const node of editors())node.disabled=false;paintGreeting();}}
+        finally{if(mine===token){loadingDetails=false;for(const node of editors())node.disabled=false;paintGreeting();}}
     }
     function refresh(){
         const card=getCharacter();panel.hidden=!card||Boolean(card.isPersona);if(panel.hidden)return;
@@ -205,11 +205,12 @@ export function mountCardProfile({panel,getContext,getCharacter,adapter=createCa
         const kept=greetings.filter((g,i)=>i===0||g.text.trim());button.disabled=true;
         try{await save({greetings:kept},`${getCharacter()?.name}'s greetings saved to their card.`);}
         catch(error){status(error.message);}
-        finally{button.disabled=false;}
+        finally{if(!loadingDetails)button.disabled=false;}
     });
     async function save(values,done){
         const card=getCharacter();if(!card||card.isPersona)return;
-        const fresh=await adapter.save(card,values);loaded='';
+        const fresh=await adapter.save(card,values);
+        if(fresh&&!fresh.shallow&&fresh.data)paintDetails(fresh);else loaded='';
         await onChange(fresh || card);status(done);
     }
     on(name,'keydown',event=>{if(event.key==='Enter'){event.preventDefault();name.blur();}else if(event.key==='Escape'&&name.value!==getCharacter()?.name){event.preventDefault();event.stopPropagation();name.value=getCharacter()?.name || '';}});
@@ -225,7 +226,7 @@ export function mountCardProfile({panel,getContext,getCharacter,adapter=createCa
         event.stopPropagation();const button=event.currentTarget;button.disabled=true;
         try{await save(Object.fromEntries(CARD_FIELDS.map(([key])=>[key,field(key).value])),`${getCharacter()?.name}'s details saved to their card.`);}
         catch(error){status(error.message);}
-        finally{button.disabled=false;}
+        finally{if(!loadingDetails)button.disabled=false;}
     });
     on(panel.querySelector('[data-card-art]'),'change',async event=>{
         const card=getCharacter?.(),file=event.target.files?.[0];event.target.value='';if(!card||!file)return;

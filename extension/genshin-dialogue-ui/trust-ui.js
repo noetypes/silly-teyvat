@@ -7,7 +7,7 @@ import {circularCharacterAvatar} from './character-avatars.js';
 import {startingTrustList,setStartingTrust,resetStartingTrust} from './relationship-trust.js';
 import {isEnemy} from './character-properties.js';
 import {ITEMS,KIND_LABELS,itemArt,kindLabel} from './battle-items.js';
-import {GIFT_CHANGE,defaultGiftChange,defaultGiftVerdict,giftTrustOverrides,setGiftTrust,resetGiftTrust} from './gift-tastes.js';
+import {GIFT_CHANGE,giftBaseTastes,giftTrustOverrides,setGiftTrust,resetGiftTrust} from './gift-tastes.js';
 import {cardByAvatar} from './card-index.js';
 
 const CLOSE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>';
@@ -132,6 +132,7 @@ export function mountTrust({host,getContext,announce=()=>{}}){
     }
     on($('.gi-trust-close'),'click',()=>dialog.close());
     on(dialog,'click',event=>{if(event.target===dialog)dialog.close();});
+    on(dialog,'close',()=>{token++;asking='';});
     return {
         open(){selected='';paint();if(!dialog.open)dialog.showModal();($('.gi-trust-person') || $('.gi-trust-close')).focus({preventScroll:true});},
         close(){token++;asking='';if(dialog.open)dialog.close();},
@@ -157,7 +158,7 @@ export function mountStartingTrust({panel,getContext,getCharacter,status=()=>{}}
     let rowsAbort=new AbortController();
     const addScale=heartScale({input:addValue,signal:abort.signal,label:'Starting trust',clear:false,watch:false,emptyText:'No starting trust'});
     addValue.after(addScale.controls);
-    const value=(card,name,input)=>{try{setStartingTrust(getContext(),card,name,input.value);refresh();}catch(error){status(error.message);}};
+    const value=(card,name,input)=>{try{setStartingTrust(getContext(),card,name,input.value);refresh({updateNames:false});}catch(error){status(error.message);}};
     function row(card,{name,value:trust}){
         const line=el('div','gi-start-trust-row'),input=document.createElement('input'),remove=el('button','','×');
         input.type='number';input.min=0;input.max=TRUST_MAX;input.step=.5;input.value=trust;
@@ -173,14 +174,14 @@ export function mountStartingTrust({panel,getContext,getCharacter,status=()=>{}}
         const names=[...(ctx.characters || []).filter(c=>c.name!==card.name&&!isEnemy(ctx,c)&&!isNarrator(c)).map(c=>c.name),...Object.values(ctx.powerUserSettings?.personas || {})];
         $('datalist').replaceChildren(...[...new Set(names)].filter(name=>name&&!taken.has(name)).map(name=>new Option(name,name)));
     }
-    function refresh(){
+    function refresh({updateNames=true}={}){
         const ctx=getContext(),card=getCharacter();
         panel.hidden=!card||Boolean(card.isPersona)||isEnemy(ctx,card);if(panel.hidden)return;
         const rows=startingTrustList(ctx,card),taken=new Set(rows.map(r=>r.name));
         rowsAbort.abort();rowsAbort=new AbortController();
         list.replaceChildren(...rows.map(entry=>row(card,entry)));
         if(!rows.length)list.append(el('small','','Nobody yet. Everyone starts at 0.'));
-        paintNames(ctx,card,taken);
+        if(updateNames)paintNames(ctx,card,taken);
     }
     on(panel,'toggle',()=>{if(panel.open)refresh();});
     on(add,'submit',event=>{
@@ -193,47 +194,64 @@ export function mountStartingTrust({panel,getContext,getCharacter,status=()=>{}}
 // Character Customization: how much each card from the bag raises or lowers this character's trust
 // when given as a gift. Every card starts at what their tastes say; a changed row is marked.
 const GIFT_STEPS=[-2,-1.5,...Array.from({length:21},(_,i)=>Math.round(i-10)/10),1.5,2];
+const GIFT_STEPS_SET=new Set(GIFT_STEPS);
+const KIND_ORDER=new Map(Object.keys(KIND_LABELS).map((k,i)=>[k,i]));
 const signed=n=>n>0?`+${n}`:String(n);
 const VERDICT_WORD={liked:'Liked',disliked:'Disliked',neutral:'No strong feelings'};
 export function mountGiftTrust({panel,getContext,getCharacter,status=()=>{}}){
+    const presentKinds=new Set(Object.values(ITEMS).map(item=>item.kind));
     panel.classList.add('gi-gift-trust');
     panel.innerHTML=`<summary>Gifts</summary>
-        <div class="gi-gift-trust-tools"><input type="search" maxlength="60" placeholder="Find a card" aria-label="Find a gift card"><select aria-label="Card type"><option value="">All cards</option>${Object.entries(KIND_LABELS).filter(([kind])=>Object.values(ITEMS).some(item=>item.kind===kind)).map(([kind,label])=>`<option value="${kind}">${label}</option>`).join('')}<option value="up">Raise trust</option><option value="down">Lower trust</option><option value="changed">Changed</option></select></div>
+        <div class="gi-gift-trust-tools"><input type="search" maxlength="60" placeholder="Find a card" aria-label="Find a gift card"><select aria-label="Card type"><option value="">All cards</option>${Object.entries(KIND_LABELS).filter(([kind])=>presentKinds.has(kind)).map(([kind,label])=>`<option value="${kind}">${label}</option>`).join('')}<option value="up">Raise trust</option><option value="down">Lower trust</option><option value="changed">Changed</option></select></div>
         <div class="gi-gift-trust-list" role="list" aria-label="Gift cards"></div>
         <button type="button" data-gift-trust-reset>Reset to their tastes</button>`;
     const abort=new AbortController(),$=s=>panel.querySelector(s),on=(node,type,fn)=>node.addEventListener(type,fn,{signal:abort.signal});
     const list=$('.gi-gift-trust-list'),search=$('input[type="search"]'),kind=$('.gi-gift-trust-tools select');
-    const order=Object.entries(ITEMS).sort((a,b)=>Object.keys(KIND_LABELS).indexOf(a[1].kind)-Object.keys(KIND_LABELS).indexOf(b[1].kind) || a[1].name.localeCompare(b[1].name));
-    // Rows are built once; refresh only fills them in for the character on screen.
-    const rows=order.map(([id,item])=>{
-        const line=el('div','gi-gift-trust-row'),art=el('img'),text=el('span','gi-gift-trust-name'),select=document.createElement('select');
-        line.setAttribute('role','listitem');line.dataset.id=id;line.dataset.kind=item.kind;line.dataset.search=item.name.toLocaleLowerCase();line.title=`${item.name}: ${item.text}`;
-        art.alt='';art.loading='lazy';art.draggable=false;art.src=itemArt(id);
-        text.append(el('b','',item.name),el('span','gi-gift-trust-note'));
-        select.setAttribute('aria-label',`Trust change for ${item.name}`);select.dataset.id=id;
-        line.append(art,text,select);
-        return line;
-    });
-    list.replaceChildren(...rows);
-    function paintRow(ctx,card,line,overrides){
-        const id=line.dataset.id,item=ITEMS[id],verdict=defaultGiftVerdict(ctx,card,id),base=defaultGiftChange(ctx,card,id),value=overrides[id] ?? base,select=line.querySelector('select');
-        const steps=[...new Set([...GIFT_STEPS,base,value])].sort((a,b)=>a-b);
-        select.replaceChildren(...steps.map(step=>new Option(signed(step),String(step),false,step===value)));
+    // Rows are built once on first refresh so mounting the drawer stays cheap until used.
+    let rows=null;
+    function ensureRows(){
+        if(rows)return rows;
+        const order=Object.entries(ITEMS).sort((a,b)=>(KIND_ORDER.get(a[1].kind) ?? 99)-(KIND_ORDER.get(b[1].kind) ?? 99) || a[1].name.localeCompare(b[1].name));
+        const templateSelect=document.createElement('select');
+        templateSelect.append(...GIFT_STEPS.map(step=>new Option(signed(step),String(step))));
+        rows=order.map(([id,item])=>{
+            const line=el('div','gi-gift-trust-row'),art=el('img'),text=el('span','gi-gift-trust-name'),note=el('span','gi-gift-trust-note'),select=templateSelect.cloneNode(true);
+            line.setAttribute('role','listitem');line.dataset.id=id;line.dataset.kind=item.kind;line.dataset.search=item.name.toLocaleLowerCase();line.title=`${item.name}: ${item.text}`;
+            art.alt='';art.loading='lazy';art.draggable=false;art.src=itemArt(id);
+            text.append(el('b','',item.name),note);
+            select.setAttribute('aria-label',`Trust change for ${item.name}`);select.dataset.id=id;
+            line.append(art,text,select);
+            return {id,item,line,select,note};
+        });
+        list.replaceChildren(...rows.map(r=>r.line));
+        return rows;
+    }
+    function paintRow(defaults,{id,item,line,select,note},overrides){
+        const verdict=defaults.verdict(id),base=defaults.change(id),value=overrides[id] ?? base;
+        if(GIFT_STEPS_SET.has(base)&&GIFT_STEPS_SET.has(value)){
+            if(select.dataset.custom){select.replaceChildren(...GIFT_STEPS.map(step=>new Option(signed(step),String(step))));delete select.dataset.custom;}
+            select.value=String(value);
+        }else{
+            const steps=[...new Set([...GIFT_STEPS,base,value])].sort((a,b)=>a-b);
+            select.replaceChildren(...steps.map(step=>new Option(signed(step),String(step),false,step===value)));
+            select.dataset.custom='1';
+        }
         const changed=id in overrides;line.classList.toggle('gi-gift-trust-changed',changed);
         line.classList.toggle('gi-gift-trust-up',value>GIFT_CHANGE.neutral);line.classList.toggle('gi-gift-trust-down',value<0);
-        line.querySelector('.gi-gift-trust-note').textContent=`${kindLabel(item)} · ${changed?`Changed (usually ${signed(base)})`:`${VERDICT_WORD[verdict]} (${signed(base)})`}`;
+        note.textContent=`${kindLabel(item)} · ${changed?`Changed (usually ${signed(base)})`:`${VERDICT_WORD[verdict]} (${signed(base)})`}`;
     }
     function filter(){
+        if(!rows)return;
         const query=search.value.trim().toLocaleLowerCase(),type=kind.value;let shown=0;
-        for(const line of rows){const show=(!query||line.dataset.search.includes(query))&&(!type||(['changed','up','down'].includes(type)?line.classList.contains(`gi-gift-trust-${type}`):line.dataset.kind===type));line.hidden=!show;if(show)shown++;}
+        for(const {line} of rows){const show=(!query||line.dataset.search.includes(query))&&(!type||(['changed','up','down'].includes(type)?line.classList.contains(`gi-gift-trust-${type}`):line.dataset.kind===type));line.hidden=!show;if(show)shown++;}
         let empty=list.querySelector('.gi-gift-trust-empty');
         if(!shown&&!empty){empty=el('span','gi-gift-trust-empty','No cards match.');list.append(empty);}else if(shown)empty?.remove();
     }
     function refresh(){
         const ctx=getContext(),card=getCharacter();
         panel.hidden=!card||Boolean(card.isPersona)||isEnemy(ctx,card);if(panel.hidden)return;
-        const overrides=giftTrustOverrides(ctx,card);
-        for(const line of rows)paintRow(ctx,card,line,overrides);
+        const defaults=giftBaseTastes(ctx,card),overrides=giftTrustOverrides(ctx,card);
+        for(const row of ensureRows())paintRow(defaults,row,overrides);
         $('[data-gift-trust-reset]').disabled=!Object.keys(overrides).length;
         filter();
     }

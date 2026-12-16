@@ -2,6 +2,7 @@ import {requestFrame,cancelFrame} from './frame-rate.js';
 // Genius Invokation style Roll Phase: banner, dice thrown onto the table and sorted,
 // then a summary of which party member each die can fuel (or, for a damage roll, who dealt what).
 import {createDiceSound} from './dice-sound.js';
+import {createMachine} from './machine.js';
 export const ELEMENT_COLORS={Pyro:'#ef7a35',Hydro:'#4cc2f1',Anemo:'#74c2a8',Electro:'#af8ef3',Dendro:'#a5c83b',Cryo:'#9fd6e3',Geo:'#f2b723',Omni:'#f5e8bd'};
 const colors=ELEMENT_COLORS;
 async function createStage(canvas){
@@ -36,13 +37,21 @@ export function mountElementalDice({host,stageFactory=createStage,sound=createDi
     const title=(text,sub='')=>{$('#gi-dice-title').textContent=text;$('.gi-roll-sub').textContent=sub;};
     const canvas=$('canvas'),button=$('.gi-roll-confirm'),rerollButton=$('.gi-roll-reroll'),abort=new AbortController();
     let rerollAction=null,frame=0,finish,skip=false,disposed=false,stagePromise,stage,accept,redraw,sequence=0,summaryAbort,closeTimer=0;
+    const phase=createMachine({name:'elemental-dice',initial:'idle',states:{
+        idle:{on:{START:'loading'}},
+        loading:{on:{ROLL:'rolling',REVEAL:'revealed',CLOSE:'closing',IDLE:'idle',START:'loading'}},
+        rolling:{on:{REVEAL:'revealed',CLOSE:'closing',IDLE:'idle',START:'loading'}},
+        revealed:{on:{ROLL:'rolling',CLOSE:'closing',IDLE:'idle',START:'loading'}},
+        closing:{on:{IDLE:'idle',START:'loading'}},
+    },onChange:state=>{if(state==='loading'||state==='rolling'||state==='revealed')dialog.dataset.phase=state;}});
     function close(animated=false){
         if(!dialog.open||closeTimer&&animated)return;clearTimeout(closeTimer);closeTimer=0;
-        const done=()=>{closeTimer=0;dialog.classList.remove('gi-closing');if(dialog.open)dialog.close();};
+        const done=()=>{closeTimer=0;dialog.classList.remove('gi-closing');if(dialog.open)dialog.close();phase.send('IDLE');};
         if(!animated||dialog.classList.contains('gi-instant')||disposed){done();return;}
-        dialog.classList.add('gi-closing');closeTimer=setTimeout(done,240);
+        phase.send('CLOSE');dialog.classList.add('gi-closing');closeTimer=setTimeout(done,240);
     }
-    function stop(animated=false){rerollAction=null;rerollButton.hidden=true;$('.gi-roll-picks').replaceChildren();sequence++;cancelFrame(frame);frame=0;summaryAbort?.abort();finish?.(false);finish=null;accept=null;redraw=null;close(animated);}
+    function clearRun(){rerollAction=null;rerollButton.hidden=true;$('.gi-roll-picks').replaceChildren();cancelFrame(frame);frame=0;summaryAbort?.abort();accept=null;redraw=null;}
+    function stop(animated=false){sequence++;clearRun();finish?.(false);finish=null;close(animated);}
     async function loadStage(){
         if(!stagePromise)stagePromise=stageFactory(canvas).then(value=>{if(disposed){value.dispose();return null;}return stage=value;}).catch(error=>{stagePromise=null;throw error;});
         return stagePromise;
@@ -117,18 +126,24 @@ export function mountElementalDice({host,stageFactory=createStage,sound=createDi
         if(result.hpAfter<=0)$('.gi-roll-target').classList.add('gi-defeated');
     }
     return {cancel:()=>stop(),roll(result,{instant=false,isCurrent=()=>true,describe,volume=0,reroll,pickAll=false,heading='Roll Phase'}={}){
-        if(disposed||!isCurrent())return Promise.resolve(false);sequence++;cancelFrame(frame);frame=0;summaryAbort?.abort();finish?.(false);finish=null;accept=null;redraw=null;const current=++sequence;
-        skip=instant;canvas.hidden=false;canvas.dataset.model='loading';dialog.dataset.phase='loading';
-        dialog.classList.toggle('gi-instant',instant);dialog.classList.remove('gi-settled','gi-closing','gi-can-reroll');title(heading);
-        $('.gi-roll-summary').hidden=true;$('.gi-roll-tags').replaceChildren();$('.gi-roll-target').classList.remove('gi-shake','gi-defeated');
-        const listResults=()=>$('.gi-dice-results').replaceChildren(...result.dice.map(d=>el('li',d.match?'gi-die-match':'',`${d.face}${d.match&&d.damage!==undefined?` +${d.damage}`:''}`)));listResults();
-        $('.gi-dice-total').textContent='';$('.gi-roll-confirm-label').textContent='Skip';button.classList.remove('gi-ready');
+        if(disposed||!isCurrent())return Promise.resolve(false);
+        clearRun();finish?.(false);finish=null;const current=++sequence;
+        const listResults=()=>$('.gi-dice-results').replaceChildren(...result.dice.map(d=>el('li',d.match?'gi-die-match':'',`${d.face}${d.match&&d.damage!==undefined?` +${d.damage}`:''}`)));
+        function prepareView(titleText){
+            skip=instant;dialog.classList.remove('gi-settled','gi-can-reroll');title(titleText);
+            $('.gi-roll-summary').hidden=true;$('.gi-roll-tags').replaceChildren();$('.gi-roll-target').classList.remove('gi-shake','gi-defeated');
+            listResults();$('.gi-dice-total').textContent='';$('.gi-roll-confirm-label').textContent='Skip';button.classList.remove('gi-ready');
+        }
+        canvas.hidden=false;canvas.dataset.model='loading';phase.send('START');
+        dialog.classList.toggle('gi-instant',instant);dialog.classList.remove('gi-closing');
+        prepareView(heading);
         clearTimeout(closeTimer);closeTimer=0;if(!dialog.open)dialog.showModal();
         return new Promise(resolve=>{
-            finish=resolve;let settled=false,visual=null;
+            finish=resolve;let visual=null;
             const valid=()=>!disposed&&current===sequence&&isCurrent();
             async function reveal(){
-                if(settled)return;settled=true;dialog.classList.add('gi-settled');dialog.dataset.phase='revealed';if(result.kind==='fuel')title(pickAll?heading:'Roll Result',(result.rerolls || 0)>=1||typeof reroll!=='function'?'Rolls complete, entering Action Phase':'');
+                if(phase.is('revealed'))return;
+                phase.send('REVEAL');dialog.classList.add('gi-settled');if(result.kind==='fuel')title(pickAll?heading:'Roll Result',(result.rerolls || 0)>=1||typeof reroll!=='function'?'Rolls complete, entering Action Phase':'');
                 $('.gi-dice-total').textContent=result.kind==='fuel'?`${result.dice.filter(d=>d.match).length} of ${result.dice.length} dice match your party`:`${result.damage} damage · ${result.hpAfter} HP remaining`;
                 tags(visual,result);
                 accept=()=>{const ok=valid();finish=null;stop(true);resolve(ok);};
@@ -155,12 +170,9 @@ export function mountElementalDice({host,stageFactory=createStage,sound=createDi
                 rerollAction=()=>{
                     if(!picked.size||!valid())return;
                     const next=reroll([...picked]);if(!next||next===result)return;
-                    const indices=[...picked];result=next;summaryAbort?.abort();settled=false;accept=null;skip=instant;rerollAction=null;
-                    box.replaceChildren();rerollButton.hidden=true;dialog.classList.remove('gi-settled','gi-can-reroll');title('Roll Phase');
-                    $('.gi-roll-summary').hidden=true;$('.gi-roll-tags').replaceChildren();$('.gi-roll-target').classList.remove('gi-shake','gi-defeated');
-                    listResults();$('.gi-dice-total').textContent='';$('.gi-roll-confirm-label').textContent='Skip';button.classList.remove('gi-ready');
+                    const indices=[...picked];result=next;clearRun();prepareView('Roll Phase');
                     try{if(visual.reroll)visual.reroll(result.dice,indices,colors,{seed:Math.floor(Math.random()*1e9)});else visual.prepare(result.dice,colors,{seed:Math.floor(Math.random()*1e9)});}catch(error){console.warn('[Silly Teyvat] Dice model could not be displayed.',error);unavailable();return;}
-                    dialog.dataset.phase='rolling';if(!skip)sound.toss(volume);run();
+                    phase.send('ROLL');if(!skip)sound.toss(volume);run();
                 };
             }
             function placePicks(){
@@ -172,17 +184,18 @@ export function mountElementalDice({host,stageFactory=createStage,sound=createDi
                 try{visual=await loadStage();}catch(error){if(valid()){console.warn('[Silly Teyvat] Dice model could not be displayed.',error);unavailable();}return;}
                 if(!valid()){if(current===sequence)stop();return;}
                 try{visual.prepare(result.dice,colors,{seed:Math.floor(Math.random()*1e9)});}catch(error){console.warn('[Silly Teyvat] Dice model could not be displayed.',error);unavailable();return;}
-                dialog.dataset.phase='rolling';if(!skip)sound.toss(volume);run();
+                phase.send('ROLL');if(!skip)sound.toss(volume);run();
             }
             let startTime=0;
             function run(){startTime=performance.now();redraw=draw;cancelFrame(frame);frame=requestFrame(draw);}
-                function draw(now,lost=false){
-                    cancelFrame(frame);frame=0;if(!valid()){stop();return;}
-                    const ms=settled||skip||lost?1e6:now-startTime;let done=false;
-                    try{if(!lost)done=visual.draw(ms);const hits=visual.takeEvents?.();if(!skip&&!settled)sound.play(hits,volume);}catch(error){unavailable();return;}
-                    if(done||ms>=1e6){if(settled){if(!lost){tags(visual,result);placePicks();}}else void reveal();}
-                    if(!settled)frame=requestFrame(draw);
-                }
+            function draw(now,lost=false){
+                cancelFrame(frame);frame=0;if(!valid()){stop();return;}
+                const settled=phase.is('revealed');
+                const ms=settled||skip||lost?1e6:now-startTime;let done=false;
+                try{if(!lost)done=visual.draw(ms);const hits=visual.takeEvents?.();if(!skip&&!settled)sound.play(hits,volume);}catch(error){unavailable();return;}
+                if(done||ms>=1e6){if(settled){if(!lost){tags(visual,result);placePicks();}}else void reveal();}
+                if(!phase.is('revealed'))frame=requestFrame(draw);
+            }
             void start();
         });
     },dispose(){disposed=true;stop();sound.dispose();resize?.disconnect();abort.abort();stage?.dispose();stage=null;dialog.remove();}};

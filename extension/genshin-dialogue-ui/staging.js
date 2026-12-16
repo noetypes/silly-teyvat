@@ -14,7 +14,7 @@ export const MODEL_HEIGHTS = Object.freeze({'small female':.72,'medium female':.
 const UNSPECIFIED_HEIGHT = .9;
 export function modelHeight(ctx,character){if(!character)return UNSPECIFIED_HEIGHT;const props=characterProperties(ctx,character);return props.modelType==='custom'?props.modelScale/100:MODEL_HEIGHTS[props.modelType] ?? UNSPECIFIED_HEIGHT;}
 export const stagingDefaults = Object.freeze({nativeStaging:true,expressionMode:'page',spriteFocusMode:'page',spriteGlobalScale:100,spriteBaseHeight:88,spriteFocus:true,spriteFocusScale:105,spriteFocusDuration:.6,spriteFocusEasing:'ease',spriteDim:true,spriteDimBrightness:.55,spriteIdle:true,spriteCrowd:'auto',soloEnemySprite:false,soloCompanionSprite:false,spriteShadow:true,shadowX:15,shadowY:5,shadowBlur:9,spriteShake:false,spriteEmulation:false,maxViewableCharacters:5,personaSprite:false,personaSpriteFolder:'',personaSpriteExpression:'neutral',letterbox:'none',letterboxSize:8,letterboxColor:'#000000'});
-export const bounded = (value,min,max,fallback) => Number.isFinite(Number(value)) ? Math.min(max,Math.max(min,Number(value))) : fallback;
+export const bounded = (value,min,max,fallback) => { if (value === null || value === undefined || value === '') return fallback; const n = Number(value); return Number.isFinite(n) ? Math.min(max,Math.max(min,n)) : fallback; };
 export function characterPreferences(ctx,avatar){const p=mediaSettings(ctx);p.characterSprites ??= {};return p.characterSprites[avatar] ??= {};}
 export function expressionMode(ctx,message){const avatar=message.original_avatar || cardByName(ctx,message.name)?.avatar;const mode=ctx.extensionSettings.genshin_dialogue_ui?.characterSprites?.[avatar]?.expressionMode;return ['page','message'].includes(mode)?mode:ctx.extensionSettings.genshin_dialogue_ui?.expressionMode==='message'?'message':'page';}
 export function speakerAvatar(ctx,message){return message?.is_user?'__user__':message?.original_avatar || cardByName(ctx,message?.name)?.avatar || (!ctx.groupId?ctx.characters?.[ctx.characterId]?.avatar:'');}
@@ -26,10 +26,10 @@ export function roster(ctx){
 }
 // Global × character × exact-sprite percentages, read from current settings so a
 // Wardrobe size change also applies to scenes already saved in earlier messages.
-export function liveSpriteScale(ctx,s,character=stageCharacter(ctx,s)){
-    const prefs={...stagingDefaults,...ctx.extensionSettings?.genshin_dialogue_ui},cp=prefs.characterSprites?.[character?.avatar || s.avatar] || {};
-    const percent=prefs.spriteScales?.[spriteAudioKey(s.folder,s.src)] ?? 100;
-    return bounded(prefs.spriteGlobalScale,10,300,100)*bounded(cp.scale,10,300,100)*bounded(percent,10,300,100)/1000000;
+export function liveSpriteScale(ctx,s,character=stageCharacter(ctx,s),raw=ctx.extensionSettings?.genshin_dialogue_ui){
+    const cp=raw?.characterSprites?.[character?.avatar || s.avatar] || {};
+    const percent=raw?.spriteScales?.[spriteAudioKey(s.folder,s.src)] ?? 100;
+    return bounded(raw?.spriteGlobalScale ?? stagingDefaults.spriteGlobalScale,10,300,100)*bounded(cp.scale,10,300,100)*bounded(percent,10,300,100)/1000000;
 }
 export function stageScene(ctx,input,message){
     const prefs={...stagingDefaults,...ctx.extensionSettings.genshin_dialogue_ui},native=prefs.nativeStaging;
@@ -75,9 +75,12 @@ export function createStageRoster(inventory){
             const prior=base.find(s=>s.avatar?s.avatar===c.avatar && (c.avatar!=='__user__'||!s.personaAvatar||s.personaAvatar===c.personaAvatar):s.folder===c.folder);
             const list=await inventory(c.folder);
             if(!isCurrent())return null;
-            const current=prior?.folder===c.folder&&list.find(x=>new URL(x.path,location.href).pathname===new URL(prior.src,location.href).pathname);
+            const pathOf = src => { try { return new URL(src,location.href).pathname; } catch { return ''; } };
+            const stemOf = src => { try { return decodeURIComponent(pathOf(src).split('/').at(-1)).replace(/\.[^.]+$/,'').toLowerCase(); } catch { return ''; } };
+            const priorPath = prior?.folder===c.folder ? pathOf(prior.src) : '';
+            const current=priorPath&&list.find(x=>pathOf(x.path)===priorPath);
             const preferred=c.avatar==='__user__'?user.expression:'neutral';
-            const exact=c.avatar==='__user__'&&list.find(s=>decodeURIComponent(new URL(s.path,location.href).pathname.split('/').at(-1)).replace(/\.[^.]+$/,'').toLowerCase()===preferred.toLowerCase());
+            const exact=c.avatar==='__user__'&&list.find(s=>stemOf(s.path)===preferred.toLowerCase());
             const file=exact || (c.avatar==='__user__'?null:current) || list.find(s=>s.label===preferred) || list.find(s=>s.label===(ctx.extensionSettings.expressions?.fallback_expression || 'joy')) || list[0];
             let src=file?.path;
             if(!src&&prefs.spriteEmulation&&c.avatar!=='__user__')src=ctx.getThumbnailUrl?.('avatar',c.avatar) || `/characters/${encodeURIComponent(c.avatar)}`;
@@ -89,5 +92,17 @@ export function createStageRoster(inventory){
 }
 export function mountStageEffects({host,getContext}){
     const bars=document.createElement('div');bars.id='gi-letterbox';bars.setAttribute('aria-hidden','true');bars.innerHTML='<i></i><i></i>';host.append(bars);
-    return {sync(on,animated){const p={...stagingDefaults,...getContext().extensionSettings.genshin_dialogue_ui};bars.hidden=!on||p.letterbox==='none';bars.dataset.mode=p.letterbox;bars.style.setProperty('--gi-letterbox-size',`${bounded(p.letterboxSize,1,30,8)}v${p.letterbox==='vertical'?'w':'h'}`);bars.style.setProperty('--gi-letterbox-color',/^#[a-f0-9]{6}$/i.test(p.letterboxColor)?p.letterboxColor:'#000000');document.body.classList.toggle('gi-sprite-speaking',Boolean(on&&animated));},dispose(){bars.remove();document.body.classList.remove('gi-sprite-speaking');}};
+    let lastMode='',lastSize='',lastColor='',lastHidden=null,lastSpeaking=null;
+    return {sync(on,animated){
+        const p=getContext().extensionSettings.genshin_dialogue_ui || {};
+        const mode=p.letterbox ?? stagingDefaults.letterbox,hidden=!on||mode==='none';
+        const size=`${bounded(p.letterboxSize ?? stagingDefaults.letterboxSize,1,30,8)}v${mode==='vertical'?'w':'h'}`;
+        const rawColor=p.letterboxColor ?? stagingDefaults.letterboxColor,color=/^#[a-f0-9]{6}$/i.test(rawColor)?rawColor:'#000000';
+        const speaking=Boolean(on&&animated);
+        if(hidden!==lastHidden){lastHidden=hidden;bars.hidden=hidden;}
+        if(mode!==lastMode){lastMode=mode;bars.dataset.mode=mode;}
+        if(size!==lastSize){lastSize=size;bars.style.setProperty('--gi-letterbox-size',size);}
+        if(color!==lastColor){lastColor=color;bars.style.setProperty('--gi-letterbox-color',color);}
+        if(speaking!==lastSpeaking){lastSpeaking=speaking;document.body.classList.toggle('gi-sprite-speaking',speaking);}
+    },dispose(){bars.remove();document.body.classList.remove('gi-sprite-speaking');}};
 }

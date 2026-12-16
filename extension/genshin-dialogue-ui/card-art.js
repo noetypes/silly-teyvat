@@ -8,14 +8,20 @@ import {cardArtFor,cardArtReady} from './card-art-store.js';
 
 const CARD_RATIO = 208 / 248;
 
-const TARGETS = [
-    '#right-nav-panel .character_select:not(.inline_avatar) .avatar img', // character list
+const PANEL_SELECTORS = [
+    '.character_select:not(.inline_avatar) .avatar img', // character list
     '#avatar_load_preview', // character editor
-    '#right-nav-panel .hotswap .avatar img', // favorites above the character list
-    '#right-nav-panel .group_member .avatar img', // group members / add members
-    '#right-nav-panel .avatar_collage img', // group avatar collages
-    '#right-nav-panel .group_select .avatar:not(.avatar_collage) img', // a group's own portrait in the character list
+    '.hotswap .avatar img', // favorites above the character list
+    '.group_member .avatar img', // group members / add members
+    '.avatar_collage img', // group avatar collages
+    '.group_select .avatar:not(.avatar_collage) img', // a group's own portrait in the character list
     '#group_avatar_preview .avatar img', // the group editor's portrait (a journey's stored card copy)
+];
+
+const PANEL_TARGETS = PANEL_SELECTORS.join(',');
+
+const TARGETS = [
+    ...PANEL_SELECTORS.map(s => s.startsWith('#') ? s : `#right-nav-panel ${s}`),
     '#chat .recentChat .avatar img', // Recent Chats on the welcome screen
     'body.gi-history #chat .mes .avatar img', // Dialogue Review
     'body.gi-classic #chat .mes .avatar img', // the classic chat, with Story view off
@@ -31,17 +37,22 @@ function mark(img, kind) {
     img.classList.toggle('gi-card-img', kind === 'art' || kind === 'tcg');img.classList.toggle('gi-card-img-tcg', kind === 'tcg');img.classList.toggle('gi-card-img-frame', kind === 'frame');
     if (!box) return;
     if (box.classList.contains('avatar_collage')) {
+        if (!kind) {
+            box.classList.remove('gi-card-collage');
+            box.style.removeProperty('--gi-cards');
+            box.style.removeProperty('--gi-card-w');
+            return;
+        }
         const count = box.querySelectorAll('img').length;
-        box.classList.toggle('gi-card-collage', Boolean(kind)); box.style.setProperty('--gi-cards', count);
+        box.classList.add('gi-card-collage'); box.style.setProperty('--gi-cards', count);
         box.style.setProperty('--gi-card-w', `${(box.clientHeight || 90) * CARD_RATIO * (count > 2 ? .7 : .8)}px`); return;
     }
     box.classList.toggle('gi-card-art', kind === 'art' || kind === 'tcg'); box.classList.toggle('gi-card-frame', kind === 'frame');
 }
 // A solo journey's portrait is a cropped copy stored in the group, so it is drawn from the card it was taken from.
 // The group editor's portrait has no row naming its group, so it is the group whose stored portrait it shows.
-function journeyCard(img, ctx) {
+function journeyCard(img, src, ctx) {
     const row = img.closest('[data-group], .group_select'), id = row?.dataset.group ?? row?.dataset.grid ?? row?.getAttribute('grid');
-    const src = img.getAttribute('src');
     const group = id ? ctx.groups?.find(g => String(g.id) === String(id)) : img.closest('#group_avatar_preview') ? ctx.groups?.find(g => g.avatar_url === src) : null;
     return group?.silly_teyvat_journey?.source?.avatar || null;
 }
@@ -49,7 +60,7 @@ function journeyCard(img, ctx) {
 function cardOf(img, src, ctx) {
     const persona = thumbFile(src, 'persona');
     if (persona) return {known: true, card: linkedCard(ctx, persona)};
-    const file = thumbFile(src) || (src.startsWith('data:') ? journeyCard(img, ctx) : null);
+    const file = thumbFile(src) || (src.startsWith('data:') ? journeyCard(img, src, ctx) : null);
     if (!file) return {known: false};
     // A journey the player began as a persona names the persona ("persona:File.png").
     if (typeof file === 'string' && file.startsWith('persona:') && !cardByAvatar(ctx, file)) return {known: true, card: linkedCard(ctx, file.slice('persona:'.length))};
@@ -97,10 +108,34 @@ export function cardPortrait(ctx, card) {
 
 export function mountCardArt({getContext, root = document}) {
     let frame = 0;
-    function scan() { frame = 0; const ctx = getContext(); for (const img of root.querySelectorAll(TARGETS)) apply(img, ctx); }
+    function scan() {
+        frame = 0;
+        const ctx = getContext();
+        const nav = root.querySelector('#right-nav-panel');
+        if (nav) {
+            for (const img of nav.querySelectorAll(PANEL_TARGETS)) apply(img, ctx);
+        } else {
+            const editor = root.querySelector('#avatar_load_preview');
+            if (editor) apply(editor, ctx);
+            for (const img of root.querySelectorAll('#group_avatar_preview .avatar img')) apply(img, ctx);
+        }
+        const userBlock = root.querySelector('#user_avatar_block');
+        if (userBlock) for (const img of userBlock.querySelectorAll('.avatar img')) apply(img, ctx);
+        const chatEl = root.querySelector('#chat');
+        if (chatEl) {
+            if (chatEl.getElementsByClassName('recentChat').length) {
+                for (const img of chatEl.querySelectorAll('.recentChat .avatar img')) apply(img, ctx);
+            }
+            if (document.body.classList.contains('gi-history') || document.body.classList.contains('gi-classic')) {
+                for (const img of chatEl.querySelectorAll('.mes .avatar img')) apply(img, ctx);
+            }
+        }
+        // Discard mutations caused by our own src rewrites so scan() never re-triggers itself.
+        observer.takeRecords();
+    }
     const queue = () => { if (!frame) frame = requestAnimationFrame(scan); };
     const observer = new MutationObserver(queue);
-    const panel = root.querySelector('#right-nav-panel') || root.body;
+    const panel = root.querySelector('#right-nav-panel');
     if (panel) observer.observe(panel, {childList: true, subtree: true, attributes: true, attributeFilter: ['src']});
     const personas = root.querySelector('#persona-management-block');
     if (personas && personas !== panel) observer.observe(personas, {childList: true, subtree: true, attributes: true, attributeFilter: ['src']});
@@ -125,7 +160,7 @@ export function mountCardArt({getContext, root = document}) {
         dispose() {
             disposed = true; observer.disconnect(); recent.disconnect(); cancelAnimationFrame(frame);
             for (const img of root.querySelectorAll(`${TARGETS}, img[data-gi-thumb], img.gi-card-img, img.gi-card-img-frame`)) clear(img);
-            for (const box of root.querySelectorAll('.avatar.gi-mes-card, .avatar.gi-card-frame, .avatar.gi-card-art')) { box.classList.remove('gi-mes-card', 'gi-mes-card-tcg', 'gi-card-art', 'gi-card-tcg', 'gi-card-frame'); box.style.removeProperty('--gi-mes-card'); }
+            for (const box of root.querySelectorAll('.avatar.gi-mes-card, .avatar.gi-card-frame, .avatar.gi-card-art')) { box.classList.remove('gi-mes-card', 'gi-mes-card-tcg', 'gi-card-art', 'gi-card-frame'); box.style.removeProperty('--gi-mes-card'); }
             document.body.classList.remove('gi-card-art-on');
         },
     };

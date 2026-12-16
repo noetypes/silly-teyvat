@@ -261,7 +261,8 @@ export function localUrl(path){
 async function sameFile(release,path,{fetcher,signal}){
     const url=localUrl(path);if(!url)return false;
     const response=await fetcher(url,{cache:'no-store',signal}).catch(error=>{if(error?.name==='AbortError')throw error;return null;});
-    if(!response?.ok||Number(response.headers?.get?.('content-length') ?? release.files[path].size)!==release.files[path].size){await response?.body?.cancel?.();return false;}
+    const encoding=response?.headers?.get?.('content-encoding'),length=encoding&&encoding!=='identity'?null:response?.headers?.get?.('content-length');
+    if(!response?.ok||(length!=null&&length!==''&&Number(length)!==release.files[path].size)){await response?.body?.cancel?.();return false;}
     try{await verified(release,path,await response.blob());return true;}catch{return false;}
 }
 // Narrows a plan to what this server lacks. A first install or a repair keeps whatever is already

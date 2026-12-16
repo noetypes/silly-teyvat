@@ -14,8 +14,10 @@
 #gi-wardrobe {
     --cs-g0: #141b2f; --cs-g1: #1f2a47; --cs-g2: #2c3a5d; --cs-g3: #3a4a6b; --cs-g4: #222c41; --cs-g5: #1a2336; --cs-g6: #151c2c; --cs-cloud: #7f93c8; --cs-shade: #0b1228; --cs-hi: #f2dca0; --cs-band: #0a0f1e73;
     --cs-side: clamp(340px, 31vw, 580px); --cs-gutter: clamp(56px, 5vw, 96px);
-    overflow: hidden;
+    overflow: hidden; contain: layout style;
     background: linear-gradient(180deg, var(--cs-g0), var(--cs-g1) 32%, var(--cs-g2) 50%, var(--cs-g3) 61%, var(--cs-g4) 73%, var(--cs-g5) 88%, var(--cs-g6));
+}
+#gi-wardrobe.gi-cs-ready {
     transition: --cs-g0 110ms linear, --cs-g1 110ms linear, --cs-g2 110ms linear, --cs-g3 110ms linear, --cs-g4 110ms linear, --cs-g5 110ms linear, --cs-g6 110ms linear, --cs-cloud 110ms linear, --cs-shade 110ms linear, --cs-hi 110ms linear;
 }
 /* Sky stops measured from the game's character screen. The bright band ends in a dark horizon at about 72%. */
@@ -27,18 +29,10 @@
 #gi-wardrobe[data-element="Cryo"] { --cs-g0: #297d97; --cs-g1: #3d8ca1; --cs-g2: #68c3ce; --cs-g3: #7edae6; --cs-g4: #4ea0b3; --cs-g5: #24708f; --cs-g6: #1e688d; --cs-cloud: #d6f6ff; --cs-shade: #174a68; --cs-hi: #c2f2ff; --cs-band: #10324873; }
 #gi-wardrobe[data-element="Geo"] { --cs-g0: #876d30; --cs-g1: #9c8439; --cs-g2: #b2994b; --cs-g3: #b69e4f; --cs-g4: #88722a; --cs-g5: #8b7328; --cs-g6: #705f20; --cs-cloud: #ffe9a0; --cs-shade: #5e4816; --cs-hi: #ffe79c; --cs-band: #43361473; }
 
-/* ---------- Sky: nebulae drawn from a seamless mask, moved by the compositor ---------- */
-#gi-wardrobe .gi-cs-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+/* ---------- Sky: nebulae and stars drawn on the backdrop canvas ---------- */
+#gi-wardrobe .gi-cs-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
 #gi-wardrobe :is(.gi-cs-sky canvas, canvas.gi-cs-motes) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#gi-wardrobe .gi-cs-nebula { position: absolute; top: -6%; left: -100%; width: 200%; height: 112%; opacity: 0; will-change: transform; animation: cs-roll var(--cs-roll) linear infinite; transition: opacity 900ms ease; background: var(--cs-cloud); -webkit-mask: var(--cs-mask) 0 0 / 50% 100% repeat-x; mask: var(--cs-mask) 0 0 / 50% 100% repeat-x; }
-/* In the game the clouds barely move while the stars drift across them, so the rolls here are minutes long. */
-#gi-wardrobe .gi-cs-nebula-shade { --cs-mask: var(--cs-nebula-b); --cs-roll: 720s; background: var(--cs-shade); animation-delay: -200s; }
-#gi-wardrobe .gi-cs-nebula-far { --cs-mask: var(--cs-nebula-a); --cs-roll: 600s; animation-delay: -120s; }
-#gi-wardrobe .gi-cs-nebula-near { --cs-mask: var(--cs-nebula-b); --cs-roll: 420s; scale: 1 -1; }
-#gi-wardrobe .gi-cs-sky[style*="--cs-nebula-b"] .gi-cs-nebula-shade { opacity: .56; }
-#gi-wardrobe .gi-cs-sky[style*="--cs-nebula-b"] .gi-cs-nebula-far { opacity: .26; }
-#gi-wardrobe .gi-cs-sky[style*="--cs-nebula-b"] .gi-cs-nebula-near { opacity: .17; }
-@keyframes cs-roll { to { transform: translate3d(50%, 0, 0); } }
+#gi-wardrobe .gi-cs-nebula { display: none; }
 @keyframes cs-rail-dim { 16%, 66% { opacity: .36; } }
 #gi-wardrobe canvas.gi-cs-motes { z-index: 3; }
 
@@ -79,15 +73,14 @@
 #gi-wardrobe .gi-cs-zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 #gi-wardrobe .gi-cs-zoom:hover, #gi-wardrobe .gi-cs-zoom[aria-pressed="true"] { background: #4f5a70 padding-box; color: #fff; box-shadow: 0 0 0 1.5px #fff; }
 #gi-wardrobe .gi-cs-zoom[aria-pressed="true"] svg path { d: path("m15.5 15.5 5 5M7.5 10.5h6"); }
-/* The screen opens through a few shards of itself, over the scene it interrupts. */
-#gi-wardrobe[open] { animation: cs-open 340ms cubic-bezier(.3, .6, .3, 1) backwards; }
-#gi-wardrobe::backdrop { animation: cs-backdrop 340ms ease backwards; }
+/* The screen opens cleanly on the compositor, over the scene it interrupts. */
+#gi-wardrobe[open] { animation: cs-open 260ms cubic-bezier(.3, .6, .3, 1) backwards; }
+#gi-wardrobe::backdrop { animation: cs-backdrop 260ms ease backwards; }
 @keyframes cs-open {
-    0% { opacity: .2; clip-path: polygon(0 58%, 34% 40%, 58% 74%, 72% 100%, 72% 100%, 18% 100%, 0 100%, 0 100%, 0 30%, 24% 12%, 30% 0, 0 0); }
-    55% { opacity: 1; }
-    100% { opacity: 1; clip-path: polygon(0 0, 40% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 100%, 0 30%, 0 0, 0 0, 0 0); }
+    from { opacity: 0; transform: scale(1.03); }
+    to { opacity: 1; transform: none; }
 }
-@keyframes cs-backdrop { from { background: #070b1400; } }
+@keyframes cs-backdrop { from { opacity: 0; } to { opacity: 1; } }
 /* A character arrives washed in their element's light, which drains away as the beams thin. */
 #gi-wardrobe .gi-cs-tint { position: absolute; display: none; pointer-events: none; transform: var(--cs-camera, none); transform-origin: 50% 6%; background: linear-gradient(color-mix(in srgb, var(--cs-g3) 70%, #fff), color-mix(in srgb, var(--cs-g3) 86%, #fff)); -webkit-mask: var(--cs-sprite) 50% 100% / contain no-repeat; mask: var(--cs-sprite) 50% 100% / contain no-repeat; }
 #gi-wardrobe.gi-cs-arrive .gi-cs-tint { display: block; animation: cs-tint 560ms cubic-bezier(.3, .3, .4, 1) both; }

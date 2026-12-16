@@ -32,7 +32,7 @@ export function nameTagNames(ctx,message,prefs={}){
 function tagPattern(names,flags='giu'){
     if(!names.length)return null;
     const alternatives=names.map(escapeRegExp).join('|');
-    return new RegExp(`(^|\\n)[ \\t]*${WRAP}[\\[(]?(?:${alternatives})[\\])]?${WRAP}[ \\t]*[:：][ \\t]*${WRAP}[ \\t]*`,flags);
+    return new RegExp(`(^|\\n)[ \\t]*(${WRAP})[\\[(]?(?:${alternatives})[\\])]?(?:\\2[ \\t]*[:：]|[ \\t]*[:：]\\2?)[ \\t]*`,flags);
 }
 export function stripNameTags(text,names,guestNames=null){
     const pattern=tagPattern(names);if(!pattern||typeof text!=='string')return text;

@@ -39,17 +39,26 @@ export function giftTrustOverrides(ctx,card){
     for(const [id,value] of Object.entries(saved && typeof saved==='object'?saved:{})){const change=cleanGiftChange(value);if(ITEMS[id]&&change!==null)out[id]=change;}
     return out;
 }
+// Precomputed base tastes for one character, for bulk lookups (such as the Gifts drawer).
+export function giftBaseTastes(ctx,card){
+    const tastes=baseTastes(ctx,resolve(ctx,card));
+    const likes=new Set(tastes?.likes),dislikes=new Set(tastes?.dislikes),written=tastes?.change;
+    const verdict=id=>likes.has(id)?'liked':dislikes.has(id)?'disliked':'neutral';
+    const change=id=>{
+        const w=written?.[id];
+        if(Number.isFinite(w))return w;
+        const v=verdict(id);
+        return v==='liked'?INFERRED.liked[ITEMS[id]?.rarity] ?? INFERRED.liked[1]:v==='disliked'?INFERRED.disliked:GIFT_CHANGE.neutral;
+    };
+    return {verdict,change};
+}
 // Tastes as written and worked out from element and weapon, before any change set in the Gifts menu.
 export function defaultGiftVerdict(ctx,card,id){
-    const tastes=baseTastes(ctx,resolve(ctx,card));
-    return tastes?.likes.includes(id)?'liked':tastes?.dislikes.includes(id)?'disliked':'neutral';
+    return giftBaseTastes(ctx,card).verdict(id);
 }
 // The change a card gives before anything set in the Gifts menu.
 export function defaultGiftChange(ctx,card,id){
-    const tastes=baseTastes(ctx,resolve(ctx,card)),written=tastes?.change?.[id];
-    if(Number.isFinite(written))return written;
-    const verdict=tastes?.likes.includes(id)?'liked':tastes?.dislikes.includes(id)?'disliked':'neutral';
-    return verdict==='liked'?INFERRED.liked[ITEMS[id]?.rarity] ?? INFERRED.liked[1]:verdict==='disliked'?INFERRED.disliked:GIFT_CHANGE.neutral;
+    return giftBaseTastes(ctx,card).change(id);
 }
 export function giftChange(ctx,card,id){
     card=resolve(ctx,card);

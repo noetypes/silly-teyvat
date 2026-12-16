@@ -129,8 +129,9 @@ export function savePersonaProfile(ctx,card,values){
 export function embodyCard(ctx,avatar,card,{replaceDescription=true}={}){
     const power=ctx.powerUserSettings;if(!power||!avatar||!card)return false;
     power.personas ??= {};power.persona_descriptions ??= {};
-    const description=card.data?.description || card.description || '',before=JSON.stringify([personaLinks(ctx)[avatar],power.personas[avatar],power.persona_descriptions[avatar]?.description]);
-    if(personaLinks(ctx)[avatar]!==card.avatar)linkPersona(ctx,avatar,card.avatar);
+    const description=card.data?.description || card.description || '';
+    const prevLink=personaLinks(ctx)[avatar],prevName=power.personas[avatar],prevDesc=power.persona_descriptions[avatar]?.description;
+    if(prevLink!==card.avatar)linkPersona(ctx,avatar,card.avatar);
     power.personas[avatar]=card.name;
     // A card that has not loaded its long fields yet keeps the persona's description as it is. A persona chosen in
     // SillyTavern's list keeps a description written for it (the Travelers' among them) and only fills an empty one.
@@ -138,7 +139,7 @@ export function embodyCard(ctx,avatar,card,{replaceDescription=true}={}){
     if((description||!card.shallow)&&(replaceDescription||!own))power.persona_descriptions[avatar]={...power.persona_descriptions[avatar],description};
     const prefs=mediaSettings(ctx);
     if(!prefs.personaSprites?.[avatar]){const folder=ctx.extensionSettings.expressionOverrides?.find(x=>x.name===card.avatar.replace(/\.[^.]+$/,''))?.path || card.name;prefs.personaSprites ??= {};prefs.personaSprites[avatar]={enabled:true,folder,expression:'neutral'};}
-    const changed=before!==JSON.stringify([personaLinks(ctx)[avatar],power.personas[avatar],power.persona_descriptions[avatar]?.description]);
+    const changed=prevLink!==personaLinks(ctx)[avatar]||prevName!==power.personas[avatar]||prevDesc!==power.persona_descriptions[avatar]?.description;
     if(changed)ctx.saveSettingsDebounced?.();
     return changed;
 }
@@ -200,11 +201,7 @@ export function createPersonaAdapter(getContext) {
                 const upload=await fetch('/api/avatars/upload',{method:'POST',headers:ctx.getRequestHeaders({omitContentType:true}),body:form});
                 if (!upload.ok) throw new Error(`Could not create the persona (${upload.status}).`);
                 if((await upload.json()).path!==avatar)throw new Error('The server returned an unexpected persona name.');
-                power.personas[avatar]=card.name;
-                power.persona_descriptions[avatar]={description:card.data?.description || card.description || '',title:'',lorebook:card.data?.extensions?.world || '',position:0,depth:2,role:0};
-                linkPersona(ctx,avatar,card.avatar);
-                const folder=ctx.extensionSettings.expressionOverrides?.find(x=>x.name===card.avatar.replace(/\.[^.]+$/,''))?.path || card.name;
-                const prefs=mediaSettings(ctx);prefs.personaSprites ??= {};prefs.personaSprites[avatar]={enabled:true,folder,expression:'neutral'};
+                power.persona_descriptions[avatar]={description:'',title:'',lorebook:card.data?.extensions?.world || '',position:0,depth:2,role:0};
             }
             embodyCard(ctx,avatar,card);
             if (ctx.userAvatar!==undefined && !nativePersonas) {ctx.userAvatar=avatar;ctx.name1=card.name;}

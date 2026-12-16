@@ -14,7 +14,7 @@ const STAT_NAMES={atk:'Damage dealt ↑',guard:'Damage taken ↓',crit:'Crit cha
 const TYPE_NAMES={damage:'Damage',heal:'Heal',shield:'Shield',buff:'Buff',debuff:'Debuff',summon:'Summon',energy:'Energy',cleanse:'Cleanse',hpcost:'HP cost (%)'};
 const num=(value,min,max,fallback)=>{const n=Math.round(Number(value));return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;};
 
-export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},onElementChange=()=>{},onHealthChange=()=>{}}){
+export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},onElementChange=()=>{},onHealthChange=()=>{},onKitChange=()=>{}}){
     const abort=new AbortController();let kit=null,card=null;
     panel.classList.add('gi-moveset');
     const plainKey=()=>card?.isPersona?(linkedCard(getContext(),card.personaAvatar)?.avatar || card.avatar):card?.avatar;
@@ -37,15 +37,16 @@ export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},
             ${t==='summon'?`<label>Heal<input data-f="heal" type="number" min="0" max="99" value="${esc(effect.heal ?? 0)}"></label>`:''}
             <button type="button" data-remove-effect aria-label="Remove effect">×</button></div>`;
     }
-    function render(){
+    function render(working=null,maxHpValue=null){
         card=getCharacter();panel.hidden=!card;if(!card)return;
         const ctx=getContext(),props=characterProperties(ctx,card),enemy=props.role==='enemy';
-        kit=structuredClone(kitForCard(ctx,card));
+        kit=working || structuredClone(kitForCard(ctx,card));
         const element=enemy?kit.element:props.element;
+        const maxHp=maxHpValue!==null?maxHpValue:props.maxHp;
         const resonance=!enemy&&traveler()?`<label class="gi-traveler-element" title="The element ${esc(card.name)} resonates with. Each element has its own Skill and Burst, and a Statue of The Seven changes it too.">Element<select data-traveler-element>${TRAVELER_ELEMENTS.map(x=>opt(x)).join('')}</select></label>`:'';
         panel.innerHTML=`<h3 class="gi-cs-heading">Stats</h3>
             <div class="gi-moveset-head">${resonance}
-                ${card.isPersona?'':`<label title="Health changes apply to new encounters. Existing encounters keep their HP.">Maximum HP<input data-k="maxHp" type="number" min="1" max="100000" step="1" value="${esc(props.maxHp)}"></label>`}
+                ${card.isPersona?'':`<label title="Health changes apply to new encounters. Existing encounters keep their HP.">Maximum HP<input data-k="maxHp" type="number" min="1" max="100000" step="1" value="${esc(maxHp)}"></label>`}
                 <label>Role<select data-k="role">${[...ROLES,'Enemy'].map(x=>opt(x)).join('')}</select></label>
                 ${enemy?`<label>Element<select data-k="element">${['Physical',...ELEMENTS].map(x=>opt(x)).join('')}</select></label>
                 <label>Shield<input data-k="shield" type="number" min="0" max="99" value="${esc(kit.shield || 0)}"></label>
@@ -148,28 +149,17 @@ export function mountMovesetEditor({panel,getContext,getCharacter,status=()=>{},
                 const hpChanged=hpField&&hp!==characterProperties(ctx,card).maxHp;
                 saveKitOverride(ctx,saveKey(),{...next,moves:next.moves});
                 if(hpChanged)saveCharacterProperties(ctx,card,{maxHp:hp});
-                render();if(hpChanged)onHealthChange();
+                render();onKitChange();if(hpChanged)onHealthChange();
                 status(`${card.name}'s moveset saved. It applies from the next round${hpChanged?'; the new Maximum HP applies to new encounters':''}.`);
             }catch(error){status(error.message);}
             return;
         }
-        if(event.target.closest('[data-reset-kit]')){event.stopPropagation();const ctx=getContext();resetKitOverride(ctx,saveKey());if(saveKey()!==plainKey())resetKitOverride(ctx,plainKey());const hpReset=resetMaxHp(ctx,card);render();if(hpReset)onHealthChange();status(`${card.name}'s moveset is back to its default.`);}
+        if(event.target.closest('[data-reset-kit]')){event.stopPropagation();const ctx=getContext();resetKitOverride(ctx,saveKey());if(saveKey()!==plainKey())resetKitOverride(ctx,plainKey());const hpReset=resetMaxHp(ctx,card);render();onKitChange();if(hpReset)onHealthChange();status(`${card.name}'s moveset is back to its default.`);}
     },{signal:abort.signal});
-    // Re-render from the working copy (keeps unsaved edits).
+    // Re-render from the working copy (keeps unsaved edits including Maximum HP).
     function rebuild(){
-        const working=kit;
-        render();kit=working;
-        // Restore working values into the fresh form.
-        const head=panel.querySelector('.gi-moveset-head');for(const [k,v] of Object.entries(working)){const node=head.querySelector(`[data-k="${k}"]`);if(!node)continue;if(node.type==='checkbox')node.checked=Boolean(v);else node.value=v ?? '';}
-        working.moves.forEach((move,i)=>{
-            const section=panel.querySelector(`.gi-move-edit[data-move="${i}"]`);
-            section.querySelector('[data-m="name"]').value=move.name;for(const k of ['miss','cost','cooldown']){const n=section.querySelector(`[data-m="${k}"]`);if(n)n.value=move[k] ?? '';}
-            const props=characterProperties(getContext(),card),enemy=props.role==='enemy',fallback=move.kind==='normal'&&!enemy?(working.weapon==='catalyst'?props.element:'Physical'):undefined;
-            section.querySelector('[data-m="element"]').value=!move.element||move.element===fallback?'':move.element;
-            section.querySelector('.gi-effects').innerHTML=move.effects.map((e,j)=>effectRow(e,i,j)).join('');
-            move.effects.forEach((e,j)=>{const row=section.querySelector(`[data-effect="${j}"]`);if(row.dataset.fixed)return;row.querySelector('[data-f="type"]').value=e.type;if(row.querySelector('[data-f="stat"]'))row.querySelector('[data-f="stat"]').value=e.stat;row.querySelector('[data-f="target"]').value=e.target;});
-        });
-        describe();
+        const hpField=panel.querySelector('[data-k="maxHp"]');
+        render(kit,hpField?hpField.value:null);
     }
-    return {refresh:render,dispose(){abort.abort();}};
+    return {refresh:()=>render(),dispose(){abort.abort();}};
 }

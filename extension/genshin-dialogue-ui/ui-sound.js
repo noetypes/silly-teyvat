@@ -25,7 +25,7 @@ export function createUiSound({getVolume=()=>1,makeContext=sharedAudioContext,fe
         return !disposed&&ctx?.state==='running';
     }
     function clip(name){
-        if(!clips.has(name))clips.set(name,fetchClip(clipUrl(name)).then(response=>{if(!response.ok)throw new Error(`Missing sound: ${name}`);return response.arrayBuffer();}).then(data=>ctx.decodeAudioData(data)).catch(error=>{console.warn('[Silly Teyvat]',error.message);return null;}));
+        if(!clips.has(name)){const audio=ctx;clips.set(name,fetchClip(clipUrl(name)).then(response=>{if(!response.ok)throw new Error(`Missing sound: ${name}`);return response.arrayBuffer();}).then(data=>disposed||!audio?null:audio.decodeAudioData(data)).catch(error=>{console.warn('[Silly Teyvat]',error.message);return null;}));}
         return clips.get(name);
     }
     return {

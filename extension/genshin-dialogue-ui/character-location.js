@@ -17,7 +17,7 @@ import {baseName} from './card-name.js';
 // resumes there instead, and group conversion or history views never move it.
 export const hasSavedLocation=ctx=>Boolean(travelState(ctx).location?.id);
 export function startCharacterAtHome(ctx,random=Math.random){
-    if(ctx.groupId)return startGroupAtHome(ctx);
+    if(ctx.groupId)return startGroupAtHome(ctx,random);
     if(inPartyChat(ctx))return false;
     const character=ctx.characters?.[ctx.characterId];if(!character||playedAvatars(ctx).has(character.avatar))return false;
     if(hasSavedLocation(ctx))return false;
@@ -95,7 +95,7 @@ export function startGroupAtHome(ctx,random=Math.random){
     const homes=(members.length?members:[linkedCard(ctx)?.avatar]).map(a=>defaultCharacterLocation(ctx,a)).filter(home=>home&&points.some(p=>p.location.id===home.id));
     state.groupHomeStart=true;
     if(!homes.length){saveTravel(ctx);return false;}
-    const home=homes[Math.floor(random()*homes.length)];
+    const home=homes[Math.min(homes.length-1,Math.floor(random()*homes.length))];
     state.core=[...members];state.managed=[];
     for(const avatar of members)state.placements[avatar]=home.id;
     teleportTo(ctx,home.id,{record:false});

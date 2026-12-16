@@ -69,20 +69,21 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     host.append(mini,dialog);
     const abort=new AbortController(),$=s=>dialog.querySelector(s),sidebar=$('.gi-map-sidebar'),list=$('.gi-map-waypoint-list');
     let wildLocation;
-    let map,minimap,markers,draftMarker,selectedId,draft,visible=false,enabled=false,disposed=false,opener,revision=0,chatKey='',signature='',miniKey='',viewLocation=null,regionFilter='',lastRegion=null,pendingBanner='',veil,banner,bannerTimer,veilTimer;
+    let map,minimap,markers,draftMarker,selectedId,draft,visible=false,enabled=false,disposed=false,opener,revision=0,chatKey='',signature='',miniKey='',lastMapViewport='',viewLocation=null,regionFilter='',lastRegion=null,pendingBanner='',veil,banner,bannerTimer,veilTimer;
+    // Leaving placement drops the draft whatever the next state is.
+    const stopPlacing=()=>{if(!draft&&!draftMarker)return;draft=null;paintDraft();};
+    const exitPlacement=(_,to)=>{if(to!=='place'&&to!=='editor')stopPlacing();};
     // What the card beside the map shows. Placing and editing are states of this one machine, not flags beside it:
     // a draft marker exists exactly in 'place' and 'editor', and leaving them always throws it away.
     const view=createMachine({name:'world-map-view',initial:'list',states:{
         list:{on:{SELECT:'details',PLACE:'place',EDIT:'editor',LIST:{target:'list',internal:true},CLOSE:{target:'list',internal:true}}},
         details:{on:{SELECT:'details',PLACE:'place',EDIT:'editor',LIST:'list',CLOSE:'list'}},
-        place:{on:{SELECT:'details',PLACE:'place',EDIT:'editor',LIST:'list',CLOSE:'list'}},
-        editor:{on:{SELECT:'details',PLACE:'place',EDIT:'editor',LIST:'list',CLOSE:'list'}},
+        place:{on:{SELECT:'details',PLACE:'place',EDIT:'editor',LIST:'list',CLOSE:'list'},exit:exitPlacement},
+        editor:{on:{SELECT:'details',PLACE:'place',EDIT:'editor',LIST:'list',CLOSE:'list'},exit:exitPlacement},
     },onChange:state=>{
         dialog.dataset.view=state;sidebar.hidden=state==='list';if(state!=='list'&&compact())setPanel(false);
         $('.gi-map-canvas').classList.toggle('gi-placing-waypoint',state==='place'||state==='editor');
     }});
-    // Leaving placement drops the draft whatever the next state is.
-    const stopPlacing=()=>{draft=null;paintDraft();};
     const placing=()=>view.is('place','editor'),editing=()=>view.is('editor');
     // At most one long job at a time (teleport, save, resuming a journey); everything else waits for it.
     const task=createMachine({name:'world-map-task',initial:'idle',states:{
@@ -94,7 +95,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     // be resumed, and Teleport becomes "Start journey here", which starts a solo journey at that waypoint.
     // Nothing that writes to the open chat is offered, since the welcome page's chat is never saved.
     const browsing=()=>Boolean(startJourney)&&noChatOpen(getContext());
-    const go=(event,payload)=>{const was=view.state,ok=view.send(event,payload);if(ok&&(was==='place'||was==='editor')&&!view.is('place','editor'))stopPlacing();return ok;};
+    const go=(event,payload)=>view.send(event,payload);
     const rosterPicker=mountLocationRosterPicker({host,getContext,onChange:()=>{onChange();refresh({sidebarRefresh:true});}});
     // Starting a journey at a waypoint where several characters live: the player chooses who to begin it with.
     const chooser=document.createElement('dialog');chooser.id='gi-journey-start';chooser.setAttribute('aria-labelledby','gi-journey-start-title');
@@ -116,7 +117,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     const wildMenu=mountWildernessMenu({host:dialog,getContext,getLocation:()=>wildLocation,onChange:()=>{onChange();refresh({sidebarRefresh:true});},status:text=>status(text)});
     const cardPoolMenu=mountCardPoolMenu({host:dialog,getContext,getLocation:()=>wildLocation,onChange:()=>{onChange();refresh({sidebarRefresh:true});},status:text=>status(text)});
     const identity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
-    const status=text=>{const p=$('footer > p');p.textContent=text;p.classList.remove('gi-toast');void p.offsetWidth;p.classList.toggle('gi-toast',Boolean(text));};
+    const status=text=>{const p=$('footer > p');if(p.textContent!==text)p.textContent=text;p.classList.remove('gi-toast');if(text){void p.offsetWidth;p.classList.add('gi-toast');}};
     const element=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
     const compact=()=>globalThis.matchMedia?.('(max-width: 600px), (max-height: 550px)').matches;
     function button(text,action){const b=element('button',text);b.type='button';b.dataset.map=action;return b;}
@@ -222,12 +223,12 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     }
     let pins,minimapTimer=0;
     const clearMinimapTimer=()=>{if(minimapTimer){clearTimeout(minimapTimer);minimapTimer=0;}};
-    function ensureMap(){
+    function ensureMap(initialCenter=[1700,500],initialZoom=-3){
         if(map)return;map=makeMap($('.gi-map-canvas'),{zoomControl:false,animate:true});
         pins=flightPins(map,flightList);pins.prepare([waypointGlyph,statueIcon,domainIcon,QUEST_MARKER]);
         markers=L.layerGroup().addTo(map);
         const range=$('.gi-map-zoom-range');range.min=map.getMinZoom();range.max=map.getMaxZoom();
-        map.setView([1700,500],-3);map.on('zoomend moveend',updateScale);map.on('move zoom',scheduleCull);map.on('zoomend moveend',()=>cullMarkers());map.on('moveend',paintRegionBar);
+        map.setView(initialCenter,initialZoom,{animate:false});map.on('zoomend moveend',updateScale);map.on('move zoom',scheduleCull);map.on('zoomend moveend',()=>cullMarkers());map.on('moveend',paintRegionBar);
         map.on('movestart zoomstart',()=>{clearMinimapTimer();dialog.classList.add('gi-map-moving');});
         map.on('moveend zoomend',()=>dialog.classList.remove('gi-map-moving'));
         map.on('moveend',()=>{cameraGoal=null;});
@@ -239,7 +240,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     // waypoint touches two of them, not every waypoint on the map.
     const markerCache=new Map();
     let playerMarker=null,playerKey='';
-    function paintMarkers(){
+    function paintMarkers({cull=true}={}){
         if(!map)return;const current=activeWorldLocation(getContext());
         const selecting=view.is('details'),seen=new Set();
         for(const item of points){
@@ -247,7 +248,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             // Card Search: a Quest marker beside every Wilderness or Boss waypoint that drops a searched card.
             const {name,markup,quest,glyph}=presentations.get(id);
             const isCurrent=current?.location.id===id,isSelected=selecting&&selectedId===id;
-            const key=JSON.stringify([item.point.x,item.point.y,name,isCurrent,markup,quest,glyph]);
+            const key=`${item.point.x},${item.point.y}\0${name}\0${isCurrent?1:0}\0${markup}\0${quest?1:0}\0${glyph}`;
             const cached=markerCache.get(id);
             if(cached?.key===key){cached.item=item;highlight(id,isSelected);continue;}
             if(cached?.shown)markers.removeLayer(cached.marker);
@@ -257,9 +258,9 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             markerCache.set(id,{key,marker,item,latlng:marker.getLatLng(),shown:false,selected:isSelected});
         }
         for(const [id,entry] of markerCache)if(!seen.has(id)){if(entry.shown)markers.removeLayer(entry.marker);markerCache.delete(id);}
-        const nextPlayer=current?JSON.stringify(current.point):'';
+        const nextPlayer=current?`${current.point.mapId || ''}:${current.point.x},${current.point.y}`:'';
         if(nextPlayer!==playerKey){if(playerMarker)markers.removeLayer(playerMarker);playerMarker=current?mapMarker(toLatLng(current.point),{icon:playerIcon(),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(markers):null;playerKey=nextPlayer;}
-        cullMarkers(true);
+        if(cull)cullMarkers(true);
     }
     function highlight(id,selected){
         const entry=markerCache.get(id);
@@ -302,24 +303,24 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     // A closed panel (phones start with it closed) is not built; opening it builds the list then.
     let listStale=false;
     function renderList(){
+        if(dialog.dataset.panel!=='open'){listStale=true;return;}
+        listStale=false;
         const ctx=getContext(),current=activeWorldLocation(ctx),regions=[...new Map(points.map(p=>[p.region.id,p.region])).values()];
         if(regionFilter&&!regions.some(r=>r.id===regionFilter))regionFilter='';
         const chips=[['','All'],...regions.map(r=>[r.id,r.name])].map(([id,name])=>{const b=button(name,'region');b.dataset.region=id;b.setAttribute('aria-pressed',String(regionFilter===id));return b;});
-        $('.gi-map-regions').replaceChildren(...chips);paintHere(ctx);
-        if(dialog.dataset.panel!=='open'){listStale=true;return;}
-        listStale=false;
+        $('.gi-map-regions').replaceChildren(...chips);
         const shown=points.filter(p=>!regionFilter||p.region.id===regionFilter);
         // List buttons are reused while what they show is unchanged, and the list is left alone if it already
         // holds exactly these buttons in this order: opening the map or choosing a waypoint rebuilds nothing.
         const wanted=new Set(),nodes=shown.map(item=>{
             const id=item.location.id;wanted.add(id);
             const {labels,markup,quest,glyph}=presentations.get(id),isCurrent=current?.location.id===id,isSelected=!view.is('list')&&selectedId===id;
-            const key=JSON.stringify([item.location.label,item.region.name,labels,markup,quest,isCurrent,glyph]);
+            const key=`${item.location.label}\0${item.region.name}\0${labels.join('\x01')}\0${markup}\0${quest?1:0}\0${isCurrent?1:0}\0${glyph}`;
             const cached=listCache.get(id);if(cached?.key===key){cached.node.setAttribute('aria-current',String(isSelected));return cached.node;}
             const b=document.createElement('button');b.type='button';b.dataset.map='select';b.dataset.location=id;b.dataset.giSound='waypoint';
             const img=document.createElement('img');img.src=glyph || waypointGlyph;img.alt='';img.loading='lazy';img.decoding='async';if(isStatue(item.location))b.dataset.statue='true';
             const text=document.createElement('span');text.append(element('b',item.location.label),element('small',item.region.name));b.append(img,text);
-            if(labels.length){const marks=document.createElement('span');marks.className='gi-map-list-badges';marks.title=labels.join('. ');marks.innerHTML=markup;b.append(marks);b.setAttribute('aria-label',`${item.location.label}, ${item.region.name}. ${labels.join('. ')}`);}
+            if(labels.length){b.classList.add('gi-has-badges');const marks=document.createElement('span');marks.className='gi-map-list-badges';marks.title=labels.join('. ');marks.innerHTML=markup;b.append(marks);b.setAttribute('aria-label',`${item.location.label}, ${item.region.name}. ${labels.join('. ')}`);}
             if(quest)b.dataset.quest='true';
             if(isCurrent)b.dataset.current='true';
             b.setAttribute('aria-current',String(isSelected));
@@ -375,12 +376,15 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         holder.append(art,input);return holder;
     }
     async function replaceArtwork(item,file){
-        status('Uploading image...');
+        if(busy()||disposed)return;
+        const token=++revision,startChat=identity(getContext());
+        task.send('SAVE');status('Uploading image...');
         try{
             const {path}=await adapter.upload(file,'image');
-            if(disposed)return;
+            if(disposed||token!==revision||startChat!==identity(getContext()))return;
             setWaypointArtwork(getContext(),item.location.id,path);onChange();refresh({sidebarRefresh:true});status(`Image updated for ${item.location.label}.`);
         }catch(error){if(!disposed)status(error.message || 'Could not change the image.');}
+        finally{task.send('DONE');}
     }
     function showDetails(item){
         selectedId=item.location.id;const body=document.createElement('div');body.className='gi-map-card-body';
@@ -462,7 +466,25 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         $('#gi-world-map-title').textContent=current?.region.name || backgroundRegions(ctx).find(r=>r.id===travel.regionId)?.name || 'Teyvat';
         $('.gi-map-current').textContent=current?.location.label || travel.location?.label || '';
     }
-    function refresh({sidebarRefresh=false}={}){
+    function paintPromptPreview(ctx=getContext()){
+        $('.gi-world-prompt').textContent=worldScalePrompt(ctx) || 'Place a waypoint to add World scale to your system context.';
+    }
+    function computeSignature(ctx){
+        const prefs=mediaSettings(ctx),regions=backgroundRegions(ctx),mappedAvatars=new Set(Object.keys(ctx.chatMetadata?.silly_teyvat_cast?.placements || {}));
+        let regionSig='';
+        for(const r of regions){
+            regionSig+=r.id+'\0'+r.name+'\0';
+            for(const l of r.locations){
+                const res=l.residents,ep=l.enemyPool,wp=l.waypoint,mu=l.music;
+                if(res)for(let i=0;i<res.length;i++)mappedAvatars.add(res[i]);
+                if(ep)for(let i=0;i<ep.length;i++)mappedAvatars.add(ep[i]);
+                regionSig+=`${l.id}:${l.label}:${wp?.mapId || ''},${wp?.x ?? ''},${wp?.y ?? ''}:${l.statue || ''}:${l.path || ''}:${l.wilderness?1:0}:${l.boss || ''}:${res?.join(',') || ''}:${ep?.join(',') || ''}:${mu?.tracks?.join(',') || ''}:${mu?.combatTrack || ''}:${l.description?.length || 0}|`;
+            }
+        }
+        const mappedCards=[...mappedAvatars].map(a=>{const c=cardByAvatar(ctx,a);return c?[c.avatar,c.name,c.data?.extensions?.silly_teyvat,c.isPersona]:a;});
+        return regionSig+'|'+JSON.stringify([searchedCards(ctx),travelState(ctx),worldScale(ctx),walkingSpeed(ctx),prefs.worldPromptAllRegions,prefs.allowMainDeparture,prefs.characterProperties,prefs.personaCharacters,prefs.travelerTwin,prefs.musicLibrary?.length || 0,activePersonaAvatar(ctx),ctx.name1,ctx.powerUserSettings?.personas,ctx.chatMetadata?.silly_teyvat_cast,(ctx.characters || []).length,mappedCards]);
+    }
+    function refresh({sidebarRefresh=false,cull=true,scale=true}={}){
         cacheWaypoints();
         const ctx=getContext();paintHere(ctx);
         const journeys=(ctx.groups || []).filter(isJourneyGroup),select=$('.gi-saved-journeys select'),selected=select.value;
@@ -470,12 +492,14 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         if(journeys.some(g=>String(g.id)===selected))select.value=selected;
         $('.gi-saved-journeys [data-map="resume-journey"]').disabled=!journeys.length;
         if(!journeys.length)select.append(new Option('No saved journeys yet',''));
-        $('#gi-map-main-departure').checked=Boolean(mediaSettings(ctx).allowMainDeparture);$('#gi-map-world-scope').checked=Boolean(mediaSettings(ctx).worldPromptAllRegions);$('#gi-map-metres').value=worldScale(ctx);$('#gi-map-walking').value=walkingSpeed(ctx);$('.gi-world-prompt').textContent=worldScalePrompt(ctx) || 'Place a waypoint to add World scale to your system context.';
+        $('#gi-map-main-departure').checked=Boolean(mediaSettings(ctx).allowMainDeparture);$('#gi-map-world-scope').checked=Boolean(mediaSettings(ctx).worldPromptAllRegions);$('#gi-map-metres').value=worldScale(ctx);$('#gi-map-walking').value=walkingSpeed(ctx);
+        if($('.gi-map-prompt')?.open||$('.gi-map-world-settings')?.open)paintPromptPreview(ctx);
         $('#gi-map-encounters').checked=mediaSettings(ctx).locationEncounters!==false;
-        renderList();paintMarkers();updateScale();
+        renderList();paintMarkers({cull});if(scale)updateScale();
         if(sidebarRefresh&&!view.is('editor','place')){const item=points.find(w=>w.location.id===selectedId);if(item)showDetails(item);else listWaypoints();}
     }
-    function close(){revision++;finishChoice(null);clearMinimapTimer();clearTimeout(cullFrame);cullFrame=0;map?.stop();dialog.classList.remove('gi-map-moving');regionMenu(false);rosterPicker.close();wildMenu.close();cardPoolMenu.close();if(dialog.open)dialog.close();go('CLOSE');stopPlacing();opener?.focus?.();}
+    const syncModalOpen=()=>document.body.classList.toggle('gi-modal-open',Boolean(document.querySelector('#gi-battle[open], #gi-world-map[open], #gi-wardrobe[open]')));
+    function close(){revision++;finishChoice(null);clearMinimapTimer();clearTimeout(cullFrame);cullFrame=0;map?.stop();dialog.classList.remove('gi-map-moving');regionMenu(false);rosterPicker.close();wildMenu.close();cardPoolMenu.close();if(dialog.open)dialog.close();syncModalOpen();go('CLOSE');opener?.focus?.();}
     function removeMap(instance){
         if(!instance)return;
         instance.stop();
@@ -507,21 +531,32 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         },
         open(options={}){
             if(busy()||disposed)return;opener=document.activeElement;
+            const ctx=getContext();
             const from=options.from?.getBoundingClientRect?.();
             if(from&&from.width){dialog.dataset.enter='minimap';dialog.style.setProperty('--gi-map-ox',`${from.left+from.width/2}px`);dialog.style.setProperty('--gi-map-oy',`${from.top+from.width/2}px`);dialog.style.setProperty('--gi-map-r0',`${from.width/2}px`);}
             else dialog.dataset.enter='pop';
             if(!dialog.dataset.panel)setPanel(!compact());
-            dialog.showModal();ensureMap();map.invalidateSize();refresh();
-            const item=points.find(w=>w.location.id===options.locationId),current=activeWorldLocation(getContext());
-            if(item){showDetails(item);paintMarkers();renderList();map.setView(toLatLng(item.point),-1.5);flyTo(item.point,-1.5);}
-            else if(options.locationId){if(current)map.setView(toLatLng(current.point),-1.5);startPlacement(options.locationId);}
-            else {listWaypoints();status('');if(current){map.setView(toLatLng(current.point),from?-1.5:-2);clearMinimapTimer();if(from)minimapTimer=setTimeout(()=>{minimapTimer=0;if(!disposed&&dialog.open&&view.is('list'))map.flyTo(toLatLng(current.point),-2.5,{duration:.7});},180);}}
+            const current=activeWorldLocation(ctx);
+            const targetItem=options.locationId?worldWaypoints(ctx).find(w=>w.location.id===options.locationId):null;
+            const initPoint=targetItem?.point || current?.point;
+            const initZoom=targetItem?-1.5:options.locationId?-1.5:current?(from?-1.5:-2):-3;
+            const initCenter=initPoint?toLatLng(initPoint):[1700,500];
+            const freshMap=!map,vpKey=`${innerWidth}x${innerHeight}`;
+            dialog.showModal();syncModalOpen();ensureMap(initCenter,initZoom);
+            if(!freshMap&&lastMapViewport!==vpKey)map.invalidateSize({animate:false});
+            lastMapViewport=vpKey;
+            const nextSig=computeSignature(ctx);
+            if(freshMap||nextSig!==signature){signature=nextSig;refresh({cull:false,scale:false});}
+            const item=points.find(w=>w.location.id===options.locationId);
+            if(item){showDetails(item);highlight(item.location.id,true);if(!freshMap)map.setView(toLatLng(item.point),-1.5,{animate:false});flyTo(item.point,-1.5);}
+            else if(options.locationId){if(current&&!freshMap)map.setView(toLatLng(current.point),-1.5,{animate:false});startPlacement(options.locationId);}
+            else {listWaypoints();status('');if(current){if(!freshMap)map.setView(toLatLng(current.point),from?-1.5:-2,{animate:false});clearMinimapTimer();if(from)minimapTimer=setTimeout(()=>{minimapTimer=0;if(!disposed&&dialog.open&&view.is('list'))map.flyTo(toLatLng(current.point),-2.5,{duration:.7});},180);}}
             if(browsing()&&!item){
-                const saved=$('.gi-saved-journeys');saved.open=(getContext().groups || []).some(isJourneyGroup);
+                const saved=$('.gi-saved-journeys');saved.open=(ctx.groups || []).some(isJourneyGroup);
                 setPanel(true);if(saved.open)saved.scrollIntoView({block:'nearest'});
                 status(saved.open?'No journey is open. Resume a saved journey, or choose a waypoint to start a new one there.':'No journey is open. Choose a waypoint to start a new journey there.');
             }
-            updateScale();
+            cullMarkers(true);updateScale();paintRegionBar();
         },
         sync({on,show=true,location,loading=false,generating=false}={}){
             if(disposed)return;
@@ -529,7 +564,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             // This runs on every refresh, so the World scale text is rebuilt only here and before each generation.
             if(promptStale)api.syncPrompt(enabled);rosterPicker.sync();
             if(!enabled&&!dialog.open){pendingBanner='';return;}
-            const current=currentForView(),key=JSON.stringify([current?.point,current?.location.label,visible]);
+            const current=currentForView(),key=`${current?.point?.x ?? ''},${current?.point?.y ?? ''}:${current?.location.label || ''}:${visible}`;
             if(key!==miniKey){miniKey=key;mini.dataset.location=current?.location.id || '';mini.dataset.mapX=current?.point.x ?? '';mini.dataset.mapY=current?.point.y ?? '';mini.classList.toggle('gi-minimap-unlocated',!current);mini.querySelector('.gi-minimap-label').textContent=current?.location.label || 'World map';mini.setAttribute('aria-label',current?`Open world map. ${current.location.label}`:'Open world map. Current background is not mapped.');if(visible){minimap ??= makeMap(mini.querySelector('.gi-minimap-canvas'),{interactive:false});minimap.invalidateSize();minimap.setView(current?toLatLng(current.point):[1700,500],current?-1.5:-3);}}
             // Region-entry banner, only for real travel (not history browsing or the first look at a chat).
             const regionId=ctx.chatMetadata?.silly_teyvat_world?.regionId || '';
@@ -540,8 +575,7 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
             // The open map is compared with everything it draws (every waypoint and card). While a reply is being
             // written that would be read on each streamed frame; the refresh that ends the reply compares it once.
             if(!dialog.open||generating)return;
-            const prefs=mediaSettings(ctx);
-            const nextSignature=JSON.stringify([searchedCards(ctx),backgroundRegions(ctx),travelState(ctx),worldScale(ctx),walkingSpeed(ctx),prefs.worldPromptAllRegions,prefs.allowMainDeparture,prefs.characterProperties,prefs.personaCharacters,prefs.travelerTwin,activePersonaAvatar(ctx),ctx.name1,ctx.powerUserSettings?.personas,ctx.chatMetadata?.silly_teyvat_cast,ctx.characters?.map(c=>[c.avatar,c.name,c.data?.extensions?.silly_teyvat,c.isPersona])]);
+            const nextSignature=computeSignature(ctx);
             if(nextSignature!==signature){signature=nextSignature;refresh({sidebarRefresh:true});}
         },
         syncPrompt(on=enabled){return syncWorldPrompt(getContext(),on);},
@@ -573,10 +607,11 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
         const ctx=getContext(),token=revision,startChat=identity(ctx);task.send('TELEPORT');
         try{
             const plan=await prepareTeleport(item.location);
-            if(!plan||disposed||token!==revision||startChat!==identity(getContext()))return false;
-            if(!worldWaypoints(ctx).some(w=>w.location.id===item.location.id))throw new Error('This waypoint was removed while choosing companions.');
+            const now=getContext();
+            if(!plan||disposed||token!==revision||startChat!==identity(now))return false;
+            if(!worldWaypoints(now).some(w=>w.location.id===item.location.id))throw new Error('This waypoint was removed while choosing companions.');
             if(!commitTeleport(plan))return false;
-            playTeleport();teleportTo(ctx,item.location.id,{avatars:plan.travellers,encounter:plan.encounter});onTeleport();onChange();announce(`Teleported to ${item.location.label}, ${item.region.name}.${isStatue(item.location)?' The statue restores your party’s HP.':''}`);
+            playTeleport();teleportTo(now,item.location.id,{avatars:plan.travellers,encounter:plan.encounter});onTeleport();onChange();announce(`Teleported to ${item.location.label}, ${item.region.name}.${isStatue(item.location)?' The statue restores your party’s HP.':''}`);
             if(isStatue(item.location))globalThis.toastr?.success?.('The statue restores your party’s HP.',item.location.label);
             if(dialog.open)close();return true;
         }finally{task.send('DONE');}
@@ -633,8 +668,9 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
                 task.send('SAVE');sidebar.setAttribute('aria-busy','true');for(const [e] of controls)e.disabled=true;
                 try{
                     if(file)args.path=(await adapter.upload(file,'image')).path;
-                    if(token!==revision||startChat!==identity(getContext()))return;
-                    const saved=saveWaypoint(ctx,args);selectedId=saved.location.id;onChange();cacheWaypoints();showDetails(saved);refresh();status(`Saved ${saved.location.label} in ${saved.region.name}.`);
+                    const now=getContext();
+                    if(disposed||token!==revision||startChat!==identity(now))return;
+                    const saved=saveWaypoint(now,args);selectedId=saved.location.id;onChange();go('SELECT');refresh({sidebarRefresh:true});status(`Saved ${saved.location.label} in ${saved.region.name}.`);
                 }finally{task.send('DONE');sidebar.removeAttribute('aria-busy');for(const [e,wasDisabled] of controls)if(e.isConnected)e.disabled=wasDisabled;}
             }
         }catch(error){status(error.message || 'Could not update the map.');}
@@ -647,6 +683,8 @@ export function mountWorldMap({host,getContext,adapter=createMediaAdapter(getCon
     dialog.addEventListener('change',event=>{const pref={'gi-map-main-departure':'allowMainDeparture','gi-map-world-scope':'worldPromptAllRegions'}[event.target.id];if(pref){mediaSettings(getContext())[pref]=event.target.checked;getContext().saveSettingsDebounced();api.syncPrompt();onChange();refresh();}if(event.target.id==='gi-map-encounters'){mediaSettings(getContext()).locationEncounters=event.target.checked;getContext().saveSettingsDebounced();onChange();refresh();}if(event.target.id==='gi-map-region'){updateLinks();}if(event.target.id==='gi-map-link'){const location=backgroundRegions(getContext()).flatMap(r=>r.locations).find(l=>l.id===event.target.value);if(location){$('#gi-map-name').value=location.label;$('#gi-map-description').value=location.description || '';$('#gi-map-aliases').value=(location.classifications || []).join('\n');$('#gi-map-statue').value=STATUE_KINDS.includes(location.statue)?location.statue:'';}}},{signal:abort.signal});
     dialog.addEventListener('cancel',event=>{event.preventDefault();if(!$('.gi-map-region-menu').hidden)regionMenu(false);else if(!view.is('list')&&!busy())void action('cancel');else close();},{signal:abort.signal});
     dialog.addEventListener('pointerdown',event=>{if(!$('.gi-map-region-menu').hidden&&!event.target.closest('.gi-map-regionbar'))regionMenu(false);},{signal:abort.signal});
+    $('.gi-map-prompt')?.addEventListener('toggle',event=>{if(event.target.open)paintPromptPreview();},{signal:abort.signal});
+    $('.gi-map-world-settings')?.addEventListener('toggle',event=>{if(event.target.open)paintPromptPreview();},{signal:abort.signal});
     window.addEventListener('resize',()=>{if(dialog.open){map?.invalidateSize();updateScale();}if(!mini.hidden)minimap?.invalidateSize();},{signal:abort.signal,passive:true});
     return api;
 }

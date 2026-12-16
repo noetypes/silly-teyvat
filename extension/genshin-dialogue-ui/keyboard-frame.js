@@ -12,7 +12,7 @@ export function keyboardShown({width,height,stable,coarse,typing}){
 }
 
 export function createKeyboardFrame({onChange=()=>{},win=globalThis,doc=globalThis.document}={}){
-    let stable=null,up=false,frame=0,graceUntil=0,graceTimer=0;
+    let stable=null,up=false,frame=0,graceUntil=0,graceTimer=0,lastHeight=-1;
     const coarse=()=>Boolean(win.matchMedia?.('(pointer: coarse)').matches);
     const typing=()=>Boolean(doc.activeElement?.matches?.(FIELD));
     function measure(){
@@ -27,7 +27,7 @@ export function createKeyboardFrame({onChange=()=>{},win=globalThis,doc=globalTh
         }
         graceUntil=0;
         if(!next)stable={width,height};
-        doc.body.style.setProperty('--gi-scene-height',`${stable.height}px`);
+        if(stable.height!==lastHeight){lastHeight=stable.height;doc.body.style.setProperty('--gi-scene-height',`${stable.height}px`);}
         if(next===up)return;
         up=next;doc.body.classList.toggle('gi-keyboard',up);onChange(up);
     }

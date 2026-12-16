@@ -57,10 +57,8 @@ export function resolveDefeat(ctx,random=Math.random){
     teleportTo(ctx,guild.location.id,{record:false});
     healParty(ctx);
     const katheryne=findKatheryne(ctx);
-    if(katheryne){
-        state.placements ??= {};state.placements[katheryne.avatar]=guild.location.id;
-        state.encounter={key:newLocalId('encounter'),locationId:guild.location.id,kind:'defeat',rate:100,present:[katheryne.avatar],enemies:[],travellers:party};
-    }
+    if(katheryne)state.placements[katheryne.avatar]=guild.location.id;
+    state.encounter={key:newLocalId('encounter'),locationId:guild.location.id,kind:'defeat',rate:100,present:katheryne?[katheryne.avatar]:[],enemies:[],travellers:party};
     const arrival=noteLocationArrival(ctx,guild.location.id,{kind:'defeat',travellers:party});
     arrival.defeat={from:from?.label || 'the wilds'};
     saveTravel(ctx);

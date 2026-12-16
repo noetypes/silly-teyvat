@@ -31,13 +31,13 @@ export function createSpriteSoundPlayer({ makeAudio = () => new Audio(), random 
 // carries its character's name, so two characters' "Birthday" scenes stay apart.
 // owners maps an entry to its character's name.
 export function cgCategories(entries, owners = new Map()) {
-    const categories = [], named = new Set(entries.map(entry=>owners.get(entry)).filter(Boolean)).size > 1;
+    const categories = [], byKey = new Map(), named = new Set(entries.map(entry=>owners.get(entry)).filter(Boolean)).size > 1;
     for (const entry of entries) {
         const names = [...new Set([entry.label,...(entry.classifications || [])].map(x=>String(x).trim()).filter(Boolean))];
         names.forEach((name,index)=>{
             const label = named && owners.get(entry) ? `${owners.get(entry)}: ${name}` : name, key = label.toLocaleLowerCase();
-            let category = categories.find(c => c.key === key);
-            if (!category) { category = {id:index ? `${entry.id}:alias:${index}` : entry.id,key,label,description:entry.description || '',entries:[],...(named && owners.get(entry) ? {character:owners.get(entry)} : {})}; categories.push(category); }
+            let category = byKey.get(key);
+            if (!category) { category = {id:index ? `${entry.id}:alias:${index}` : entry.id,key,label,description:entry.description || '',entries:[],...(named && owners.get(entry) ? {character:owners.get(entry)} : {})}; categories.push(category); byKey.set(key, category); }
             if(!category.entries.some(x=>x.id===entry.id))category.entries.push(entry);
         });
     }
@@ -91,12 +91,12 @@ export function cgResting(ctx,cg,messageId){
 }
 // CGs already shown in this chat, in the order they first appeared, with every message that showed them.
 export function discoveredCGs(ctx) {
-    const prefs = mediaSettings(ctx), found = new Map();
-    const live = Object.entries(prefs.characterCGs).flatMap(([avatar,entries])=>entries.map(entry=>({avatar,entry})));
+    const prefs = mediaSettings(ctx), found = new Map(), liveById = new Map();
+    for (const [avatar,entries] of Object.entries(prefs.characterCGs))for (const entry of entries)if (!liveById.has(entry.id))liveById.set(entry.id,{avatar,entry});
     (ctx.chat || []).forEach((message,index)=>{
         for (const saved of Object.values(message?.extra?.silly_teyvat?.cgs || {})) {
             const cg = saved?.cg; if (!cg?.path) continue;
-            const key = cg.id || cg.path, owner = live.find(x=>x.entry.id===cg.id);
+            const key = cg.id || cg.path, owner = liveById.get(cg.id);
             const avatar = owner ? cgCredits(ctx,owner.avatar,owner.entry)[0] : '';
             if (!found.has(key)) found.set(key,{cg:owner?.entry || cg,avatar,messages:[]});
             if (!found.get(key).messages.includes(index)) found.get(key).messages.push(index);
@@ -197,7 +197,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
     function closeFrame() { if(!frame.hidden && audioKind==='cg' && stage.hidden)stopSound(); hideFrame(); }
     // A saved message keeps a copy of its CG; its current settings still apply unless the CG was removed.
     // Asked on every refresh while a CG is shown, so the lists are searched in place rather than joined into one first.
-    const liveCG = (prefs,cg) => { for (const entries of Object.values(prefs.characterCGs)) { const entry = entries.find(x=>x.id===cg.id); if (entry) return entry; } return cg; };
+    const liveCG = (prefs,cg) => { for (const avatar in prefs.characterCGs) { const entry = prefs.characterCGs[avatar].find(x=>x.id===cg.id); if (entry) return entry; } return cg; };
     const videoSound = (prefs,cg) => ({volume:cgVolume(prefs,cg.videoVolume),sound:prefs.cgAudio !== false});
     function paint(saved, key, fresh=false) {
         const prefs = mediaSettings(getContext());
@@ -239,13 +239,13 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             const ctx = getContext(), prefs = mediaSettings(ctx), nextChat = identity(ctx);
             if (nextChat !== chatKey) { api.reset(); chatKey = nextChat; }
             on = enabled;
-            if (!on) { cancelClassification();clearFull(); closeFrame(); if(audioKind&&audioKind!=='preview')stopSound(); return; }
+            if (!on) { clearTimeout(settleTimer); settleTimer = 0; cancelClassification();clearFull(); closeFrame(); if(audioKind&&audioKind!=='preview')stopSound(); return; }
             const message = ctx.chat[id]; if (!message) { api.reset();return; }
             const nextPage = `${id}:${message.swipe_id || 0}:${page}`;
             if (nextPage !== pageKey) { if(audioKind==='sprite' || id < ctx.chat.length-1)stopSound(); pageKey = nextPage; }
             if ((!prefs.spriteAudio && audioKind==='sprite') || (prefs.cgAudio === false && audioKind==='cg'))stopSound();
             const key = `${id}:${message.swipe_id || 0}`;
-            if (key !== selection) { cancelClassification();dismissed = ''; selection = key; activeCG = undefined; clearFull(); }
+            if (key !== selection) { clearTimeout(settleTimer); settleTimer = 0; cancelClassification();dismissed = ''; selection = key; activeCG = undefined; clearFull(); }
             if (!prefs.cgEnabled || message.is_user || message.is_system || message.extra?.type==='narrator') { cancelClassification();paint(null,key); return; }
             const signature = pageSignature(message.mes || '');
             if (request && (request.message !== message || request.signature !== signature)) cancelClassification();
@@ -266,23 +266,26 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
                 const wait = settled.changed ? SETTLE_MS-(now-settled.since) : 0;
                 if (streaming || wait > 0) { clearTimeout(settleTimer); settleTimer = setTimeout(()=>{ if (on && lastSync) api.sync(lastSync); }, Math.max(wait, 250)+20); return; }
             }
+            if (request) return;
             // Everyone in the scene shares one prompt, so a reply is checked once, not per character.
             const {entries:all,owners} = sceneCGs(ctx,message);
             // A CG the player closed sits out the next few messages, so it is not shown again straight away.
             const entries = all.filter(entry=>!cgResting(ctx,entry,id));
             if (!entries.length) return;
             const categories = cgCategories(entries,owners), failureKey = `${chatKey}:${key}:${signature}:${pageSignature(JSON.stringify(entries))}`;
-            if (request || failures.has(failureKey)) return;
+            if (failures.has(failureKey)) return;
             const controller = new AbortController(), pending = {controller,message,signature};
             request = pending;
             adapter.classifyCG(ctx,message,categories.map(({id,label,description,character})=>({id,label,description,character})),controller.signal).then(result => {
-                if (controller.signal.aborted || !on || getContext().chat[id] !== message || pageSignature(message.mes || '') !== signature) return;
+                const nowCtx = getContext();
+                if (controller.signal.aborted || !on || nowCtx.chat[id] !== message || pageSignature(message.mes || '') !== signature) return;
+                const nowPrefs = mediaSettings(nowCtx);
                 const category = categories.find(c => c.id === result);
-                const eligible = new Set(sceneCGs(getContext(),message).entries.filter(entry=>!cgResting(getContext(),entry,id)).map(entry=>entry.id));
+                const eligible = new Set(sceneCGs(nowCtx,message).entries.filter(entry=>!cgResting(nowCtx,entry,id)).map(entry=>entry.id));
                 const choices = category?.entries.filter(entry=>eligible.has(entry.id)) || [];
                 const cg = choices.length ? structuredClone(choices[Math.floor(Math.random()*choices.length)]) : null;
-                save(ctx,message,{signature,cg}); activeCG = cg; paint(cg,key,true);
-                if(cg?.audio?.length && prefs.cgAudio !== false && message===ctx.chat.at(-1))playSound(cg.audio,'cg',key,cgVolume(prefs,cg.audioVolume)).catch(()=>announce('CG audio was blocked. Use Enable audio on this device in Silly Teyvat settings.'));
+                save(nowCtx,message,{signature,cg}); activeCG = cg; paint(cg,key,true);
+                if(cg?.audio?.length && nowPrefs.cgAudio !== false && message===nowCtx.chat.at(-1))playSound(cg.audio,'cg',key,cgVolume(nowPrefs,cg.audioVolume)).catch(()=>announce('CG audio was blocked. Use Enable audio on this device in Silly Teyvat settings.'));
             }).catch(error => {
                 if (!controller.signal.aborted) { failures.add(failureKey); console.warn('[Silly Teyvat] CG classification',error); announce(error.message || 'CG classification unavailable.'); }
             }).finally(()=>{if(request === pending)request=null;});
@@ -327,9 +330,11 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
             const ctx=getContext(),prefs=mediaSettings(ctx),found=discoveredCGs(ctx),select=gallery.querySelector('select');
             const nameOf=avatar=>cardByAvatar(ctx,avatar)?.name || (personaCard(ctx)?.avatar===avatar?personaCard(ctx).name:'') || 'Other scenes';
             const avatars=[...new Set(found.map(x=>x.avatar))].sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
-            const total=avatar=>Object.entries(prefs.characterCGs).flatMap(([owner,entries])=>entries.filter(cg=>cg.path&&!cg.blank&&cgCredits(ctx,owner,cg)[0]===avatar)).length;
+            const foundCount=new Map(),totalCount=new Map();
+            for(const item of found)foundCount.set(item.avatar,(foundCount.get(item.avatar)||0)+1);
+            for(const [owner,entries] of Object.entries(prefs.characterCGs))for(const cg of entries)if(cg.path&&!cg.blank){const who=cgCredits(ctx,owner,cg)[0];totalCount.set(who,(totalCount.get(who)||0)+1);}
             const keep=select.value;
-            select.replaceChildren(new Option(`All characters (${found.length})`,''),...avatars.map(avatar=>new Option(avatar?`${nameOf(avatar)} (${found.filter(x=>x.avatar===avatar).length} of ${total(avatar)})`:`Other scenes (${found.filter(x=>!x.avatar).length})`,avatar || '-')));
+            select.replaceChildren(new Option(`All characters (${found.length})`,''),...avatars.map(avatar=>new Option(avatar?`${nameOf(avatar)} (${foundCount.get(avatar)||0} of ${totalCount.get(avatar)||0})`:`Other scenes (${foundCount.get('')||0})`,avatar || '-')));
             select.value=[...select.options].some(o=>o.value===keep)?keep:'';
             const paint=()=>{
                 const shown=found.filter(x=>!select.value || (x.avatar || '-')===select.value),grid=gallery.querySelector('.gi-cg-gallery-grid');
@@ -360,6 +365,7 @@ export function mountSceneMedia({host,getContext,adapter=createMediaAdapter(getC
     frame.querySelector('header button').addEventListener('click',()=>{const closing=frameCG || activeCG;if(closing)restCG(getContext(),closing,Math.max(Number(frameKey.split(':')[0]) || 0,Number(selection.split(':')[0]) || 0));dismissed=frameKey;closeFrame();},{signal:abort.signal});
     preview.querySelector('header button').addEventListener('click',()=>preview.close(),{signal:abort.signal});
     gallery.querySelector('header button').addEventListener('click',()=>gallery.close(),{signal:abort.signal});
+    gallery.addEventListener('close',()=>{gallery.querySelector('.gi-cg-gallery-grid')?.replaceChildren();},{signal:abort.signal});
     preview.addEventListener('close',()=>{previewMedia.stop();if(audioKind==='preview')stopSound();stageMedia.resume();frameMedia.resume();},{signal:abort.signal});
     globalThis.matchMedia?.('(max-width: 768px), (max-height: 500px)').addEventListener('change',()=>{if(activeCG)paint(activeCG,selection);},{signal:abort.signal});
     const screenLimits = () => ({maxWidth:innerWidth-12,maxHeight:innerHeight-12});

@@ -6,11 +6,19 @@ export function travelState(ctx){ctx.chatMetadata ??= {};return ctx.chatMetadata
 export function saveTravel(ctx){if(ctx.saveMetadataDebounced)ctx.saveMetadataDebounced();else void ctx.saveChat?.();}
 export function mountBackgrounds({host,getContext,onChange=()=>{}}){
     const layer=document.createElement('div');layer.id='gi-background-stage';layer.hidden=true;layer.setAttribute('aria-hidden','true');host.append(layer);
-    let chatKey='',active=false,current=null,paintKey='';
+    let chatKey='',active=false,current=null,paintKey='',lastHidden=true,lastBg='',lastLabel='';
     const identity=ctx=>`${ctx.groupId || ctx.characterId}:${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
     const cached=(message)=>message?.extra?.silly_teyvat?.backgrounds?.[String(message.swipe_id ?? 0)];
     const freshFor=(record,state)=>!record?.location?.id||record.location.id!==state.location?.id||(record.location.path===state.location.path&&record.location.label===state.location.label);
-    function paint(location,regionId=getContext().chatMetadata?.silly_teyvat_world?.regionId){const path=localMediaPath(location?.path);layer.hidden=!active||!path;layer.style.backgroundImage=path?`url(${JSON.stringify(path)})`:'';layer.dataset.location=location?.label || '';current=active&&location?{location,regionId}:null;const key=JSON.stringify(current);if(key!==paintKey){paintKey=key;onChange();}}
+    function paint(location,regionId=getContext().chatMetadata?.silly_teyvat_world?.regionId){
+        const path=localMediaPath(location?.path),hidden=!active||!path,bg=path?`url(${JSON.stringify(path)})`:'',label=location?.label || '';
+        if(hidden!==lastHidden){lastHidden=hidden;layer.hidden=hidden;}
+        if(bg!==lastBg){lastBg=bg;layer.style.backgroundImage=bg;}
+        if(label!==lastLabel){lastLabel=label;layer.dataset.location=label;}
+        current=active&&location?{location,regionId}:null;
+        const key=current?`${regionId || ''}\0${location.id || ''}\0${location.path || ''}\0${label}`:'';
+        if(key!==paintKey){paintKey=key;onChange();}
+    }
     function previous(ctx,id,state){
         const latest=id===ctx.chat.length-1,travel=i=>ctx.chat[i]?.extra?.silly_teyvat_travel;
         if(!latest&&travel(id)?.to)return travel(id).to;

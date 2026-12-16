@@ -119,7 +119,7 @@ export function createBattleSound({clips = true} = {}) {
     const api = {
         setVolume(value) { volume = Math.max(0, Math.min(1, Number(value) || 0)); },
         lead() { return 0; },
-        unlock() { if (ready() && ctx.state === 'suspended') void ctx.resume().catch(() => {}); },
+        unlock() { ready(); },
         hit({element = 'Physical', amount = 4, crit = false, reaction = '', pan = 0, party = false, big = false} = {}) {
             if (!ready()) return; const at = now(), out = bus(.9, {pan, wet: crit ? .3 : .08, room: big ? .45 : crit ? .2 : 0}), s = Math.min(big ? 1.6 : 1.3, .6 + amount / 14 + (big ? .3 : 0));
             (IMPACT[element] || IMPACT.Physical)(at, out, s);
@@ -200,7 +200,7 @@ export function createBattleSound({clips = true} = {}) {
         finale() { if (!ready()) return; const at = now(), out = bus(.8, {wet: .4, room: .7}); tone(at, {freq: 55, to: 30, gain: .9, decay: 1.4, out}); hiss(at, {type: 'lowpass', freq: 5000, to: 200, gain: .45, attack: .02, decay: 1.2, out}); chord(at + .2, [523, 784, 1047], {type: 'sine', gain: .06, step: .1, decay: 1.4, out}); },
         dispose() { for (const node of [air, airTone, airFeedback, hall, hallGain, master]) try { node?.disconnect?.(); } catch {} ctx = master = air = airTone = airFeedback = hall = hallGain = noise = undefined; },
     };
-    return clips ? withClips(api, () => (ready() ? {ctx, out: bus(1, {wet: .1})} : null)) : api;
+    return clips ? withClips(api, () => (ready() ? {ctx, out: bus(1, {wet: .1})} : null), () => (ready() ? ctx : null)) : api;
 }
 // Recorded clips stand in for synthesised sounds: assets/battle-sound/index.json maps a sound to its file,
 // as {"coin": "coin.mp3", ...} (turn-party / turn-enemy for the two turn chimes). An entry can also be
@@ -215,7 +215,7 @@ const clipIndexReady = () => clipIndex ??= fetch(new URL('index.json', clipBase)
 const LAYERED = new Set(['card']);
 const clipKey = (name, args) => name === 'turn' ? `turn-${args[0] === 'enemy' ? 'enemy' : 'party'}` : name;
 const FILE = /^[\w-]+\.(mp3|ogg|wav)$/;
-function withClips(api, output) {
+function withClips(api, output, getAudioCtx = () => output()?.ctx) {
     const buffers = new Map(), map = {};
     let preloaded = false;
     void clipIndexReady().then(index => {
@@ -230,7 +230,7 @@ function withClips(api, output) {
         return buffers.get(key);
     };
     // Decode every clip once sound is on, so the first play is not late.
-    const preload = () => { if (preloaded) return; const o = output(); if (!o) return; preloaded = true; void clipIndexReady().then(() => { for (const key of Object.keys(map)) void load(o.ctx, key); }); };
+    const preload = () => { if (preloaded) return; const c = getAudioCtx(); if (!c) return; preloaded = true; void clipIndexReady().then(() => { for (const key of Object.keys(map)) void load(c, key); }); };
     const wrapped = {...api, unlock() { api.unlock(); preload(); }, setVolume(value) { api.setVolume(value); if (Number(value) > 0) preload(); },
         // Seconds between starting a sound and its transient (0 when synthesised).
         lead(name) { return map[name]?.lead || 0; }};
