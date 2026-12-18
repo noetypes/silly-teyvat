@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {battleSnapshot,commitRound,partyBag,unpaidEnemies} from '../../extension/genshin-dialogue-ui/battle-state.js';
 import {battleDeck,startRound,tuneDie,declareEnd,enemyTurn,endPhase,finishRound,flee} from '../../extension/genshin-dialogue-ui/battle-engine.js';
 import {CARD_DEFS} from '../../extension/genshin-dialogue-ui/battle-items.js';
-import {activeEnemies,combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
+import {activeEnemies,combatIdentity,combatState,USER_KEY} from '../../extension/genshin-dialogue-ui/combat-state.js';
 import {characterDeck,cleanDeck,journeyCharacter} from '../../extension/genshin-dialogue-ui/starter-decks.js';
 
 assert.deepEqual(cleanDeck({toString:4,constructor:4,'sweet-madame':2}),{'sweet-madame':2},'only real cards count toward a starter deck');
@@ -77,6 +77,11 @@ assert.deepEqual(snapshot().summons,[],'a legacy completed duel is cleared befor
 const groupCtx={...ctx,characterId:undefined,groupId:'journey',chatMetadata:{},
     characters:[{name:'Klee',avatar:'Klee.png'},{name:'Nahida',avatar:'Nahida.png'}],
     groups:[{id:'journey',members:['Klee.png','Nahida.png']}]};
+assert.equal(combatIdentity({...groupCtx,characterId:1}),combatIdentity(groupCtx),'drafting a speaker keeps the same battle');
+assert.notEqual(combatIdentity({...groupCtx,chatId:'another'}),combatIdentity(groupCtx),'a different chat in the same group ends the battle');
+assert.notEqual(combatIdentity({...groupCtx,groupId:'other'}),combatIdentity(groupCtx),'groups with the same chat name stay separate');
+assert.notEqual(combatIdentity({...ctx,characterId:1}),combatIdentity(ctx),'individual character chats stay separate');
+assert.notEqual(combatIdentity({...groupCtx,groupId:'0'}),combatIdentity(ctx),'a group and a character with matching IDs stay separate');
 assert.equal(journeyCharacter({...groupCtx,characterId:1}),'Klee.png','a drafted group speaker does not decide the starter deck');
 assert.equal(journeyCharacter({...groupCtx,characterId:1,chatMetadata:{silly_teyvat_cast:{source:{avatar:'Klee.png'}}}}),'Klee.png');
 {

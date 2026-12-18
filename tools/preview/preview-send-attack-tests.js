@@ -15,12 +15,16 @@ export async function runSendAttackTests(){
  try{
   let f=fixture(),button=host.querySelector('#gi-attack-toggle');check('sword is an accessible toggle and starts off',button.querySelector('svg')&&button.getAttribute('aria-pressed')==='false'&&!host.querySelector('#gi-attack-controls').hidden);
   choices=mountChoices({host,getContext:()=>f.ctx,adapter:{generate:async()=>['Speak','Wait','Listen'],send:async()=>{}},announce:()=>{}});choices.sync({on:false,generating:false});check('combat creates no attack reply option',!host.querySelector('.gi-attack-choice'));check('sword works independently of suggested replies',!host.querySelector('#gi-attack-controls').hidden);choices.dispose();choices=null;
+  // SillyTavern drafts a group speaker before USER_MESSAGE_RENDERED and clears it when generation ends.
+  f.ctx.characterId=undefined;f.sync();
   button.click();check('arming sword never sends or attacks by itself',f.ui.armed&&f.rolls===0&&f.ctx.chat.length===1);
+  f.ctx.characterId=1;f.sync({generating:true});
+  check('drafting a group speaker before the send keeps Attack armed',f.ui.armed);
   const first=f.send('“Put the club down.”');f.sync({generating:true});const hit=await f.ui.onUserMessage(first.id);check('send-time attack runs before the native model response',Boolean(hit)&&f.rolls===1&&f.reactions===0);
   check('sent words are preserved exactly',first.message.mes==='“Put the club down.”'&&f.ctx.chat[first.id]===first.message);
   check('resolved round follows the user message in history',f.ctx.chat[first.id+1].extra.silly_teyvat_combat.kind==='round');check('send metadata links one committed attack to the message',first.message.extra.silly_teyvat_send_attack.status==='resolved'&&first.message.extra.silly_teyvat_send_attack.id===hit.id);
   check('normal response is allowed after surviving attack',shouldGenerateAfterSend(first.message));const max=activeEnemies(f.ctx)[0].maxHp,afterOne=activeEnemies(f.ctx)[0].hp;check('a round played on the board damages the enemy',afterOne<max);check('normal response sees the updated enemy health',f.ctx.extensionPrompts.silly_teyvat_combat.value.includes(`${afterOne}/${max} HP`));
-  f.sync({generating:false});check('sword remains armed for subsequent sent messages',f.ui.armed&&button.getAttribute('aria-pressed')==='true');
+  f.ctx.characterId=undefined;f.sync({generating:false});check('sword remains armed for subsequent sent messages',f.ui.armed&&button.getAttribute('aria-pressed')==='true');
   const second=f.send('“This is your last warning.”');await f.ui.onUserMessage(second.id);check('next message gets exactly one further round',f.rolls===2&&combatState(f.ctx).events.length===2&&activeEnemies(f.ctx)[0].hp<afterOne);
   await f.ui.onUserMessage(second.id);check('duplicate render event cannot repeat an attack',f.rolls===2);
   f.sync();button.click();const talk=f.send('“Let’s talk.”');await f.ui.onUserMessage(talk.id);check('turning sword off keeps ordinary messages peaceful',!f.ui.armed&&f.rolls===2&&!talk.message.extra?.silly_teyvat_send_attack&&shouldGenerateAfterSend(talk.message));

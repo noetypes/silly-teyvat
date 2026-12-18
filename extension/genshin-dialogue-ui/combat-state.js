@@ -15,7 +15,9 @@ import {COMBAT_COMPANIONS,defaultKit} from './combat-kits.js';
 import {hostileEnemy,playingEnemy} from './enemy-persona.js';
 import {bundledCharacterName} from './game-character-ownership.js';
 import {cardByAvatar,hasCard} from './card-index.js';
-export const combatIdentity=ctx=>`${ctx.groupId ?? ''}\0${ctx.characterId ?? ''}\0${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
+// SillyTavern temporarily sets characterId to the drafted group speaker before rendering a send.
+// Only a one-on-one chat uses that ID to identify the conversation.
+export const combatIdentity=ctx=>`${ctx.groupId ?? ''}\0${ctx.groupId?'':ctx.characterId ?? ''}\0${ctx.getCurrentChatId?.() || ctx.chatId || ''}`;
 // Version 2 is the turn-based system. Health and battles saved by the older dice combat are discarded.
 const COMBAT_VERSION=2;
 export function combatState(ctx){
